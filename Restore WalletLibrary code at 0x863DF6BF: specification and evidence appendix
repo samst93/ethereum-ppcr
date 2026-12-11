@@ -1,0 +1,138 @@
+Restore WalletLibrary code at 0x863DF6BF: specification and evidence appendix
+Dec 11, 2026 · Samuel Stone
+Specification overview
+At the activation point, execution clients set the code of one account, 0x863DF6BFa4469f3ead0bE8f9F2AAE51c91A907b4, and change no other state.
+Name
+Value
+LIBRARY_ADDRESS
+0x863DF6BFa4469f3ead0bE8f9F2AAE51c91A907b4
+ORIGINAL_RUNTIME_CODE
+TBD: hex extracted in Appendix, step 1
+CODE_HASH
+TBD: keccak-256 of ORIGINAL_RUNTIME_CODE
+FORK_TIMESTAMP
+TBD: set by the hard fork that includes this EIP
+The change does not:
+create or destroy ETH, or move ETH between accounts;
+modify any wallet account, opcode, gas cost or precompile;
+define a list of eligible wallets or require any owner action.
+Every contract that delegates to LIBRARY_ADDRESS runs the original library logic again, as it did before block 4,501,969. Whoever holds a wallet's threshold keys can then act on it as the wallet's original rules allow.
+Code to restore: bytecode and codehash
+Clients MUST hard-code the full runtime bytecode and MUST check that its keccak-256 equals CODE_HASH when they build or start.
+Option
+What the EIP carries
+Verdict
+Bytecode only
+Full hex in a reference file
+Self-contained, but no checksum
+1 / 6
+Option What the EIP carries Verdict
+Codehash only
+One 32-byte hash
+Rejected: the code is gone from current state, and pruned nodes cannot fetch it from history
+Bytecode plus hash
+Full hex and CODE_HASH
+Specified: the hash is a checksum, not an alternative source
+EIP-999 listed bytecode and codehash as separate specification variants. This draft specifies one rule so every client ships identical bytes.
+Original code, not a patch. The code to restore is the library exactly as deployed, byte for byte. EIP-999 restored a patched version, and reviewers on the Ethereum Magicians thread objected that the patch had no independent audit.
+The 2017 failure was SELFDESTRUCT deleting the library. Under EIP-6780, SELFDESTRUCT no longer deletes a contract that was not created in the same transaction, so that path cannot remove the restored code. This argument is untested: it MUST be confirmed by simulation (Appendix, step 6) before submission. If review rejects the original code, the fallbacks are the initialized-storage option below or a patched build with a full independent audit.
+Account values to set
+The activation rule writes the code and, if needed, the nonce of LIBRARY_ADDRESS; the balance is never changed.
+Field
+Value at activation
+Rule
+code
+ORIGINAL_RUNTIME_CODE
+Set unconditionally; its keccak-256 equals CODE_HASH
+nonce
+1 if the current nonce is 0, otherwise unchanged
+Follows the EIP-161 convention for contract accounts; never lowers a nonce
+balance
+Unchanged
+Any existing balance is kept; the account may not exist today, which means 0. No ETH is created or destroyed
+2 / 6
+Field Value at activation Rule
+storage
+Option A: empty. Option B: INIT_SLOTS (TBD)
+See below
+Option A, empty storage. The library is restored exactly as first deployed, uninitialized. Anyone can then call initWallet on the library itself. That call writes only the library's own storage, because wallets run the library through DELEGATECALL against their own storage. This MUST be confirmed in simulation (Appendix, step 6).
+Option B, initialized storage. INIT_SLOTS makes the library look already initialized, which blocks that call. The slot numbers come from compiling the verified source with the original compiler version and checking them against an execution trace. They are not in this draft and are not guessed here.
+The address cannot gain code before activation in practice: it is not reachable by CREATE from any live deployer nonce, and a CREATE2 collision would need a hash collision. Appendix, step 5 records the account's current state.
+Activation mechanism
+The change applies once, at the first block whose timestamp is at or after FORK_TIMESTAMP, before any transaction in that block runs.
+if block.timestamp >= FORK_TIMESTAMP and parent.timestamp < FORK_TIMESTAMP: acct = state.get_account(LIBRARY_ADDRESS) acct.code = ORIGINAL_RUNTIME_CODE if acct.nonce == 0: acct.nonce = 1 # balance: unchanged # storage: Option A writes nothing; Option B writes INIT_SLOTS state.set_account(LIBRARY_ADDRESS, acct)
+A normal deployment cannot produce this address, so the change is an irregular state change at the fork boundary, like the balance transfers in the 2016 DAO fork.
+1.
+No transaction, receipt or log. The change shows up only in the state root, so test vectors check the post-state, not a trace.
+2.
+Execution clients only. Each execution client adds one special case at the fork boundary. Consensus clients are unchanged.
+3 / 6
+3.
+Syncing. Nodes that replay history from genesis reach the same state, because the rule depends on block timestamps and nothing else.
+4.
+No overlap with other fork changes. The rule touches only LIBRARY_ADDRESS, so its order relative to other fork-boundary operations does not matter.
+Invariants, test cases and security notes
+The activation block's post-state MUST differ from its pre-state in exactly one account, with total ETH unchanged and keccak256(code) == CODE_HASH.
+#
+Test
+Expected result
+1
+State diff across the boundary block
+One account changed: LIBRARY_ADDRESS
+2
+Call a funded wallet before activation
+Succeeds with no effect; no transfer
+3
+Same call after activation, threshold met
+Executes; transfer happens
+4
+Same call after activation, below threshold
+Stays pending; no transfer
+5
+EOA calls initWallet on the library
+Matches the chosen storage option; wallet storage unchanged
+6
+EOA calls kill on the library
+Library code still present afterwards
+7
+Wallet kill with threshold met
+Balance moves to the target; wallet code remains (confirm on a client with current rules)
+Tests 2 to 4 can use the two pilot wallets already in the repository, a 4-of-7 and a 2-of-3, with owners impersonated on a local fork. That shows execution behavior, not real owner consent.
+Security notes to expand in the full EIP
+Wallets whose owner keys are lost, leaked or malicious become live at activation. Restoration returns control to whoever holds the threshold keys, not necessarily the economic owners.
+Any contract that delegates to the address, including ones deployed after 2017, changes behavior. Appendix, step 3 scans for them.
+4 / 6
+The original library logic runs again against wallet funds, so it needs an independent audit.
+Scope is one address and no eligibility list. A general recovery mechanism, such as EIP-867, is a separate and larger proposal.
+Appendix: evidence and reproduction steps
+Each step has a pass condition, so a reviewer can rerun it. Baseline from the PPCR pipeline at block 4,501,968: 585 wallets with identical 925-byte proxy bytecode, 175 funded, 513,537.87 ETH in total, and no literal reference to the library outside that family.
+1.
+Pin the code. Extract the runtime code at LIBRARY_ADDRESS from the block 4,501,968 state dump and compute its keccak-256. Compare it with the account's code hash in the verified state, with eth_getCode at that block on two independent archive nodes, and with the runtime returned by the creation transaction. Pass: all four sources give identical bytes and hash.
+2.
+Confirm the link. In the 925-byte wallet runtime, read the 20 bytes after each PUSH20 at offsets 209, 620 and 744, and check the DELEGATECALL 75 bytes after each. Pass: all three values equal LIBRARY_ADDRESS.
+3.
+Find dependents today. On the current finalized state, scan for contracts that push LIBRARY_ADDRESS before a DELEGATECALL, and separately for contracts that hold the address in storage. Pass: a report of counts, bytecode variants and addresses. The 2017 scan matched exact bytecode only, and storage-based proxies need a storage scan or traces.
+4.
+Measure the stake. Sum the current ETH balances of every dependent from step 3, and list token balances for the largest holders. Pass: a total reconciled against public estimates, with any gap explained.
+5.
+Record the library account today. Read balance, nonce, code and storage at the current head. Pass: code empty, nonce 0 expected; record the balance.
+6.
+Simulate restoration. On a local fork, set the original code with a state override and run tests 1 to 7 from the invariants section. Pass: every expected result, with client versions recorded.
+7.
+Publish a clean reproduction package. Include input hashes, scripts, outputs and the SHA-256 manifest. Remove the BOM from the two JSON files that have one, write large integers such as balanceWei and totalDifficulty as strings, strip local file
+5 / 6
+paths, and label epoch 549's full-era fields separately from its replayed (emitted) fields. Reconcile the older README figures (284 candidates, 93 funded, 443,163 ETH) with the full-state scan.
+8.
+State the chain-integrity limits. Header hashes for blocks 4,501,967 to 4,501,969 recompute correctly, but the independent ethash test exited with -1 and is unresolved. Block 4,501,968 can be checked against any archive node, so the custom reconstruction supports the code evidence without gating it.
+Open items before submission
+The draft has nine open items, mostly placeholders or unverified claims; each is a task so it can be ticked off.
+Fill ORIGINAL_RUNTIME_CODE and CODE_HASH (Appendix, step 1)
+Choose storage Option A or B, and derive INIT_SLOTS if B
+Confirm the EIP-6780 argument and tests 1 to 7 by simulation (step 6)
+Run the current-state dependents scan, including storage-based proxies (steps 3 and 4)
+Obtain an independent audit of the original library code
+Set FORK_TIMESTAMP with the target fork's coordinators
+Link a source for the public ETH estimate used in step 4
+Add the author's financial-interest disclosure to the full EIP's opening section
+Decide whether this proposal replaces or sits alongside owner-authorized PPCR in the repository
+6 / 6
