@@ -1,0 +1,35 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), run sequence",
+  "Requested": [
+    "P1-N1-a2",
+    "P1-N2",
+    "P1-N3",
+    "P1-N4",
+    "P1-N5"
+  ],
+  "Runs": [
+    {
+      "name": "P1-N1-a2",
+      "startedUTC": "2026-12-12T21:14:22Z",
+      "seconds": 119.1,
+      "launcherExitCode": 0,
+      "wait": {
+        "reason": "head unchanged for 90 s",
+        "seconds": 115.8,
+        "head": 0,
+        "rpcUpAfterSeconds": 25.7
+      },
+      "checks": [
+        [
+          "observe",
+          "PASS"
+        ]
+      ],
+      "exitCode": 130,
+      "nonLoopbackRemotes": []
+    }
+  ],
+  "StoppedEarly": "network watcher stop file present: {\"netwatch\": \"finding\", \"first\": {\"kind\": \"finding\", \"pid\": 43500, \"entry\": \"tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 ESTABLISHED\", \"remote\": \"non-loopback\", \"how\": \"owned\", \"rules\": [\"open connection\", \"lookup service\"], \"utc\": \"2026-12-12T21:14:48Z\", \"epoch\": 1797110088.592, \"s\": 36.581}} (after P1-N1-a2)",
+  "StopFile": "stop.json",
+  "Heartbeat": "heartbeat.txt"
+}

@@ -1,0 +1,3 @@
+case1-followup OK {'ok': True, 'exit': 0, 'ran': ['A', 'Aq', 'B'], 'stopped': None}
+case2-launcher-failure-stops OK {'ok': True, 'exit': 2, 'ran': ['C'], 'stopped': 'launcher exit code 1 in C'}
+PASS_SEQUENCE_TEST

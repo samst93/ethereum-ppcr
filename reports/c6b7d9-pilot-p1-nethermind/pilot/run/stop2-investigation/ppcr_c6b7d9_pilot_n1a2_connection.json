@@ -1,0 +1,124 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), investigation of the non-loopback connection seen in run P1-N1-a2 (corrective attempt 2)",
+  "RecordedUTC": "2026-12-12T21:18:55Z",
+  "Run": {
+    "name": "P1-N1-a2",
+    "pid": 43500,
+    "startedUTC": "2026-12-12T21:14:24Z",
+    "finishedUTC": "2026-12-12T21:16:21Z",
+    "wait": {
+      "reason": "head unchanged for 90 s",
+      "seconds": 115.8,
+      "head": 0,
+      "rpcUpAfterSeconds": 25.7
+    },
+    "exitCode": 130,
+    "checks": [
+      [
+        "observe",
+        "PASS"
+      ]
+    ]
+  },
+  "ConfigurationApplied": {
+    "source": "the node's configuration dump in its stdout (lines 88-91)",
+    "Network.ExternalIp": "127.0.0.1",
+    "Network.ExternalIpV4": "127.0.0.1",
+    "Network.ExternalIpV6": "::1",
+    "Network.EnableExternalIpResolution": false
+  },
+  "NodeLog": {
+    "file": "db/n1-a2/logs/mainnet_archive.log (local time, UTC-5)",
+    "IPResolverLines": [
+      "2026-12-12 16:14:43.3405|WARN|Network.IPResolver|26|External IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. ",
+      "2026-12-12 16:14:43.3405|INFO|Network.IPResolver|26|Using the external IP override: NetworkConfig.ExternalIp = 127.0.0.1 ",
+      "2026-12-12 16:14:43.3405|WARN|Network.IPResolver|26|External IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 is not a routable public address and may be discarded by peers. ",
+      "2026-12-12 16:14:43.3405|INFO|Network.IPResolver|26|Using the external IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 ",
+      "2026-12-12 16:14:43.3431|WARN|Network.IPResolver|26|External IP override: NetworkConfig.ExternalIpV6 = ::1 is not a routable public address and may be discarded by peers. ",
+      "2026-12-12 16:14:43.3431|INFO|Network.IPResolver|26|Using the external IP override: NetworkConfig.ExternalIpV6 = ::1 "
+    ],
+    "note": "No log line records an HTTP request or the lookup; these are every line of the Network.IPResolver logger."
+  },
+  "Watcher": {
+    "summary": {
+      "StartedUTC": "2026-12-12T21:14:12Z",
+      "FinishedUTC": "2026-12-12T21:16:51Z",
+      "Readings": 636,
+      "Errors": 0,
+      "GapSeconds": {
+        "mean": 0.2505,
+        "p99": 0.2509,
+        "max": 0.2918
+      },
+      "Processes": {
+        "43500": {
+          "firstSeenS": 12.77,
+          "lastSeenS": 129.78
+        }
+      },
+      "Counts": {
+        "entriesRecorded": 15,
+        "loopbackEntries": 13,
+        "loopbackEntriesListed": 13,
+        "closedEntriesFollowed": 2,
+        "udpEndpoints": 0
+      },
+      "Findings": 2,
+      "StopFileWritten": true,
+      "EndReason": "until-file present"
+    },
+    "findings": [
+      {
+        "kind": "finding",
+        "pid": 43500,
+        "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 ESTABLISHED",
+        "remote": "non-loopback",
+        "how": "owned",
+        "rules": [
+          "open connection",
+          "lookup service"
+        ],
+        "utc": "2026-12-12T21:14:48Z",
+        "epoch": 1797110088.592,
+        "s": 36.581
+      },
+      {
+        "kind": "finding",
+        "pid": 0,
+        "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 TIME_WAIT",
+        "remote": "non-loopback",
+        "how": "closed, on a node port",
+        "rules": [
+          "closed connection on a node port",
+          "lookup service"
+        ],
+        "utc": "2026-12-12T21:14:48Z",
+        "epoch": 1797110088.843,
+        "s": 36.831
+      }
+    ]
+  },
+  "Timing": {
+    "externalIpV6OverrideLoggedUTC": "2026-12-12T21:14:43.343Z",
+    "connectionSeenEstablishedUTC": "2026-12-12T21:14:48Z",
+    "secondsAfterOverrideLine": 5.25,
+    "establishedToTimeWaitSeconds": 0.25,
+    "processSeenAtWatcherSeconds": 12.77,
+    "connectionAtWatcherSeconds": 36.581
+  },
+  "LauncherSampling": {
+    "samples": 29,
+    "nonLoopbackRemotes": [],
+    "note": "The launcher's 4-second sampling did not see this connection."
+  },
+  "Finding": "With external IP resolution disabled and explicit external IPv4 and IPv6 addresses, which the node logged as used, the node process opened an HTTPS connection to api6.ipify.org (2607:f2d8:1:3c::4, port 443). The TCP connection was established and closed by this side within about a quarter of a second.",
+  "Classification": {
+    "connectionEstablished": "VERIFIED (watcher, entry owned by the node's process, state ESTABLISHED)",
+    "closedByThisSide": "VERIFIED (the same local port then appeared in TIME_WAIT with no owner; TIME_WAIT is held by the side that closes first)",
+    "endpointIsApi6Ipify": "VERIFIED (DNS AAAA and PTR, stop record 1)",
+    "dataExchanged": "NOT_ESTABLISHED (no packet capture; an HTTPS request from this computer's public IPv6 address is the likely content)",
+    "purposeIsExternalIpv6Lookup": "ASSUMPTION (the service's purpose and the URL literal in Nethermind.Network.dll; the code path was not traced)",
+    "overridesPreventLookup": "FAILED (the corrective attempt's premise; Nethermind 2.3.0's --help says explicit overrides are used)",
+    "earlierRunsMadeNoConnection": "NOT_ESTABLISHED (each earlier node ran 12 to 100 seconds after network start; this lookup came 5 seconds after it; the 4-second sampling missed it here)"
+  }
+}

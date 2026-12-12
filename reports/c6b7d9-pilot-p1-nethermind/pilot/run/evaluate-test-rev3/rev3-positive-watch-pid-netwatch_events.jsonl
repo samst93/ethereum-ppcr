@@ -1,0 +1,1 @@
+{"kind": "finding", "pid": 1008, "epoch": 1800008010, "rules": ["open connection"], "entry": "tcp6 <own-address>:50000 -> [2607:f2d8:1:3c::4]:443 SYN_SENT"}

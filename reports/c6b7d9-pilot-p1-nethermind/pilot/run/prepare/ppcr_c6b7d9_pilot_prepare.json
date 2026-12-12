@@ -1,0 +1,323 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), preparation",
+  "StartedUTC": "2026-12-12T16:39:32Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_prepare.py",
+    "sha256": "d88dda102f8a295f5b9f29add4b955ec881806f4d235d495fe011b934ef46b78",
+    "lib": {
+      "file": "ppcr_c6b7d9_pilot_lib.py",
+      "bytes": 22788,
+      "sha256": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f"
+    }
+  },
+  "Python": "3.15.2",
+  "Platform": "Windows-11-10.0.26200-SP0",
+  "Inputs": {
+    "ppcr_c6b7d9_manifest.json": {
+      "sha256": "cec21aefe1f1d2edd0514b3e4ea4a352eac61a89e3ecb74c34c1f31988b30e69",
+      "expected": "cec21aefe1f1d2edd0514b3e4ea4a352eac61a89e3ecb74c34c1f31988b30e69"
+    },
+    "ppcr_c6b7d9_baseline.json": {
+      "sha256": "c0599ee0be2af7741e8f77db634ff20d9bb7ab6f1de9e6a651f6de3907d335a4",
+      "pinnedBy": "ppcr_c6b7d9_manifest.json"
+    },
+    "nimbus-frozen.json": {
+      "sha256": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b",
+      "pinnedBy": "ppcr_c6b7d9_baseline.json (Inputs)"
+    },
+    "ppcr_c6b7d8_epoch_roots.txt": {
+      "sha256": "42debaf4942bffda7faea55bc0fa67c42ee4fa2aa6d78cab1ec2f8cdb8f107e2",
+      "pinnedBy": "ppcr_c6b7d9_baseline.json (Inputs)"
+    },
+    "ppcr_c6b7d8_epochs.csv": {
+      "sha256": "2b8d52db27ad578c2b47cc6e6653475437ff8cf50d5b3601c715c41d7f3cd32e",
+      "pinnedBy": "ppcr_c6b7d9_baseline.json (Inputs)"
+    },
+    "checksums.txt (archive host)": {
+      "sha256": "c1c383796eaa105375278611ca84e75db8ce74851c35232ee2683abbcf34427a",
+      "lines": 1897,
+      "pinnedBy": "nimbus-frozen.json sourceSha256"
+    }
+  },
+  "Outputs": {
+    "inputs/genuine/checksums.txt": {
+      "file": "checksums.txt",
+      "bytes": 1488,
+      "sha256": "0bff09eb3801b3605679108b65ded1fa897cf07a0981948e3927ed135a145318"
+    },
+    "inputs/trusted/accumulators.txt": {
+      "file": "accumulators.txt",
+      "bytes": 1488,
+      "sha256": "551646ca85ebe29cf54af2bea0f6d0b41f1e93040e7cdc52984ab9558866dd9b"
+    },
+    "inputs/genuine/*.era1": [
+      {
+        "file": "mainnet-00000-5ec1ffb8.era1",
+        "bytes": 3891337,
+        "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b",
+        "epoch": 0
+      },
+      {
+        "file": "mainnet-00001-a5364e9a.era1",
+        "bytes": 3647956,
+        "sha256": "8a8337dbb190b27dd547827db62aed42fe9ef0ab323b6895191d48bc7c6a7127",
+        "epoch": 1
+      },
+      {
+        "file": "mainnet-00002-98cbd8a9.era1",
+        "bytes": 3649286,
+        "sha256": "7da7be2b4b2f6d8ab8543b709928b71d5f3dfac080f82a94b7d07ee7f2adef43",
+        "epoch": 2
+      },
+      {
+        "file": "mainnet-00003-d8b8a40b.era1",
+        "bytes": 3686426,
+        "sha256": "8ca41709b2306a978f00e608f601741011b543c9d8426493c8f4d3d0939a14cc",
+        "epoch": 3
+      },
+      {
+        "file": "mainnet-00004-6e3baba7.era1",
+        "bytes": 3657923,
+        "sha256": "b73ad13560e80b13457497a2267e060c02a5ec4ddd92c8d3fa81954b250f7aef",
+        "epoch": 4
+      },
+      {
+        "file": "mainnet-00005-5cff5a4b.era1",
+        "bytes": 3955501,
+        "sha256": "11207a3fc5c0b392f296dfd6450813e9e994e71fbfe3076a7e050016fc617ef0",
+        "epoch": 5
+      },
+      {
+        "file": "mainnet-00006-678fb793.era1",
+        "bytes": 4436683,
+        "sha256": "d0281e7b848e69f53333f1cdff1841f101d846605fa82df6e849a3b2ddeb8354",
+        "epoch": 6
+      },
+      {
+        "file": "mainnet-00007-d9bc682b.era1",
+        "bytes": 4160768,
+        "sha256": "8f38a986ac5bde04fba3f9cb1ab2b6b4053368e9051a8a19592f8785feefa01d",
+        "epoch": 7
+      },
+      {
+        "file": "mainnet-00008-12c9605f.era1",
+        "bytes": 4659365,
+        "sha256": "0ce07c95e68c29c3b92bba2025df6304bbe021d010e94fd47c5a8d67b519e235",
+        "epoch": 8
+      },
+      {
+        "file": "mainnet-00009-f9e4e890.era1",
+        "bytes": 4555939,
+        "sha256": "3b0bebbf6e316dc61ee8eb61d36abb5b09a954267ed3fa86be4e8ea91585bc49",
+        "epoch": 9
+      },
+      {
+        "file": "mainnet-00010-5f5d4516.era1",
+        "bytes": 4558597,
+        "sha256": "9409cebf51c92bbdd4069908d419c30798efb61d88632d45dfac9509622e39b2",
+        "epoch": 10
+      },
+      {
+        "file": "mainnet-00011-30f04eb9.era1",
+        "bytes": 4307614,
+        "sha256": "6914841419be9ed0e35c2dc733d43d199d6ed592ffddc7f07c6b471bc8941e75",
+        "epoch": 11
+      },
+      {
+        "file": "mainnet-00012-5ecb9bf9.era1",
+        "bytes": 4440838,
+        "sha256": "3efbba460c6164593325d8d66b09b537f3682d93cf5a6591b34f1dad09c995e9",
+        "epoch": 12
+      },
+      {
+        "file": "mainnet-00013-d0175c1e.era1",
+        "bytes": 4427045,
+        "sha256": "469791afa1fbbc7e7e60948fa151908269c16584f3ff5bd046d94efba48b85ce",
+        "epoch": 13
+      },
+      {
+        "file": "mainnet-00014-4f92d781.era1",
+        "bytes": 4698865,
+        "sha256": "ccf29e712848407724b8a9b3df855bf9e8c0f44989bfce045261cdab82322917",
+        "epoch": 14
+      },
+      {
+        "file": "mainnet-00015-a47cb8eb.era1",
+        "bytes": 4595674,
+        "sha256": "866c17d2d4d590502f48b8e35a6335b56a4c6bfce8a4df2d18b0e8c6950522eb",
+        "epoch": 15
+      }
+    ],
+    "ppcr_c6b7d9_pilot_expected.json": {
+      "file": "ppcr_c6b7d9_pilot_expected.json",
+      "bytes": 84512,
+      "sha256": "a010a6b9c556699282cf86169b700d8218a505a582fd621ccee1b72aeefe12c8"
+    }
+  },
+  "Checks": {
+    "d9ManifestHash": true,
+    "baselinePinned": true,
+    "pinned:nimbus-frozen.json": true,
+    "pinned:ppcr_c6b7d8_epoch_roots.txt": true,
+    "pinned:ppcr_c6b7d8_epochs.csv": true,
+    "hostChecksumsPinned": true,
+    "sourcePin:0": true,
+    "copyPin:0": true,
+    "sourcePin:1": true,
+    "copyPin:1": true,
+    "sourcePin:2": true,
+    "copyPin:2": true,
+    "sourcePin:3": true,
+    "copyPin:3": true,
+    "sourcePin:4": true,
+    "copyPin:4": true,
+    "sourcePin:5": true,
+    "copyPin:5": true,
+    "sourcePin:6": true,
+    "copyPin:6": true,
+    "sourcePin:7": true,
+    "copyPin:7": true,
+    "sourcePin:8": true,
+    "copyPin:8": true,
+    "sourcePin:9": true,
+    "copyPin:9": true,
+    "sourcePin:10": true,
+    "copyPin:10": true,
+    "sourcePin:11": true,
+    "copyPin:11": true,
+    "sourcePin:12": true,
+    "copyPin:12": true,
+    "sourcePin:13": true,
+    "copyPin:13": true,
+    "sourcePin:14": true,
+    "copyPin:14": true,
+    "sourcePin:15": true,
+    "copyPin:15": true,
+    "start:0": true,
+    "blocks:0": true,
+    "accumulatorStored:0": true,
+    "accumulatorC6B7D8:0": true,
+    "fileNameRoot:0": true,
+    "c6b7d8Table:0": true,
+    "start:1": true,
+    "blocks:1": true,
+    "accumulatorStored:1": true,
+    "accumulatorC6B7D8:1": true,
+    "fileNameRoot:1": true,
+    "c6b7d8Table:1": true,
+    "start:2": true,
+    "blocks:2": true,
+    "accumulatorStored:2": true,
+    "accumulatorC6B7D8:2": true,
+    "fileNameRoot:2": true,
+    "c6b7d8Table:2": true,
+    "start:3": true,
+    "blocks:3": true,
+    "accumulatorStored:3": true,
+    "accumulatorC6B7D8:3": true,
+    "fileNameRoot:3": true,
+    "c6b7d8Table:3": true,
+    "start:4": true,
+    "blocks:4": true,
+    "accumulatorStored:4": true,
+    "accumulatorC6B7D8:4": true,
+    "fileNameRoot:4": true,
+    "c6b7d8Table:4": true,
+    "start:5": true,
+    "blocks:5": true,
+    "accumulatorStored:5": true,
+    "accumulatorC6B7D8:5": true,
+    "fileNameRoot:5": true,
+    "c6b7d8Table:5": true,
+    "start:6": true,
+    "blocks:6": true,
+    "accumulatorStored:6": true,
+    "accumulatorC6B7D8:6": true,
+    "fileNameRoot:6": true,
+    "c6b7d8Table:6": true,
+    "start:7": true,
+    "blocks:7": true,
+    "accumulatorStored:7": true,
+    "accumulatorC6B7D8:7": true,
+    "fileNameRoot:7": true,
+    "c6b7d8Table:7": true,
+    "start:8": true,
+    "blocks:8": true,
+    "accumulatorStored:8": true,
+    "accumulatorC6B7D8:8": true,
+    "fileNameRoot:8": true,
+    "c6b7d8Table:8": true,
+    "start:9": true,
+    "blocks:9": true,
+    "accumulatorStored:9": true,
+    "accumulatorC6B7D8:9": true,
+    "fileNameRoot:9": true,
+    "c6b7d8Table:9": true,
+    "start:10": true,
+    "blocks:10": true,
+    "accumulatorStored:10": true,
+    "accumulatorC6B7D8:10": true,
+    "fileNameRoot:10": true,
+    "c6b7d8Table:10": true,
+    "start:11": true,
+    "blocks:11": true,
+    "accumulatorStored:11": true,
+    "accumulatorC6B7D8:11": true,
+    "fileNameRoot:11": true,
+    "c6b7d8Table:11": true,
+    "start:12": true,
+    "blocks:12": true,
+    "accumulatorStored:12": true,
+    "accumulatorC6B7D8:12": true,
+    "fileNameRoot:12": true,
+    "c6b7d8Table:12": true,
+    "start:13": true,
+    "blocks:13": true,
+    "accumulatorStored:13": true,
+    "accumulatorC6B7D8:13": true,
+    "fileNameRoot:13": true,
+    "c6b7d8Table:13": true,
+    "start:14": true,
+    "blocks:14": true,
+    "accumulatorStored:14": true,
+    "accumulatorC6B7D8:14": true,
+    "fileNameRoot:14": true,
+    "c6b7d8Table:14": true,
+    "start:15": true,
+    "blocks:15": true,
+    "accumulatorStored:15": true,
+    "accumulatorC6B7D8:15": true,
+    "fileNameRoot:15": true,
+    "c6b7d8Table:15": true,
+    "hostChecksumLine:0": true,
+    "hostChecksumLine:1": true,
+    "hostChecksumLine:2": true,
+    "hostChecksumLine:3": true,
+    "hostChecksumLine:4": true,
+    "hostChecksumLine:5": true,
+    "hostChecksumLine:6": true,
+    "hostChecksumLine:7": true,
+    "hostChecksumLine:8": true,
+    "hostChecksumLine:9": true,
+    "hostChecksumLine:10": true,
+    "hostChecksumLine:11": true,
+    "hostChecksumLine:12": true,
+    "hostChecksumLine:13": true,
+    "hostChecksumLine:14": true,
+    "hostChecksumLine:15": true,
+    "receiptSamplesArePreByzantium": true,
+    "referenceHash:8191": true,
+    "referenceTD:8191": true,
+    "reportedStateRootEqualsHeader:8191": true,
+    "referenceHash:49151": true,
+    "referenceTD:49151": true,
+    "reportedStateRootEqualsHeader:49151": true,
+    "referenceHash:131071": true,
+    "referenceTD:131071": true,
+    "reportedStateRootEqualsHeader:131071": true
+  },
+  "Failures": [],
+  "Status": "PASS_PREPARED",
+  "Seconds": 26.2,
+  "FinishedUTC": "2026-12-12T16:39:58Z"
+}

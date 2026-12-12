@@ -1,0 +1,72 @@
+{
+  "name": "P1-R1",
+  "note": "Import archive 0 (blocks 1-8,191) with the trusted accumulators; check 8,191.",
+  "exe": "D:\\PPCR_C6B7D9_PILOT\\client\\nethermind.exe",
+  "args": [
+    "--config",
+    "mainnet_archive",
+    "--data-dir",
+    "D:\\PPCR_C6B7D9_PILOT\\db\\pos",
+    "--Init.DiscoveryEnabled",
+    "false",
+    "--Init.PeerManagerEnabled",
+    "false",
+    "--Init.WebSocketsEnabled",
+    "false",
+    "--Network.MaxActivePeers",
+    "0",
+    "--Network.EnableExternalIpResolution",
+    "false",
+    "--Network.ExternalIp",
+    "127.0.0.1",
+    "--Network.LocalIp",
+    "127.0.0.1",
+    "--Network.P2PPort",
+    "30399",
+    "--Network.DiscoveryPort",
+    "30399",
+    "--EthStats.Enabled",
+    "false",
+    "--HealthChecks.Enabled",
+    "false",
+    "--Sync.FastSync",
+    "false",
+    "--Sync.SnapSync",
+    "false",
+    "--JsonRpc.Enabled",
+    "true",
+    "--JsonRpc.Host",
+    "127.0.0.1",
+    "--JsonRpc.Port",
+    "18545",
+    "--Era.ImportDirectory",
+    "D:\\PPCR_C6B7D9_PILOT\\inputs\\genuine",
+    "--Era.From",
+    "1",
+    "--Era.To",
+    "8191",
+    "--Era.TrustedAccumulatorFile",
+    "D:\\PPCR_C6B7D9_PILOT\\inputs\\trusted\\accumulators.txt"
+  ],
+  "runDir": "D:\\PPCR_C6B7D9_PILOT\\runs\\P1-R1",
+  "dataDir": "D:\\PPCR_C6B7D9_PILOT\\db\\pos",
+  "rpcUrl": "http://127.0.0.1:18545",
+  "expected": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\prepare\\ppcr_c6b7d9_pilot_expected.json",
+  "target": 8191,
+  "stableSeconds": 120,
+  "startupSeconds": 1800,
+  "timeoutSeconds": 3600,
+  "stopTimeoutSeconds": 300,
+  "checks": [
+    {
+      "name": "main",
+      "checkpoints": [
+        0,
+        8191
+      ],
+      "proofsAt": [
+        8191
+      ]
+    }
+  ]
+}

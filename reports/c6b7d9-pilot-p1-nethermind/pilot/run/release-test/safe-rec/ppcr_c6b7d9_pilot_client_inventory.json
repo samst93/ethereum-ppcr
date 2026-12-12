@@ -1,0 +1,31 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), unpacked client",
+  "Zip": {
+    "file": "safe.zip",
+    "bytes": 261,
+    "sha256": "2699064e976a5b32ad6b750c1deb760e138440136be3fba08d687400bb0e90cb"
+  },
+  "Files": 2,
+  "Bytes": 9,
+  "TreeSha256": "d9e77ad606318e01c77320f9e7d832acef056672b70cbbd09f15a4bd24ff9880",
+  "TreeHashDefinition": "sha256 over the sorted lines '<relative path>\\0<sha256>\\n'",
+  "NethermindExe": [
+    {
+      "path": "nethermind.exe",
+      "bytes": 7,
+      "sha256": "493e1038e51ce734b5d2b03451bdce046e8802da3e8b85ee23ad0faed6548050"
+    }
+  ],
+  "Inventory": [
+    {
+      "path": "chainspec/foundation.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "nethermind.exe",
+      "bytes": 7,
+      "sha256": "493e1038e51ce734b5d2b03451bdce046e8802da3e8b85ee23ad0faed6548050"
+    }
+  ]
+}

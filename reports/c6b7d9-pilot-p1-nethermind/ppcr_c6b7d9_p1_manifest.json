@@ -1,0 +1,266 @@
+{
+  "Stage": "C6B7D9 pilot P1: inputs and outputs",
+  "Date": "2026-12-12",
+  "Paths": "Paths beginning pilot/ are in this package. Every file in the package except SHA256SUMS.txt is listed with its SHA-256 in SHA256SUMS.txt",
+  "Inputs": {
+    "Downloads": [
+      {
+        "file": "nethermind-2.3.0-8b187c8c-windows-x64.zip",
+        "url": "https://github.com/NethermindEth/nethermind/releases/download/2.3.0/nethermind-2.3.0-8b187c8c-windows-x64.zip",
+        "bytes": 115362953,
+        "sha256": "83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350",
+        "httpCode": "200"
+      },
+      {
+        "file": "SHA256SUMS",
+        "url": "https://github.com/NethermindEth/nethermind/releases/download/2.3.0/SHA256SUMS",
+        "bytes": 646,
+        "sha256": "7d478896371c8bfb4027dc9c5804baf0392c6249b8a734b755a0e38437294691",
+        "httpCode": "200"
+      },
+      {
+        "file": "SHA256SUMS.asc",
+        "url": "https://github.com/NethermindEth/nethermind/releases/download/2.3.0/SHA256SUMS.asc",
+        "bytes": 833,
+        "sha256": "6cb025ec30c9ef8e004b632019345c2ad17977c4469d8b5dc5aa94b35c5178ff",
+        "httpCode": "200"
+      },
+      {
+        "file": "nethermind-signing-key-AD1279765093C6759CD8A40024A774616F1E617E.asc",
+        "url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xad1279765093c6759cd8a40024a774616f1e617e",
+        "bytes": 3174,
+        "sha256": "326110e770cfdfe92d26471f754c21900d481612c5dd3f03eafdba3f73cf9e2c",
+        "httpCode": "200"
+      },
+      {
+        "file": "installing-nethermind.html",
+        "url": "https://docs.nethermind.io/get-started/installing-nethermind/",
+        "bytes": 57601,
+        "sha256": "7a68b2d14784f476fad732759456f88eacaf3c159f46c0bf3fd3bfffbc5d733a",
+        "httpCode": "200"
+      }
+    ],
+    "DownloadRecord": "pilot/run/download/ppcr_c6b7d9_pilot_download.json",
+    "Client": {
+      "zip": {
+        "file": "nethermind-2.3.0-8b187c8c-windows-x64.zip",
+        "bytes": 115362953,
+        "sha256": "83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350"
+      },
+      "unpackedFiles": 31,
+      "unpackedBytes": 273522438,
+      "treeSha256": "f148ddbaa40d3f49a86590339989ee4ed59802843b35d6dd37b29b542e180c49",
+      "nethermindExe": {
+        "path": "nethermind.exe",
+        "bytes": 266173557,
+        "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+      },
+      "record": "pilot/run/client/ppcr_c6b7d9_pilot_client_inventory.json"
+    },
+    "Era1Archives": {
+      "source": "The 16 archives for epochs 0 to 15 verified by C6B7D8 (Nimbus era1 host), copied into the pilot's folder",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891337,
+          "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b"
+        },
+        {
+          "file": "mainnet-00001-a5364e9a.era1",
+          "bytes": 3647956,
+          "sha256": "8a8337dbb190b27dd547827db62aed42fe9ef0ab323b6895191d48bc7c6a7127"
+        },
+        {
+          "file": "mainnet-00002-98cbd8a9.era1",
+          "bytes": 3649286,
+          "sha256": "7da7be2b4b2f6d8ab8543b709928b71d5f3dfac080f82a94b7d07ee7f2adef43"
+        },
+        {
+          "file": "mainnet-00003-d8b8a40b.era1",
+          "bytes": 3686426,
+          "sha256": "8ca41709b2306a978f00e608f601741011b543c9d8426493c8f4d3d0939a14cc"
+        },
+        {
+          "file": "mainnet-00004-6e3baba7.era1",
+          "bytes": 3657923,
+          "sha256": "b73ad13560e80b13457497a2267e060c02a5ec4ddd92c8d3fa81954b250f7aef"
+        },
+        {
+          "file": "mainnet-00005-5cff5a4b.era1",
+          "bytes": 3955501,
+          "sha256": "11207a3fc5c0b392f296dfd6450813e9e994e71fbfe3076a7e050016fc617ef0"
+        },
+        {
+          "file": "mainnet-00006-678fb793.era1",
+          "bytes": 4436683,
+          "sha256": "d0281e7b848e69f53333f1cdff1841f101d846605fa82df6e849a3b2ddeb8354"
+        },
+        {
+          "file": "mainnet-00007-d9bc682b.era1",
+          "bytes": 4160768,
+          "sha256": "8f38a986ac5bde04fba3f9cb1ab2b6b4053368e9051a8a19592f8785feefa01d"
+        },
+        {
+          "file": "mainnet-00008-12c9605f.era1",
+          "bytes": 4659365,
+          "sha256": "0ce07c95e68c29c3b92bba2025df6304bbe021d010e94fd47c5a8d67b519e235"
+        },
+        {
+          "file": "mainnet-00009-f9e4e890.era1",
+          "bytes": 4555939,
+          "sha256": "3b0bebbf6e316dc61ee8eb61d36abb5b09a954267ed3fa86be4e8ea91585bc49"
+        },
+        {
+          "file": "mainnet-00010-5f5d4516.era1",
+          "bytes": 4558597,
+          "sha256": "9409cebf51c92bbdd4069908d419c30798efb61d88632d45dfac9509622e39b2"
+        },
+        {
+          "file": "mainnet-00011-30f04eb9.era1",
+          "bytes": 4307614,
+          "sha256": "6914841419be9ed0e35c2dc733d43d199d6ed592ffddc7f07c6b471bc8941e75"
+        },
+        {
+          "file": "mainnet-00012-5ecb9bf9.era1",
+          "bytes": 4440838,
+          "sha256": "3efbba460c6164593325d8d66b09b537f3682d93cf5a6591b34f1dad09c995e9"
+        },
+        {
+          "file": "mainnet-00013-d0175c1e.era1",
+          "bytes": 4427045,
+          "sha256": "469791afa1fbbc7e7e60948fa151908269c16584f3ff5bd046d94efba48b85ce"
+        },
+        {
+          "file": "mainnet-00014-4f92d781.era1",
+          "bytes": 4698865,
+          "sha256": "ccf29e712848407724b8a9b3df855bf9e8c0f44989bfce045261cdab82322917"
+        },
+        {
+          "file": "mainnet-00015-a47cb8eb.era1",
+          "bytes": 4595674,
+          "sha256": "866c17d2d4d590502f48b8e35a6335b56a4c6bfce8a4df2d18b0e8c6950522eb"
+        }
+      ],
+      "checkedBefore": "pilot/run/prepare/ppcr_c6b7d9_pilot_prepare.json",
+      "checkedAfter": "pilot/run/inputs-final/ppcr_c6b7d9_pilot_inputs_final.json"
+    },
+    "CraftedControls": {
+      "record": "pilot/run/craft",
+      "note": "Five crafted archives for N1 to N5, made offline before any download; only N1's was used. The archives themselves stay on the owner's computer; their hashes are in the record"
+    },
+    "ExpectedValues": {
+      "file": "pilot/run/prepare/ppcr_c6b7d9_pilot_expected.json",
+      "sha256": "a010a6b9c556699282cf86169b700d8218a505a582fd621ccee1b72aeefe12c8",
+      "note": "Expected headers, state roots and receipts, from the archives and geth's earlier records"
+    }
+  },
+  "Outputs": [
+    {
+      "file": "pilot/run/evaluate-final/ppcr_c6b7d9_pilot_evaluation.json",
+      "bytes": 4628,
+      "sha256": "777c9ca3feb9d139027709bbf35e3e03d3cbd4cfca9a2f5ad8050d04513f44c2"
+    },
+    {
+      "file": "pilot/run/nodes-final/ppcr_c6b7d9_pilot_summary.json",
+      "bytes": 34104,
+      "sha256": "7ba39bed85fdb033c90f3116b6fc3261b3c88c3d9bcb6ea665fd347685f8de8f"
+    },
+    {
+      "file": "pilot/run/nodes-final/ppcr_c6b7d9_pilot_collect.json",
+      "bytes": 26309,
+      "sha256": "9c58a458c77392feee23d084dffa8bf92356bf2197dbe418f0b929687e330960"
+    },
+    {
+      "file": "pilot/run/nodes-final/netwatch/watch-rev3/netwatch_summary.json",
+      "bytes": 1870,
+      "sha256": "70d0036cf008ecde4ada79146cf1fa335f74a66df4bf7397893a393e49f0559d"
+    },
+    {
+      "file": "pilot/run/inputs-final/ppcr_c6b7d9_pilot_inputs_final.json",
+      "bytes": 3582,
+      "sha256": "9877003d7f6711256c194faef31751aa2a886065d200dd3fa985836b521cded9"
+    },
+    {
+      "file": "pilot/run/preparation-check/ppcr_c6b7d9_pilot_preparation_check.json",
+      "bytes": 22686,
+      "sha256": "f95a8f98fa11a42f2e90fe8f885f05024cef1f732b8d399895a0db801f1ac4f9"
+    },
+    {
+      "file": "pilot/run/stop1-investigation/ppcr_c6b7d9_pilot_n1_connection.json",
+      "bytes": 4750,
+      "sha256": "432ab676df3dc0d10dad4db7753e779cc29cd2d26dbd2895cf3e0f153c09fbe8"
+    },
+    {
+      "file": "pilot/run/stop2-investigation/ppcr_c6b7d9_pilot_n1a2_connection.json",
+      "bytes": 5251,
+      "sha256": "b5e95c756ad8f4e3384a7a70c616321d73b38887c670315a35f4aeee8de24963"
+    },
+    {
+      "file": "pilot/run/bundle-temp-a2/ppcr_c6b7d9_pilot_unpacked_check_temp.json",
+      "bytes": 267,
+      "sha256": "2b8427648610adf45d5454f2d6d69a9bc9940369e0b473ba716e16fa7dc7e9ed"
+    },
+    {
+      "file": "pilot/STOP_RECORD_1.md",
+      "bytes": 7545,
+      "sha256": "b3f4c469f97dbeb0da0df69805654fd61ba717067efdef83524f416a159fd441"
+    },
+    {
+      "file": "pilot/STOP_RECORD_2.md",
+      "bytes": 6441,
+      "sha256": "a25efae15e00ab5aca09c4d38af3e688236dd692b1014dfd2387080e3212f214"
+    },
+    {
+      "file": "pilot/PILOT_PLAN.md",
+      "bytes": 19313,
+      "sha256": "cbfaffce9e1abf51f600d31d48ede5739b96569c6b2c3e0f918a32dcc214d944"
+    },
+    {
+      "file": "pilot/PILOT_PLAN_REVISION_1.md",
+      "bytes": 5546,
+      "sha256": "037af75cdb823632245ba5a6333a00c831a3d5bb570e562b332bf5c93a608d8a"
+    },
+    {
+      "file": "pilot/PILOT_PLAN_REVISION_2.md",
+      "bytes": 2474,
+      "sha256": "f0c2c16a94a0f803dc7d2a820f1c4a166269de9d1e1f0083cf39a43d8f56a457"
+    },
+    {
+      "file": "pilot/PILOT_PLAN_REVISION_3.md",
+      "bytes": 8624,
+      "sha256": "dc00224208439f48e97f3c16699fdf1472307faf78c5073427b25b53919fca33"
+    },
+    {
+      "file": "pilot/PREPARATION_MANIFEST.sha256",
+      "bytes": 68227,
+      "sha256": "29d9586f2e2b78d80539917ddda17172eb13642881c483dae5f6c0c170df092a"
+    }
+  ],
+  "NotInThePackage": [
+    {
+      "what": "The raw run records, launcher logs and watcher records on D:",
+      "why": "They hold this computer's public IPv6 address and local paths. Copies with those replaced are in pilot/run/nodes-final; the collect record gives every raw file's SHA-256"
+    },
+    {
+      "what": "The node databases (about 30 GB), node keys, keystore and JWT secret",
+      "why": "Size, and keys stay local"
+    },
+    {
+      "what": "The client, the downloads, the unpacked bundle and the era1 archives",
+      "why": "Third-party files, pinned above by SHA-256 and available from their sources"
+    },
+    {
+      "what": "The crafted control archives",
+      "why": "Kept with the owner; reproducible with pilot/tool/ppcr_c6b7d9_pilot_craft.py"
+    },
+    {
+      "what": "Most of pilot/dev and the sequence-test case folders",
+      "why": "Failed tool attempts and generated test cases, some holding local paths; the test results are included"
+    },
+    {
+      "what": "Session transcripts",
+      "why": "Kept on the owner's computer"
+    }
+  ],
+  "AIAssistance": "Prepared by Claude (Anthropic) for the repository owner. Not independent review."
+}

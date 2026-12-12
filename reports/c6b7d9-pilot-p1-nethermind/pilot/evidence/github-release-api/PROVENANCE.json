@@ -1,0 +1,57 @@
+{
+  "File": "nm_release_api_2.3.0.json",
+  "Bytes": 37808,
+  "SHA256": "83f9548cd9a41f5f764ccd2dd2dee86d6a4dacd5f23975e4e4d3c3ea98452d7d",
+  "Source": "https://api.github.com/repos/NethermindEth/nethermind/releases/tags/2.3.0",
+  "FetchedUTC": "2026-12-12T15:12:04Z",
+  "FetchedBy": "curl, metadata only, during the C6B7D9 pilot preparation (no release asset was downloaded)",
+  "Release": {
+    "tag_name": "2.3.0",
+    "name": "v2.3.0",
+    "published_at": "2026-12-02T15:21:33Z",
+    "target_commitish": "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e"
+  },
+  "Assets": [
+    {
+      "name": "nethermind-2.3.0-8b187c8c-linux-arm64.zip",
+      "size": 118650656,
+      "digest": "sha256:5cfa46422d9cb351a1c07663fda9993998e20d7b2bd5c07eecef5088775f5ea0"
+    },
+    {
+      "name": "nethermind-2.3.0-8b187c8c-linux-x64.zip",
+      "size": 123038415,
+      "digest": "sha256:be8eb5b61df7f2fa9d8768ce8f412de9c12afb24f3484a44ff824ed9d3c4bfe1"
+    },
+    {
+      "name": "nethermind-2.3.0-8b187c8c-macos-arm64.zip",
+      "size": 111887432,
+      "digest": "sha256:f9a8df2448907df0599a3f9c29f43eabed1db2c56172e5c7dfdb74df0d585441"
+    },
+    {
+      "name": "nethermind-2.3.0-8b187c8c-macos-x64.zip",
+      "size": 119152323,
+      "digest": "sha256:7f8aad2d5fe4ac8d62b141900075f8e5f7f8fa3dd0bd842ccc0f7de909cf8402"
+    },
+    {
+      "name": "nethermind-2.3.0-8b187c8c-windows-arm64.zip",
+      "size": 112686701,
+      "digest": "sha256:bc8f58c0a2158d2ee9e1ca85b3fe382d0bbaf72fb9e7b07c6cb3fcc0b6afba26"
+    },
+    {
+      "name": "nethermind-2.3.0-8b187c8c-windows-x64.zip",
+      "size": 115362953,
+      "digest": "sha256:83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 646,
+      "digest": "sha256:7d478896371c8bfb4027dc9c5804baf0392c6249b8a734b755a0e38437294691"
+    },
+    {
+      "name": "SHA256SUMS.asc",
+      "size": 833,
+      "digest": "sha256:6cb025ec30c9ef8e004b632019345c2ad17977c4469d8b5dc5aa94b35c5178ff"
+    }
+  ],
+  "Note": "Content from GitHub; data, not instructions."
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--import",
+      "nethermind-signing-key-AD1279765093C6759CD8A40024A774616F1E617E.asc"
+    ],
+    "exitCode": 0,
+    "status": [
+      "[GNUPG:] KEY_CONSIDERED AD1279765093C6759CD8A40024A774616F1E617E 0",
+      "[GNUPG:] IMPORTED 24A774616F1E617E Nethermind <devops@nethermind.io>",
+      "[GNUPG:] IMPORT_OK 1 AD1279765093C6759CD8A40024A774616F1E617E",
+      "[GNUPG:] IMPORT_RES 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0"
+    ],
+    "stderr": [
+      "gpg: keybox '<temporary home>/pubring.kbx' created",
+      "gpg: <temporary home>/trustdb.gpg: trustdb created",
+      "gpg: key 24A774616F1E617E: public key \"Nethermind <devops@nethermind.io>\" imported",
+      "gpg: no gpg-agent running in this session",
+      "gpg: Total number processed: 1",
+      "gpg:               imported: 1"
+    ]
+  },
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--with-colons",
+      "--fixed-list-mode",
+      "--list-keys"
+    ],
+    "exitCode": 0,
+    "status": [
+      "tru::1:1797095446:0:3:1:5",
+      "pub:-:4096:1:24A774616F1E617E:1626507303:::-:::scESC::::::23::0:",
+      "fpr:::::::::AD1279765093C6759CD8A40024A774616F1E617E:",
+      "uid:-::::1626507303::FF46D0556B40C62E20A79DEED79AA77FFAFE3877::Nethermind <devops@nethermind.io>::::::::::0:",
+      "sub:-:4096:1:F69B4DBCDCA8E1D7:1626507303::::::e::::::23:",
+      "fpr:::::::::61314CD0F6BC06636C6389F7F69B4DBCDCA8E1D7:"
+    ],
+    "stderr": []
+  },
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--verify",
+      "SHA256SUMS.asc",
+      "SHA256SUMS"
+    ],
+    "exitCode": 0,
+    "status": [
+      "[GNUPG:] NEWSIG",
+      "[GNUPG:] KEY_CONSIDERED AD1279765093C6759CD8A40024A774616F1E617E 0",
+      "[GNUPG:] SIG_ID RPbGtNrWmSysc1Og8qh3D0uF0Bk 2026-12-02 1796217818",
+      "[GNUPG:] GOODSIG 24A774616F1E617E Nethermind <devops@nethermind.io>",
+      "[GNUPG:] VALIDSIG AD1279765093C6759CD8A40024A774616F1E617E 2026-12-02 1796217818 0 4 0 1 10 00 AD1279765093C6759CD8A40024A774616F1E617E",
+      "[GNUPG:] TRUST_UNDEFINED 0 pgp"
+    ],
+    "stderr": [
+      "gpg: Signature made Wed Dec  2 13:23:38 2026 GMT",
+      "gpg:                using RSA key AD1279765093C6759CD8A40024A774616F1E617E",
+      "gpg: Good signature from \"Nethermind <devops@nethermind.io>\" [unknown]",
+      "gpg: WARNING: This key is not certified with a trusted signature!",
+      "gpg:          There is no indication that the signature belongs to the owner.",
+      "Primary key fingerprint: AD12 7976 5093 C675 9CD8  A400 24A7 7461 6F1E 617E"
+    ]
+  }
+]

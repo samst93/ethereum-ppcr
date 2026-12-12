@@ -1,0 +1,5 @@
+Nethermind starting
+Using trusted accumulator file accumulators.txt
+Imported block 4096
+Processed block 8191 (0xa6860fef)
+Era import failed: accumulator 0x5f9131bc is not trusted

@@ -1,0 +1,7 @@
+P1-C0 | wait: target reached head 8191 rpcUp 221.3 | checks: {'main': 'PASS'} | exit 130 | import [1, 8191] 201 s 40.8 blk/s | notable lines 0
+P1-N1 | wait: head unchanged for 90 s head 0 rpcUp 21.5 | checks: {'observe': 'PASS'} | exit 130 | import [1, 8191] None s None blk/s | notable lines 1
+P1-N1-a2 | wait: head unchanged for 90 s head 0 rpcUp 25.7 | checks: {'observe': 'PASS'} | exit 130 | import [1, 8191] None s None blk/s | notable lines 1
+P1-R1 | wait: target reached head 8191 rpcUp 192.6 | checks: {'main': 'PASS'} | exit 130 | import [1, 8191] 171 s 47.9 blk/s | notable lines 0
+P1-R2 | wait: target reached head 49151 rpcUp 934.0 | checks: {'historical-proofs': 'FAIL', 'main': 'PASS'} | exit 130 | import [8192, 49151] 905 s 45.3 blk/s | notable lines 6
+P1-R3 | wait: target reached head 131071 rpcUp 2582.2 | checks: {'historical-proofs': 'FAIL', 'main': 'PASS'} | exit 130 | import [49152, 131071] 2555 s 32.1 blk/s | notable lines 11
+P1-R4 | wait: target reached head 131071 rpcUp 37.8 | checks: {'main': 'PASS'} | exit 130 | import None None s None blk/s | notable lines 0

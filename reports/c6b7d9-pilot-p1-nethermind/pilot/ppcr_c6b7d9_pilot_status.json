@@ -1,0 +1,92 @@
+{
+  "Stage": "C6B7D9 pilot P1: Nethermind 2.3.0 offline import of mainnet blocks 0-131,071",
+  "Date": "2026-12-12",
+  "Status": "PREPARED_NOT_RUN",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "Plan": "PILOT_PLAN.md",
+  "PreparedBy": "Claude (AI research assistant); not independent review",
+  "RecordedOfflineResults": {
+    "run/prepare/ppcr_c6b7d9_pilot_prepare.json": "PASS_PREPARED (160 checks, 0 failures)",
+    "run/craft/ppcr_c6b7d9_pilot_craft.json": "PASS_CRAFTED (21 checks)",
+    "run/selftest/ppcr_c6b7d9_pilot_selftest.json": "PASS_SELFTEST (68 checks)",
+    "run/launch-test/ppcr_c6b7d9_pilot_launch_test.json": "PASS_LAUNCHER_TEST (4 scenarios; attempts 1-3 kept in dev/)",
+    "run/release-test/ppcr_c6b7d9_pilot_release_test.json": "PASS_RELEASE_TOOL_TEST (16 checks)",
+    "run/evaluate-test/ppcr_c6b7d9_pilot_evaluate_test.json": "PASS_EVALUATOR_TEST (19 cases)"
+  },
+  "Claims": [
+    {
+      "claim": "The 16 era1 archives copied for the pilot equal their pins; every transactions root, receipts root and epoch accumulator matches the headers and C6B7D8's roots",
+      "class": "VERIFIED",
+      "evidence": "run/prepare"
+    },
+    {
+      "claim": "Each crafted control archive differs from the genuine one only in its target field, is otherwise self-consistent, and the C6B7D8 Go checker rejects it at block 8,191",
+      "class": "VERIFIED",
+      "evidence": "run/craft"
+    },
+    {
+      "claim": "The pilot's proof checker rebuilds geth v1.10.26's mainnet genesis state root and detects each planted false answer from a mock node",
+      "class": "VERIFIED",
+      "evidence": "run/selftest"
+    },
+    {
+      "claim": "The launcher stops a node with a console Ctrl+C, and records stalls, early exits and forced stops",
+      "class": "VERIFIED",
+      "scope": "with a stand-in node only; not yet with Nethermind",
+      "evidence": "run/launch-test"
+    },
+    {
+      "claim": "The release tool accepts a good signature, rejects a wrong file or key, refuses unsafe zip paths and flags altered chainspecs",
+      "class": "VERIFIED",
+      "scope": "with geth 1.17.10's release material and synthetic inputs",
+      "evidence": "run/release-test"
+    },
+    {
+      "claim": "The evaluator applies the pre-set acceptance criteria as written",
+      "class": "VERIFIED",
+      "scope": "synthetic records",
+      "evidence": "run/evaluate-test"
+    },
+    {
+      "claim": "Nethermind 2.3.0's SHA256SUMS is signed by key AD1279765093C6759CD8A40024A774616F1E617E, whose fingerprint Nethermind publishes in the release notes and on its docs site",
+      "class": "REPORTED",
+      "why": "read from the web; to be verified after the approved download"
+    },
+    {
+      "claim": "With FastSync off, the era import executes blocks above the head; the import may not check proof of work; the option names in the specs exist",
+      "class": "REPORTED",
+      "why": "AI reading of the 2.3.0 source; to be observed (--help, the runs, control N3)"
+    },
+    {
+      "claim": "Nethermind 2.3.0 reproduces mainnet blocks 1-131,071 from the era1 archives",
+      "class": "OUTSTANDING",
+      "why": "not run; needs approval"
+    },
+    {
+      "claim": "Cross-client reproduction up to the evidence snapshot (block 4,501,968)",
+      "class": "NOT_ESTABLISHED",
+      "why": "outside the pilot's range"
+    }
+  ],
+  "Independence": {
+    "implementation": "Nethermind (C#) vs geth (Go), for execution only; the checking tools are not independent",
+    "executionClient": "yes, if the runs pass",
+    "computingEnvironment": "no (same computer)",
+    "dataSource": "no (same era1 archives)",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "AwaitingApproval": [
+    "download nethermind-2.3.0-8b187c8c-windows-x64.zip (115,362,953 bytes), SHA256SUMS (646) and SHA256SUMS.asc (833) from Nethermind's GitHub release 2.3.0",
+    "download Nethermind's public signing key (about 3.2 KB) from keyserver.ubuntu.com",
+    "download the Nethermind installation docs page (57,601 bytes) from docs.nethermind.io",
+    "unpack Nethermind 2.3.0 into D:\\PPCR_C6B7D9_PILOT\\client and run it offline as in PILOT_PLAN.md"
+  ],
+  "NotRequested": [
+    "installation",
+    "firewall rule",
+    "system setting",
+    "commit",
+    "push"
+  ]
+}

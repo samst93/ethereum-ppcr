@@ -1,0 +1,90 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), investigation of the non-loopback connection seen in run P1-N1",
+  "RecordedUTC": "2026-12-12T18:41:22Z",
+  "Observation": {
+    "run": "P1-N1",
+    "launcherEntry": "tcp [<own-ipv6>]:54327 -> [2607:f2d8:1:3c::4]:443 SYN_SENT",
+    "note": "The local side is this computer's own public IPv6 address, replaced here. The launcher samples the node process's sockets every 4 s; only this one state was seen, so whether the connection completed is unknown."
+  },
+  "ConfigurationApplied": {
+    "Network.EnableExternalIpResolution": false,
+    "Network.ExternalIp": "127.0.0.1",
+    "Network.LocalIp": "127.0.0.1",
+    "Network.ExternalIpV6": "not set",
+    "source": "the node's configuration dump (39 non-default values) in each run's stdout"
+  },
+  "HelpText": "--Network.EnableExternalIpResolution: 'Whether to resolve missing external IPv4 and IPv6 addresses available on active local interfaces through public HTTPS services. Disable this for restricted networks; explicit external IP overrides are still used. Defaults to `true`.' (probes/help/stdout.txt, line 483)",
+  "NodeLogFacts": {
+    "importFailure": [
+      "12 Dec 13:34:42 | The import failed with the message: Checksum verification failed. Checksum: 0x02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f, Expected: 0x9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b"
+    ],
+    "afterwards": [
+      "12 Dec 13:34:42 | Now syncing nodes starting from root of block 0",
+      "12 Dec 13:34:42 | Starting Ethash block producer & sealer",
+      "-----------------------------  Initialization Completed  -----------------------------",
+      "12 Dec 13:36:22 | Waiting for peers... 100s"
+    ],
+    "httpOrIpLookupLines": [
+      "                              https://www.nethermind.io"
+    ],
+    "httpOrIpLookupLinesNote": "The only match is the startup banner's line 'https://www.nethermind.io'. No log line at the console's level records the lookup or any HTTP request."
+  },
+  "AssemblyUrlScan": {
+    "Nethermind.BeaconChain.dll": {
+      "where": "bundle (unpacked by the .NET host)",
+      "sha256": "ba2fe760c7b50203c324bd682bb9233f6fac3360232d9f640908de766b3f4a2f",
+      "externalUrlLiterals": [
+        "https://checkpoint-sync.hoodi.ethpandaops.io",
+        "https://checkpoint-sync.sepolia.ethpandaops.io",
+        "https://checkpoint.chiadochain.net",
+        "https://checkpoint.gnosischain.com",
+        "https://mainnet.checkpoint.sigp.io"
+      ]
+    },
+    "Nethermind.Core.dll": {
+      "where": "bundle (unpacked by the .NET host)",
+      "sha256": "7150623ef49c0fbabca872a8d5e342ee5b86aaebff8db4c22320002a3d082190",
+      "externalUrlLiterals": [
+        "https://www.nethermind.io"
+      ]
+    },
+    "Nethermind.HealthChecks.dll": {
+      "where": "client/plugins",
+      "sha256": "439f2292c8b7fcd4cbf0fa170c9c4128990dfc6da8d22065be711541424861a7",
+      "externalUrlLiterals": [
+        "https://docs.nethermind.io/get-started/running-node/consensus-clients/"
+      ]
+    },
+    "Nethermind.Merge.Plugin.dll": {
+      "where": "client/plugins",
+      "sha256": "ff0559d147759f913912871eb1a26771c887d7c7756f7698b712ca6325d36088",
+      "externalUrlLiterals": [
+        "https://docs.nethermind.io/interacting/json-rpc-server/#engine-api"
+      ]
+    },
+    "Nethermind.Network.dll": {
+      "where": "bundle (unpacked by the .NET host)",
+      "sha256": "e75dcd8499502fc94936ff8ca598a43da87b295bbf2f7f79e54435508f98414e",
+      "externalUrlLiterals": [
+        "https://4.ident.me",
+        "https://6.ident.me",
+        "https://api.ipify.org",
+        "https://api6.ipify.org"
+      ]
+    }
+  },
+  "DnsIdentification": {
+    "method": "nslookup with the computer's configured resolver, 2026-12-12 about 13:40 local time (18:40 UTC); public names only, nothing sent to the hosts themselves",
+    "AAAA 6.ident.me": "2a01:4f8:160:91c1::10",
+    "AAAA api6.ipify.org": "2607:f2d8:1:3c::4",
+    "PTR 2607:f2d8:1:3c::4": "api6.ipify.org"
+  },
+  "Finding": "The node process attempted an HTTPS connection to api6.ipify.org, a public service that reports a caller's IPv6 address, although external IP resolution was disabled by configuration and an IPv4 external address was given. No IPv6 external address was set.",
+  "Classification": {
+    "attemptSeen": "VERIFIED (launcher record, process-filtered)",
+    "endpointIsApi6Ipify": "VERIFIED (DNS AAAA and PTR agree)",
+    "purposeIsExternalIpv6Lookup": "ASSUMPTION (the service's purpose and the URL literal in Nethermind.Network.dll; the code path was not traced)",
+    "connectionCompleted": "NOT_ESTABLISHED",
+    "noSuchConnectionInEarlierRuns": "NOT_ESTABLISHED (none recorded; 4-second sampling cannot exclude short connections)"
+  }
+}

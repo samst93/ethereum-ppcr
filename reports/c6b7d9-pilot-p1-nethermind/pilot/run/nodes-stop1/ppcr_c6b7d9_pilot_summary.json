@@ -1,0 +1,853 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), per-run summary from the collected records",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_summarize.py",
+    "sha256": "f7812215809a3b33aeef7f519afef1cafce79980469d9d423951f8421ca6170f"
+  },
+  "GeneratedUTC": "2026-12-12T18:41:49Z",
+  "Runs": {
+    "P1-C0": {
+      "note": "Control for N1, N3 and N4: genuine archive 0 without trusted accumulators must be accepted.",
+      "target": 8191,
+      "limits": {
+        "startupSeconds": 1800,
+        "stableSeconds": 120,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T18:30:42Z",
+      "finishedUTC": "2026-12-12T18:34:27Z",
+      "seconds": 224.6,
+      "waitEnded": {
+        "reason": "target reached",
+        "seconds": 221.9,
+        "head": 8191,
+        "rpcUpAfterSeconds": 221.3
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 2.5
+      },
+      "peakWorkingSetBytes": 1191100416,
+      "peakCommitBytes": 1642102784,
+      "dataDirBytes": 2190494867,
+      "network": {
+        "samples": 55,
+        "tcp": [
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": []
+      },
+      "launcherChecks": [
+        {
+          "name": "main",
+          "status": "PASS",
+          "failures": 0,
+          "informational": false,
+          "file": "check-main.json"
+        }
+      ],
+      "checks": {
+        "main": {
+          "status": "PASS",
+          "head": 8191,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0x1fff"
+          },
+          "checkpointsRequested": [
+            0,
+            8191
+          ],
+          "proofsAt": [
+            8191
+          ],
+          "checksPassed": 19,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty",
+            "block 8191: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            },
+            {
+              "block": 119416,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            },
+            {
+              "block": 131070,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 781,
+        "importRange": [
+          1,
+          8191
+        ],
+        "importStart": "12 Dec 13:30:52",
+        "importComplete": "12 Dec 13:34:13",
+        "lastImportProgress": "12 Dec 13:34:13 | Era import        8,191 /      8,191 (100.00 %) [...] current       0 Blk/s",
+        "notableLines": [],
+        "notableCount": 0,
+        "importSeconds": 201,
+        "blocksPerSecond": 40.8
+      },
+      "stderrBytes": 0
+    },
+    "P1-N1": {
+      "note": "Crafted state root, genuine checksum line: the checksum check should reject archive 0.",
+      "target": 8191,
+      "limits": {
+        "startupSeconds": 1800,
+        "stableSeconds": 90,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T18:34:29Z",
+      "finishedUTC": "2026-12-12T18:36:24Z",
+      "seconds": 115.0,
+      "waitEnded": {
+        "reason": "head unchanged for 90 s",
+        "seconds": 112.9,
+        "head": 0,
+        "rpcUpAfterSeconds": 21.5
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 1.8
+      },
+      "peakWorkingSetBytes": 868745216,
+      "peakCommitBytes": 1941389312,
+      "dataDirBytes": 3602749,
+      "network": {
+        "samples": 28,
+        "tcp": [
+          "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+          "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+          "[<own-ipv6>]:54327 [2607:f2d8:1:3c::4]:443 connection",
+          "[::1]:8551 [::]:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": [
+          "tcp [<own-ipv6>]:54327 -> [2607:f2d8:1:3c::4]:443 SYN_SENT"
+        ]
+      },
+      "launcherChecks": [
+        {
+          "name": "observe",
+          "status": "PASS",
+          "failures": 0,
+          "informational": true,
+          "file": "check-observe.json"
+        }
+      ],
+      "checks": {
+        "observe": {
+          "status": "PASS",
+          "head": 0,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": {
+              "startingBlock": "0x0",
+              "currentBlock": "0x0",
+              "highestBlock": "0x0"
+            },
+            "eth_blockNumber": "0x0"
+          },
+          "checkpointsRequested": [
+            0,
+            8191
+          ],
+          "proofsAt": [],
+          "checksPassed": 7,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [
+            8191
+          ],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 0,
+              "skipped": "above the head (0)"
+            },
+            {
+              "block": 119416,
+              "transactions": 0,
+              "skipped": "above the head (0)"
+            },
+            {
+              "block": 131070,
+              "transactions": 0,
+              "skipped": "above the head (0)"
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 279,
+        "importRange": [
+          1,
+          8191
+        ],
+        "importStart": "12 Dec 13:34:41",
+        "importComplete": null,
+        "lastImportProgress": "12 Dec 13:34:42 | Era import            0 /      8,191 (  0.00 %) [...] current       0 Blk/s",
+        "notableLines": [
+          "12 Dec 13:34:42 | The import failed with the message: Checksum verification failed. Checksum: 0x02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f, Expected: 0x9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b"
+        ],
+        "notableCount": 1
+      },
+      "stderrBytes": 0
+    },
+    "P1-R1": {
+      "note": "Import archive 0 (blocks 1-8,191) with the trusted accumulators; check 8,191.",
+      "target": 8191,
+      "limits": {
+        "startupSeconds": 1800,
+        "stableSeconds": 120,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T17:23:33Z",
+      "finishedUTC": "2026-12-12T17:26:48Z",
+      "seconds": 195.5,
+      "waitEnded": {
+        "reason": "target reached",
+        "seconds": 192.7,
+        "head": 8191,
+        "rpcUpAfterSeconds": 192.6
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 2.6
+      },
+      "peakWorkingSetBytes": 1263132672,
+      "peakCommitBytes": 1642582016,
+      "dataDirBytes": 2190966922,
+      "network": {
+        "samples": 48,
+        "tcp": [
+          "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+          "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+          "[::1]:8551 [::]:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": []
+      },
+      "launcherChecks": [
+        {
+          "name": "main",
+          "status": "PASS",
+          "failures": 0,
+          "informational": false,
+          "file": "check-main.json"
+        }
+      ],
+      "checks": {
+        "main": {
+          "status": "PASS",
+          "head": 8191,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0x1fff"
+          },
+          "checkpointsRequested": [
+            0,
+            8191
+          ],
+          "proofsAt": [
+            8191
+          ],
+          "checksPassed": 19,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty",
+            "block 8191: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            },
+            {
+              "block": 119416,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            },
+            {
+              "block": 131070,
+              "transactions": 0,
+              "skipped": "above the head (8191)"
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 712,
+        "importRange": [
+          1,
+          8191
+        ],
+        "importStart": "12 Dec 12:23:43",
+        "importComplete": "12 Dec 12:26:34",
+        "lastImportProgress": "12 Dec 12:26:34 | Era import        8,191 /      8,191 (100.00 %) [...] current       0 Blk/s",
+        "notableLines": [],
+        "notableCount": 0,
+        "importSeconds": 171,
+        "blocksPerSecond": 47.9
+      },
+      "stderrBytes": 0
+    },
+    "P1-R2": {
+      "note": "Import archives 1-5; check 49,151; try a proof below the head (informational).",
+      "target": 49151,
+      "limits": {
+        "startupSeconds": 3600,
+        "stableSeconds": 120,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T17:28:41Z",
+      "finishedUTC": "2026-12-12T17:44:42Z",
+      "seconds": 960.5,
+      "waitEnded": {
+        "reason": "target reached",
+        "seconds": 934.0,
+        "head": 49151,
+        "rpcUpAfterSeconds": 934.0
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 26.1
+      },
+      "peakWorkingSetBytes": 1096089600,
+      "peakCommitBytes": 1685696512,
+      "dataDirBytes": 2267155228,
+      "network": {
+        "samples": 230,
+        "tcp": [
+          "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+          "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+          "[::1]:8551 [::]:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": []
+      },
+      "launcherChecks": [
+        {
+          "name": "main",
+          "status": "PASS",
+          "failures": 0,
+          "informational": false,
+          "file": "check-main.json"
+        },
+        {
+          "name": "historical-proofs",
+          "status": "FAIL",
+          "failures": 6,
+          "informational": true,
+          "file": "check-historical-proofs.json"
+        }
+      ],
+      "checks": {
+        "historical-proofs": {
+          "status": "FAIL",
+          "head": 49151,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0xbfff"
+          },
+          "checkpointsRequested": [
+            8191
+          ],
+          "proofsAt": [
+            8191
+          ],
+          "checksPassed": 15,
+          "checksFailed": [
+            "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64",
+            "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+            "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+            "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+            "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+            "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13"
+          ],
+          "failures": [
+            "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+          ],
+          "notes": [
+            "block 8191: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 1,
+              "skipped": null
+            },
+            {
+              "block": 119416,
+              "transactions": 0,
+              "skipped": "above the head (49151)"
+            },
+            {
+              "block": 131070,
+              "transactions": 0,
+              "skipped": "above the head (49151)"
+            }
+          ],
+          "genesisHash": null
+        },
+        "main": {
+          "status": "PASS",
+          "head": 49151,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0xbfff"
+          },
+          "checkpointsRequested": [
+            0,
+            8191,
+            49151
+          ],
+          "proofsAt": [
+            49151
+          ],
+          "checksPassed": 30,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty",
+            "block 8191: the node does not report a total difficulty",
+            "block 49151: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 1,
+              "skipped": null
+            },
+            {
+              "block": 119416,
+              "transactions": 0,
+              "skipped": "above the head (49151)"
+            },
+            {
+              "block": 131070,
+              "transactions": 0,
+              "skipped": "above the head (49151)"
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 2583,
+        "importRange": [
+          8192,
+          49151
+        ],
+        "importStart": "12 Dec 12:28:47",
+        "importComplete": "12 Dec 12:43:52",
+        "lastImportProgress": "12 Dec 12:43:52 | Era import       40,960 /     40,960 (100.00 %) [...] current       0 Blk/s",
+        "notableLines": [
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:9 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:10 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:11 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:12 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:13 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 12:44:16 | Error response handling JsonRpc Id:14 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported"
+        ],
+        "notableCount": 6,
+        "importSeconds": 905,
+        "blocksPerSecond": 45.3
+      },
+      "stderrBytes": 0
+    },
+    "P1-R3": {
+      "note": "Import archives 6-15; check 131,071 and the receipt samples.",
+      "target": 131071,
+      "limits": {
+        "startupSeconds": 3600,
+        "stableSeconds": 120,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T17:45:22Z",
+      "finishedUTC": "2026-12-12T18:29:11Z",
+      "seconds": 2629.6,
+      "waitEnded": {
+        "reason": "target reached",
+        "seconds": 2582.3,
+        "head": 131071,
+        "rpcUpAfterSeconds": 2582.2
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 43.0
+      },
+      "peakWorkingSetBytes": 1297117184,
+      "peakCommitBytes": 1853161472,
+      "dataDirBytes": 2450286008,
+      "network": {
+        "samples": 634,
+        "tcp": [
+          "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+          "127.0.0.1:52050 0.0.0.0:0 LISTENING",
+          "127.0.0.1:52050 127.0.0.1:55345 connection",
+          "127.0.0.1:55345 127.0.0.1:52050 connection",
+          "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+          "[::1]:8551 [::]:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": []
+      },
+      "launcherChecks": [
+        {
+          "name": "main",
+          "status": "PASS",
+          "failures": 0,
+          "informational": false,
+          "file": "check-main.json"
+        },
+        {
+          "name": "historical-proofs",
+          "status": "FAIL",
+          "failures": 11,
+          "informational": true,
+          "file": "check-historical-proofs.json"
+        }
+      ],
+      "checks": {
+        "historical-proofs": {
+          "status": "FAIL",
+          "head": 131071,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0x1ffff"
+          },
+          "checkpointsRequested": [
+            8191,
+            49151
+          ],
+          "proofsAt": [
+            8191,
+            49151
+          ],
+          "checksPassed": 922,
+          "checksFailed": [
+            "cp49151:proofServed:0x0cb6eef179ba9e7036f95beeb01e250ab85a8c88",
+            "cp49151:proofServed:0x3222ba3f3e79ea0e31467eee7639b57923558ccd",
+            "cp49151:proofServed:0xe6a7a1d47ff21b6321162aea7c6cb457d5476bca",
+            "cp49151:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+            "cp49151:proofServed:0xf8e0ca3ed80bd541b94bedcf259e8cf2141a9523",
+            "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64",
+            "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+            "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+            "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+            "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+            "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13"
+          ],
+          "failures": [
+            "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+            "cp49151:proofServed:0xe6a7a1d47ff21b6321162aea7c6cb457d5476bca: RpcError({'code': -32000, 'message': 'State proofs at historical block 49151 are not supported'})",
+            "cp49151:proofServed:0xf8e0ca3ed80bd541b94bedcf259e8cf2141a9523: RpcError({'code': -32000, 'message': 'State proofs at historical block 49151 are not supported'})",
+            "cp49151:proofServed:0x3222ba3f3e79ea0e31467eee7639b57923558ccd: RpcError({'code': -32000, 'message': 'State proofs at historical block 49151 are not supported'})",
+            "cp49151:proofServed:0x0cb6eef179ba9e7036f95beeb01e250ab85a8c88: RpcError({'code': -32000, 'message': 'State proofs at historical block 49151 are not supported'})",
+            "cp49151:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd: RpcError({'code': -32000, 'message': 'State proofs at historical block 49151 are not supported'})"
+          ],
+          "notes": [
+            "block 8191: the node does not report a total difficulty",
+            "block 49151: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 1,
+              "skipped": null
+            },
+            {
+              "block": 119416,
+              "transactions": 149,
+              "skipped": null
+            },
+            {
+              "block": 131070,
+              "transactions": 1,
+              "skipped": null
+            }
+          ],
+          "genesisHash": null
+        },
+        "main": {
+          "status": "PASS",
+          "head": 131071,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0x1ffff"
+          },
+          "checkpointsRequested": [
+            0,
+            8191,
+            49151,
+            131071
+          ],
+          "proofsAt": [
+            131071
+          ],
+          "checksPassed": 940,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty",
+            "block 8191: the node does not report a total difficulty",
+            "block 49151: the node does not report a total difficulty",
+            "block 131071: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 1,
+              "skipped": null
+            },
+            {
+              "block": 119416,
+              "transactions": 149,
+              "skipped": null
+            },
+            {
+              "block": 131070,
+              "transactions": 1,
+              "skipped": null
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 6431,
+        "importRange": [
+          49152,
+          131071
+        ],
+        "importStart": "12 Dec 12:45:32",
+        "importComplete": "12 Dec 13:28:07",
+        "lastImportProgress": "12 Dec 13:28:07 | Era import       81,920 /     81,920 (100.00 %) [...] current       0 Blk/s",
+        "notableLines": [
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:9 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:10 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:11 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:12 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:13 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:14 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 8191 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:16 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 49151 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:17 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 49151 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:18 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 49151 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:19 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 49151 are not supported",
+          "12 Dec 13:28:26 | Error response handling JsonRpc Id:20 Method:eth_getProof | Code: -32000 Message: State proofs at historical block 49151 are not supported"
+        ],
+        "notableCount": 11,
+        "importSeconds": 2555,
+        "blocksPerSecond": 32.1
+      },
+      "stderrBytes": 0
+    },
+    "P1-R4": {
+      "note": "Restart with no import: the database must still hold block 131,071 and its state.",
+      "target": 131071,
+      "limits": {
+        "startupSeconds": 600,
+        "stableSeconds": 120,
+        "timeoutSeconds": 3600,
+        "stopTimeoutSeconds": 300
+      },
+      "startedUTC": "2026-12-12T18:30:00Z",
+      "finishedUTC": "2026-12-12T18:30:41Z",
+      "seconds": 41.6,
+      "waitEnded": {
+        "reason": "target reached",
+        "seconds": 37.9,
+        "head": 131071,
+        "rpcUpAfterSeconds": 37.8
+      },
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 1.5
+      },
+      "peakWorkingSetBytes": 560316416,
+      "peakCommitBytes": 1538506752,
+      "dataDirBytes": 29141028492,
+      "network": {
+        "samples": 10,
+        "tcp": [
+          "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+          "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+          "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+          "[::1]:8551 [::]:0 LISTENING"
+        ],
+        "udpBound": [],
+        "nonLoopbackRemotes": []
+      },
+      "launcherChecks": [
+        {
+          "name": "main",
+          "status": "PASS",
+          "failures": 0,
+          "informational": false,
+          "file": "check-main.json"
+        }
+      ],
+      "checks": {
+        "main": {
+          "status": "PASS",
+          "head": 131071,
+          "identity": {
+            "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+            "eth_chainId": "0x1",
+            "net_version": "1",
+            "net_peerCount": "0x0",
+            "eth_syncing": false,
+            "eth_blockNumber": "0x1ffff"
+          },
+          "checkpointsRequested": [
+            0,
+            8191,
+            49151,
+            131071
+          ],
+          "proofsAt": [
+            131071
+          ],
+          "checksPassed": 940,
+          "checksFailed": [],
+          "failures": [],
+          "notes": [
+            "block 0: the node does not report a total difficulty",
+            "block 8191: the node does not report a total difficulty",
+            "block 49151: the node does not report a total difficulty",
+            "block 131071: the node does not report a total difficulty"
+          ],
+          "skippedCheckpoints": [],
+          "receiptSamples": [
+            {
+              "block": 46147,
+              "transactions": 1,
+              "skipped": null
+            },
+            {
+              "block": 119416,
+              "transactions": 149,
+              "skipped": null
+            },
+            {
+              "block": 131070,
+              "transactions": 1,
+              "skipped": null
+            }
+          ],
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+        }
+      },
+      "log": {
+        "present": true,
+        "lines": 266,
+        "importRange": null,
+        "importStart": null,
+        "importComplete": null,
+        "lastImportProgress": null,
+        "notableLines": [],
+        "notableCount": 0
+      },
+      "stderrBytes": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+good                   OK status=PASS_PILOT {"P1-R1": "PASS", "P1-N1": "REJECTED_AS_EXPECTED", "P1-N3": "ACCEPTED: the import did not reject block 8,191 with an invalid proof of work"}
+good-cf10-failed       OK status=PARTIAL {}
+stalled-skip           OK status=FAIL {"P1-R1": "FAIL"}
+exited-followup        OK status=PASS_PILOT {"P1-R2": "PASS"}
+exited-no-followup     OK status=INCOMPLETE {"P1-R2": "NEEDS_FOLLOWUP"}
+n4-exited-no-followup  OK status=INCOMPLETE {"P1-N4": "NEEDS_FOLLOWUP"}
+n4-exited-followup     OK status=PASS_PILOT {"P1-N4": "REJECTED_AS_EXPECTED"}
+n4-accepts             OK status=FAIL {"P1-N4": "NOT_REJECTED"}
+n4-too-early           OK status=PARTIAL {"P1-N4": "INCONCLUSIVE"}
+n1-no-reason           OK status=PARTIAL {"P1-N1": "REJECTED_REASON_UNCONFIRMED"}
+n1-reason-in-control   OK status=PARTIAL {"P1-N1": "REJECTED_REASON_UNCONFIRMED"}
+n5-wrong-chain         OK status=PARTIAL {"P1-N5": "INCONCLUSIVE"}
+n5-other-reason        OK status=PARTIAL {"P1-N5": "REJECTED_REASON_UNCONFIRMED"}
+n2-benign-only         OK status=PARTIAL {"P1-N2": "REJECTED_REASON_UNCONFIRMED"}
+n3-rejects             OK status=PASS_PILOT {"P1-N3": "REJECTED: the import rejected block 8,191 with an invalid proof of work"}
+network-positive       OK status=FAIL {"P1-R2": "FAIL"}
+network-control        OK status=FAIL {"P1-N2": "FAIL_NETWORK"}
+missing-run            OK status=INCOMPLETE {"P1-N5": "NOT_RUN"}
+r3-samples-skipped     OK status=FAIL {"P1-R3": "FAIL"}
+main-check-fail        OK status=FAIL {"P1-R4": "FAIL"}
+head-overshoot         OK status=FAIL {"P1-R1": "FAIL"}
+rev3-a2-corrects           OK status=FAIL corrected=PASS_PILOT unattributed=0 {"P1-N1": "FAIL_NETWORK", "P1-N1-a2": "REJECTED_AS_EXPECTED"}
+rev3-a2-not-run            OK status=FAIL corrected=INCOMPLETE unattributed=0 {"P1-N1": "FAIL_NETWORK", "P1-N1-a2": "NOT_RUN"}
+rev3-good-a2-not-run       OK status=PASS_PILOT corrected=INCOMPLETE unattributed=0 {"P1-N1-a2": "NOT_RUN"}
+rev3-a2-watch-pid          OK status=FAIL corrected=FAIL unattributed=0 {"P1-N1-a2": "FAIL_NETWORK"}
+rev3-no-owner-in-window    OK status=FAIL corrected=FAIL unattributed=0 {"P1-N4": "FAIL_NETWORK", "P1-N5": "REJECTED_AS_EXPECTED"}
+rev3-no-owner-outside      OK status=FAIL corrected=PASS_PILOT unattributed=1 {"P1-N1-a2": "REJECTED_AS_EXPECTED"}
+rev3-pid-outside-window    OK status=FAIL corrected=PASS_PILOT unattributed=1 {"P1-N1-a2": "REJECTED_AS_EXPECTED"}
+rev3-positive-watch-pid    OK status=FAIL corrected=FAIL unattributed=0 {"P1-R2": "FAIL"}
+PASS_EVALUATOR_TEST

@@ -1,0 +1,180 @@
+{
+  "Run": "launcher-test-graceful",
+  "Spec": {
+    "name": "launcher-test-graceful",
+    "exe": "<home>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+    "args": [
+      "-I",
+      "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\tool\\ppcr_c6b7d9_pilot_dummy_node.py",
+      "--port",
+      "63926",
+      "--marker",
+      "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\graceful-marker.txt"
+    ],
+    "runDir": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\graceful",
+    "rpcUrl": "http://127.0.0.1:63926",
+    "expected": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\prepare\\ppcr_c6b7d9_pilot_expected.json",
+    "stableSeconds": 30,
+    "startupSeconds": 60,
+    "timeoutSeconds": 120,
+    "stopTimeoutSeconds": 30,
+    "checks": [],
+    "target": 20
+  },
+  "Executable": {
+    "file": "python.exe",
+    "sha256": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd"
+  },
+  "Command": [
+    "python.exe",
+    "-I",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\tool\\ppcr_c6b7d9_pilot_dummy_node.py",
+    "--port",
+    "63926",
+    "--marker",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\graceful-marker.txt"
+  ],
+  "EnvironmentRemoved": [],
+  "DotnetEnvironmentPresent": [],
+  "Launcher": {
+    "ppcr_c6b7d9_pilot_launch.py": "bfeb29e1ac2f38d15b518ef36fdea0002d5848a346f0cf88fb0f1f6d395367a9",
+    "ppcr_c6b7d9_pilot_ctrlc.py": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+    "ppcr_c6b7d9_pilot_rpc.py": "5a67bcb244eb749cb6843b9feed91d210c9f6b1d96bf97d87a0e3597d372c242",
+    "ppcr_c6b7d9_pilot_lib.py": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f"
+  },
+  "DiskFreeAtStart": 485467701248,
+  "CtrlCProcessingEnabledForChild": true,
+  "StartedUTC": "2026-12-12T16:57:06Z",
+  "Pid": 52656,
+  "WaitEnded": {
+    "reason": "target reached",
+    "seconds": 2.6,
+    "head": 24,
+    "rpcUpAfterSeconds": 0.0
+  },
+  "HeadTimeline": [
+    [
+      0.0,
+      3
+    ],
+    [
+      2.5,
+      24
+    ]
+  ],
+  "RpcPollCalls": 2,
+  "Checks": [],
+  "Stop": {
+    "method": "console Ctrl+C",
+    "helperExitCode": 0,
+    "helperOutput": "",
+    "exitedAfterSeconds": 1.1
+  },
+  "ExitCode": 0,
+  "FinishedUTC": "2026-12-12T16:57:10Z",
+  "Seconds": 3.6,
+  "PeakWorkingSetBytes": 28479488,
+  "PeakCommitBytes": 15872000,
+  "Network": {
+    "samples": 1,
+    "tcp": [],
+    "udpBound": [],
+    "nonLoopbackRemotes": [],
+    "note": "netstat samples every 4 s; short-lived connections and UDP datagrams can be missed"
+  },
+  "DataDirBytes": null,
+  "RunDirBytes": 950,
+  "PowerEvents": {
+    "exitCode": 0,
+    "events": [],
+    "query": "Kernel-Power and Power-Troubleshooter, run window +-60 s"
+  },
+  "KeepAwake": "SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) for the run, reset afterwards",
+  "Log": {
+    "lines": 14,
+    "patterns": {
+      "invalid": {
+        "count": 0,
+        "first": []
+      },
+      "stateRoot": {
+        "count": 0,
+        "first": []
+      },
+      "checksum": {
+        "count": 0,
+        "first": []
+      },
+      "trusted": {
+        "count": 0,
+        "first": []
+      },
+      "accumulator": {
+        "count": 0,
+        "first": []
+      },
+      "era": {
+        "count": 0,
+        "first": []
+      },
+      "import": {
+        "count": 0,
+        "first": []
+      },
+      "exception": {
+        "count": 0,
+        "first": []
+      },
+      "error": {
+        "count": 0,
+        "first": []
+      },
+      "warn": {
+        "count": 0,
+        "first": []
+      },
+      "seal": {
+        "count": 0,
+        "first": []
+      },
+      "peers": {
+        "count": 0,
+        "first": []
+      },
+      "discovery": {
+        "count": 0,
+        "first": []
+      },
+      "network": {
+        "count": 0,
+        "first": []
+      },
+      "shutdown": {
+        "count": 0,
+        "first": []
+      },
+      "processed": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "tail": [
+      "dummy: head 0",
+      "dummy: head 2",
+      "dummy: head 4",
+      "dummy: head 6",
+      "dummy: head 8",
+      "dummy: head 10",
+      "dummy: head 12",
+      "dummy: head 14",
+      "dummy: head 16",
+      "dummy: head 18",
+      "dummy: head 20",
+      "dummy: head 22",
+      "dummy: head 24",
+      "dummy: console Ctrl+C received, shutting down"
+    ]
+  },
+  "StderrBytes": 0,
+  "PathNote": "The user's home folder is written as <home> in this record and in spec.json. stdout.txt and stderr.txt are the process's own output, unedited."
+}

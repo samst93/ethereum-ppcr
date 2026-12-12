@@ -1,0 +1,350 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), node-run records copied with personal data replaced",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_collect.py",
+    "sha256": "ffe3f110d7f92e95d0850e3e9a0e6eff65702c67781118f60419e75b3590c3ad"
+  },
+  "Patterns": [
+    "home folder",
+    "user name",
+    "computer name",
+    "e-mail address",
+    "anything printed with or after the node-key password notice",
+    "the computer's own global IPv6 addresses (its /64 networks)"
+  ],
+  "Folders": {
+    "runs/P1-R1": [
+      {
+        "file": "check-main.json",
+        "rawBytes": 7398,
+        "rawSha256": "dc6b8e09c09fe255cd2e4e5a05b5959d62ef653d958d9e015be7d87852b77ce7",
+        "copiedBytes": 7398,
+        "copiedSha256": "dc6b8e09c09fe255cd2e4e5a05b5959d62ef653d958d9e015be7d87852b77ce7",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 39404,
+        "rawSha256": "58b081f5c97c3866487537e084c340162f92775a38cd22f7540d36a47d459a54",
+        "copiedBytes": 39404,
+        "copiedSha256": "58b081f5c97c3866487537e084c340162f92775a38cd22f7540d36a47d459a54",
+        "replacements": {}
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1688,
+        "rawSha256": "b9c5f51f5af9efdffc643fc8d98ce0a059ee8d3c23062d2acca4b0b2480a8f64",
+        "copiedBytes": 1688,
+        "copiedSha256": "b9c5f51f5af9efdffc643fc8d98ce0a059ee8d3c23062d2acca4b0b2480a8f64",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 121103,
+        "rawSha256": "af4a7b8c53260b5e3e8cb6d9d0aa5f130f53211a324a672f216462c0bbf07fe5",
+        "copiedBytes": 121103,
+        "copiedSha256": "af4a7b8c53260b5e3e8cb6d9d0aa5f130f53211a324a672f216462c0bbf07fe5",
+        "replacements": {
+          "nodeKeyNotices": 1
+        }
+      }
+    ],
+    "runs/P1-R2": [
+      {
+        "file": "check-historical-proofs.json",
+        "rawBytes": 8466,
+        "rawSha256": "ef39b155b15a25abeb4c4b7ba40988bae43bcc9af5a1d8acf353291cd10f85dc",
+        "copiedBytes": 8466,
+        "copiedSha256": "ef39b155b15a25abeb4c4b7ba40988bae43bcc9af5a1d8acf353291cd10f85dc",
+        "replacements": {}
+      },
+      {
+        "file": "check-main.json",
+        "rawBytes": 8670,
+        "rawSha256": "2fd67a4d39ac697ff61772443628d5fc801cb1652fb31096f4e94756c23aa015",
+        "copiedBytes": 8670,
+        "copiedSha256": "2fd67a4d39ac697ff61772443628d5fc801cb1652fb31096f4e94756c23aa015",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 40539,
+        "rawSha256": "761cc830fc3bcd48dd9b4841eb63bfc7c94e9f87b121d584cf92cc7333b5339b",
+        "copiedBytes": 40539,
+        "copiedSha256": "761cc830fc3bcd48dd9b4841eb63bfc7c94e9f87b121d584cf92cc7333b5339b",
+        "replacements": {}
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1873,
+        "rawSha256": "f27572202328fbcba7f0fecd2901878c3ea5ba10925f39408da003ed9e9b6b93",
+        "copiedBytes": 1873,
+        "copiedSha256": "f27572202328fbcba7f0fecd2901878c3ea5ba10925f39408da003ed9e9b6b93",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 541471,
+        "rawSha256": "e27531b3a7dd4a47066af87d41a5c8424f94c455de2692c00d169c03d84db75e",
+        "copiedBytes": 541471,
+        "copiedSha256": "e27531b3a7dd4a47066af87d41a5c8424f94c455de2692c00d169c03d84db75e",
+        "replacements": {}
+      }
+    ],
+    "runs/P1-R3": [
+      {
+        "file": "check-historical-proofs.json",
+        "rawBytes": 210556,
+        "rawSha256": "01a8e0f829f7a9894b336e17b91e4f57c19456a0ae6cfd25f45ec7261f344011",
+        "copiedBytes": 210556,
+        "copiedSha256": "01a8e0f829f7a9894b336e17b91e4f57c19456a0ae6cfd25f45ec7261f344011",
+        "replacements": {}
+      },
+      {
+        "file": "check-main.json",
+        "rawBytes": 209141,
+        "rawSha256": "c41a4285d70f6c7425f875c8e1821875349021e18536abca15270efaca770c1c",
+        "copiedBytes": 209141,
+        "copiedSha256": "c41a4285d70f6c7425f875c8e1821875349021e18536abca15270efaca770c1c",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 42694,
+        "rawSha256": "8474ac973e37f2e23de77af9a14d32e27c68fce288fe75fc7a989e35832dcb89",
+        "copiedBytes": 42694,
+        "copiedSha256": "8474ac973e37f2e23de77af9a14d32e27c68fce288fe75fc7a989e35832dcb89",
+        "replacements": {}
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1905,
+        "rawSha256": "d9d06a860835ef3a94e3265d60de6073f72913f021250807fa8180b2e2542b38",
+        "copiedBytes": 1905,
+        "copiedSha256": "d9d06a860835ef3a94e3265d60de6073f72913f021250807fa8180b2e2542b38",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 1489363,
+        "rawSha256": "f1cd0aab3894bc626ebbfb017bbd76ea515b88a86d59e75fc2cebb91666cbec4",
+        "copiedBytes": 1489363,
+        "copiedSha256": "f1cd0aab3894bc626ebbfb017bbd76ea515b88a86d59e75fc2cebb91666cbec4",
+        "replacements": {}
+      }
+    ],
+    "runs/P1-R4": [
+      {
+        "file": "check-main.json",
+        "rawBytes": 209140,
+        "rawSha256": "24464de7b975c63b91662ab8352a01c377f22e5694383b311314ed83568773c5",
+        "copiedBytes": 209140,
+        "copiedSha256": "24464de7b975c63b91662ab8352a01c377f22e5694383b311314ed83568773c5",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 19959,
+        "rawSha256": "97870c28eb74e985612152e2aa0da1b30dc79661b7f4b2dc0c016baf94daa123",
+        "copiedBytes": 19959,
+        "copiedSha256": "97870c28eb74e985612152e2aa0da1b30dc79661b7f4b2dc0c016baf94daa123",
+        "replacements": {}
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1496,
+        "rawSha256": "5dff4908be4be7dbbc2c94faf6e2ea7f878a86d80ea6239319aedf0d33b20bfd",
+        "copiedBytes": 1496,
+        "copiedSha256": "5dff4908be4be7dbbc2c94faf6e2ea7f878a86d80ea6239319aedf0d33b20bfd",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 23189,
+        "rawSha256": "febb8eb35e2d0031bc6afed3d321d3c653d8e4a6c71e4905a318c64c56209b2b",
+        "copiedBytes": 23189,
+        "copiedSha256": "febb8eb35e2d0031bc6afed3d321d3c653d8e4a6c71e4905a318c64c56209b2b",
+        "replacements": {}
+      }
+    ],
+    "runs/P1-C0": [
+      {
+        "file": "check-main.json",
+        "rawBytes": 7399,
+        "rawSha256": "e74dd4976525946b82581a3c14e3d78654b9142ef8010360b89580ff32e0349c",
+        "copiedBytes": 7399,
+        "copiedSha256": "e74dd4976525946b82581a3c14e3d78654b9142ef8010360b89580ff32e0349c",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 38730,
+        "rawSha256": "2046660639140a4972fe69376d668727cbbf3eb87fbf3fa4fe7e4a02e9e8869d",
+        "copiedBytes": 38730,
+        "copiedSha256": "2046660639140a4972fe69376d668727cbbf3eb87fbf3fa4fe7e4a02e9e8869d",
+        "replacements": {}
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1600,
+        "rawSha256": "a9113ce23b8fee54920f221bb8532fc563b6bed8274a0499cbffcdfff085e26b",
+        "copiedBytes": 1600,
+        "copiedSha256": "a9113ce23b8fee54920f221bb8532fc563b6bed8274a0499cbffcdfff085e26b",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 136665,
+        "rawSha256": "031bb9eaa6921977c336d9cb76b1c91ea2d728bd1280278ab8ef0370335c5dad",
+        "copiedBytes": 136665,
+        "copiedSha256": "031bb9eaa6921977c336d9cb76b1c91ea2d728bd1280278ab8ef0370335c5dad",
+        "replacements": {
+          "nodeKeyNotices": 1
+        }
+      }
+    ],
+    "runs/P1-N1": [
+      {
+        "file": "check-observe.json",
+        "rawBytes": 2349,
+        "rawSha256": "17bc5925bd703648c8fb131cff415a641631ade2e3c8d743270697997d3e3229",
+        "copiedBytes": 2349,
+        "copiedSha256": "17bc5925bd703648c8fb131cff415a641631ade2e3c8d743270697997d3e3229",
+        "replacements": {}
+      },
+      {
+        "file": "launch_record.json",
+        "rawBytes": 23215,
+        "rawSha256": "5e43b06619d19476b9e3a664a349d76932afb407c8aaea0a4458bab26761cbb4",
+        "copiedBytes": 23157,
+        "copiedSha256": "40f2d9ba640023d00b032fe8c6c10863f8337f33ecb39b67eae4f9603350050d",
+        "replacements": {
+          "<own-ipv6>": 2
+        }
+      },
+      {
+        "file": "spec.json",
+        "rawBytes": 1611,
+        "rawSha256": "a4431e259d74d4de42ba303c769f06395de6a9cc5b1ab9dcd497791a3541d2b9",
+        "copiedBytes": 1611,
+        "copiedSha256": "a4431e259d74d4de42ba303c769f06395de6a9cc5b1ab9dcd497791a3541d2b9",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 24171,
+        "rawSha256": "b5416b98911d62f34a70c6001dbad2ed6770d944a126ffd81c2bd0cce455b0de",
+        "copiedBytes": 24171,
+        "copiedSha256": "b5416b98911d62f34a70c6001dbad2ed6770d944a126ffd81c2bd0cce455b0de",
+        "replacements": {
+          "nodeKeyNotices": 1
+        }
+      }
+    ],
+    "probes/help": [
+      {
+        "file": "probe_record.json",
+        "rawBytes": 402,
+        "rawSha256": "69d3df299d59197e8537639bb6d1307b0c9379eeb6972df8337193146091a93f",
+        "copiedBytes": 402,
+        "copiedSha256": "69d3df299d59197e8537639bb6d1307b0c9379eeb6972df8337193146091a93f",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 188952,
+        "rawSha256": "3e214e7a1201406f99a944b5997eae8e2da4164f4f605fc5cb2ba9247e4116d9",
+        "copiedBytes": 188952,
+        "copiedSha256": "3e214e7a1201406f99a944b5997eae8e2da4164f4f605fc5cb2ba9247e4116d9",
+        "replacements": {}
+      }
+    ],
+    "probes/version": [
+      {
+        "file": "probe_record.json",
+        "rawBytes": 406,
+        "rawSha256": "fa86a8843ab52d886f6cb8e64e2e0c404395d318eada1e2947fee0bb4d758216",
+        "copiedBytes": 406,
+        "copiedSha256": "fa86a8843ab52d886f6cb8e64e2e0c404395d318eada1e2947fee0bb4d758216",
+        "replacements": {}
+      },
+      {
+        "file": "stderr.txt",
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copiedBytes": 0,
+        "copiedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replacements": {}
+      },
+      {
+        "file": "stdout.txt",
+        "rawBytes": 167,
+        "rawSha256": "bf4b4e8cf39fa04a798591c273f2122dd58d97a066c36adfcfd3bca97e1fa4d3",
+        "copiedBytes": 167,
+        "copiedSha256": "bf4b4e8cf39fa04a798591c273f2122dd58d97a066c36adfcfd3bca97e1fa4d3",
+        "replacements": {}
+      }
+    ]
+  },
+  "OwnIpv6Networks": "1 network(s) found; not recorded",
+  "ReplacementsTotal": {
+    "nodeKeyNotices": 3,
+    "<own-ipv6>": 2
+  }
+}

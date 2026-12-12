@@ -1,0 +1,19 @@
+{
+  "Probe": "version",
+  "Executable": {
+    "file": "nethermind.exe",
+    "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "Args": [
+    "--version"
+  ],
+  "ExitCode": 0,
+  "TimedOut": false,
+  "Seconds": 25.72,
+  "StartedUTC": "2026-12-12T17:21:41Z",
+  "StdoutBytes": 167,
+  "StderrBytes": 0,
+  "DotnetEnvironmentPresent": [
+    "DOTNET_BUNDLE_EXTRACT_BASE_DIR"
+  ]
+}

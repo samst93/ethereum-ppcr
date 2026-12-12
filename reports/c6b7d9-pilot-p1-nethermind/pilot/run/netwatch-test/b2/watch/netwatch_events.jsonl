@@ -1,0 +1,10 @@
+{"kind": "start", "mode": "pid", "target": 19452, "known": ["127.0.0.2"], "intervalSeconds": 0.1, "utc": "2026-12-12T21:11:13Z", "epoch": 1797109873.124, "s": 0.001}
+{"kind": "process", "event": "seen", "pid": 19452, "utc": "2026-12-12T21:11:13Z", "epoch": 1797109873.141, "s": 0.018}
+{"kind": "entry", "pid": 19452, "entry": "tcp4 127.0.0.2:57244 -> 0.0.0.0:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:11:13Z", "epoch": 1797109873.141, "s": 0.018}
+{"kind": "entry", "pid": 19452, "entry": "tcp4 127.0.0.2:57244 -> 127.0.0.1:57245 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:11:14Z", "epoch": 1797109874.549, "s": 1.426}
+{"kind": "finding", "pid": 19452, "entry": "tcp4 127.0.0.1:57245 -> 127.0.0.2:57244 ESTABLISHED", "remote": "loopback", "how": "owned", "rules": ["lookup service"], "utc": "2026-12-12T21:11:14Z", "epoch": 1797109874.55, "s": 1.427}
+{"kind": "stop-file", "file": "stop.json", "utc": "2026-12-12T21:11:14Z", "epoch": 1797109874.55, "s": 1.427}
+{"kind": "entry", "pid": 19452, "entry": "tcp4 127.0.0.2:57244 -> 127.0.0.1:57245 CLOSE_WAIT", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:11:16Z", "epoch": 1797109876.054, "s": 2.931}
+{"kind": "finding", "pid": 19452, "entry": "tcp4 127.0.0.1:57245 -> 127.0.0.2:57244 FIN_WAIT2", "remote": "loopback", "how": "owned", "rules": ["lookup service"], "utc": "2026-12-12T21:11:16Z", "epoch": 1797109876.054, "s": 2.931}
+{"kind": "finding", "pid": 0, "entry": "tcp4 127.0.0.1:57245 -> 127.0.0.2:57244 TIME_WAIT", "remote": "loopback", "how": "closed, on a node port", "rules": ["lookup service"], "utc": "2026-12-12T21:11:16Z", "epoch": 1797109876.559, "s": 3.436}
+{"kind": "end", "reason": "until-file present", "utc": "2026-12-12T21:11:20Z", "epoch": 1797109880.56, "s": 7.437}

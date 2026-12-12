@@ -1,0 +1,14 @@
+A1-loopback-only OK
+A2-open-connection OK
+A3-closed-on-node-port OK
+A4-unrelated-closed-ignored OK
+A5-lookup-service OK
+A6-other-program-ignored OK
+A7-udp-recorded-not-finding OK
+A8-redaction OK
+A9-same-entry-recorded-once OK
+B1-process-lookup OK
+B2-live-watch OK
+B3-exe-mode-no-process OK
+{"B2": {"exit": 0, "readings": 74, "errors": 0, "maxGap": 0.1008, "ownedStates": ["CLOSE_WAIT", "ESTABLISHED", "FIN_WAIT2", "LISTEN"], "counts": {"entriesRecorded": 6, "loopbackEntries": 3, "loopbackEntriesListed": 3, "closedEntriesFollowed": 1, "udpEndpoints": 0}, "findings": 3, "pidsRecorded": [0, 19452]}, "B3": {"exit": 0, "readings": 8, "processes": {}, "findings": 0}}
+PASS_NETWATCH_TEST

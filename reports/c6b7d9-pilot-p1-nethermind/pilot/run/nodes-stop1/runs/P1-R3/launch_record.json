@@ -1,0 +1,492 @@
+{
+  "Run": "P1-R3",
+  "Spec": {
+    "name": "P1-R3",
+    "note": "Import archives 6-15; check 131,071 and the receipt samples.",
+    "exe": "D:\\PPCR_C6B7D9_PILOT\\client\\nethermind.exe",
+    "args": [
+      "--config",
+      "mainnet_archive",
+      "--data-dir",
+      "D:\\PPCR_C6B7D9_PILOT\\db\\pos",
+      "--Init.DiscoveryEnabled",
+      "false",
+      "--Init.PeerManagerEnabled",
+      "false",
+      "--Init.WebSocketsEnabled",
+      "false",
+      "--Network.MaxActivePeers",
+      "0",
+      "--Network.EnableExternalIpResolution",
+      "false",
+      "--Network.ExternalIp",
+      "127.0.0.1",
+      "--Network.LocalIp",
+      "127.0.0.1",
+      "--Network.P2PPort",
+      "30399",
+      "--Network.DiscoveryPort",
+      "30399",
+      "--EthStats.Enabled",
+      "false",
+      "--HealthChecks.Enabled",
+      "false",
+      "--Sync.FastSync",
+      "false",
+      "--Sync.SnapSync",
+      "false",
+      "--JsonRpc.Enabled",
+      "true",
+      "--JsonRpc.Host",
+      "127.0.0.1",
+      "--JsonRpc.Port",
+      "18545",
+      "--Era.ImportDirectory",
+      "D:\\PPCR_C6B7D9_PILOT\\inputs\\genuine",
+      "--Era.From",
+      "49152",
+      "--Era.To",
+      "131071",
+      "--Era.TrustedAccumulatorFile",
+      "D:\\PPCR_C6B7D9_PILOT\\inputs\\trusted\\accumulators.txt"
+    ],
+    "runDir": "D:\\PPCR_C6B7D9_PILOT\\runs\\P1-R3",
+    "dataDir": "D:\\PPCR_C6B7D9_PILOT\\db\\pos",
+    "rpcUrl": "http://127.0.0.1:18545",
+    "expected": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\prepare\\ppcr_c6b7d9_pilot_expected.json",
+    "target": 131071,
+    "stableSeconds": 120,
+    "startupSeconds": 3600,
+    "timeoutSeconds": 3600,
+    "stopTimeoutSeconds": 300,
+    "checks": [
+      {
+        "name": "main",
+        "checkpoints": [
+          0,
+          8191,
+          49151,
+          131071
+        ],
+        "proofsAt": [
+          131071
+        ]
+      },
+      {
+        "name": "historical-proofs",
+        "checkpoints": [
+          8191,
+          49151
+        ],
+        "proofsAt": [
+          8191,
+          49151
+        ],
+        "informational": true
+      }
+    ]
+  },
+  "Executable": {
+    "file": "nethermind.exe",
+    "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "Command": [
+    "nethermind.exe",
+    "--config",
+    "mainnet_archive",
+    "--data-dir",
+    "D:\\PPCR_C6B7D9_PILOT\\db\\pos",
+    "--Init.DiscoveryEnabled",
+    "false",
+    "--Init.PeerManagerEnabled",
+    "false",
+    "--Init.WebSocketsEnabled",
+    "false",
+    "--Network.MaxActivePeers",
+    "0",
+    "--Network.EnableExternalIpResolution",
+    "false",
+    "--Network.ExternalIp",
+    "127.0.0.1",
+    "--Network.LocalIp",
+    "127.0.0.1",
+    "--Network.P2PPort",
+    "30399",
+    "--Network.DiscoveryPort",
+    "30399",
+    "--EthStats.Enabled",
+    "false",
+    "--HealthChecks.Enabled",
+    "false",
+    "--Sync.FastSync",
+    "false",
+    "--Sync.SnapSync",
+    "false",
+    "--JsonRpc.Enabled",
+    "true",
+    "--JsonRpc.Host",
+    "127.0.0.1",
+    "--JsonRpc.Port",
+    "18545",
+    "--Era.ImportDirectory",
+    "D:\\PPCR_C6B7D9_PILOT\\inputs\\genuine",
+    "--Era.From",
+    "49152",
+    "--Era.To",
+    "131071",
+    "--Era.TrustedAccumulatorFile",
+    "D:\\PPCR_C6B7D9_PILOT\\inputs\\trusted\\accumulators.txt"
+  ],
+  "EnvironmentRemoved": [],
+  "DotnetEnvironmentPresent": [
+    "DOTNET_BUNDLE_EXTRACT_BASE_DIR"
+  ],
+  "Launcher": {
+    "ppcr_c6b7d9_pilot_launch.py": "bfeb29e1ac2f38d15b518ef36fdea0002d5848a346f0cf88fb0f1f6d395367a9",
+    "ppcr_c6b7d9_pilot_ctrlc.py": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+    "ppcr_c6b7d9_pilot_rpc.py": "5a67bcb244eb749cb6843b9feed91d210c9f6b1d96bf97d87a0e3597d372c242",
+    "ppcr_c6b7d9_pilot_lib.py": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f"
+  },
+  "DiskFreeAtStart": 1210614267904,
+  "CtrlCProcessingEnabledForChild": true,
+  "StartedUTC": "2026-12-12T17:45:22Z",
+  "Pid": 45524,
+  "WaitEnded": {
+    "reason": "target reached",
+    "seconds": 2582.3,
+    "head": 131071,
+    "rpcUpAfterSeconds": 2582.2
+  },
+  "HeadTimeline": [
+    [
+      2582.2,
+      131071
+    ]
+  ],
+  "RpcPollCalls": 634,
+  "Checks": [
+    {
+      "name": "main",
+      "status": "PASS",
+      "failures": 0,
+      "informational": false,
+      "file": "check-main.json"
+    },
+    {
+      "name": "historical-proofs",
+      "status": "FAIL",
+      "failures": 11,
+      "informational": true,
+      "file": "check-historical-proofs.json"
+    }
+  ],
+  "Stop": {
+    "method": "console Ctrl+C",
+    "helperExitCode": 0,
+    "helperOutput": "",
+    "exitedAfterSeconds": 43.0
+  },
+  "ExitCode": 130,
+  "FinishedUTC": "2026-12-12T18:29:11Z",
+  "Seconds": 2629.6,
+  "PeakWorkingSetBytes": 1297117184,
+  "PeakCommitBytes": 1853161472,
+  "Network": {
+    "samples": 634,
+    "tcp": [
+      "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+      "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+      "127.0.0.1:52050 0.0.0.0:0 LISTENING",
+      "127.0.0.1:52050 127.0.0.1:55345 connection",
+      "127.0.0.1:55345 127.0.0.1:52050 connection",
+      "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+      "[::1]:8551 [::]:0 LISTENING"
+    ],
+    "udpBound": [],
+    "nonLoopbackRemotes": [],
+    "note": "netstat samples every 4 s; short-lived connections and UDP datagrams can be missed"
+  },
+  "DataDirBytes": 2450286008,
+  "RunDirBytes": 1910965,
+  "PowerEvents": {
+    "exitCode": 0,
+    "events": [],
+    "query": "Kernel-Power and Power-Troubleshooter, run window +-60 s"
+  },
+  "KeepAwake": "SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) for the run, reset afterwards",
+  "Log": {
+    "lines": 6430,
+    "patterns": {
+      "invalid": {
+        "count": 0,
+        "first": []
+      },
+      "stateRoot": {
+        "count": 878,
+        "first": [
+          "\u001b[93m\u001b[37m12 Dec 12:45:36\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 49451, StateRoot = \u001b[37m0x5ad4a9d7a7501c5b717925f19f436254bf7310ff89d6d16eb3809fd819926158\u001b[93m }\". Took 00:00:02.0058320 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:36\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 49418, StateRoot = \u001b[37m0x3b7f1f49cbc102f89934ada8c188ccf14da7aae509b69cef5abadf6b7b20294c\u001b[93m }\". Took 00:00:02.0058611 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:48\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50058, StateRoot = \u001b[37m0x11420079f5baf871259e8c5dc974535e89e874afae9a5dcecaf4d3f0f8a51fa3\u001b[93m }\". Took 00:00:02.0073666 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:48\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50091, StateRoot = \u001b[37m0x4a3dfc962603e5506f1c9700450dad1c65d2601847c069a478940aa0c15e57ba\u001b[93m }\". Took 00:00:02.0069345 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:50\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50091, StateRoot = \u001b[37m0x4a3dfc962603e5506f1c9700450dad1c65d2601847c069a478940aa0c15e57ba\u001b[93m }\". Took 00:00:04.0078872 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:50\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50058, StateRoot = \u001b[37m0x11420079f5baf871259e8c5dc974535e89e874afae9a5dcecaf4d3f0f8a51fa3\u001b[93m }\". Took 00:00:04.0083891 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:55\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50060, StateRoot = \u001b[37m0x6755b30879b284b07954f8027979ccaf14c14a70cc9fdd095a6eca63077a8022\u001b[93m }\". Took 00:00:02.0069490 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:55\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50093, StateRoot = \u001b[37m0x1a50dd046fa70ae73f985f95707b1440940d80cdaa3357a879127dd8d6fbdf10\u001b[93m }\". Took 00:00:02.0069845 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:59\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50411, StateRoot = \u001b[37m0x977c67db90282e53b732d7e8294dc8556a8feb0e1921a839b20618691cae9252\u001b[93m }\". Took 00:00:02.0134144 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:45:59\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50378, StateRoot = \u001b[37m0x41288f21b50a0e2f7c71c8df7f3654fbcf807965e25ab096fe66efd829dc4bce\u001b[93m }\". Took 00:00:02.0142980 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:06\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50571, StateRoot = \u001b[37m0xe174e302bb29de2d8de4b41c99d7392b5fbe4cc38d6cc937372fdf27e8ba5bff\u001b[93m }\". Took 00:00:02.0014783 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:06\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50538, StateRoot = \u001b[37m0x93590c6e90850d3ef124a111762cb1857b55ae05a3c1041c51f319f5b8cf6552\u001b[93m }\". Took 00:00:02.0019574 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:08\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 50538, StateRoot = \u001b[37m0x93590c6e90850d3ef124a111762cb1857b55ae05a3c1041c51f319f5b8cf6552\u001b[93m }\". Took 00:00:04.0078548 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:08\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 50571, StateRoot = \u001b[37m0xe174e302bb29de2d8de4b41c99d7392b5fbe4cc38d6cc937372fdf27e8ba5bff\u001b[93m }\". Took 00:00:04.0074690 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:18\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 51211, StateRoot = \u001b[37m0xe189efbcc6e5956200db5759b0469c0f203842218997a3392ac6c9c44f0e2f1f\u001b[93m }\". Took 00:00:02.0070794 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:18\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 51178, StateRoot = \u001b[37m0x049492b4d50012a8e9ac4e83ebc71a017fd7472803ceffe3b91327d14e7b000d\u001b[93m }\". Took 00:00:02.0071776 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:29\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 51722, StateRoot = \u001b[37m0x3ca3da5718b7830bfd8439796e388d808e989807d35d10b2d46604956ff45c2f\u001b[93m }\". Took 00:00:02.0131722 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:29\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 51755, StateRoot = \u001b[37m0xbfe6d1888479a7f76bea118c495ec01014a6e77d2a4eb50830222bddf2658c68\u001b[93m }\". Took 00:00:02.0130208 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:33\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 51979, StateRoot = \u001b[37m0xb982b0da7653277b146f63ccf68384080faf3ad8aa38090f916ef90410cd828a\u001b[93m }\". Took 00:00:02.0044891 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:33\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 51946, StateRoot = \u001b[37m0x1c8a85540223cb75e539c920e8188b988cc56ee02f464ae4e693bf6fb0fe1bcb\u001b[93m }\". Took 00:00:02.0045614 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:35\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 51946, StateRoot = \u001b[37m0x1c8a85540223cb75e539c920e8188b988cc56ee02f464ae4e693bf6fb0fe1bcb\u001b[93m }\". Took 00:00:04.0107049 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:35\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 51979, StateRoot = \u001b[37m0xb982b0da7653277b146f63ccf68384080faf3ad8aa38090f916ef90410cd828a\u001b[93m }\". Took 00:00:04.0107094 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:46\u001b[93m\u001b[37m | \u001b[93mSlow task \"Persisting StateId { BlockNumber = 52490, StateRoot = \u001b[37m0x10dd9fbfdd98df43eccd2ad578380db0d042b79de32d99bf561596275a97d3ab\u001b[93m }\". Took 00:00:02.0121371 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:46\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 52523, StateRoot = \u001b[37m0x2cdf66bf2ab0ef3b7fb78a82955e7e388b2c1c7e825e3de6f3c3d9d6bef7cb12\u001b[93m }\". Took 00:00:02.0119765 \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 12:46:56\u001b[93m\u001b[37m | \u001b[93mSlow task \"Compacting StateId { BlockNumber = 53067, StateRoot = \u001b[37m0xa30548c4e3e2a7b6461505086c51806a0e97c5c96df9f6a46dbcb4b9defbf4d7\u001b[93m }\". Took 00:00:02.0061534 \u001b[0m"
+        ]
+      },
+      "checksum": {
+        "count": 0,
+        "first": []
+      },
+      "trusted": {
+        "count": 6,
+        "first": [
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m\u001b[37m | \u001b[97mLoading assembly Nethermind.TrustedInput \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m |   Found plugin type Nethermind.TrustedInput \u001b[0m",
+          "\u001b[97m  Era.TrustedAccumulatorFile = \"D:\\\\PPCR_C6B7D9_PILOT\\\\inputs\\\\trusted\\\\accumulators.txt\" \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:26\u001b[97m |   TrustedInput by \u001b[95mNethermind\u001b[97m     Disabled \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:27\u001b[97m\u001b[37m | \u001b[97mLoading Ckzg trusted setup from file D:\\PPCR_C6B7D9_PILOT\\dotnet-extract\\nethermind\\1cQcSG76FcIB\\kzg_trusted_setup.txt \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:08\u001b[97m\u001b[37m | \u001b[97mLoaded 0 nodes from D:\\PPCR_C6B7D9_PILOT\\db\\pos\\trusted-nodes.json \u001b[0m"
+        ]
+      },
+      "accumulator": {
+        "count": 1,
+        "first": [
+          "\u001b[97m  Era.TrustedAccumulatorFile = \"D:\\\\PPCR_C6B7D9_PILOT\\\\inputs\\\\trusted\\\\accumulators.txt\" \u001b[0m"
+        ]
+      },
+      "era": {
+        "count": 4,
+        "first": [
+          "\u001b[97m  Era.ImportDirectory = \"D:\\\\PPCR_C6B7D9_PILOT\\\\inputs\\\\genuine\"\u001b[0m",
+          "\u001b[97m  Era.From = \"\u001b[37m0xc000\u001b[97m\"\u001b[0m",
+          "\u001b[97m  Era.To = \"\u001b[37m0x1ffff\u001b[97m\"\u001b[0m",
+          "\u001b[97m  Era.TrustedAccumulatorFile = \"D:\\\\PPCR_C6B7D9_PILOT\\\\inputs\\\\trusted\\\\accumulators.txt\" \u001b[0m"
+        ]
+      },
+      "import": {
+        "count": 1470,
+        "first": [
+          "\u001b[97m  Era.ImportDirectory = \"D:\\\\PPCR_C6B7D9_PILOT\\\\inputs\\\\genuine\"\u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:32\u001b[97m\u001b[37m | \u001b[97mStarting history import from 49152 to \u001b[93m131071\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:33\u001b[97m\u001b[37m | \u001b[97mEra import           76 /     81,920 (  \u001b[33m0.09 %\u001b[97m) [\u001b[90m                                     \u001b[97m] current      75 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:34\u001b[97m\u001b[37m | \u001b[97mEra import          332 /     81,920 (  \u001b[33m0.41 %\u001b[97m) [\u001b[90m\u2840                                    \u001b[97m] current     257 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:38\u001b[97m\u001b[37m | \u001b[97mEra import          364 /     81,920 (  \u001b[33m0.44 %\u001b[97m) [\u001b[90m\u2840                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:39\u001b[97m\u001b[37m | \u001b[97mEra import          396 /     81,920 (  \u001b[33m0.48 %\u001b[97m) [\u001b[90m\u2840                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:40\u001b[97m\u001b[37m | \u001b[97mEra import          460 /     81,920 (  \u001b[33m0.56 %\u001b[97m) [\u001b[90m\u2840                                    \u001b[97m] current      63 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:41\u001b[97m\u001b[37m | \u001b[97mEra import          588 /     81,920 (  \u001b[33m0.72 %\u001b[97m) [\u001b[90m\u2844                                    \u001b[97m] current     128 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:42\u001b[97m\u001b[37m | \u001b[97mEra import          620 /     81,920 (  \u001b[33m0.76 %\u001b[97m) [\u001b[90m\u2844                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:43\u001b[97m\u001b[37m | \u001b[97mEra import          844 /     81,920 (  \u001b[33m1.03 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current     225 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:44\u001b[97m\u001b[37m | \u001b[97mEra import          908 /     81,920 (  \u001b[33m1.11 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current      64 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:45\u001b[97m\u001b[37m | \u001b[97mEra import          940 /     81,920 (  \u001b[33m1.15 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:46\u001b[97m\u001b[37m | \u001b[97mEra import          972 /     81,920 (  \u001b[33m1.19 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:51\u001b[97m\u001b[37m | \u001b[97mEra import          973 /     81,920 (  \u001b[33m1.19 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current       1 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:53\u001b[97m\u001b[37m | \u001b[97mEra import          974 /     81,920 (  \u001b[33m1.19 %\u001b[97m) [\u001b[90m\u2846                                    \u001b[97m] current       1 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:56\u001b[97m\u001b[37m | \u001b[97mEra import        1,036 /     81,920 (  \u001b[33m1.26 %\u001b[97m) [\u001b[90m\u2847                                    \u001b[97m] current      62 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:57\u001b[97m\u001b[37m | \u001b[97mEra import        1,292 /     81,920 (  \u001b[33m1.58 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current     257 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:00\u001b[97m\u001b[37m | \u001b[97mEra import        1,324 /     81,920 (  \u001b[33m1.62 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:01\u001b[97m\u001b[37m | \u001b[97mEra import        1,356 /     81,920 (  \u001b[33m1.66 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:02\u001b[97m\u001b[37m | \u001b[97mEra import        1,388 /     81,920 (  \u001b[33m1.69 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:03\u001b[97m\u001b[37m | \u001b[97mEra import        1,420 /     81,920 (  \u001b[33m1.73 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      32 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:04\u001b[97m\u001b[37m | \u001b[97mEra import        1,435 /     81,920 (  \u001b[33m1.75 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      15 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:05\u001b[97m\u001b[37m | \u001b[97mEra import        1,452 /     81,920 (  \u001b[33m1.77 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current      17 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:08\u001b[97m\u001b[37m | \u001b[97mEra import        1,453 /     81,920 (  \u001b[33m1.77 %\u001b[97m) [\u001b[90m\u28c7                                    \u001b[97m] current       1 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:09\u001b[97m\u001b[37m | \u001b[97mEra import        1,644 /     81,920 (  \u001b[33m2.01 %\u001b[97m) [\u001b[90m\u28e7                                    \u001b[97m] current     192 \u001b[37mBlk/s\u001b[97m \u001b[0m"
+        ]
+      },
+      "exception": {
+        "count": 0,
+        "first": []
+      },
+      "error": {
+        "count": 0,
+        "first": []
+      },
+      "warn": {
+        "count": 0,
+        "first": []
+      },
+      "seal": {
+        "count": 4,
+        "first": [
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m |   Found plugin type Nethermind.Consensus.Ethash.EthashPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m |   Found plugin type Nethermind.Consensus.Ethash.NethDevPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:26\u001b[97m |   Ethash by \u001b[95mNethermind\u001b[97m           Enabled \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:08\u001b[97m\u001b[37m | \u001b[97mStarting Ethash block producer & sealer \u001b[0m"
+        ]
+      },
+      "peers": {
+        "count": 13,
+        "first": [
+          "\u001b[97m  Init.PeerManagerEnabled = false\u001b[0m",
+          "\u001b[97m  Network.ActivePeersMaxCount = 0\u001b[0m",
+          "\u001b[97m  Network.MaxActivePeers = 0\u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 13:28:08\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 13:28:08\u001b[93m\u001b[37m | \u001b[93mSkipping peer manager init due to PeerManagerEnabled set to false \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:17\u001b[97m | \u001b[35mPeers\u001b[97m: 0\u001b[37m | \u001b[97mwith best block: 0 | | \u001b[37mActive: None\u001b[97m | \u001b[37mSleeping: All\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:17\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 10s \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:27\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 20s \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m"
+        ]
+      },
+      "discovery": {
+        "count": 5,
+        "first": [
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 13:28:08\u001b[93m\u001b[37m | \u001b[93mSkipping discovery init due to DiscoveryEnabled set to false \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m"
+        ]
+      },
+      "network": {
+        "count": 8,
+        "first": [
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m |   Found plugin type Nethermind.EthStats.EthStatsPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:25\u001b[97m\u001b[37m | \u001b[97mLoading assembly Nethermind.EthStats \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:26\u001b[97m |   EthStats by \u001b[95mNethermind\u001b[97m         Disabled \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:26\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m",
+          "\u001b[93m\u001b[37m12 Dec 13:28:08\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:08\u001b[97m\u001b[37m | \u001b[97mUsing the external IP override: NetworkConfig.ExternalIp = 127.0.0.1 \u001b[0m",
+          "\u001b[97mExternal IP  : 127.0.0.1\u001b[0m"
+        ]
+      },
+      "shutdown": {
+        "count": 15,
+        "first": [
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping blockchain processor\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping DisabledLogIndexStorage\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping sync mode selector\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping rlpx host\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping TransactionChangesetBuilder\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping log index builder\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping block producer\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mBlockchainProcessor shutdown complete. \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 13:29:09\u001b[97m | \u001b[95mNethermind\u001b[97m is shut down \u001b[0m"
+        ]
+      },
+      "processed": {
+        "count": 1236,
+        "first": [
+          "\u001b[97m\u001b[37m12 Dec 12:45:30\u001b[97m\u001b[37m | \u001b[97mBlock tree initialized, last processed is 49002 (\u001b[37m0x986421...b2cc9c\u001b[97m), best queued is 49151, best known is 49151, lowest inserted header , lowest sync inserted block number  \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:34\u001b[97m | \u001b[36mProcessed\u001b[97m         49152...    49389   |      832.5 \u001b[37mms\u001b[97m  | slot          1,002 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 55.435 .. \u001b[97m55.435\u001b[37m (57.657) .. 59.147 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:37\u001b[97m | \u001b[36mProcessed\u001b[97m         49390...    49484   |    3,415.3 \u001b[37mms\u001b[97m  | slot          3,455 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,137.233 .. \u001b[97m1,137.233\u001b[37m (1,137.233) .. 1,137.233 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:39\u001b[97m | \u001b[36mProcessed\u001b[97m         49485...    49516   |    1,656.6 \u001b[37mms\u001b[97m  | slot          1,671 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,151.466 .. \u001b[97m1,151.466\u001b[37m (1,151.466) .. 1,151.466 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:40\u001b[97m | \u001b[36mProcessed\u001b[97m         49517...    49548   |    1,009.7 \u001b[37mms\u001b[97m  | slot          1,088 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,171.603 .. \u001b[97m1,171.603\u001b[37m (1,171.603) .. 1,171.603 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:41\u001b[97m | \u001b[36mProcessed\u001b[97m         49549...    49740   |    1,209.7 \u001b[37mms\u001b[97m  | slot          1,259 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,158.719 .. \u001b[97m1,158.719\u001b[37m (1,158.719) .. 1,158.719 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:42\u001b[97m | \u001b[36mProcessed\u001b[97m         49741...    49772   |    1,250.9 \u001b[37mms\u001b[97m  | slot          1,260 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,130.411 .. \u001b[97m1,130.411\u001b[37m (1,130.411) .. 1,130.411 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:45\u001b[97m | \u001b[36mProcessed\u001b[97m         49773...    50060   |    2,350.8 \u001b[37mms\u001b[97m  | slot          2,414 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 57.785 .. \u001b[97m57.785\u001b[37m (57.785) .. 57.785 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:46\u001b[97m | \u001b[36mProcessed\u001b[97m         50061...    50117   |      982.7 \u001b[37mms\u001b[97m  | slot          1,001 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 59.122 .. \u001b[97m59.122\u001b[37m (59.122) .. 59.122 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:51\u001b[97m | \u001b[36mProcessed\u001b[97m         50118...    50124   |    5,159.9 \u001b[37mms\u001b[97m  | slot          5,161 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 59.122 .. \u001b[97m59.122\u001b[37m (59.122) .. 59.122 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:53\u001b[97m | \u001b[36mProcessed\u001b[97m               50125         | \u001b[38;5;208m   1,516.8\u001b[37m \u001b[37mms\u001b[97m  | slot          1,518 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 59.122 .. \u001b[97m59.122\u001b[37m (59.122) .. 59.122 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:56\u001b[97m | \u001b[36mProcessed\u001b[97m               50126         | \u001b[38;5;196m   3,188.6\u001b[37m \u001b[37mms\u001b[97m  | slot          3,189 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 59.122 .. \u001b[97m59.122\u001b[37m (59.122) .. 59.122 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:57\u001b[97m | \u001b[36mProcessed\u001b[97m         50127...    50380   |    1,070.6 \u001b[37mms\u001b[97m  | slot          1,129 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 58.868 .. \u001b[97m58.868\u001b[37m (58.868) .. 58.868 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:45:59\u001b[97m | \u001b[36mProcessed\u001b[97m         50381...    50444   |    2,591.8 \u001b[37mms\u001b[97m  | slot          2,610 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 55.423 .. \u001b[97m55.423\u001b[37m (56.918) .. 58.412 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:01\u001b[97m | \u001b[36mProcessed\u001b[97m         50445...    50476   |    1,546.8 \u001b[37mms\u001b[97m  | slot          1,554 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,171.603 .. \u001b[97m1,171.603\u001b[37m (1,171.603) .. 1,171.603 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:03\u001b[97m | \u001b[36mProcessed\u001b[97m         50477...    50540   |    1,598.1 \u001b[37mms\u001b[97m  | slot          1,652 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 55.293 .. \u001b[97m55.293\u001b[37m (56.615) .. 57.936 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:04\u001b[97m | \u001b[36mProcessed\u001b[97m         50541...    50572   |    1,101.7 \u001b[37mms\u001b[97m  | slot          1,112 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 54.455 .. \u001b[97m54.455\u001b[37m (54.455) .. 54.455 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:08\u001b[97m | \u001b[36mProcessed\u001b[97m         50573...    50604   |    3,664.5 \u001b[37mms\u001b[97m  | slot          4,243 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,171.603 .. \u001b[97m1,171.603\u001b[37m (1,171.603) .. 1,171.603 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:11\u001b[97m | \u001b[36mProcessed\u001b[97m         50605...    50796   |    2,468.9 \u001b[37mms\u001b[97m  | slot          2,510 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 59.304 .. \u001b[97m59.304\u001b[37m (59.652) .. 60.000 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:12\u001b[97m | \u001b[36mProcessed\u001b[97m         50797...    50860   |    1,503.5 \u001b[37mms\u001b[97m  | slot          1,518 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,138.160 .. \u001b[97m1,138.160\u001b[37m (1,138.160) .. 1,138.160 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:13\u001b[97m | \u001b[36mProcessed\u001b[97m         50861...    51116   |    1,164.9 \u001b[37mms\u001b[97m  | slot          1,246 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 1,171.603 .. \u001b[97m1,171.603\u001b[37m (1,171.603) .. 1,171.603 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:15\u001b[97m | \u001b[36mProcessed\u001b[97m         51117...    51180   |    1,356.1 \u001b[37mms\u001b[97m  | slot          1,375 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 62.830 .. \u001b[97m62.830\u001b[37m (62.830) .. 62.830 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:16\u001b[97m | \u001b[36mProcessed\u001b[97m         51181...    51212   |    1,172.9 \u001b[37mms\u001b[97m  | slot          1,182 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 55.252 .. \u001b[97m55.252\u001b[37m (55.252) .. 55.252 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:20\u001b[97m | \u001b[36mProcessed\u001b[97m         51213...    51244   |    3,816.9 \u001b[37mms\u001b[97m  | slot          3,824 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 55.086 .. \u001b[97m55.086\u001b[37m (55.086) .. 55.086 \u001b[0m",
+          "\u001b[97m\u001b[37m12 Dec 12:46:21\u001b[97m | \u001b[36mProcessed\u001b[97m         51245...    51341   |    1,042.4 \u001b[37mms\u001b[97m  | slot          1,066 \u001b[37mms\u001b[97m |\u26fd \u001b[97mGas gwei: 56.777 .. \u001b[97m56.777\u001b[37m (56.777) .. 56.777 \u001b[0m"
+        ]
+      }
+    },
+    "tail": [
+      "\u001b[93m   at Nethermind.JsonRpc.Modules.RpcModuleProvider.ResolvedMethodInfo.<>c__DisplayClass91_0`5.<CreateTypedDirectThreeParameterInvoker>b__0(IRpcModule module, Object[] parameters) in /nethermind/src/Nethermind/Nethermind.JsonRpc/Modules/RpcModuleProvider.cs:line 642\u001b[0m",
+      "\u001b[93m   at Nethermind.JsonRpc.JsonRpcService.Invoke(ResolvedMethodInfo method, IRpcModule rpcModule, Object[] parameters, Int32 parameterCount, JsonRpcContext context) in /nethermind/src/Nethermind/Nethermind.JsonRpc/JsonRpcService.cs:line 251\u001b[0m",
+      "\u001b[93m   at Nethermind.JsonRpc.JsonRpcService.ExecuteAsync(JsonRpcRequest request, String methodName, ResolvedMethodInfo method, JsonRpcContext context, CancellationToken cancellationToken) in /nethermind/src/Nethermind/Nethermind.JsonRpc/JsonRpcService.cs:line 186 \u001b[0m",
+      "\u001b[93m\u001b[37m12 Dec 13:28:26\u001b[93m\u001b[37m | \u001b[93mError response handling JsonRpc Id:20 Method:eth_getProof\u001b[37m | \u001b[93mCode: -32000 Message: State proofs at historical block 49151 are not supported \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:27\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 20s \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[95mNethermind\u001b[97m is shutting down... Please wait until all activities are stopped. \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping blockchain processor\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping DisabledLogIndexStorage\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping sync mode selector\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping rlpx host\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping TransactionChangesetBuilder\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping log index builder\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mSync mode selector stopped \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mStopping block producer\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mBlockchainProcessor shutdown complete. \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mIPC JSON RPC service stopped \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mJSON RPC service stopped \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[96mBeacon\u001b[97m headers task completed. \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m\u001b[37m | \u001b[97mFull sync block downloader task completed. \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:28\u001b[97m | \u001b[37mDisposing DB State0\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:31\u001b[97m | \u001b[37mDisposing Background Scheduler\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:31\u001b[97m | \u001b[37mDisposing DB Receipts.default\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:33\u001b[97m | \u001b[37mDisposing DB Receipts.Transactions\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:33\u001b[97m | \u001b[37mDisposing DB Receipts.Blocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:35\u001b[97m | \u001b[37mDisposing DB Code\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:37\u001b[97m\u001b[37m | \u001b[97mKept the state of the last 149 blocks for the next start in 1,451 \u001b[37mms\u001b[97m. \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:37\u001b[97m | \u001b[37mDisposing DB PersistedSnapshotCatalog\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.AccountHistory\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageHistory\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.AvailableBlocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageClears\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.AccountCommitments\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageCommitments\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:39\u001b[97m | \u001b[37mDisposing DB FlatHistory.TransactionChangesets\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:41\u001b[97m | \u001b[37mDisposing DB BlobTransactions.FullBlobTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:42\u001b[97m | \u001b[37mDisposing DB BlobTransactions.LightBlobTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:42\u001b[97m | \u001b[37mDisposing DB BlobTransactions.ProcessedTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.Metadata\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.Account\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.Storage\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.StateNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.StateTopNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.StorageNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:49\u001b[97m | \u001b[37mDisposing DB Flat.FallbackNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:54\u001b[97m | \u001b[37mDisposing DB BadBlocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:28:58\u001b[97m | \u001b[37mDisposing DB Metadata\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:00\u001b[97m | \u001b[37mDisposing DB BlockInfos\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:01\u001b[97m | \u001b[37mDisposing DB BlockAccessLists\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:01\u001b[97m | \u001b[37mDisposing DB BlockNumbers\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:03\u001b[97m | \u001b[37mDisposing DB Headers\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:08\u001b[97m | \u001b[37mDisposing DB Blocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:09\u001b[97m\u001b[37m | \u001b[97mAll DBs closed \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:09\u001b[97m\u001b[37m | \u001b[97mEthereum runner stopped \u001b[0m",
+      "\u001b[97m\u001b[37m12 Dec 13:29:09\u001b[97m | \u001b[95mNethermind\u001b[97m is shut down \u001b[0m"
+    ]
+  },
+  "StderrBytes": 0,
+  "PathNote": "The user's home folder is written as <home> in this record and in spec.json. stdout.txt and stderr.txt are the process's own output, unedited."
+}

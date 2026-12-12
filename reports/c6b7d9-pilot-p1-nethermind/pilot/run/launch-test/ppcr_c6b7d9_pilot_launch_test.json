@@ -1,0 +1,86 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), launcher test with the stand-in node",
+  "Scenarios": {
+    "graceful": {
+      "launcherExit": 0,
+      "reason": "target reached",
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 1.1
+      },
+      "exitCode": 0,
+      "marker": true,
+      "peakWorkingSet": 28479488,
+      "nonLoopback": [],
+      "netSamples": 1,
+      "tcp": [],
+      "powerQueryExit": 0,
+      "powerEvents": 0,
+      "seconds": 3.9,
+      "logLines": 14
+    },
+    "stall": {
+      "launcherExit": 0,
+      "reason": "head unchanged for 6 s",
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 1.1
+      },
+      "exitCode": 0,
+      "marker": true,
+      "peakWorkingSet": 28495872,
+      "nonLoopback": [],
+      "netSamples": 3,
+      "tcp": [
+        "127.0.0.1:63931 0.0.0.0:0 LISTENING"
+      ],
+      "powerQueryExit": 0,
+      "powerEvents": 0,
+      "seconds": 10.0,
+      "logLines": 7
+    },
+    "forced": {
+      "launcherExit": 0,
+      "reason": "target reached",
+      "stop": {
+        "method": "console Ctrl+C, then terminated after 5 s",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "forced": true
+      },
+      "exitCode": 1,
+      "marker": false,
+      "peakWorkingSet": 28348416,
+      "nonLoopback": [],
+      "netSamples": 1,
+      "tcp": [],
+      "powerQueryExit": 0,
+      "powerEvents": 0,
+      "seconds": 8.9,
+      "logLines": 43
+    },
+    "selfexit": {
+      "launcherExit": 0,
+      "reason": "process exited by itself",
+      "stop": {
+        "method": "none needed: the process had exited"
+      },
+      "exitCode": 0,
+      "marker": false,
+      "peakWorkingSet": 2576384,
+      "nonLoopback": [],
+      "netSamples": 1,
+      "tcp": [],
+      "powerQueryExit": 0,
+      "powerEvents": 0,
+      "seconds": 2.8,
+      "logLines": 7
+    }
+  },
+  "Failures": [],
+  "Status": "PASS_LAUNCHER_TEST"
+}

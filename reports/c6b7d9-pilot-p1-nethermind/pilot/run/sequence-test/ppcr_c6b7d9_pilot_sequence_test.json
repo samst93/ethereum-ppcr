@@ -1,0 +1,24 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), offline test of the run sequencer",
+  "Cases": {
+    "case1-followup": {
+      "ok": true,
+      "exit": 0,
+      "ran": [
+        "A",
+        "Aq",
+        "B"
+      ],
+      "stopped": null
+    },
+    "case2-launcher-failure-stops": {
+      "ok": true,
+      "exit": 2,
+      "ran": [
+        "C"
+      ],
+      "stopped": "launcher exit code 1 in C"
+    }
+  },
+  "Status": "PASS_SEQUENCE_TEST"
+}

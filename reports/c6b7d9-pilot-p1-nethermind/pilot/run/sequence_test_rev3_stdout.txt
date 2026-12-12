@@ -1,0 +1,7 @@
+case1-followup OK {'ok': True, 'exit': 0, 'ran': ['A', 'Aq', 'B'], 'stopped': None}
+case2-launcher-failure-stops OK {'ok': True, 'exit': 2, 'ran': ['C'], 'stopped': 'launcher exit code 1 in C'}
+case3-stop-file-after-run OK {'ok': True, 'exit': 2, 'ran': ['E'], 'stopped': 'network watcher stop file present: graceful (after E)'}
+case4-heartbeat-missing OK {'ok': True, 'exit': 2, 'ran': [], 'stopped': 'network watcher heartbeat missing (before G)'}
+case5-heartbeat-fresh OK {'ok': True, 'exit': 0, 'ran': ['H', 'I'], 'stopped': None}
+case6-heartbeat-stale OK {'ok': True, 'exit': 2, 'ran': [], 'stopped': 'network watcher heartbeat 60.1 s old (before J)'}
+PASS_SEQUENCE_TEST

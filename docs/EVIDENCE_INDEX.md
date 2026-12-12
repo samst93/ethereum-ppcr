@@ -35,6 +35,7 @@ To check a folder that has `SHA256SUMS.txt`, run `sha256sum -c SHA256SUMS.txt` i
 | `reports/c6b7d7c-authorship-attestation/` | C6B7D7C | The owner's authorship attestation, 6 files | Documentation | `SHA256SUMS.txt`, `ppcr_c6b7d7c_manifest.json` | 1a5badc, 2026-12-11 |
 | `reports/c6b7d8-historical-consensus-assurance/` | C6B7D8 | Header-chain and accumulator checks, C5I cross-check, reproduction guide, run record, results, tools, handoff to ChatGPT | Retrospective | `SHA256SUMS.txt`, `ppcr_c6b7d8_manifest.json` | the commit that adds it, 2026-12-12 |
 | `reports/c6b7d9-cross-client-feasibility/` | C6B7D9 part 1 | Cross-client feasibility assessment: candidate clients, comparison framework, plan, sources, baseline record (including the baseline replay link for epochs 0 to 15), tools, handoff to ChatGPT | Documentation; retrospective check of the baseline records | `SHA256SUMS.txt`, `ppcr_c6b7d9_manifest.json` | the commit that adds it, 2026-12-12 |
+| `reports/c6b7d9-pilot-p1-nethermind/` | C6B7D9 pilot P1 | Nethermind 2.3.0 offline import of blocks 1 to 131,071: plan and three revisions, two stop records, tools and their tests, run records with personal data replaced, evaluation, report, status, handoff to ChatGPT; 2,317 files | Contemporaneous run records; retrospective checks of the inputs and of the preparation manifest | `SHA256SUMS.txt`, `ppcr_c6b7d9_p1_manifest.json`, `pilot/PREPARATION_MANIFEST.sha256` | the commit that adds it, 2026-12-12 |
 
 Kinds:
 - The reports listed as contemporaneous were committed when the work was done. This index records when they were added; it does not re-examine them.
@@ -52,6 +53,14 @@ Kinds:
 
 It also holds each stage's package files. Each stage's package manifest is published in that stage's folder; the latest, `ppcr_c6b7d9_manifest.json`, lists 51 files. Each stage's record step first checks that the files pinned by the previous stage's manifest are unchanged, and records the result as `PreviousManifestVerification` in its final report or, for C6B7D9 part 1, its status file.
 
+**The pilot's raw data.** C6B7D9 pilot P1's data folder (D:\PPCR_C6B7D9_PILOT, about 30 GB) holds:
+
+- the raw run records, which contain the computer's public IPv6 address and local paths;
+- the node databases and keys;
+- the client, the downloads and the crafted control archives.
+
+The published copies replace the personal data. `pilot/run/nodes-final/ppcr_c6b7d9_pilot_collect.json` in the pilot's folder gives each raw file's SHA-256.
+
 **Data held locally.** The 550 era1 archives (18,657,820,713 bytes, from Nimbus) and the C5I replay database are not published. Their pins are: `inputs/nimbus-frozen.json` in the C6B7D8 folder, and C6B7D7's inputs manifest.
 
 **Third-party files.** The four Portal accumulator files are referenced by repository, commit, git blob ID and SHA-256 in the C6B7D8 report, and are not copied.
@@ -60,7 +69,7 @@ It also holds each stage's package files. Each stage's package manifest is publi
 
 Published folders contain:
 - no raw account inventories;
-- no personal paths, credentials or email addresses;
+- no personal paths, credentials, email addresses or the owner's network addresses;
 - no tools that act on live networks or on third-party assets.
 
 Each stage's commit is checked for these before the owner approves the push.

@@ -1,0 +1,794 @@
+{
+  "Stage": "C6B7D9 part 2: pilot P1",
+  "Title": "Cross-client reproducibility: pilot P1, Nethermind 2.3.0 offline import of mainnet blocks 1 to 131,071",
+  "Date": "2026-12-12",
+  "Status": "PILOT_ENDED_ISOLATION_FAILED",
+  "PilotVerdict": "FAIL",
+  "VerdictWithCorrectiveAttempt": "FAIL",
+  "ReproductionStatus": "PARTIAL: blocks 1 to 131,071 executed by Nethermind 2.3.0 and matched at four checkpoints; rejection controls N2 to N5 not run; isolation failed",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ClassificationVocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "CORROBORATED",
+    "ASSUMPTION",
+    "OUTSTANDING",
+    "NOT_ESTABLISHED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "Approvals": [
+    {
+      "date": "2026-12-12",
+      "words": "Approve both",
+      "covers": "The five downloads, and unpacking and running Nethermind 2.3.0 offline as the plan sets out: one node at a time, --version and --help, up to 10 runs and up to 9 query-only follow-ups"
+    },
+    {
+      "date": "2026-12-12",
+      "words": "Rerun with the fix",
+      "covers": "One corrective attempt (plan revision 3): N1 again with explicit external addresses, then N2 to N5, ending the pilot at any further outside connection"
+    }
+  ],
+  "Runs": [
+    {
+      "Run": "P1-R1",
+      "Note": "Import archive 0 (blocks 1-8,191) with the trusted accumulators; check 8,191.",
+      "StartedUTC": "2026-12-12T17:23:33Z",
+      "FinishedUTC": "2026-12-12T17:26:48Z",
+      "Seconds": 195.5,
+      "WaitEnded": {
+        "reason": "target reached",
+        "seconds": 192.7,
+        "head": 8191,
+        "rpcUpAfterSeconds": 192.6
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 2.6,
+      "Import": {
+        "range": [
+          1,
+          8191
+        ],
+        "seconds": 171,
+        "blocksPerSecond": 47.9
+      },
+      "Checks": {
+        "main": {
+          "status": "PASS",
+          "passed": 19,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 1263132672,
+      "PeakCommitBytes": 1642582016,
+      "DataDirBytes": 2190966922,
+      "LauncherSocketSamples": 48,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "PASS"
+    },
+    {
+      "Run": "P1-R2",
+      "Note": "Import archives 1-5; check 49,151; try a proof below the head (informational).",
+      "StartedUTC": "2026-12-12T17:28:41Z",
+      "FinishedUTC": "2026-12-12T17:44:42Z",
+      "Seconds": 960.5,
+      "WaitEnded": {
+        "reason": "target reached",
+        "seconds": 934.0,
+        "head": 49151,
+        "rpcUpAfterSeconds": 934.0
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 26.1,
+      "Import": {
+        "range": [
+          8192,
+          49151
+        ],
+        "seconds": 905,
+        "blocksPerSecond": 45.3
+      },
+      "Checks": {
+        "historical-proofs": {
+          "status": "FAIL",
+          "passed": 15,
+          "failed": 6
+        },
+        "main": {
+          "status": "PASS",
+          "passed": 30,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 1096089600,
+      "PeakCommitBytes": 1685696512,
+      "DataDirBytes": 2267155228,
+      "LauncherSocketSamples": 230,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "PASS"
+    },
+    {
+      "Run": "P1-R3",
+      "Note": "Import archives 6-15; check 131,071 and the receipt samples.",
+      "StartedUTC": "2026-12-12T17:45:22Z",
+      "FinishedUTC": "2026-12-12T18:29:11Z",
+      "Seconds": 2629.6,
+      "WaitEnded": {
+        "reason": "target reached",
+        "seconds": 2582.3,
+        "head": 131071,
+        "rpcUpAfterSeconds": 2582.2
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 43.0,
+      "Import": {
+        "range": [
+          49152,
+          131071
+        ],
+        "seconds": 2555,
+        "blocksPerSecond": 32.1
+      },
+      "Checks": {
+        "historical-proofs": {
+          "status": "FAIL",
+          "passed": 922,
+          "failed": 11
+        },
+        "main": {
+          "status": "PASS",
+          "passed": 940,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 1297117184,
+      "PeakCommitBytes": 1853161472,
+      "DataDirBytes": 2450286008,
+      "LauncherSocketSamples": 634,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "PASS"
+    },
+    {
+      "Run": "P1-R4",
+      "Note": "Restart with no import: the database must still hold block 131,071 and its state.",
+      "StartedUTC": "2026-12-12T18:30:00Z",
+      "FinishedUTC": "2026-12-12T18:30:41Z",
+      "Seconds": 41.6,
+      "WaitEnded": {
+        "reason": "target reached",
+        "seconds": 37.9,
+        "head": 131071,
+        "rpcUpAfterSeconds": 37.8
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 1.5,
+      "Import": {
+        "range": null,
+        "seconds": null,
+        "blocksPerSecond": null
+      },
+      "Checks": {
+        "main": {
+          "status": "PASS",
+          "passed": 940,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 560316416,
+      "PeakCommitBytes": 1538506752,
+      "DataDirBytes": 29141028492,
+      "LauncherSocketSamples": 10,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "PASS"
+    },
+    {
+      "Run": "P1-C0",
+      "Note": "Control for N1, N3 and N4: genuine archive 0 without trusted accumulators must be accepted.",
+      "StartedUTC": "2026-12-12T18:30:42Z",
+      "FinishedUTC": "2026-12-12T18:34:27Z",
+      "Seconds": 224.6,
+      "WaitEnded": {
+        "reason": "target reached",
+        "seconds": 221.9,
+        "head": 8191,
+        "rpcUpAfterSeconds": 221.3
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 2.5,
+      "Import": {
+        "range": [
+          1,
+          8191
+        ],
+        "seconds": 201,
+        "blocksPerSecond": 40.8
+      },
+      "Checks": {
+        "main": {
+          "status": "PASS",
+          "passed": 19,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 1191100416,
+      "PeakCommitBytes": 1642102784,
+      "DataDirBytes": 2190494867,
+      "LauncherSocketSamples": 55,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "PASS"
+    },
+    {
+      "Run": "P1-N1",
+      "Note": "Crafted state root, genuine checksum line: the checksum check should reject archive 0.",
+      "StartedUTC": "2026-12-12T18:34:29Z",
+      "FinishedUTC": "2026-12-12T18:36:24Z",
+      "Seconds": 115.0,
+      "WaitEnded": {
+        "reason": "head unchanged for 90 s",
+        "seconds": 112.9,
+        "head": 0,
+        "rpcUpAfterSeconds": 21.5
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 1.8,
+      "Import": {
+        "range": [
+          1,
+          8191
+        ],
+        "seconds": null,
+        "blocksPerSecond": null
+      },
+      "Checks": {
+        "observe": {
+          "status": "PASS",
+          "passed": 7,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 868745216,
+      "PeakCommitBytes": 1941389312,
+      "DataDirBytes": 3602749,
+      "LauncherSocketSamples": 28,
+      "LauncherNonLoopbackRemotes": 1,
+      "Verdict": "FAIL_NETWORK"
+    },
+    {
+      "Run": "P1-N1-a2",
+      "Note": "Corrective attempt 2 of P1-N1 (plan revision 3): Crafted state root, genuine checksum line: the checksum check should reject archive 0.",
+      "StartedUTC": "2026-12-12T21:14:24Z",
+      "FinishedUTC": "2026-12-12T21:16:21Z",
+      "Seconds": 117.2,
+      "WaitEnded": {
+        "reason": "head unchanged for 90 s",
+        "seconds": 115.8,
+        "head": 0,
+        "rpcUpAfterSeconds": 25.7
+      },
+      "ExitCode": 130,
+      "StoppedBy": "console Ctrl+C",
+      "ExitedAfterSeconds": 1.3,
+      "Import": {
+        "range": [
+          1,
+          8191
+        ],
+        "seconds": null,
+        "blocksPerSecond": null
+      },
+      "Checks": {
+        "observe": {
+          "status": "PASS",
+          "passed": 7,
+          "failed": 0
+        }
+      },
+      "PeakWorkingSetBytes": 740384768,
+      "PeakCommitBytes": 1598697472,
+      "DataDirBytes": 3602644,
+      "LauncherSocketSamples": 29,
+      "LauncherNonLoopbackRemotes": 0,
+      "Verdict": "FAIL_NETWORK"
+    },
+    {
+      "Run": "P1-N2",
+      "Verdict": "NOT_RUN",
+      "Note": "Not run: the pilot ended at stop record 2"
+    },
+    {
+      "Run": "P1-N3",
+      "Verdict": "NOT_RUN",
+      "Note": "Not run: the pilot ended at stop record 2"
+    },
+    {
+      "Run": "P1-N4",
+      "Verdict": "NOT_RUN",
+      "Note": "Not run: the pilot ended at stop record 2"
+    },
+    {
+      "Run": "P1-N5",
+      "Verdict": "NOT_RUN",
+      "Note": "Not run: the pilot ended at stop record 2"
+    }
+  ],
+  "RunCount": {
+    "runs": 7,
+    "allowed": 11,
+    "queryOnlyFollowUps": 0,
+    "allowedFollowUps": 9
+  },
+  "NetworkWatcher": {
+    "StartedUTC": "2026-12-12T21:14:12Z",
+    "FinishedUTC": "2026-12-12T21:16:51Z",
+    "IntervalSeconds": 0.25,
+    "Readings": 636,
+    "Errors": 0,
+    "GapSeconds": {
+      "mean": 0.2505,
+      "p99": 0.2509,
+      "max": 0.2918
+    },
+    "Counts": {
+      "entriesRecorded": 15,
+      "loopbackEntries": 13,
+      "loopbackEntriesListed": 13,
+      "closedEntriesFollowed": 2,
+      "udpEndpoints": 0
+    },
+    "Findings": 2,
+    "StopFileWritten": true,
+    "EndReason": "until-file present",
+    "Status": "FINDINGS",
+    "Known": [
+      "5.9.17.229",
+      "2a01:4f8:160:91c1::10",
+      "2607:f2d8:1:3c::4"
+    ],
+    "Limits": [
+      "UDP sends are not visible in these tables; only bound UDP endpoints are.",
+      "DNS lookups are made by the Windows DNS Client service, so they are not attributed to the node.",
+      "A connection to an address outside --known that opens and closes between two readings can be missed.",
+      "The lookup services could answer from addresses other than those in --known."
+    ]
+  },
+  "Evaluation": {
+    "file": "pilot/run/evaluate-final/ppcr_c6b7d9_pilot_evaluation.json",
+    "sha256": "777c9ca3feb9d139027709bbf35e3e03d3cbd4cfca9a2f5ad8050d04513f44c2",
+    "exitCode": 1,
+    "watcherFindingsAttributed": {
+      "P1-N1-a2": 2
+    },
+    "watcherFindingsUnattributed": 0
+  },
+  "Claims": [
+    {
+      "ID": "P1-C1",
+      "Claim": "The five approved files were downloaded over HTTPS only; the zip, SHA256SUMS and SHA256SUMS.asc have the sizes and SHA-256 digests that GitHub's API reports for release 2.3.0",
+      "Classification": "VERIFIED",
+      "Basis": "pilot/run/download; pilot/evidence/github-release-api"
+    },
+    {
+      "ID": "P1-C2",
+      "Claim": "SHA256SUMS.asc is a good signature over SHA256SUMS by the primary key AD12 7976 5093 C675 9CD8 A400 24A7 7461 6F1E 617E, and SHA256SUMS lists the downloaded zip's SHA-256",
+      "Classification": "VERIFIED",
+      "Basis": "pilot/run/release-verify (gpg 2.4.9, temporary home folder)"
+    },
+    {
+      "ID": "P1-C3",
+      "Claim": "That key belongs to Nethermind's release process",
+      "Classification": "ASSUMPTION",
+      "Basis": "Its fingerprint is published in the GitHub release notes and on docs.nethermind.io over HTTPS (both checked); no web of trust or second channel"
+    },
+    {
+      "ID": "P1-C4",
+      "Claim": "nethermind.exe was built from commit 8b187c8c's source",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Build-provenance attestation not checked (gh CLI not installed); no rebuild"
+    },
+    {
+      "ID": "P1-C5",
+      "Claim": "The client that ran is the signed release: the unpacked folder equals the zip's contents, and in every run the 596 files the .NET host unpacked from nethermind.exe equal its bundle manifest",
+      "Classification": "VERIFIED",
+      "Basis": "pilot/run/client; pilot/run/bundle (PASS_UNPACKED_MATCHES); pilot/run/bundle-temp-a2 (596 of 596 equal; the one extra file is the node's startup log)"
+    },
+    {
+      "ID": "P1-C6",
+      "Claim": "The shipped mainnet chain specification equals go-ethereum v1.10.26's mainnet configuration in fork blocks, chain id, terminal total difficulty, genesis fields and allocations, and Nethermind.Blockchain.dll holds geth's DAO refund contract and drain list in order (CF10, configuration only)",
+      "Classification": "VERIFIED",
+      "Basis": "pilot/run/cf10 (PASS_CF10, 30 checks)"
+    },
+    {
+      "ID": "P1-C7",
+      "Claim": "How Nethermind applies the DAO fork, and its block rewards and difficulty-bomb delays after Frontier",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Not in the chain specification; outside the pilot's blocks"
+    },
+    {
+      "ID": "P1-C8",
+      "Claim": "Nethermind 2.3.0 starts JSON-RPC only after the era import has finished (this configuration)",
+      "Classification": "VERIFIED",
+      "Basis": "Every import run: JSON-RPC first answered after the import's last progress line (R1 192.6 s, R2 934.0 s, R3 2,582.2 s, C0 221.3 s)"
+    },
+    {
+      "ID": "P1-C9",
+      "Claim": "At blocks 0, 8,191, 49,151 and 131,071 the node's headers equal the archive's in every field, and their recomputed hashes equal the returned and the expected hashes (CF4)",
+      "Classification": "VERIFIED",
+      "Basis": "check-main.json of R1 to R4 and C0"
+    },
+    {
+      "ID": "P1-C10",
+      "Claim": "The node executed blocks 1 to 131,071: at the head of each import (8,191, 49,151, 131,071) account proofs from its own state, and an absent-account probe, verify against the header's state root, which equals geth's. The archives hold no state and the node had no peers",
+      "Classification": "VERIFIED",
+      "Basis": "check-main.json of R1, R2, R3 and R4; the pilot's own Merkle-Patricia verification"
+    },
+    {
+      "ID": "P1-C11",
+      "Claim": "The receipts of 151 transactions in blocks 46,147, 119,416 and 131,070 equal the archive's in sender, block, intermediate state root, cumulative gas and log count",
+      "Classification": "VERIFIED",
+      "Basis": "check-main.json of R3 and R4 (R2: block 46,147 only). Whether the node computed them or stored the archive's is NOT_ESTABLISHED"
+    },
+    {
+      "ID": "P1-C12",
+      "Claim": "Nethermind's era import rejects an archive whose checksum line does not match",
+      "Classification": "VERIFIED",
+      "Basis": "P1-N1 and P1-N1-a2: head 0, mainnet genesis, the checksum-failure line in the run and not in control C0"
+    },
+    {
+      "ID": "P1-C13",
+      "Claim": "Nethermind's era import rejects a block with a wrong state root, a header with the wrong difficulty, an untrusted accumulator or an invalid seal",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Controls N2 to N5 were not run"
+    },
+    {
+      "ID": "P1-C14",
+      "Claim": "The runs were offline",
+      "Classification": "FAILED",
+      "Basis": "P1-N1: tcp SYN_SENT to [2607:f2d8:1:3c::4]:443 (launcher); P1-N1-a2: ESTABLISHED to the same address (second watcher)"
+    },
+    {
+      "ID": "P1-C15",
+      "Claim": "Explicit external addresses (--Network.ExternalIpV4, --Network.ExternalIpV6) with --Network.EnableExternalIpResolution false stop Nethermind 2.3.0's lookup",
+      "Classification": "FAILED",
+      "Basis": "P1-N1-a2: the overrides were logged as used at 21:14:43.343 UTC; the connection was established 5.25 s later"
+    },
+    {
+      "ID": "P1-C16",
+      "Claim": "R1 to R4 and C0 made no outbound connection",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "None was seen, but the launcher's 4-second sampling missed attempt 2's connection"
+    },
+    {
+      "ID": "P1-C17",
+      "Claim": "R1 to R4 and C0 made the same lookup",
+      "Classification": "ASSUMPTION",
+      "Basis": "The same network options as N1's attempt 1; the lookup came 5 s after network start, and those nodes ran 12 to 20 s after it"
+    },
+    {
+      "ID": "P1-C18",
+      "Claim": "The node had no peers at any check, with discovery and the peer manager off and a peer limit of 0",
+      "Classification": "VERIFIED",
+      "Basis": "net_peerCount 0x0 in every check"
+    },
+    {
+      "ID": "P1-C19",
+      "Claim": "Every Nethermind process unpacked its bundle into the pilot's folder (plan revision 1)",
+      "Classification": "FAILED",
+      "Basis": "Attempt 2 was started without DOTNET_BUNDLE_EXTRACT_BASE_DIR (operator error) and used %TEMP%\\.net\\nethermind; the other six runs list the variable (pilot/run/bundle-temp-a2)"
+    },
+    {
+      "ID": "P1-C20",
+      "Claim": "The endpoint 2607:f2d8:1:3c::4 is api6.ipify.org, a public IPv6 address lookup service",
+      "Classification": "VERIFIED",
+      "Basis": "DNS AAAA and PTR agree (stop record 1); the service's purpose is REPORTED"
+    },
+    {
+      "ID": "P1-C21",
+      "Claim": "The connection was Nethermind's external IPv6 address lookup",
+      "Classification": "ASSUMPTION",
+      "Basis": "The service's purpose and the URL literal in Nethermind.Network.dll; the code path was not traced"
+    },
+    {
+      "ID": "P1-C22",
+      "Claim": "After a failed era import the node does not exit; it finishes starting and waits for peers",
+      "Classification": "VERIFIED",
+      "Basis": "P1-N1 and P1-N1-a2 node output"
+    },
+    {
+      "ID": "P1-C23",
+      "Claim": "Proofs below the head are refused in this configuration (\"State proofs at historical block N are not supported\")",
+      "Classification": "VERIFIED",
+      "Basis": "Informational historical-proofs checks of R2 and R3"
+    },
+    {
+      "ID": "P1-C24",
+      "Claim": "Nethermind does not report total difficulty over JSON-RPC, so CF5 could not be compared",
+      "Classification": "VERIFIED",
+      "Basis": "check-main.json notes"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 14,
+    "REPORTED": 0,
+    "CORROBORATED": 0,
+    "ASSUMPTION": 3,
+    "OUTSTANDING": 0,
+    "NOT_ESTABLISHED": 4,
+    "FAILED": 3,
+    "BLOCKED": 0
+  },
+  "AcceptanceCriteria": [
+    {
+      "ID": "AC1",
+      "Criterion": "The release verification, the options check and CF10 passed",
+      "Met": "Yes",
+      "Evidence": "Prerequisites in the evaluation"
+    },
+    {
+      "ID": "AC2",
+      "Criterion": "Every positive run passed",
+      "Met": "Yes, as the evaluator defines it (no non-loopback entry seen); their isolation is NOT_ESTABLISHED",
+      "Evidence": "R1 to R4, C0: PASS"
+    },
+    {
+      "ID": "AC3",
+      "Criterion": "Every rejection control is REJECTED_AS_EXPECTED",
+      "Met": "No",
+      "Evidence": "N1 FAIL_NETWORK in both attempts; N2, N4, N5 NOT_RUN"
+    },
+    {
+      "ID": "AC4",
+      "Criterion": "N3 has a determinate outcome",
+      "Met": "No",
+      "Evidence": "N3 NOT_RUN"
+    },
+    {
+      "ID": "AC5",
+      "Criterion": "No run saw a non-loopback connection",
+      "Met": "No",
+      "Evidence": "P1-N1 (launcher) and P1-N1-a2 (second watcher)"
+    }
+  ],
+  "Independence": {
+    "IndependentImplementations": {
+      "Status": "PARTIAL",
+      "Basis": "Execution: Nethermind (C#) and go-ethereum (Go) share no code. The checking tools and expected values were written by the same AI assistant"
+    },
+    "IndependentExecutionClients": {
+      "Status": "PARTIAL",
+      "Basis": "Nethermind 2.3.0 agrees with geth at four checkpoints of blocks 1 to 131,071; its per-block checks are not shown by a control"
+    },
+    "IndependentComputingEnvironments": {
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "The same computer as C6B7D8"
+    },
+    "IndependentDataSources": {
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "The same era1 archives that C6B7D8 checked"
+    },
+    "IndependentHumanReviewers": {
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "None"
+    },
+    "IndependentThirdPartyReproduction": {
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "None"
+    }
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner; their agreement is not independent human approval.",
+  "ComparisonFramework": [
+    {
+      "ID": "CF1",
+      "Result": "The 16 genuine archives equal the C6B7D8 pins, unchanged after the runs",
+      "Classification": "VERIFIED"
+    },
+    {
+      "ID": "CF2",
+      "Result": "Signed release, version, commit, bundle and configuration recorded; build provenance not checked",
+      "Classification": "VERIFIED; build provenance NOT_ESTABLISHED"
+    },
+    {
+      "ID": "CF3",
+      "Result": "The node's own state at each import's head proves accounts against the header's state root; per-block rejection shown only for the checksum",
+      "Classification": "Execution: VERIFIED; per-block validation: OUTSTANDING"
+    },
+    {
+      "ID": "CF4",
+      "Result": "Blocks 0, 8,191, 49,151 and 131,071 agree in header fields and hashes",
+      "Classification": "VERIFIED at four checkpoints"
+    },
+    {
+      "ID": "CF5",
+      "Result": "Total difficulty is not reported by the node",
+      "Classification": "NOT_ESTABLISHED"
+    },
+    {
+      "ID": "CF6",
+      "Result": "Gas used, receipts root, logs bloom and state root agree at the checkpoints; the state root equals geth's",
+      "Classification": "VERIFIED at four checkpoints"
+    },
+    {
+      "ID": "CF7",
+      "Result": "151 receipts equal the archive's, intermediate state roots included",
+      "Classification": "Equality: VERIFIED; computed by the node: NOT_ESTABLISHED"
+    },
+    {
+      "ID": "CF8",
+      "Result": "Outside the pilot's blocks",
+      "Classification": "NOT_STARTED"
+    },
+    {
+      "ID": "CF9",
+      "Result": "Outside the pilot's blocks",
+      "Classification": "NOT_STARTED"
+    },
+    {
+      "ID": "CF10",
+      "Result": "Configuration equals geth's; behaviour outside the range",
+      "Classification": "Configuration: VERIFIED; behaviour: NOT_ESTABLISHED"
+    },
+    {
+      "ID": "CF11",
+      "Result": "Exit codes, durations, memory, disk, power events and the watcher's coverage recorded",
+      "Classification": "VERIFIED"
+    }
+  ],
+  "PreparationManifestCheck": {
+    "Entries": 559,
+    "Unchanged": 516,
+    "ChangedCount": 43,
+    "PinnedVersionKept": 41,
+    "PinnedVersionNotKept": [
+      "pilot/tool/ppcr_c6b7d9_pilot_evaluate.py",
+      "pilot/tool/ppcr_c6b7d9_pilot_evaluate_test.py"
+    ],
+    "Status": "CHANGES_ALL_RECORDED"
+  },
+  "Deviations": [
+    {
+      "ID": "DV1",
+      "Deviation": "P1-N1-a2 was started without DOTNET_BUNDLE_EXTRACT_BASE_DIR, so the .NET host unpacked the bundle into %TEMP%\\.net\\nethermind (597 files, about 245 MB) instead of the pilot's folder",
+      "Cause": "Operator error: the launcher passes on its environment and does not set the variable itself",
+      "Effect": "Files outside the pilot's folders; the code that ran equals the bundle manifest (596 of 596); the network finding is unaffected",
+      "Record": "pilot/run/bundle-temp-a2"
+    }
+  ],
+  "Blockers": [
+    {
+      "ID": "B1",
+      "Blocker": "Nethermind 2.3.0 contacts api6.ipify.org despite --Network.EnableExternalIpResolution false and explicit external addresses, so its documented options cannot keep it offline",
+      "Status": "BLOCKED",
+      "SafeAlternative": "An outbound firewall rule for nethermind.exe made by the owner, or a computer without outside access, under a new plan"
+    }
+  ],
+  "KnownLimitations": [
+    {
+      "ID": "L1",
+      "Limitation": "Isolation failed; the earlier runs' records cannot show whether they were offline"
+    },
+    {
+      "ID": "L2",
+      "Limitation": "The rejection controls for state root, difficulty, accumulator and seal did not run"
+    },
+    {
+      "ID": "L3",
+      "Limitation": "Comparisons at four checkpoints and three receipt samples, not block by block"
+    },
+    {
+      "ID": "L4",
+      "Limitation": "The checking tools, expected values and report were written by the same AI assistant"
+    },
+    {
+      "ID": "L5",
+      "Limitation": "The second watcher ran only in attempt 2; it cannot see UDP sends or attribute DNS lookups, and can miss a short connection to an unlisted address"
+    },
+    {
+      "ID": "L6",
+      "Limitation": "The cause of the lookup is not established; the code path was not traced"
+    },
+    {
+      "ID": "L7",
+      "Limitation": "Tools changed during the pilot, each change recorded; earlier versions are in pilot/run/tools-at-stop1"
+    },
+    {
+      "ID": "L8",
+      "Limitation": "Blocks 1 to 131,071 only, all under Frontier rules"
+    },
+    {
+      "ID": "L9",
+      "Limitation": "Attempt 2's bundle was unpacked outside the pilot's folders (DV1)"
+    },
+    {
+      "ID": "L10",
+      "Limitation": "The preparation versions of the evaluator and its test were not kept and could not be recovered; neither ran a node (pilot/run/preparation-check)"
+    }
+  ],
+  "RemainingRequirements": [
+    {
+      "ID": "P1-R1",
+      "Requirement": "A way to run Nethermind isolated (an owner-made outbound firewall rule, or a computer without outside access), then a new plan for N2 to N5",
+      "Who": "The owner, then the project"
+    },
+    {
+      "ID": "P1-R2",
+      "Requirement": "Controls N2 to N5: what Nethermind's era import rejects",
+      "Who": "The project, after P1-R1"
+    },
+    {
+      "ID": "P1-R3",
+      "Requirement": "The choice of client for the full run P2",
+      "Who": "The owner, with the project"
+    },
+    {
+      "ID": "P1-R4",
+      "Requirement": "Whether to tell Nethermind's developers about the lookup",
+      "Who": "The owner (a message on the owner's behalf)"
+    },
+    {
+      "ID": "P1-R5",
+      "Requirement": "ChatGPT's challenge of this report",
+      "Who": "ChatGPT, for the owner"
+    },
+    {
+      "ID": "P1-R6",
+      "Requirement": "Independent human review and third-party reproduction (DEF-08, DEF-09, DEF-10)",
+      "Who": "Independent parties"
+    }
+  ],
+  "RegisterChanges": {
+    "DEF-05": "Progress recorded: Nethermind 2.3.0 executed blocks 1 to 131,071 and agrees at four checkpoints; isolation failed and the rejection controls N2 to N5 did not run. Stays OUTSTANDING",
+    "DEF-26": "New: a client run cannot be shown to be offline; Nethermind 2.3.0 contacts an IP-lookup service despite its documented settings. OUTSTANDING"
+  },
+  "Software": {
+    "python": "3.15.2",
+    "os": "Windows-11-10.0.26200-SP0",
+    "nethermind": "2.3.0+8b187c8c (commit 8b187c8ce01590ea60cfae0aa6cc0665bb70c74e), .NET 11.0.0 bundled, Windows x64",
+    "gpg": "2.4.9 (temporary home folder)",
+    "curl": "8.22.0"
+  },
+  "ToolsSha256": {
+    "ppcr_c6b7d9_pilot_bundle.py": "ec452359295896501ff1a9100200e88355452f9cbe7098a4125c49620d65efab",
+    "ppcr_c6b7d9_pilot_cf10.py": "47fe237d3e304ae30a2513217a500c594b85c40e3ea59c40c8281deea84c5bab",
+    "ppcr_c6b7d9_pilot_collect.py": "63b57991ad7a7693096565959c6167dc47cc78d182cf45d075f4f394c0cb611b",
+    "ppcr_c6b7d9_pilot_craft.py": "a37b3d31f7c9743d066ac115fed76140d8a34aabfe4cf062c44404fc56bebdd1",
+    "ppcr_c6b7d9_pilot_ctrlc.py": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+    "ppcr_c6b7d9_pilot_download.py": "5cfa5e1cdb3ea06c4ab550fa858b2eb04afa8466c7acb41d4a9aa5403f93ea9d",
+    "ppcr_c6b7d9_pilot_dummy_node.py": "0a7549b562eaa963f555e2e202861e2d62a04ae471f7166e442fb385c0a95e4e",
+    "ppcr_c6b7d9_pilot_evaluate.py": "ca2a96379546f4d0313ac70c680419e166d16ad34cbd6da57c34164267f8e586",
+    "ppcr_c6b7d9_pilot_evaluate_test.py": "6eab01b759a412aecc9b3d33c0087ed53d8b20f6a8d140cb7c25cfed8ec0a43f",
+    "ppcr_c6b7d9_pilot_launch.py": "bfeb29e1ac2f38d15b518ef36fdea0002d5848a346f0cf88fb0f1f6d395367a9",
+    "ppcr_c6b7d9_pilot_launch_test.py": "93b3250bb548d79ee45107d7882413763605d354f7afe2ac5ebbd1a193f9c7cf",
+    "ppcr_c6b7d9_pilot_lib.py": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f",
+    "ppcr_c6b7d9_pilot_netwatch.py": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8",
+    "ppcr_c6b7d9_pilot_netwatch_test.py": "f6cd896a304a29191a52de31470b7adc82ac41c939eb2bf5ef78987319c64602",
+    "ppcr_c6b7d9_pilot_prepare.py": "d88dda102f8a295f5b9f29add4b955ec881806f4d235d495fe011b934ef46b78",
+    "ppcr_c6b7d9_pilot_probe.py": "372a0e2dd49dd5b957b0e5f7c92d901e76526490abddd1b06e367c38a7639798",
+    "ppcr_c6b7d9_pilot_release.py": "80afc9d219d37432040ae0f00f5bc16b8fcfdc99de44764275465b48344742bc",
+    "ppcr_c6b7d9_pilot_release_test.py": "9c43224e8882fdbd4493ff38b1688ab0820db9d671b6e6c284afd724b2d89fb1",
+    "ppcr_c6b7d9_pilot_rpc.py": "5a67bcb244eb749cb6843b9feed91d210c9f6b1d96bf97d87a0e3597d372c242",
+    "ppcr_c6b7d9_pilot_selftest.py": "5caac4da78c1a1e205e4590452e96f8c66196cb1252469103269d10318c5ae6f",
+    "ppcr_c6b7d9_pilot_sequence.py": "cd3e39d54c716a848d9eeb157def06903b3b94c6fe2228c419de9da1537d61aa",
+    "ppcr_c6b7d9_pilot_sequence_test.py": "7b1f7ade18b2fb7c250cef936d4863e8b70ab9ab73f61e8b30483e667d7e849a",
+    "ppcr_c6b7d9_pilot_specs.py": "9e5b84ba8aef5b7d99f8dd5d4306a3869ad0fceac47101aa4adc015751c3f634",
+    "ppcr_c6b7d9_pilot_stage.py": "97927b84be9ccc3332629358e1293eacf2faf90da7cbe2f2f290dcdc77edb8bd",
+    "ppcr_c6b7d9_pilot_summarize.py": "f7812215809a3b33aeef7f519afef1cafce79980469d9d423951f8421ca6170f"
+  },
+  "EarlierToolVersions": "pilot/run/tools-at-stop1 (SHA256SUMS.txt)",
+  "Roadmap": {
+    "C6B7D8": "COMPLETED_WITHIN_DOCUMENTED_SCOPE; accepted by ChatGPT on 2026-12-12 with six qualifications",
+    "C6B7D9": "IN_PROGRESS: part 1 (feasibility assessment) complete; pilot P1 ran on 2026-12-12 and ended with isolation FAILED; next: the owner's decision on isolation",
+    "C6C": "NOT_STARTED",
+    "C6D": "NOT_STARTED",
+    "C7": "NOT_STARTED",
+    "C8": "NOT_STARTED",
+    "C9": "NOT_STARTED"
+  },
+  "AIAssistance": "Claude (Anthropic) wrote the plan, its revisions and the tools, ran the downloads, verification and runs after the owner's approvals, and wrote the stop records and the report. ChatGPT reviews for the owner. Neither is an independent reviewer.",
+  "StartedUTC": "2026-12-12T17:23:33Z",
+  "FinishedUTC": "2026-12-12T21:30:46Z"
+}

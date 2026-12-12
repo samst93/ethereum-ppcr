@@ -1,0 +1,322 @@
+{
+  "identity": {
+    "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+    "eth_chainId": "0x1",
+    "net_version": "1",
+    "net_peerCount": "0x0",
+    "eth_syncing": false,
+    "eth_blockNumber": "0xbfff"
+  },
+  "checkpoints": [
+    {
+      "block": 0,
+      "hash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+      "totalDifficulty": "not reported"
+    },
+    {
+      "block": 8191,
+      "hash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+      "totalDifficulty": "not reported"
+    },
+    {
+      "block": 49151,
+      "hash": "0x7b9f62b3613d7e41204c5a1c65e2dee968d7bbf2b8a2aebf6ccbb9a7624f2b9d",
+      "totalDifficulty": "not reported",
+      "proofs": [
+        {
+          "address": "0xe6a7a1d47ff21b6321162aea7c6cb457d5476bca",
+          "why": "coinbase of block 49151",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 249,
+            "balance": "949149841019488440808",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0xf8e0ca3ed80bd541b94bedcf259e8cf2141a9523",
+          "why": "coinbase of block 49150",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "3805815094919015051040",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0x3222ba3f3e79ea0e31467eee7639b57923558ccd",
+          "why": "coinbase of block 49148",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "243756021268379944584",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0x0cb6eef179ba9e7036f95beeb01e250ab85a8c88",
+          "why": "coinbase of block 49147",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "164843750000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+          "why": "absent-account probe",
+          "nodes": 4,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "0",
+            "storageHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "codeHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "present": false
+        }
+      ]
+    }
+  ],
+  "receiptSamples": [
+    {
+      "block": 46147,
+      "why": [
+        "first block with transactions"
+      ],
+      "transactions": [
+        {
+          "hash": "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060",
+          "from": "0xa1e4380a3b1f749673e270229993ee55f35663b4",
+          "receiptFields": [
+            "blockHash",
+            "blockNumber",
+            "contractAddress",
+            "cumulativeGasUsed",
+            "effectiveGasPrice",
+            "from",
+            "gasUsed",
+            "logs",
+            "logsBloom",
+            "root",
+            "to",
+            "transactionHash",
+            "transactionIndex",
+            "type"
+          ],
+          "root": "0x96a8e009d2b88b1483e6941e6812e32263b05683fac202abc622a3e31aed1957"
+        }
+      ]
+    },
+    {
+      "block": 119416,
+      "why": [
+        "most transactions in epochs 0-15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (49151)"
+    },
+    {
+      "block": 131070,
+      "why": [
+        "last block with transactions in epoch 15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (49151)"
+    }
+  ],
+  "head": 49151,
+  "checks": {
+    "chainId1": true,
+    "noPeers": true,
+    "genesisHash": true,
+    "cp0:blockReturned": true,
+    "cp0:headerFieldsEqualArchive": true,
+    "cp0:recomputedHashEqualsReturned": true,
+    "cp0:hashEqualsExpected": true,
+    "cp8191:blockReturned": true,
+    "cp8191:headerFieldsEqualArchive": true,
+    "cp8191:recomputedHashEqualsReturned": true,
+    "cp8191:hashEqualsExpected": true,
+    "cp8191:stateRootEqualsGethReported": true,
+    "cp49151:blockReturned": true,
+    "cp49151:headerFieldsEqualArchive": true,
+    "cp49151:recomputedHashEqualsReturned": true,
+    "cp49151:hashEqualsExpected": true,
+    "cp49151:stateRootEqualsGethReported": true,
+    "cp49151:returnedFieldsEqualProof:0xe6a7a1d47ff21b6321162aea7c6cb457d5476bca": true,
+    "cp49151:returnedFieldsEqualProof:0xf8e0ca3ed80bd541b94bedcf259e8cf2141a9523": true,
+    "cp49151:returnedFieldsEqualProof:0x3222ba3f3e79ea0e31467eee7639b57923558ccd": true,
+    "cp49151:returnedFieldsEqualProof:0x0cb6eef179ba9e7036f95beeb01e250ab85a8c88": true,
+    "cp49151:absentAccountConsistent:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd": true,
+    "cp49151:absentProbeIsAbsent": true,
+    "sample46147:blockHash": true,
+    "sample46147:txReturned:0x5c504ed432": true,
+    "sample46147:sender:0x5c504ed432": true,
+    "sample46147:txBlock:0x5c504ed432": true,
+    "sample46147:intermediateStateRoot:0x5c504ed432": true,
+    "sample46147:cumulativeGas:0x5c504ed432": true,
+    "sample46147:logCount:0x5c504ed432": true
+  },
+  "failures": [],
+  "notes": [
+    "block 0: the node does not report a total difficulty",
+    "block 8191: the node does not report a total difficulty",
+    "block 49151: the node does not report a total difficulty"
+  ],
+  "url": "http://127.0.0.1:18545",
+  "checkpointsRequested": [
+    0,
+    8191,
+    49151
+  ],
+  "proofsAt": [
+    49151
+  ],
+  "seconds": 0.3,
+  "rpcCalls": [
+    {
+      "method": "web3_clientVersion",
+      "params": [],
+      "ms": 8
+    },
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "ms": 7
+    },
+    {
+      "method": "net_version",
+      "params": [],
+      "ms": 7
+    },
+    {
+      "method": "net_peerCount",
+      "params": [],
+      "ms": 9
+    },
+    {
+      "method": "eth_syncing",
+      "params": [],
+      "ms": 12
+    },
+    {
+      "method": "eth_blockNumber",
+      "params": [],
+      "ms": 7
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 30
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 8
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1fff",
+        false
+      ],
+      "ms": 10
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0xbfff",
+        false
+      ],
+      "ms": 7
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xe6a7a1d47ff21b6321162aea7c6cb457d5476bca",
+        [],
+        "0xbfff"
+      ],
+      "ms": 66
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xf8e0ca3ed80bd541b94bedcf259e8cf2141a9523",
+        [],
+        "0xbfff"
+      ],
+      "ms": 9
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x3222ba3f3e79ea0e31467eee7639b57923558ccd",
+        [],
+        "0xbfff"
+      ],
+      "ms": 7
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x0cb6eef179ba9e7036f95beeb01e250ab85a8c88",
+        [],
+        "0xbfff"
+      ],
+      "ms": 7
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+        [],
+        "0xbfff"
+      ],
+      "ms": 8
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0xb443",
+        false
+      ],
+      "ms": 7
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+      ],
+      "ms": 38
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+      ],
+      "ms": 40
+    }
+  ],
+  "status": "PASS"
+}

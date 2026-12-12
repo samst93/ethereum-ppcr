@@ -1,0 +1,234 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), CF10 against go-ethereum v1.10.26 (geth genesis format)",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_cf10.py",
+    "sha256": "47fe237d3e304ae30a2513217a500c594b85c40e3ea59c40c8281deea84c5bab"
+  },
+  "Chainspec": {
+    "file": "foundation.json",
+    "sha256": "a31352004f5f8015357cd4ecd3693553300af4113cab97ee724f81f6c14dc89a"
+  },
+  "BlockchainDll": {
+    "file": "Nethermind.Blockchain.dll",
+    "sha256": "340915c9b7ce63044e336dfbb6f920fc0dfcbe37eb8207af5364bc32f10b23f3"
+  },
+  "Geth": {
+    "params/config.go": {
+      "file": "config.go",
+      "sha256": "4b7ca5f4cf9200f845af7a9a2b3995de4907607d55602e94382d12025e3c8eff"
+    },
+    "core/genesis.go": {
+      "file": "genesis.go",
+      "sha256": "2c26f0c79bacd999ff2e211c05afdfc0db3ae93a76e016c7791d45608b222d4e"
+    },
+    "core/genesis_alloc.go": {
+      "file": "genesis_alloc.go",
+      "sha256": "113cf4ff4c399c6e08c916bae5867339f4ee479ed1ee3f7e8110111f04ebdc25"
+    },
+    "params/dao.go": {
+      "file": "dao.go",
+      "sha256": "62641f3c30aaf3343b82d53ede929a2a40c13f122b7d2a428a684ea63e87bb5d"
+    }
+  },
+  "ChainspecName": "Ethereum",
+  "Forks": [
+    {
+      "geth": "ChainID",
+      "nethermind": "chainId",
+      "gethValue": 1,
+      "nethermindValue": 1,
+      "match": true
+    },
+    {
+      "geth": "HomesteadBlock",
+      "nethermind": "homesteadBlock",
+      "gethValue": 1150000,
+      "nethermindValue": 1150000,
+      "match": true
+    },
+    {
+      "geth": "DAOForkBlock",
+      "nethermind": "daoForkBlock",
+      "gethValue": 1920000,
+      "nethermindValue": 1920000,
+      "match": true
+    },
+    {
+      "geth": "EIP150Block",
+      "nethermind": "eip150Block",
+      "gethValue": 2463000,
+      "nethermindValue": 2463000,
+      "match": true
+    },
+    {
+      "geth": "EIP155Block",
+      "nethermind": "eip155Block",
+      "gethValue": 2675000,
+      "nethermindValue": 2675000,
+      "match": true
+    },
+    {
+      "geth": "EIP158Block",
+      "nethermind": "eip158Block",
+      "gethValue": 2675000,
+      "nethermindValue": 2675000,
+      "match": true
+    },
+    {
+      "geth": "ByzantiumBlock",
+      "nethermind": "byzantiumBlock",
+      "gethValue": 4370000,
+      "nethermindValue": 4370000,
+      "match": true
+    },
+    {
+      "geth": "ConstantinopleBlock",
+      "nethermind": "constantinopleBlock",
+      "gethValue": 7280000,
+      "nethermindValue": 7280000,
+      "match": true
+    },
+    {
+      "geth": "PetersburgBlock",
+      "nethermind": "petersburgBlock",
+      "gethValue": 7280000,
+      "nethermindValue": 7280000,
+      "match": true
+    },
+    {
+      "geth": "IstanbulBlock",
+      "nethermind": "istanbulBlock",
+      "gethValue": 9069000,
+      "nethermindValue": 9069000,
+      "match": true
+    },
+    {
+      "geth": "MuirGlacierBlock",
+      "nethermind": "muirGlacierBlock",
+      "gethValue": 9200000,
+      "nethermindValue": 9200000,
+      "match": true
+    },
+    {
+      "geth": "BerlinBlock",
+      "nethermind": "berlinBlock",
+      "gethValue": 12244000,
+      "nethermindValue": 12244000,
+      "match": true
+    },
+    {
+      "geth": "LondonBlock",
+      "nethermind": "londonBlock",
+      "gethValue": 12965000,
+      "nethermindValue": 12965000,
+      "match": true
+    },
+    {
+      "geth": "ArrowGlacierBlock",
+      "nethermind": "arrowGlacierBlock",
+      "gethValue": 13773000,
+      "nethermindValue": 13773000,
+      "match": true
+    },
+    {
+      "geth": "GrayGlacierBlock",
+      "nethermind": "grayGlacierBlock",
+      "gethValue": 15050000,
+      "nethermindValue": 15050000,
+      "match": true
+    }
+  ],
+  "TerminalTotalDifficulty": {
+    "geth": "58750000000000000000000",
+    "nethermind": "0xc70d808a128d7380000"
+  },
+  "NotComparedConfigKeys": {
+    "keys": [
+      "beaconChainGenesisTimestamp",
+      "blobSchedule",
+      "bpo1Time",
+      "bpo2Time",
+      "cancunTime",
+      "depositContractAddress",
+      "osakaTime",
+      "pragueTime",
+      "shanghaiTime",
+      "zeroNonceStorageAccounts"
+    ],
+    "why": "not in go-ethereum v1.10.26's MainnetChainConfig (later forks and client-specific settings)"
+  },
+  "GethOnly": {
+    "DAOForkSupport": true,
+    "EIP150Hash": "not consensus-relevant",
+    "Ethash": true
+  },
+  "Genesis": {
+    "nethermind": {
+      "nonce": 66,
+      "extraData": "0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa",
+      "gasLimit": 5000,
+      "difficulty": 17179869184,
+      "timestamp": 0,
+      "mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "coinbase": "0x0000000000000000000000000000000000000000"
+    },
+    "geth": {
+      "nonce": 66,
+      "extraData": "0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa",
+      "gasLimit": 5000,
+      "difficulty": 17179869184,
+      "allocSource": "mainnetAllocData"
+    },
+    "accounts": 8893,
+    "stateRoot": "0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544",
+    "hash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+  },
+  "Dao": {
+    "gethRefundContract": "0xbf4ed7b27f1d666546e30d74d50d173d20bca754",
+    "gethDrainListLength": 116,
+    "addressLiteralsInDll": 138,
+    "refundIndex": 0,
+    "followingMatchesDrainListInOrder": true,
+    "drainListAllPresent": true,
+    "nextLiteralAfterList": "0x002e08000acbbae2155fab7ac01929564949070d",
+    "note": "go-ethereum sets DAOForkSupport=True; the shipped file has daoForkBlock but no daoForkSupport key. Which way the client applies the DAO rule is not shown by this comparison (outside the pilot's blocks)."
+  },
+  "NotInFormat": [
+    "block rewards (from the client's fork rules; Frontier's 5 ETH is exercised by executing blocks 1-131,071)",
+    "difficulty-bomb delays (client fork rules)"
+  ],
+  "Checks": {
+    "fork:chainId": true,
+    "fork:homesteadBlock": true,
+    "fork:daoForkBlock": true,
+    "fork:eip150Block": true,
+    "fork:eip155Block": true,
+    "fork:eip158Block": true,
+    "fork:byzantiumBlock": true,
+    "fork:constantinopleBlock": true,
+    "fork:petersburgBlock": true,
+    "fork:istanbulBlock": true,
+    "fork:muirGlacierBlock": true,
+    "fork:berlinBlock": true,
+    "fork:londonBlock": true,
+    "fork:arrowGlacierBlock": true,
+    "fork:grayGlacierBlock": true,
+    "terminalTotalDifficulty": true,
+    "genesis:nonce": true,
+    "genesis:extraData": true,
+    "genesis:gasLimit": true,
+    "genesis:difficulty": true,
+    "genesis:timestamp": true,
+    "genesis:mixhash": true,
+    "genesis:coinbase": true,
+    "alloc:sameAccounts": true,
+    "alloc:sameBalances": true,
+    "alloc:balancesOnly": true,
+    "genesis:stateRootRebuilt": true,
+    "genesis:hashRecomputed": true,
+    "dao:refundContractInDll": true,
+    "dao:drainListInOrderAfterRefund": true
+  },
+  "Failures": [],
+  "Status": "PASS_CF10"
+}

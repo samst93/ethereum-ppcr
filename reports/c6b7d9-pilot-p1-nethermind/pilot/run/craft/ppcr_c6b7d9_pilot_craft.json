@@ -1,0 +1,219 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), negative-control inputs",
+  "FinishedUTC": "2026-12-12T16:41:56Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_craft.py",
+    "sha256": "a37b3d31f7c9743d066ac115fed76140d8a34aabfe4cf062c44404fc56bebdd1"
+  },
+  "Genuine": {
+    "file": "mainnet-00000-5ec1ffb8.era1",
+    "bytes": 3891337,
+    "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b",
+    "accumulator": "0x5ec1ffb8c3b146f42606c74ced973dc16ec5a107c0345858c343fc94780b4218"
+  },
+  "Variants": {
+    "stateroot": {
+      "block": 8191,
+      "field": "stateRoot",
+      "change": "replaced by keccak256('PPCR C6B7D9 negative control: altered state root')",
+      "genuineValue": "0x5e184cd804670d251e30fdb3260b92031edc70077b4d1e8d7694bc660895ee7d",
+      "craftedValue": "0x89c6d55348124d14c4070bdd8b0d908b063a154e8d77562937b98eaf4ccdfb18",
+      "genuineBlockHash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+      "craftedBlockHash": "0xf97d075984b521856f23cce2c6b34ee7060be2434aa2694dd4563557a583f4a2",
+      "genuineAccumulator": "0x5ec1ffb8c3b146f42606c74ced973dc16ec5a107c0345858c343fc94780b4218",
+      "craftedAccumulator": "0x5f9131bc0b36e3b17a1a85d7c8e6881b9f28246fc44cad33fae1feda120727d8",
+      "bytes": 3891583,
+      "sha256": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f",
+      "headerEncoding": "snappy framed, one compressed chunk holding a single literal"
+    },
+    "nonce": {
+      "block": 8191,
+      "field": "nonce",
+      "change": "lowest bit flipped",
+      "genuineValue": "0xddc11791fe33e30f",
+      "craftedValue": "0xddc11791fe33e30e",
+      "genuineBlockHash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+      "craftedBlockHash": "0xe8ba0185134ce4e3658ee25e8ec1d4bb15d61f706b2002194e877db7c65f64fe",
+      "genuineAccumulator": "0x5ec1ffb8c3b146f42606c74ced973dc16ec5a107c0345858c343fc94780b4218",
+      "craftedAccumulator": "0x92aa12460292e5507c714f79a57ee39f98c53b23225f792db3dd16811c226f8b",
+      "bytes": 3891583,
+      "sha256": "5c35abf89b48236c826b3ccb7585f85f250f6c68211cc0d1f8ecaf00a5c7c8eb",
+      "headerEncoding": "snappy framed, one compressed chunk holding a single literal"
+    }
+  },
+  "Folders": {
+    "nc1-checksum": {
+      "purpose": "crafted state root, genuine checksum line; run without trusted accumulators",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891583,
+          "sha256": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f"
+        },
+        {
+          "file": "checksums.txt",
+          "bytes": 93,
+          "sha256": "4e04c6179d25ca7814900e3fd9b2ad265510f400d2826721a2782e7f523a395e"
+        }
+      ],
+      "checksumLine": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b mainnet-00000-5ec1ffb8.era1"
+    },
+    "nc2-trusted": {
+      "purpose": "crafted state root, matching checksum line; run with the trusted accumulators",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891583,
+          "sha256": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f"
+        },
+        {
+          "file": "checksums.txt",
+          "bytes": 93,
+          "sha256": "a226a55c7a6ae2b0b4cdfa9d7960c61c6de8bc1bde091a0d397d3ccdcfc10f7a"
+        }
+      ],
+      "checksumLine": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f mainnet-00000-5ec1ffb8.era1"
+    },
+    "nc3-seal": {
+      "purpose": "crafted nonce, matching checksum line; run without trusted accumulators",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891583,
+          "sha256": "5c35abf89b48236c826b3ccb7585f85f250f6c68211cc0d1f8ecaf00a5c7c8eb"
+        },
+        {
+          "file": "checksums.txt",
+          "bytes": 93,
+          "sha256": "475e09e159b33b3f780ee16ecf537d2eb20dc99809c655b23c028889f9181345"
+        }
+      ],
+      "checksumLine": "5c35abf89b48236c826b3ccb7585f85f250f6c68211cc0d1f8ecaf00a5c7c8eb mainnet-00000-5ec1ffb8.era1"
+    },
+    "nc4-stateroot": {
+      "purpose": "crafted state root, matching checksum line; run without trusted accumulators",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891583,
+          "sha256": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f"
+        },
+        {
+          "file": "checksums.txt",
+          "bytes": 93,
+          "sha256": "a226a55c7a6ae2b0b4cdfa9d7960c61c6de8bc1bde091a0d397d3ccdcfc10f7a"
+        }
+      ],
+      "checksumLine": "02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f mainnet-00000-5ec1ffb8.era1"
+    },
+    "nc5-rule": {
+      "purpose": "genuine archive and checksum line; run with the trusted accumulators and a changed block-reward rule",
+      "files": [
+        {
+          "file": "mainnet-00000-5ec1ffb8.era1",
+          "bytes": 3891337,
+          "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b"
+        },
+        {
+          "file": "checksums.txt",
+          "bytes": 93,
+          "sha256": "4e04c6179d25ca7814900e3fd9b2ad265510f400d2826721a2782e7f523a395e"
+        }
+      ],
+      "checksumLine": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b mainnet-00000-5ec1ffb8.era1"
+    }
+  },
+  "GoChecker": {
+    "stateroot": {
+      "exitCode": 1,
+      "stdoutTail": "epoch 00000 blocks 0-8191 pin false root true headers 8190 uncles 1410/1410 failures 3 5.3s\nFAIL: 3 failures, 8192 blocks, 8190 headers and 1410 uncles verified, 5s\n",
+      "stderrTail": "",
+      "failures": [
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "archive pin",
+          "detail": "name 5ec1ffb8, 3891583 bytes, sha256 02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f"
+        },
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "file name",
+          "detail": "name 5ec1ffb8, computed root 0x5f9131bc0b36e3b17a1a85d7c8e6881b9f28246fc44cad33fae1feda120727d8"
+        },
+        {
+          "epoch": 0,
+          "block": 8191,
+          "check": "header consensus rules and proof of work",
+          "detail": "invalid mix digest"
+        }
+      ],
+      "failureKinds": [
+        "archive pin",
+        "file name",
+        "header consensus rules and proof of work"
+      ],
+      "blocksFailingHeaderRules": [
+        8191
+      ]
+    },
+    "nonce": {
+      "exitCode": 1,
+      "stdoutTail": "epoch 00000 blocks 0-8191 pin false root true headers 8190 uncles 1410/1410 failures 3 5.1s\nFAIL: 3 failures, 8192 blocks, 8190 headers and 1410 uncles verified, 5s\n",
+      "stderrTail": "",
+      "failures": [
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "archive pin",
+          "detail": "name 5ec1ffb8, 3891583 bytes, sha256 5c35abf89b48236c826b3ccb7585f85f250f6c68211cc0d1f8ecaf00a5c7c8eb"
+        },
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "file name",
+          "detail": "name 5ec1ffb8, computed root 0x92aa12460292e5507c714f79a57ee39f98c53b23225f792db3dd16811c226f8b"
+        },
+        {
+          "epoch": 0,
+          "block": 8191,
+          "check": "header consensus rules and proof of work",
+          "detail": "invalid mix digest"
+        }
+      ],
+      "failureKinds": [
+        "archive pin",
+        "file name",
+        "header consensus rules and proof of work"
+      ],
+      "blocksFailingHeaderRules": [
+        8191
+      ]
+    }
+  },
+  "Checks": {
+    "genuinePin": true,
+    "rebuildIdentity": true,
+    "genuineAccumulator": true,
+    "stateroot:onlyFieldChanged": true,
+    "stateroot:snappyRoundTrip": true,
+    "stateroot:storedAccumulatorConsistent": true,
+    "stateroot:accumulatorDiffersFromGenuine": true,
+    "stateroot:onlyTargetHeaderDiffers": true,
+    "stateroot:parentLinkIntact": true,
+    "nonce:onlyFieldChanged": true,
+    "nonce:snappyRoundTrip": true,
+    "nonce:storedAccumulatorConsistent": true,
+    "nonce:accumulatorDiffersFromGenuine": true,
+    "nonce:onlyTargetHeaderDiffers": true,
+    "nonce:parentLinkIntact": true,
+    "stateroot:goCheckerExit1": true,
+    "stateroot:goCheckerFailureKinds": true,
+    "stateroot:goCheckerHeaderFailureOnlyAtTarget": true,
+    "nonce:goCheckerExit1": true,
+    "nonce:goCheckerFailureKinds": true,
+    "nonce:goCheckerHeaderFailureOnlyAtTarget": true
+  },
+  "Failures": [],
+  "Status": "PASS_CRAFTED"
+}

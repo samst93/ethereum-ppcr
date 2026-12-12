@@ -1,0 +1,77 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), run sequence",
+  "Requested": [
+    "P1-R4",
+    "P1-C0",
+    "P1-N1",
+    "P1-N2",
+    "P1-N3",
+    "P1-N4",
+    "P1-N5"
+  ],
+  "Runs": [
+    {
+      "name": "P1-R4",
+      "startedUTC": "2026-12-12T18:29:47Z",
+      "seconds": 54.3,
+      "launcherExitCode": 0,
+      "wait": {
+        "reason": "target reached",
+        "seconds": 37.9,
+        "head": 131071,
+        "rpcUpAfterSeconds": 37.8
+      },
+      "checks": [
+        [
+          "main",
+          "PASS"
+        ]
+      ],
+      "exitCode": 130,
+      "nonLoopbackRemotes": []
+    },
+    {
+      "name": "P1-C0",
+      "startedUTC": "2026-12-12T18:30:42Z",
+      "seconds": 225.6,
+      "launcherExitCode": 0,
+      "wait": {
+        "reason": "target reached",
+        "seconds": 221.9,
+        "head": 8191,
+        "rpcUpAfterSeconds": 221.3
+      },
+      "checks": [
+        [
+          "main",
+          "PASS"
+        ]
+      ],
+      "exitCode": 130,
+      "nonLoopbackRemotes": []
+    },
+    {
+      "name": "P1-N1",
+      "startedUTC": "2026-12-12T18:34:27Z",
+      "seconds": 116.9,
+      "launcherExitCode": 0,
+      "wait": {
+        "reason": "head unchanged for 90 s",
+        "seconds": 112.9,
+        "head": 0,
+        "rpcUpAfterSeconds": 21.5
+      },
+      "checks": [
+        [
+          "observe",
+          "PASS"
+        ]
+      ],
+      "exitCode": 130,
+      "nonLoopbackRemotes": [
+        "tcp [<own-ipv6>]:54327 -> [2607:f2d8:1:3c::4]:443 SYN_SENT"
+      ]
+    }
+  ],
+  "StoppedEarly": "non-loopback remote in P1-N1: ['tcp [<own-ipv6>]:54327 -> [2607:f2d8:1:3c::4]:443 SYN_SENT']"
+}

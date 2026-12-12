@@ -1,0 +1,21 @@
+{
+  "name": "launcher-test-graceful",
+  "exe": "<home>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+  "args": [
+    "-I",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\tool\\ppcr_c6b7d9_pilot_dummy_node.py",
+    "--port",
+    "63926",
+    "--marker",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\graceful-marker.txt"
+  ],
+  "runDir": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\graceful",
+  "rpcUrl": "http://127.0.0.1:63926",
+  "expected": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\prepare\\ppcr_c6b7d9_pilot_expected.json",
+  "stableSeconds": 30,
+  "startupSeconds": 60,
+  "timeoutSeconds": 120,
+  "stopTimeoutSeconds": 30,
+  "checks": [],
+  "target": 20
+}

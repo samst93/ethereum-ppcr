@@ -1,0 +1,23 @@
+{
+  "name": "launcher-test-selfexit",
+  "exe": "<home>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+  "args": [
+    "-I",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\tool\\ppcr_c6b7d9_pilot_dummy_node.py",
+    "--port",
+    "63945",
+    "--marker",
+    "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\selfexit-marker.txt",
+    "--exit-at",
+    "10"
+  ],
+  "runDir": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\launch-test\\selfexit",
+  "rpcUrl": "http://127.0.0.1:63945",
+  "expected": "<home>\\ai-agent\\PPCR_C6B7D9\\pilot\\run\\prepare\\ppcr_c6b7d9_pilot_expected.json",
+  "stableSeconds": 30,
+  "startupSeconds": 60,
+  "timeoutSeconds": 120,
+  "stopTimeoutSeconds": 30,
+  "checks": [],
+  "target": 1000
+}

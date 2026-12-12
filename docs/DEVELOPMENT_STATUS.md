@@ -19,7 +19,8 @@ Updated: 2026-12-12
 - Reproducibility remediation: stream digest defined and reproduced, import-log gap closed, Geth binary traced to the official build, WalletLibrary code and storage at block 4,501,968 verified, reproducibility bundle (C6B7D7).
 - Geth installer signature verification (C6B7D7A), evidence classification and independence record (C6B7D7B), and the owner's authorship attestation (C6B7D7C).
 - Historical consensus assurance: proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599, era1 epoch roots 0 to 549 matched to the Portal pre-merge accumulator (a trusted commitment), and the archives replayed by C5I identified as the archives verified (C6B7D8). ChatGPT accepted C6B7D8 within its documented scope; that is an AI assistant's review, not independent review.
-- Cross-client feasibility assessment: candidate clients, comparison framework and run plan, with the baseline replay records for epochs 0 to 15 tied to the verified archives (C6B7D9 part 1). No second client has been installed or run.
+- Cross-client feasibility assessment: candidate clients, comparison framework and run plan, with the baseline replay records for epochs 0 to 15 tied to the verified archives (C6B7D9 part 1).
+- Cross-client pilot P1 (C6B7D9), 2026-12-12. Nethermind 2.3.0, an independently written client, imported blocks 1 to 131,071 from the verified archives. Its headers and state roots agree with geth's at four checkpoints, and proofs from its own state verify. The pilot ended with its isolation criterion FAILED: the client contacted an IP-lookup service despite its offline settings. Its rejection controls N2 to N5 did not run.
 
 ## Candidate inventory
 
@@ -38,7 +39,7 @@ The figures of 2026-11-26 (284 candidates: 260 consistent, 24 quarantined) are s
 - Deterministic recovery eligibility.
 - Consensus implementation validation.
 - Independent security review.
-- Cross-client testing (C6B7D9): feasibility assessed; a pilot with Nethermind awaits the owner's approval.
+- Cross-client testing (C6B7D9): pilot P1 failed its isolation criterion, and its rejection controls did not run. Next: the owner's decision on isolating the client (DEF-26), then the controls and the full run.
 - A second, independently written check of the header rules and proof of work over the full range.
 - Third-party reproduction of the replay and the state root.
 - Independent anchoring of history: blocks 0 to 4,505,599 match the Portal pre-merge accumulator (C6B7D8), but the accumulator is a trusted commitment that has not been derived independently, and blocks after 4,505,599 are not checked.

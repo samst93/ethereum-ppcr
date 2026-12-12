@@ -1,0 +1,165 @@
+{
+  "Prerequisites": {
+    "release": {
+      "status": "PASS_RELEASE_VERIFIED",
+      "pass": true
+    },
+    "options": {
+      "status": "PASS_OPTIONS",
+      "pass": true
+    },
+    "cf10": {
+      "status": "PASS_CF10",
+      "pass": true
+    }
+  },
+  "Runs": {
+    "P1-R1": {
+      "verdict": "FAIL",
+      "recordUsed": "P1-R1",
+      "why": [
+        "wait ended with 'target reached' at head 8200, target 8191",
+        "main check read head 8200"
+      ],
+      "notes": [],
+      "informational": {},
+      "stop": {
+        "method": "console Ctrl+C"
+      },
+      "exitCode": 0
+    },
+    "P1-R2": {
+      "verdict": "PASS",
+      "recordUsed": "P1-R2",
+      "why": [],
+      "notes": [],
+      "informational": {},
+      "stop": {
+        "method": "console Ctrl+C"
+      },
+      "exitCode": 0
+    },
+    "P1-R3": {
+      "verdict": "PASS",
+      "recordUsed": "P1-R3",
+      "why": [],
+      "notes": [],
+      "informational": {},
+      "stop": {
+        "method": "console Ctrl+C"
+      },
+      "exitCode": 0
+    },
+    "P1-R4": {
+      "verdict": "PASS",
+      "recordUsed": "P1-R4",
+      "why": [],
+      "notes": [],
+      "informational": {},
+      "stop": {
+        "method": "console Ctrl+C"
+      },
+      "exitCode": 0
+    },
+    "P1-C0": {
+      "verdict": "PASS",
+      "recordUsed": "P1-C0",
+      "why": [],
+      "notes": [],
+      "informational": {},
+      "stop": {
+        "method": "console Ctrl+C"
+      },
+      "exitCode": 0
+    },
+    "P1-N1": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1-N1",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "checksum[^\\n]*(fail|mismatch|invalid|not\\s+match|differ|not\\s+equal|expected|wrong|bad)|(fail|mismatch|invalid|wrong|bad)[^\\n]*checksum": {
+          "run": 1,
+          "control P1-C0": 0
+        }
+      },
+      "notes": []
+    },
+    "P1-N2": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1-N2",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "accumulator[^\\n]*(not\\s+trusted|untrusted|not\\s+in|mismatch|invalid|fail|unknown|wrong|bad)|(not\\s+trusted|untrusted|invalid|unknown|wrong|bad)[^\\n]*accumulator": {
+          "run": 1,
+          "control P1-R1": 0
+        }
+      },
+      "notes": []
+    },
+    "P1-N4": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1-N4",
+      "finalHead": 8190,
+      "highestHead": 8190,
+      "expectedHead": 8190,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "invalid[^\\n]*state\\s*root|state\\s*root[^\\n]*(invalid|mismatch|differ|wrong|bad)": {
+          "run": 1,
+          "control P1-C0": 0
+        }
+      },
+      "notes": []
+    },
+    "P1-N5": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1-N5",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "invalid[^\\n]*difficulty|difficulty[^\\n]*(invalid|mismatch|differ|wrong|bad)": {
+          "run": 1,
+          "control P1-R1": 0
+        }
+      },
+      "notes": []
+    },
+    "P1-N1-a2": {
+      "verdict": "NOT_RUN",
+      "notes": []
+    },
+    "P1-N3": {
+      "verdict": "ACCEPTED: the import did not reject block 8,191 with an invalid proof of work",
+      "recordUsed": "P1-N3",
+      "finalHead": 8191,
+      "genesisHashMatched": true,
+      "sealLines": 0,
+      "notes": []
+    }
+  },
+  "Stage": "C6B7D9 pilot P1 (Nethermind), evaluation against the pre-set acceptance criteria",
+  "Tool": "ppcr_c6b7d9_pilot_evaluate.py",
+  "Status": "FAIL",
+  "PilotVerdict": "FAIL",
+  "VerdictWithCorrectiveAttempt": "FAIL",
+  "CorrectiveAttempt": {
+    "judgedBy": {
+      "P1-N1": "P1-N1-a2"
+    },
+    "note": "Secondary verdict of plan revision 3; it never replaces the primary one."
+  },
+  "NetworkWatcher": {
+    "files": [],
+    "findings": 0,
+    "attributed": {},
+    "unattributed": []
+  }
+}

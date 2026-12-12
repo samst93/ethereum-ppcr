@@ -1,0 +1,1 @@
+{"netwatch": "finding", "first": {"kind": "finding", "pid": 19452, "entry": "tcp4 127.0.0.1:57245 -> 127.0.0.2:57244 ESTABLISHED", "remote": "loopback", "how": "owned", "rules": ["lookup service"], "utc": "2026-12-12T21:11:14Z", "epoch": 1797109874.55, "s": 1.427}}

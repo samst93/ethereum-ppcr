@@ -1,0 +1,106 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), the genuine archives re-hashed after the last run",
+  "RecordedUTC": "2026-12-12T21:21:59Z",
+  "Folder": "inputs/genuine",
+  "Files": [
+    {
+      "file": "mainnet-00000-5ec1ffb8.era1",
+      "bytes": 3891337,
+      "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00001-a5364e9a.era1",
+      "bytes": 3647956,
+      "sha256": "8a8337dbb190b27dd547827db62aed42fe9ef0ab323b6895191d48bc7c6a7127",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00002-98cbd8a9.era1",
+      "bytes": 3649286,
+      "sha256": "7da7be2b4b2f6d8ab8543b709928b71d5f3dfac080f82a94b7d07ee7f2adef43",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00003-d8b8a40b.era1",
+      "bytes": 3686426,
+      "sha256": "8ca41709b2306a978f00e608f601741011b543c9d8426493c8f4d3d0939a14cc",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00004-6e3baba7.era1",
+      "bytes": 3657923,
+      "sha256": "b73ad13560e80b13457497a2267e060c02a5ec4ddd92c8d3fa81954b250f7aef",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00005-5cff5a4b.era1",
+      "bytes": 3955501,
+      "sha256": "11207a3fc5c0b392f296dfd6450813e9e994e71fbfe3076a7e050016fc617ef0",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00006-678fb793.era1",
+      "bytes": 4436683,
+      "sha256": "d0281e7b848e69f53333f1cdff1841f101d846605fa82df6e849a3b2ddeb8354",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00007-d9bc682b.era1",
+      "bytes": 4160768,
+      "sha256": "8f38a986ac5bde04fba3f9cb1ab2b6b4053368e9051a8a19592f8785feefa01d",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00008-12c9605f.era1",
+      "bytes": 4659365,
+      "sha256": "0ce07c95e68c29c3b92bba2025df6304bbe021d010e94fd47c5a8d67b519e235",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00009-f9e4e890.era1",
+      "bytes": 4555939,
+      "sha256": "3b0bebbf6e316dc61ee8eb61d36abb5b09a954267ed3fa86be4e8ea91585bc49",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00010-5f5d4516.era1",
+      "bytes": 4558597,
+      "sha256": "9409cebf51c92bbdd4069908d419c30798efb61d88632d45dfac9509622e39b2",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00011-30f04eb9.era1",
+      "bytes": 4307614,
+      "sha256": "6914841419be9ed0e35c2dc733d43d199d6ed592ffddc7f07c6b471bc8941e75",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00012-5ecb9bf9.era1",
+      "bytes": 4440838,
+      "sha256": "3efbba460c6164593325d8d66b09b537f3682d93cf5a6591b34f1dad09c995e9",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00013-d0175c1e.era1",
+      "bytes": 4427045,
+      "sha256": "469791afa1fbbc7e7e60948fa151908269c16584f3ff5bd046d94efba48b85ce",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00014-4f92d781.era1",
+      "bytes": 4698865,
+      "sha256": "ccf29e712848407724b8a9b3df855bf9e8c0f44989bfce045261cdab82322917",
+      "equalsPreparedPin": true
+    },
+    {
+      "file": "mainnet-00015-a47cb8eb.era1",
+      "bytes": 4595674,
+      "sha256": "866c17d2d4d590502f48b8e35a6335b56a4c6bfce8a4df2d18b0e8c6950522eb",
+      "equalsPreparedPin": true
+    }
+  ],
+  "AllEqual": true,
+  "Note": "The pins are those the preparation step checked against the C6B7D8 pins (run/prepare). The files are not write-protected; this check shows they are unchanged.",
+  "Status": "PASS_INPUTS_UNCHANGED"
+}

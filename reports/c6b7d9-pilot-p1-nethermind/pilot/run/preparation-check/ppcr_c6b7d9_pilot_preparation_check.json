@@ -1,0 +1,317 @@
+{
+  "Stage": "C6B7D9 pilot P1: the preparation manifest checked after the pilot",
+  "Manifest": "pilot/PREPARATION_MANIFEST.sha256",
+  "ManifestSha256": "29d9586f2e2b78d80539917ddda17172eb13642881c483dae5f6c0c170df092a",
+  "Entries": 559,
+  "Unchanged": 516,
+  "Changed": [
+    {
+      "path": "pilot/run/evaluate-test/exited-followup-evaluation.json",
+      "pinned": "858ca4c2e1c5fc24ba08c77f1c7776b8cc399c34b8f451e0fe9377e10cf1953d",
+      "now": "4c3c83b2eafd1e041b76023ace882610fb84249293c19811773c4f8de50f9d51",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/exited-followup/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/exited-no-followup-evaluation.json",
+      "pinned": "22dd6b81f2a7a4ac8687534bcd001494ee07a7cb1bf871649c105ddccb1901a2",
+      "now": "bea24514d57fdce66bb9ea47dee5d38f7869461b3b40a6445e3cef68feb423a0",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-no-followup-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/exited-no-followup/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/good-cf10-failed-evaluation.json",
+      "pinned": "05d8b58859f1d28765515b25af2c9918c97bc135950dd8eee2b823260e46837e",
+      "now": "23e78cb08ae9405509481e451eb1d60558b4a47ad17e9d6de32174896e905cf6",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/good-cf10-failed-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/good-cf10-failed/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/good-evaluation.json",
+      "pinned": "dd83e640304109aa19bd59bf31b013cb51ca855bf8306ae6e679f5e8c2340b3a",
+      "now": "128eee3212edb5431b1b3e93c5a541973f35bb50d1b7ce37f08d22c5c09b3f1e",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/good-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/good/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/head-overshoot-evaluation.json",
+      "pinned": "ae188f01d1cac8745e5f81e6632e54a203d152e5a7e47c1998450a701782b6ab",
+      "now": "8089fac4e3b2bc63df800f9dfdbe6239904883e563850ab84f3838fb33babbb2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/head-overshoot-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/head-overshoot/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/main-check-fail-evaluation.json",
+      "pinned": "2c445db95a7fc8d856e474c166d229d084cb83c232e6cbcfb68fb906d4db17be",
+      "now": "e6e0528f3c00461bcbe5d795ab6ee2f395549e7d5fb44e0373d9cf6d00f49693",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/main-check-fail-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/main-check-fail/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/missing-run-evaluation.json",
+      "pinned": "4e08becd255d209e1523991167aa527743b027486900a8c668b31e62faeabdb8",
+      "now": "2e59a3a224d821872acfcab0ac525aab5f78be1962b1718af46eb243e3ab8a25",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/missing-run-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n1-no-reason-evaluation.json",
+      "pinned": "2414cad3d35fabd85193f64b89910c7cef4c4c5e9bd99abdb91376079ce408cb",
+      "now": "1d1d042601a6dbf0ac0cb0f252cb146d8722795b7adb6365b8d2d24d7e69aec9",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n1-no-reason-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n1-no-reason/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n1-reason-in-control-evaluation.json",
+      "pinned": "9a06c08302f50328640ea6fabf4e79a777cb35837628d6e91615d7d64493ab5c",
+      "now": "d5f533436738bb8d4344610570c7fec9ca0505e8f9000034500429a605cbb373",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n1-reason-in-control-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n1-reason-in-control/P1-C0/launch_record.json",
+      "pinned": "477cdde0edf0e6916462b353fe23008780e7706ef9dc3333f5c8c223f428e621",
+      "now": "baba6f3eb4c0c11428136e654476d850a698b5238e9e371d97412038421a0121",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n1-reason-in-control/P1-C0/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n1-reason-in-control/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n3-rejects-evaluation.json",
+      "pinned": "6bf493148fb47ac6b435f2e217ff8a30cece9f8d6096f8c8c50f97c37c4b31a9",
+      "now": "6434342c34bcca8613b33bce32ef67d0338439d4a329fd1481fbe87523ca626f",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n3-rejects-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n3-rejects/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-accepts-evaluation.json",
+      "pinned": "345ceda2f8ab223aabc905f04c0db76a8ea7fac4764ab4da1bf4d8a5fbc08fe1",
+      "now": "343eea45722121d781caec60736810804db84113e93e849ab6961b8622586081",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n4-accepts-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-accepts/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-exited-followup-evaluation.json",
+      "pinned": "f042072685588022bf614641d068a405f37826d874eff2f8f61843de62aee669",
+      "now": "1a5bb2223d9044401b3c00d8ea47152ff1f7093f9200221a951b0593cd98f187",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n4-exited-followup-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-exited-followup/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-exited-no-followup-evaluation.json",
+      "pinned": "e956f555083fea5481e74cbb4bb260ef64c6812811f6925c894bc0af29376e17",
+      "now": "fdc5485b64bb95fca8233214fba93387084a40c6bd328d9a6f80147f7466983b",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n4-exited-no-followup-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-exited-no-followup/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-too-early-evaluation.json",
+      "pinned": "182e854cb8cbfae7aa1fc1942a00da87c3d46544976cc648ec678966b087a1c9",
+      "now": "3b2b62377d7774951b1b460818863ac5efbbee8e1b013a9e3c4a76e487f2f3cc",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n4-too-early-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n4-too-early/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n5-wrong-chain-evaluation.json",
+      "pinned": "c566551b102b241bdec93b808adbdfe5078152539f2af5c8afcda2bced2b8365",
+      "now": "408ed308fce0695413c3c7b5a5d53c393a267ae98f5748351361bdddfad1d7d8",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/n5-wrong-chain-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/n5-wrong-chain/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/network-control-evaluation.json",
+      "pinned": "2c34d93a763bd0d83855f7bb5b8a7a7120b17af161e3cf899c33449da0f854db",
+      "now": "127cec1004fd9194144945cff91010c48c79cdbbc57acf1a254ff5c9944b1065",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/network-control-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/network-control/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/network-positive-evaluation.json",
+      "pinned": "b8e6e628b95ec083c91a49ace4c4000d1ba7bcaa06dd191ae55bdc45ceec9e00",
+      "now": "a0b82ea7e713405d90114793a7f07bf543ad4919c7d0efadd54d553c5dc8afe2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/network-positive-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/network-positive/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/ppcr_c6b7d9_pilot_evaluate_test.json",
+      "pinned": "f631e8d5d5f48c23429b5e7f4da2a2191a3e7957f5c18fb4a229d264266229ed",
+      "now": "afb82aa61ee127759b723da04164f5a11c349444c705059a84c054d87a5873d6",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/ppcr_c6b7d9_pilot_evaluate_test.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/r3-samples-skipped-evaluation.json",
+      "pinned": "dc528f2e2281994ae1e70e6392ca27cd9c141459d9556720a3334402e5387591",
+      "now": "ee30c746947cfd2a96db2bfb87ca96549ff70a3f42e67b6355b5afd758b8f8d4",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/r3-samples-skipped-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/r3-samples-skipped/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/stalled-skip-evaluation.json",
+      "pinned": "8f05453455b133f4beaa17b73dd0edbb8d1c8329da93c7492839c8f099473eeb",
+      "now": "d570ff8d52a3363115f7a0dbab4c479e74e060e1c3cd74896820860dea1522cd",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/stalled-skip-evaluation.json"
+    },
+    {
+      "path": "pilot/run/evaluate-test/stalled-skip/P1-N5/launch_record.json",
+      "pinned": "7c3f4586e9b2d58dafc40d9a72854871b85499560ca297ee505163cce5e03c25",
+      "now": "270ccd837ee35fa47714c0ff2f306b6ff1c4643fce7be58a6edd22c63752aac2",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate-test/exited-followup/P1-N5/launch_record.json"
+    },
+    {
+      "path": "pilot/run/evaluate_test_stdout.txt",
+      "pinned": "cfd860cbefb86f56c1635f85b7fe4b37e040f3a85241f7d8fb2b2ca94951d27e",
+      "now": "1f7bda0987aaf07b222f2207b29a7f7ef6774ddf47067336c8aaf783815c3679",
+      "changedBy": "Revision 1: the evaluator test was rerun with the changed evaluator; version 1's results were moved to dev/evaluate-test-v1-superseded",
+      "pinnedVersionKeptAt": "pilot/dev/evaluate-test-v1-superseded/evaluate_test_stdout.txt"
+    },
+    {
+      "path": "pilot/tool/ppcr_c6b7d9_pilot_evaluate.py",
+      "pinned": "c478ae133377f9ddbbe50b828528f780610ecfbeeb159708779afc72c541cef8",
+      "now": "ca2a96379546f4d0313ac70c680419e166d16ad34cbd6da57c34164267f8e586",
+      "changedBy": "Revisions 1 and 3",
+      "pinnedVersionKeptAt": null
+    },
+    {
+      "path": "pilot/tool/ppcr_c6b7d9_pilot_evaluate_test.py",
+      "pinned": "09628b34c033ad6fa3ee76bc5afde4709426a328d4ac63fd5f06bd9861ed9bb2",
+      "now": "6eab01b759a412aecc9b3d33c0087ed53d8b20f6a8d140cb7c25cfed8ec0a43f",
+      "changedBy": "Revisions 1 and 3",
+      "pinnedVersionKeptAt": null
+    },
+    {
+      "path": "pilot/tool/ppcr_c6b7d9_pilot_specs.py",
+      "pinned": "ea32cba37b921a66c62b1430041f3c52b46bda21d199f2a8776ab7b2a43e34f5",
+      "now": "9e5b84ba8aef5b7d99f8dd5d4306a3869ad0fceac47101aa4adc015751c3f634",
+      "changedBy": "Revisions 2 and 3",
+      "pinnedVersionKeptAt": "pilot/run/tools-at-preparation/ppcr_c6b7d9_pilot_specs.py"
+    }
+  ],
+  "ChangedCount": 43,
+  "PinnedVersionKept": 41,
+  "PinnedVersionNotKept": [
+    "pilot/tool/ppcr_c6b7d9_pilot_evaluate.py",
+    "pilot/tool/ppcr_c6b7d9_pilot_evaluate_test.py"
+  ],
+  "Status": "CHANGES_ALL_RECORDED"
+}

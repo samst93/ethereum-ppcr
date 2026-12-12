@@ -1,0 +1,53 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), offline test of the run sequencer",
+  "Cases": {
+    "case1-followup": {
+      "ok": true,
+      "exit": 0,
+      "ran": [
+        "A",
+        "Aq",
+        "B"
+      ],
+      "stopped": null
+    },
+    "case2-launcher-failure-stops": {
+      "ok": true,
+      "exit": 2,
+      "ran": [
+        "C"
+      ],
+      "stopped": "launcher exit code 1 in C"
+    },
+    "case3-stop-file-after-run": {
+      "ok": true,
+      "exit": 2,
+      "ran": [
+        "E"
+      ],
+      "stopped": "network watcher stop file present: graceful (after E)"
+    },
+    "case4-heartbeat-missing": {
+      "ok": true,
+      "exit": 2,
+      "ran": [],
+      "stopped": "network watcher heartbeat missing (before G)"
+    },
+    "case5-heartbeat-fresh": {
+      "ok": true,
+      "exit": 0,
+      "ran": [
+        "H",
+        "I"
+      ],
+      "stopped": null
+    },
+    "case6-heartbeat-stale": {
+      "ok": true,
+      "exit": 2,
+      "ran": [],
+      "stopped": "network watcher heartbeat 60.1 s old (before J)"
+    }
+  },
+  "Status": "PASS_SEQUENCE_TEST"
+}

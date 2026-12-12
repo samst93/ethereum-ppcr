@@ -1,0 +1,28 @@
+{
+ "run": "P1-C0",
+ "wait": {
+  "reason": "target reached",
+  "seconds": 221.9,
+  "head": 8191,
+  "rpcUpAfterSeconds": 221.3
+ },
+ "checks": [
+  {
+   "name": "main",
+   "status": "PASS",
+   "failures": 0,
+   "informational": false,
+   "file": "check-main.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 2.5
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 1191100416,
+ "dataDirBytes": 2190494867,
+ "nonLoopbackRemotes": []
+}

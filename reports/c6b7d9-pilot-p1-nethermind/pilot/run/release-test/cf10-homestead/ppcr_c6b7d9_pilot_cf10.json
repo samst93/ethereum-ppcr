@@ -1,0 +1,169 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), CF10 consensus configuration",
+  "Chainspec": {
+    "file": "spec-homestead.json",
+    "bytes": 6214,
+    "sha256": "71fdd190250f8fae7f198f6d89da1ed1e4a5848b0c8e8763989ca042eb9fcaec"
+  },
+  "GethForks": {
+    "source": "go-ethereum v1.10.26 params/config.go, MainnetChainConfig",
+    "sourceSha256": "4b7ca5f4cf9200f845af7a9a2b3995de4907607d55602e94382d12025e3c8eff",
+    "checkoutCommit": "e5eb32acee19cc9fca6a03b10283b7484246b15a",
+    "forkBlocksInRange": {
+      "HomesteadBlock": 1150000,
+      "DAOForkBlock": 1920000,
+      "EIP150Block": 2463000,
+      "EIP155Block": 2675000,
+      "EIP158Block": 2675000,
+      "ByzantiumBlock": 4370000
+    },
+    "firstForkAfterRange": [
+      "ConstantinopleBlock",
+      7280000
+    ],
+    "daoForkSupport": true,
+    "c5iForkCheckpointsAgree": true
+  },
+  "GethDao": {
+    "file": "dao.go",
+    "bytes": 9891,
+    "sha256": "62641f3c30aaf3343b82d53ede929a2a40c13f122b7d2a428a684ea63e87bb5d"
+  },
+  "Transitions": [
+    {
+      "key": "homesteadTransition",
+      "chainspec": [
+        1150001
+      ],
+      "expected": 1150000,
+      "match": false
+    },
+    {
+      "key": "daoHardforkTransition",
+      "chainspec": [
+        1920000
+      ],
+      "expected": 1920000,
+      "match": true
+    },
+    {
+      "key": "eip150Transition",
+      "chainspec": [
+        2463000
+      ],
+      "expected": 2463000,
+      "match": true
+    },
+    {
+      "key": "eip155Transition",
+      "chainspec": [
+        2675000
+      ],
+      "expected": 2675000,
+      "match": true
+    },
+    {
+      "key": "eip160Transition",
+      "chainspec": [
+        2675000
+      ],
+      "expected": 2675000,
+      "match": true
+    },
+    {
+      "key": "eip161abcTransition",
+      "chainspec": [
+        2675000
+      ],
+      "expected": 2675000,
+      "match": true
+    },
+    {
+      "key": "eip161dTransition",
+      "chainspec": [
+        2675000
+      ],
+      "expected": 2675000,
+      "match": true
+    },
+    {
+      "key": "maxCodeSizeTransition",
+      "chainspec": [
+        2675000
+      ],
+      "expected": 2675000,
+      "match": true
+    },
+    {
+      "key": "eip140Transition",
+      "chainspec": [
+        4370000
+      ],
+      "expected": 4370000,
+      "match": true
+    },
+    {
+      "key": "eip211Transition",
+      "chainspec": [
+        4370000
+      ],
+      "expected": 4370000,
+      "match": true
+    },
+    {
+      "key": "eip214Transition",
+      "chainspec": [
+        4370000
+      ],
+      "expected": 4370000,
+      "match": true
+    },
+    {
+      "key": "eip658Transition",
+      "chainspec": [
+        4370000
+      ],
+      "expected": 4370000,
+      "match": true
+    },
+    {
+      "key": "eip100bTransition",
+      "chainspec": [
+        4370000
+      ],
+      "expected": 4370000,
+      "match": true
+    }
+  ],
+  "Dao": {
+    "beneficiary": [
+      "0xbf4ed7b27f1d666546e30d74d50d173d20bca754"
+    ],
+    "gethRefundContract": "0xbf4ed7b27f1d666546e30d74d50d173d20bca754",
+    "beneficiaryMatch": true,
+    "accounts": 116,
+    "gethDrainList": 116,
+    "accountsMatch": true
+  },
+  "BlockReward": {
+    "0": "5000000000000000000",
+    "4370000": "3000000000000000000",
+    "7280000": "2000000000000000000"
+  },
+  "BlockRewardMatch": true,
+  "DifficultyBombDelays": {
+    "4370000": 3000000,
+    "7280000": 2000000
+  },
+  "BombDelayMatch": true,
+  "OutsideRange": {
+    "eip145Transition (Constantinople)": [
+      7280000
+    ]
+  },
+  "Note": "Special cases handled in code rather than in the chain specification (the RIPEMD-160 touch at block 2,675,119) lie outside the pilot's blocks 0 to 131,071 and are not compared here.",
+  "Failures": [
+    "homesteadTransition"
+  ],
+  "Status": "FAIL"
+}

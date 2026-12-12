@@ -1,0 +1,25 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), chain specification for control nc5",
+  "Source": {
+    "file": "spec-good.json",
+    "bytes": 6214,
+    "sha256": "28ac931944ba91a1c572bb08b7990173dda3e29299a1763e8179ec68ee833126"
+  },
+  "Variant": {
+    "file": "spec-variant.json",
+    "bytes": 7606,
+    "sha256": "87d7a181af14da634357ebd94423d86cb16500ac457ba1110fee938467597e51"
+  },
+  "Path": "/engine/Ethash/params/blockReward",
+  "Change": {
+    "block": 0,
+    "before": "0x4563918244f40000",
+    "after": "0x3782dace9d900000"
+  },
+  "BlockRewardAfter": {
+    "0x0": "0x3782dace9d900000",
+    "0x42ae50": "0x29a2241af62c0000",
+    "0x6f1580": "0x1bc16d674ec80000"
+  },
+  "Note": "Re-serialised JSON; the only semantic change is the block-0 reward. The genesis is unchanged."
+}

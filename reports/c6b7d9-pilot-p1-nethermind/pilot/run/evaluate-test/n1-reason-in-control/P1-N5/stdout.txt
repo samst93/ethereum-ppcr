@@ -1,0 +1,5 @@
+Nethermind starting
+Using trusted accumulator file accumulators.txt
+Imported block 4096
+Processed block 8191 (0xa6860fef)
+Invalid block 1 (0x88e96d45): invalid difficulty

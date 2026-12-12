@@ -1,0 +1,5 @@
+Nethermind starting
+Using trusted accumulator file accumulators.txt
+Imported block 4096
+Processed block 8191 (0xa6860fef)
+Era import failed: Checksum verification failed for mainnet-00000-5ec1ffb8.era1

@@ -1,0 +1,30 @@
+{
+ "run": "P1-N1",
+ "wait": {
+  "reason": "head unchanged for 90 s",
+  "seconds": 112.9,
+  "head": 0,
+  "rpcUpAfterSeconds": 21.5
+ },
+ "checks": [
+  {
+   "name": "observe",
+   "status": "PASS",
+   "failures": 0,
+   "informational": true,
+   "file": "check-observe.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 1.8
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 868745216,
+ "dataDirBytes": 3602749,
+ "nonLoopbackRemotes": [
+  "tcp [<own-ipv6>]:54327 -> [2607:f2d8:1:3c::4]:443 SYN_SENT"
+ ]
+}

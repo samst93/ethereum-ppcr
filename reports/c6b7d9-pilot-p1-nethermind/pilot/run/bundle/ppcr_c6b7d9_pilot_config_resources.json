@@ -1,0 +1,1487 @@
+{
+  "assembly": {
+    "file": "Nethermind.Config.dll",
+    "sha256": "ff04efa4a0f9e9b37533a302ccee301b3ebd7c0016f3733556bb2c5f15a97c63"
+  },
+  "resources": [
+    {
+      "name": "Nethermind.Config.chainspec.AuRaTest.json",
+      "offset": 0,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 19950,
+      "sha256": "d0a49b5fc51facc1cc6927c77da61a5a9969be79affe4d594aa2417346438503",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.chiado.json",
+      "offset": 19960,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 239083,
+      "sha256": "59843d484397facadd511c2c27f101c336d903760886eb790170e904b0325d13",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.energyweb.json",
+      "offset": 259048,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 207756,
+      "sha256": "5dedb25779a1f2d230fe8658651547e602076967b71f14d14fb984dbf38a9b3b",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.foundation.json",
+      "offset": 466808,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 887936,
+      "sha256": "a31352004f5f8015357cd4ecd3693553300af4113cab97ee724f81f6c14dc89a",
+      "head": "7b0a202022247363",
+      "written": "Nethermind.Config.chainspec.foundation.json"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.genesis.json",
+      "offset": 1354752,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 22531,
+      "sha256": "81e20ee0ff29756b018e1d2ad27d6da9db1980fffba7e590a89d1da7e8f308d6",
+      "head": "7b0a202022636f6e"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.gnosis.json",
+      "offset": 1377288,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 29970,
+      "sha256": "ec4820baecb006bf7f87545aeba42259e87dff7df684ced680561f666f777161",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.hoodi.json",
+      "offset": 1407264,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 51664,
+      "sha256": "7c3cf8fa4cf5f85fbdc40a23f58c65df6f86298c15c02508b514da0ebd813a0e",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.joc-mainnet.json",
+      "offset": 1458936,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 26874,
+      "sha256": "f4a2f28d28451991e796921db746436f8fa5349500943cf7a0371b5e5e391da2",
+      "head": "7b0a20202020226e"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.joc-testnet.json",
+      "offset": 1485816,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 23018,
+      "sha256": "910d0b7cab9942cb0f10b386594f5430e63ca72c4071284ef8dfb64cb84de63b",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.linea-mainnet.json",
+      "offset": 1508840,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 25831,
+      "sha256": "e260cafdd0a9b1627cca0631ed96c01a3d06c9d76418a1699bc98b610180ceb0",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.linea-sepolia.json",
+      "offset": 1534680,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 25379,
+      "sha256": "1217fab3e684bfe652e961c0341ff94c62b894c57fe49558cf6d3478d01f3b9e",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.plataberget.json",
+      "offset": 1560064,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 45342,
+      "sha256": "b606986f79713f91374be7e016a786d3179611a7cc0740b1b80b34fcf00f22c7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.poacore.json",
+      "offset": 1605416,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 19976,
+      "sha256": "f93bcd071057facb2f162f7fac9d5790ff06def650962477e15fd2806fd649f6",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.sepolia.json",
+      "offset": 1625400,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 4122,
+      "sha256": "dbdfcfb6792a31f208bf27e60ea7aa7d9cab936ac06926d77eb11e628f4e0a20",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.spaceneth.json",
+      "offset": 1629528,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 8477,
+      "sha256": "4685b92325d63d8a2c1e43b80c25458734ca075f900b2cc0fe1e54f7a1e19208",
+      "head": "7b0a09226e616d65"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.surge-hoodi.json",
+      "offset": 1638016,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 432073,
+      "sha256": "63f14c276e92f41ff078e732b715b3002e26b00f5d9ea1006bff81fbfd0f5493",
+      "head": "7b0a202022766572"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.taiko-alethia.json",
+      "offset": 2070096,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 315781,
+      "sha256": "305a1d15080129ca628492122299d775d5db07fc7b7436ad5cfa6bc0ef0bb0d9",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.taiko-hoodi.json",
+      "offset": 2385888,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 307405,
+      "sha256": "c7b20567da0e5e3249c90a2cad1496c4718ef42704168fe0004660c9fb3560b4",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.volta.json",
+      "offset": 2693304,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 212977,
+      "sha256": "2e7306498ac863a5015cd5913e87355fb70790fd23312838fcc279d9c150eeec",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.xdc-testnet.json",
+      "offset": 2906288,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 76210,
+      "sha256": "d30b7d4fb4c22fd7b7ecb115c1b19f42a8ddcaaeb693d00400a797f26f9a7ea0",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.xdc.json",
+      "offset": 2982504,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75613,
+      "sha256": "84bdb1dafa452f20a5e598179fc2bf91429977d3fdb808f87168416668f4e6c6",
+      "head": "7b0a2020226e616d"
+    },
+    {
+      "name": "configs/AuraTest.json",
+      "offset": 3058128,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 498,
+      "sha256": "c32ce35aa655ef049f08ac256cfef25187de829a49a65e32c39a15bfc500ea73",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/automata-mainnet.json",
+      "offset": 3058632,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 830,
+      "sha256": "7293814255e223ddbd7a1120a53a7d5e8e907d1bf66c8c27133ee7f07c721198",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/bob-mainnet.json",
+      "offset": 3059472,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 796,
+      "sha256": "72ca9ef9ae089ba1fbfec1ac45d42aab42a6ea5881f4ee5a28b100566051a3f4",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/boba-mainnet.json",
+      "offset": 3060272,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 806,
+      "sha256": "08f0140aa134672b0293baea5ae5539a44417445caebd4d71aedd10f2b024bac",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/boba-sepolia.json",
+      "offset": 3061088,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 806,
+      "sha256": "b07b9cc1c352fc0b8ce35539bb1ef76c438e5046d465e7b70261b795f628d77d",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/camp-sepolia.json",
+      "offset": 3061904,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 825,
+      "sha256": "faf2e118a970304f603b5560bdfa65cac57f3d533432f033b5d6d215fc5fa88d",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/celo-sep-sepolia.json",
+      "offset": 3062736,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 833,
+      "sha256": "048bb2e2c96dcc446a957f7f3f74da19baf2e64ccd15c0093a54e9426a31c83f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/chiado.json",
+      "offset": 3063576,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1728,
+      "sha256": "ffd257d87a91d4752858edf98db60eab809d7012e7edec70f044d028826e13c7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/chiado_archive.json",
+      "offset": 3065312,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1191,
+      "sha256": "b8097fdc8f542e517aaa1a62494b757ac99b673c9a26448a2db0b29d3e6e47ee",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/cyber-mainnet.json",
+      "offset": 3066512,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 810,
+      "sha256": "f8c5ffbb828ce6f7e06f17851afb85d910c8af2045fde2eb19b4e482e054371b",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/cyber-sepolia.json",
+      "offset": 3067328,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 811,
+      "sha256": "7393da3bd3e4331bd5d9bf640f6b1282bc74af5f68ae6efba71101abbb1a2d84",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/energyweb.json",
+      "offset": 3068144,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 882,
+      "sha256": "7652bdc313912a5424aa129705112ed5a8bba1f733a57f13eaea8632843a9556",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/energyweb_archive.json",
+      "offset": 3069032,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 985,
+      "sha256": "ceb5a08d60f5fc7e8294f91b5707a902a0d23c23511bf7e5894a0acbe6317c3a",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/ethernity-mainnet.json",
+      "offset": 3070024,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 826,
+      "sha256": "8fa33574d94e5eee01648dbd97ab0f19278020ddf2e64b694c67dac69228c494",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/fraxtal-mainnet.json",
+      "offset": 3070856,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 807,
+      "sha256": "e99379e417e441f6d390bdbaf578c91eaa47e1cef79c0730e766f9c962382208",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/funki-mainnet.json",
+      "offset": 3071672,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 815,
+      "sha256": "27b7d9116414f228da593605e6316fc78281733d4ce2ee38c40a993c179f6261",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/funki-sepolia.json",
+      "offset": 3072496,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 817,
+      "sha256": "b87b77edb0b49e7ec248737b3bbf57989a4703afa693ddb00215739aa193ac61",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/giwa-sepolia.json",
+      "offset": 3073320,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 811,
+      "sha256": "9d8e4979f6ebb221e451ea438227aff947d0401f283465e6486b98cbd25f7190",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/gnosis.json",
+      "offset": 3074136,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1679,
+      "sha256": "2143a5290633d0ca72e3efe1284beb9f6c289ba41fd2b67d2987b15b72c3d57e",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/gnosis_archive.json",
+      "offset": 3075824,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1027,
+      "sha256": "75d20963862563d31931d0468b1cf6727c6b1baff05045684b09f4d91962afd7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/hashkeychain-mainnet.json",
+      "offset": 3076856,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 845,
+      "sha256": "893127568ce8dba3b97cf4cc01c7ae844816cb719e02d4e91d0592fb19c6a0d8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/hoodi.json",
+      "offset": 3077712,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 883,
+      "sha256": "a7e9af3b8275357bbfda3ec349193bbca3d1a576aec119c3bb7add3e0c37f9ad",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/hoodi_archive.json",
+      "offset": 3078600,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1041,
+      "sha256": "bba0ca13eebf963c392b15863e9dc8c686f8a4f1f371c46ad19473868d304a0d",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/ink-mainnet.json",
+      "offset": 3079648,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 805,
+      "sha256": "9ad32dfc833c340a7ee48b27fff17ad328b3acff5d0a575cf02a2275a0610c9c",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/ink-sepolia.json",
+      "offset": 3080464,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 813,
+      "sha256": "8bfd2e5dc3fee7b12d8a3a531bac95ab81e46b05246d6128865882dbecba5bd8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/joc-mainnet.json",
+      "offset": 3081288,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 829,
+      "sha256": "4a8ba1688c9de1338bf885b8971605c96eb3c5eaab63b740107e9f5f46c610c1",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/joc-mainnet_archive.json",
+      "offset": 3082128,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 879,
+      "sha256": "d5f5ceb4e3a98aa4e68f0dd6b660b81f66d7c30c15ff37cd8ce0412fe8542ada",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/joc-testnet.json",
+      "offset": 3083016,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 829,
+      "sha256": "9479e5763a111b0cb000e6745630131d49012ed98a102195b31852d419867887",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/joc-testnet_archive.json",
+      "offset": 3083856,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 879,
+      "sha256": "e950700e605af0c08f0cdda54da0926429a66d138c53c388f81bce2cce61b0b8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/linea-mainnet.json",
+      "offset": 3084744,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 777,
+      "sha256": "885cdab9ca04ad6cb385b800726feb46c098ab544cc96e2c0a29969153705d8a",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/linea-mainnet_archive.json",
+      "offset": 3085528,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 729,
+      "sha256": "59b9cc5c8ada48a2d4e4792b24da511ce280c47465d604551a9be7523f8918b6",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/linea-sepolia.json",
+      "offset": 3086264,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 777,
+      "sha256": "ae904929c85f1cd1ee0ca245b7818da37ecb370534642e2ea71b31e3e44a50f7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/linea-sepolia_archive.json",
+      "offset": 3087048,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 729,
+      "sha256": "9612fc81c81086babc59d9abe818abbe9f5622502b52dc150f5e69a5eed61720",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/lisk-mainnet.json",
+      "offset": 3087784,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 802,
+      "sha256": "1460f148f0b076d99c0b8f37fa50d009ce658c7d38c648b1f9c4f75ff612beee",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/lisk-sepolia.json",
+      "offset": 3088592,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 810,
+      "sha256": "b9ef01b41f37af667249f4855808c5a17df7d8777eac8ea4d2a60bc768cd5e65",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/lyra-mainnet.json",
+      "offset": 3089408,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 802,
+      "sha256": "05678788863cfb1b18d6780bbec5620ab0ecd7e607e99d9bccdcec389293f30e",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/mainnet.json",
+      "offset": 3090216,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1121,
+      "sha256": "dc34b816b635e7c43f06589558dc3510dc2d21dca36d99266971b3b6f27e1b07",
+      "head": "7b0a202022247363",
+      "written": "configs__mainnet.json"
+    },
+    {
+      "name": "configs/mainnet_archive.json",
+      "offset": 3091344,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1253,
+      "sha256": "5d55c20151e8221861b12fd6fc48526716763dc1a97519dfcbf05016f0561bce",
+      "head": "7b0a202022247363",
+      "written": "configs__mainnet_archive.json"
+    },
+    {
+      "name": "configs/mainnet_aztec.json",
+      "offset": 3092608,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1341,
+      "sha256": "c1832c84dc339a702e7610921aef0996bcab3c4b80eca38ea616adbca1870c16",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/metal-mainnet.json",
+      "offset": 3093960,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 804,
+      "sha256": "b1546370e784531b2201c68fd1b5078bbb2c1f6734686db231291d90c159acf0",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/metal-sepolia.json",
+      "offset": 3094768,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 812,
+      "sha256": "97eeabf9a9c7665a1a01465875e81a51526e28ec8dc37a8b53f82192e30ad231",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/mint-mainnet.json",
+      "offset": 3095584,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 802,
+      "sha256": "30c9113906e5f14a3f852fa804b01a640ba344b40cabf3146fc71992566ba2e1",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/mode-mainnet.json",
+      "offset": 3096392,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 816,
+      "sha256": "faaae922f1abda50f01ad9dd5d3648bec5eb16aeefd4f6eda8f549b6f711c89b",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/mode-sepolia.json",
+      "offset": 3097216,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 806,
+      "sha256": "3e9e0c5f53337ccb24954c67c28d285c84738f2b6030fb7f075c4d8d3d959d98",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/none.json",
+      "offset": 3098032,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "head": "7b7d0a"
+    },
+    {
+      "name": "configs/op-mainnet.json",
+      "offset": 3098040,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1006,
+      "sha256": "05ed7c6436cc7c66f02c734e4f5335b0037a5129cb48d998ba7977958fb48662",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/op-mainnet_archive.json",
+      "offset": 3099056,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1355,
+      "sha256": "b00ad96fba7dbe19a851d0b8593159b4c8b993ecf043ce5fd2681e8fc49e107e",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/op-sepolia.json",
+      "offset": 3100416,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 925,
+      "sha256": "a25a937f1ac7dbe679e65fb6ec89e1e9441df98db76df32ae9f5c50ddbe66c83",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/op-sepolia_archive.json",
+      "offset": 3101352,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 900,
+      "sha256": "9342ea78d58d5e81b4237d55922e7cd06d81f5272461ca9d1eb3afabbd15f781",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/orderly-mainnet.json",
+      "offset": 3102256,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 814,
+      "sha256": "2241aa0ba0a2ba9761015339fbaeeccffd3b9ceccaa4d9fb15fc416006210cc4",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/ozean-sepolia.json",
+      "offset": 3103080,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 823,
+      "sha256": "e37d84b308f0b275685bf406c734c32a4587d9f1de4ce42fd7935c7cf9a9ad35",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/pivotal-sepolia.json",
+      "offset": 3103912,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 823,
+      "sha256": "53bdd2c9410a9fdfde9f21ae720df4aaae1a11fa25b73e9ac48ec379b08f040f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/plataberget.json",
+      "offset": 3104744,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 894,
+      "sha256": "d6b30874db8f7662400f98efa63fcc8ee3159f428232ea76c0332d3dc09780dd",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/plataberget_archive.json",
+      "offset": 3105648,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1052,
+      "sha256": "3c368df4de84cbb089d429db1846c97b489e4418d059191728a1836075fefc24",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/poacore.json",
+      "offset": 3106704,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 849,
+      "sha256": "ec28190ba67abb915f0e7f001e57cb0083120ba40e8dc1e9ece6f21a4122a161",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/poacore_archive.json",
+      "offset": 3107560,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 705,
+      "sha256": "79d3056513c89b1ca4807f89c472bcba25a162b4d996d68c477c6d5303791a34",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/poacore_validator.json",
+      "offset": 3108272,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 999,
+      "sha256": "ead33cfc3f90776f9cb5e35c03f4025a5461c56ff75bca5b4694325a3e7a19d4",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/polynomial-mainnet.json",
+      "offset": 3109280,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 821,
+      "sha256": "6db0310792accf2a577d71dafadf5c079436f38a314be00d3b8dfbb2d5a3f1d9",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/race-mainnet.json",
+      "offset": 3110112,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 800,
+      "sha256": "58acd4be3b1027992d12be0d43b8a0e17963e47cb0d136f70d36394738e07010",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/race-sepolia.json",
+      "offset": 3110920,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 800,
+      "sha256": "a54b44f2f5b063d97e9c0e77dc3c6a1dba947f86ae1455c2a48e46e2d4b1e028",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/redstone-mainnet.json",
+      "offset": 3111728,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 819,
+      "sha256": "264096084ac77a31c1588ce37e8010bf33ae838b275d6369b92447441d108a0f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/sepolia.json",
+      "offset": 3112552,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1124,
+      "sha256": "10c0c2c74753c3b1ef94a5c389e6d8207dd2a774feed9c897b5a1653627f31e1",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/sepolia_archive.json",
+      "offset": 3113680,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1053,
+      "sha256": "c13af9b40ab035d1f45f961a6ce4a698704cbe89976b5503ebf27fe51f414c73",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/settlus-mainnet-mainnet.json",
+      "offset": 3114744,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 859,
+      "sha256": "20d72f69fc3ee8319e5a5261f92d0456bc2baeb5c76e7ddc4d31edb5e6281db3",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/settlus-sepolia-sepolia.json",
+      "offset": 3115608,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 863,
+      "sha256": "e63258660d3fa06f31002dc5145b57f82ed859cec04cbee8fa286fdfd8e193a7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/shape-mainnet.json",
+      "offset": 3116480,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 826,
+      "sha256": "405fb61e1f43ab2686cc8f52fe4ad27879d1d5d732f9effebdeaee957a055bcd",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/shape-sepolia.json",
+      "offset": 3117312,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 826,
+      "sha256": "4706891c1b92b6cc7dcbdc710d7b90512ba6425c4eaa910049c4c05d58b373dd",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/soneium-mainnet.json",
+      "offset": 3118144,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 810,
+      "sha256": "449aac602696e59141fcffe2584d054f24b8596402ce8c044259a4746a3dc62e",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/soneium-minato-sepolia.json",
+      "offset": 3118960,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 838,
+      "sha256": "93416d0cae96ed7f8554c09170763c70f208e14e31b61a2f6177757152ebac8c",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/spaceneth.json",
+      "offset": 3119808,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1168,
+      "sha256": "9593e2591ae9f0cb402bba2a3fad59ecd072b2599ffcdd2e3f1326e38efe254c",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/spaceneth_persistent.json",
+      "offset": 3120984,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1123,
+      "sha256": "0b0a3bbca8a511f17d61af1cd9dbe82d58a33d1ad729037fda4edf93d3f06dd2",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/sseed-mainnet.json",
+      "offset": 3122112,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 810,
+      "sha256": "2f53001dc5e5c43696f46440a1bf9c23f58498af9540d5a9e1b987aa991768c8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/surge-hoodi.json",
+      "offset": 3122928,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 881,
+      "sha256": "e8328eb7cb2fd2148850616665f0da30cf4377e049501a9636ca75326d4ecde7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/swan-mainnet.json",
+      "offset": 3123816,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 817,
+      "sha256": "039d7dd3ba2ac908d3ea3d1053cd1ed1c9cf5fce2b6af4d45458faa58c0de03b",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/taiko-alethia.json",
+      "offset": 3124640,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 617,
+      "sha256": "30a54a7b7593051ae59d4f9aad7ffc8c726b5bf7f5a93a115f14fc17b46eff14",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/taiko-hoodi.json",
+      "offset": 3125264,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 611,
+      "sha256": "e723d25aadba5dc9e0d90ddc2ebb8b9c77426cd53ed34c2c0ee0e205f17fe9a8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/tbn-mainnet.json",
+      "offset": 3125880,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 815,
+      "sha256": "3d07baf13146d9e6f7c4a356f1a44ce350fe1518dfed53eb6c2bf6a38199709f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/tbn-sepolia.json",
+      "offset": 3126704,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 819,
+      "sha256": "730ee749ddcffbc9e72d526977b215177d8858809083bfc5e5c419b2dbe17a6f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/unichain-mainnet.json",
+      "offset": 3127528,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 828,
+      "sha256": "a98fed0cb66a0b358b75a1d6abf7d5f78c273aca694e993c3ab2f223d5155dbb",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/unichain-sepolia.json",
+      "offset": 3128360,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 828,
+      "sha256": "4ff64a6e11300cf771eac8b360daeb2a74607eab08b4dd36fbc60fd6d88a768f",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/volta.json",
+      "offset": 3129192,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 904,
+      "sha256": "92de44ebfabd94cd3a0c02b600acb400a6ed4f86df76403a7da2d6c760c4c543",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/volta_archive.json",
+      "offset": 3130104,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 778,
+      "sha256": "41b99747fcee21a5fccb528e340eacea6746a633a242f99a60841b937b759176",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/worldchain-mainnet.json",
+      "offset": 3130888,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 962,
+      "sha256": "5fd8b1901903b53a0afd04b146639583d8bfc2fd63bc30e9d3654ad1dbc7ac2d",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/worldchain-mainnet_archive.json",
+      "offset": 3131856,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 901,
+      "sha256": "6446ddeb18ea0e1a50100dfe4c2f95dfaf66aab6dd46ec5bed55daa11663375d",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/worldchain-sepolia.json",
+      "offset": 3132768,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 962,
+      "sha256": "6b3e515db8728ecbed2f59aa87ec1d43f877605082184126754e22aa097052bc",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/worldchain-sepolia_archive.json",
+      "offset": 3133736,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 901,
+      "sha256": "65fd69e8e6c7c9c52a8116962d800206b2fe687bd8b875eaa226b5c6ab4af9c7",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/xdc-testnet.json",
+      "offset": 3134648,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1034,
+      "sha256": "42b109736465be66e420a6044ab089ba215eddb8b63552ea6f50e325c0d2bf57",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/xdc.json",
+      "offset": 3135688,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 1032,
+      "sha256": "50b2f1754da02b060d49ae5c3cca6f6a4964e984af9cfb3a1728ef98b88dfa69",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/xdc_archive.json",
+      "offset": 3136728,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 949,
+      "sha256": "7e72021d4b60e5dc20d506631eaa98a8b6c0e7182b0a2802ffc5a7a139aca522",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/xterio-eth-mainnet.json",
+      "offset": 3137688,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 830,
+      "sha256": "ebb6219c5bc4ee260ff4b5dead7359d22f83a6f0d072e2080e76e7a20d2998b2",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/zora-mainnet.json",
+      "offset": 3138528,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 801,
+      "sha256": "aa30cca861f013b1b1092b7de7cf35487cdeac67d321183e232d243e6a8af220",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "configs/zora-sepolia.json",
+      "offset": 3139336,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 809,
+      "sha256": "e3665e8a43980f2c600efb3827e4bf623403a86ea7ac508d77316ddc60d793e8",
+      "head": "7b0a202022247363"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.automata-mainnet.json.zst",
+      "offset": 3140152,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 83655,
+      "sha256": "7ac4295c1b110a4d06da36489aa492f19efc6d71aff87d50087ef9950f450f7d",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.bob-mainnet.json.zst",
+      "offset": 3223816,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 74074,
+      "sha256": "738224405d67e3eeebc4d8a11763ff1d257ce3ae8ab2e55b8b6a00d2056d7ac4",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.boba-mainnet.json.zst",
+      "offset": 3297896,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 5447,
+      "sha256": "02ec44774693a5769c4686c17991bdc62119fee959844833ff9e95adffa5fb2a",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.boba-sepolia.json.zst",
+      "offset": 3303352,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 5458,
+      "sha256": "634006fab87157e4fbeddb98cc30c9f0350ff71e199ef7a67c51cfb6293beb9d",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.camp-sepolia.json.zst",
+      "offset": 3308816,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 79812,
+      "sha256": "b87f0aa578844be4f8aea9bf4fe7d874e89443af5364dc19f5b02dd6842d939d",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.celo-sep-sepolia.json.zst",
+      "offset": 3388632,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 91738,
+      "sha256": "232672d2d20632dbf05c94523be569b167ef58bad079a128c01f862c22270ad0",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.cyber-mainnet.json.zst",
+      "offset": 3480376,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77745,
+      "sha256": "3966780aa996675756be361de89d3084430ac70e997483a6facadc7566303eac",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.cyber-sepolia.json.zst",
+      "offset": 3558128,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77639,
+      "sha256": "be54730d93b95169c05cd9b572fe5e2213fb5657e64e90ba427ce7cbccb5241e",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.ethernity-mainnet.json.zst",
+      "offset": 3635776,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 76025,
+      "sha256": "9dd84fd3ffe70ea23ed8e5efbb82ed5f85323e5766e48b4cc216ba5c33f78c2f",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.fraxtal-mainnet.json.zst",
+      "offset": 3711808,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 148030,
+      "sha256": "70aeb3217295c6413865639160d449ade8d2f61d89499602cff0cf40dbae1d60",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.funki-mainnet.json.zst",
+      "offset": 3859848,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 83749,
+      "sha256": "bb5eb0531732560d1b5f26571f127131bbe26700d7bfd972bbb6292692c6468c",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.funki-sepolia.json.zst",
+      "offset": 3943608,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77684,
+      "sha256": "a3f36a7be589e7afd9d2c510ddf42b05cd7c88bf491f5bfe9f797bb2417ade50",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.giwa-sepolia.json.zst",
+      "offset": 4021296,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 88173,
+      "sha256": "9af7265368f3bc00464f91143d17ae4739427a153c74599c72862739570bb8d8",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.hashkeychain-mainnet.json.zst",
+      "offset": 4109480,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 87282,
+      "sha256": "38fe3ee9bf3ccb1700cafc33b7f257ae2a81078826769a99c03d811c991143f2",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.ink-mainnet.json.zst",
+      "offset": 4196768,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 92186,
+      "sha256": "d0989e58f9b440668c974046f522df08954dfc9799173fc90c38170db570f85a",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.ink-sepolia.json.zst",
+      "offset": 4288960,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 92189,
+      "sha256": "1db247a89c43c96e1930fe758bd5ffd23f5dece360d9d9b47769d75e10ff85c8",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.lisk-mainnet.json.zst",
+      "offset": 4381160,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 74041,
+      "sha256": "2c18dad59515bac1403aafe75e6de08cd1f2f857235b18708f4670ac4f807ec7",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.lisk-sepolia.json.zst",
+      "offset": 4455208,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75697,
+      "sha256": "10415e1cf600569965cbb6583a56c4b46b559ef5d9f25c28ad7fd21fef54ecf2",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.lyra-mainnet.json.zst",
+      "offset": 4530912,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 40551,
+      "sha256": "02a34d273e72db5a797b215ee40a3d82cdb23e58978304a977083d8b511e01c0",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.metal-mainnet.json.zst",
+      "offset": 4571472,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 74147,
+      "sha256": "05298e03fc742ae5c674b772a81c21ec5f0220cdf17605f0be734dd434e3994c",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.metal-sepolia.json.zst",
+      "offset": 4645624,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 41042,
+      "sha256": "9ac307267fa5da760783cdf4c4463e03a82dbda8d47965a3af5affbce617b398",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.mint-mainnet.json.zst",
+      "offset": 4686672,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 74070,
+      "sha256": "66edba8d9f6d4f3a4970ad45e4e130e7ce022031e29a3960c089bd2be444c786",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.mode-mainnet.json.zst",
+      "offset": 4760752,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 40916,
+      "sha256": "3fbe3e01b5b7517c3cba117110e9287f65f83f4ed53584a54c1e2bedb7c2560d",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.mode-sepolia.json.zst",
+      "offset": 4801672,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 45446,
+      "sha256": "836fe262fb46ded2fb9b82564fe356c080e3f420dc6111b457e6a49c9508cec5",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.op-mainnet.json.zst",
+      "offset": 4847128,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 5619,
+      "sha256": "e2910962a9d39823e06d8ee8037c482dea2badc72b4d2ad23cf09f76b5987d21",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.op-sepolia.json.zst",
+      "offset": 4852752,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 53143,
+      "sha256": "148b0cd627b363476bb9fd302b481fad29b30beec82e419cb73d56b4e2517a97",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.orderly-mainnet.json.zst",
+      "offset": 4905904,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 40857,
+      "sha256": "f8911819db560474145235fdd7e7128cde51a1382987aeba9d6b4e9b898d84c3",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.ozean-sepolia.json.zst",
+      "offset": 4946768,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75874,
+      "sha256": "4fe663c2b2c9a534076d34c568bab1f6d34d20ad3efc8e7ae46a558f1ef697ec",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.pivotal-sepolia.json.zst",
+      "offset": 5022648,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 79647,
+      "sha256": "a082dcf8a41c05ff7e1fd5b380046230e8bcc4e9fd795a0bc7049e914173cd88",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.polynomial-mainnet.json.zst",
+      "offset": 5102304,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 74085,
+      "sha256": "7118471afaee781151dd9656f0945f0403dbe3f88624e93dd746f770d4e5b361",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.race-mainnet.json.zst",
+      "offset": 5176400,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75729,
+      "sha256": "cbb31a38cae5b3d5ae304cd5d45f197b38e61edd954b8d2de64c5785807a4aac",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.race-sepolia.json.zst",
+      "offset": 5252136,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75875,
+      "sha256": "67587ddcc428903da7734d2ee4345c057c05e8ae065e4aba5dc635310c467efe",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.redstone-mainnet.json.zst",
+      "offset": 5328016,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 73850,
+      "sha256": "78577d3587310380e16c71ce7e1d72d069e68f2d788c5c4274876845dc88ddc8",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.settlus-mainnet-mainnet.json.zst",
+      "offset": 5401872,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 88112,
+      "sha256": "106e21b99c90b73716207ba190372015cb0231af1c8a399734ff593d0f5fbcf7",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.settlus-sepolia-sepolia.json.zst",
+      "offset": 5489992,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 91979,
+      "sha256": "17f6461a2ed81406015f29d21e421e0b52b172305c2168fd2fb015f9ce8bd1d6",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.shape-mainnet.json.zst",
+      "offset": 5581976,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 73927,
+      "sha256": "144f0bd3a7f271c89392e7c1e578a3860d6b79e49b7d1b6ab394c10e7186d927",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.shape-sepolia.json.zst",
+      "offset": 5655912,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77793,
+      "sha256": "939e47fcf41e58b324db6f8aeeb119fbef7f2f8aa43e68242fa280274d540028",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.soneium-mainnet.json.zst",
+      "offset": 5733712,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 92161,
+      "sha256": "5dc2f9d2cbbe2a8bb4b5ad13ba53fbcb80e3a593a5f67931f6fa9a42acbdc2a8",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.soneium-minato-sepolia.json.zst",
+      "offset": 5825880,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 83912,
+      "sha256": "a32fca2c8a220d28f65593ff99d0773f6318cb0b7aa900e302561ecfb219fd97",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.sseed-mainnet.json.zst",
+      "offset": 5909800,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 75933,
+      "sha256": "756d77a2f58815ff6de35fd2bc5b7a3736c9bb93f033b89af5c546bf3e0598c6",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.swan-mainnet.json.zst",
+      "offset": 5985744,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 72868,
+      "sha256": "611c4674d77bf401ab3045f00deaa75f97eb24174227344410269c1efebb9056",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.tbn-mainnet.json.zst",
+      "offset": 6058616,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 87783,
+      "sha256": "028dea2b4904e354eee6b63205977c88e883fafb6981279f9fcdb05d8b56b4a2",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.tbn-sepolia.json.zst",
+      "offset": 6146408,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 79773,
+      "sha256": "3dd9908b0cfa977c9d39f75a9b9f9c6b7481e2d10f2f336d839c53ca322ae85a",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.unichain-mainnet.json.zst",
+      "offset": 6226192,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 121821,
+      "sha256": "f22eaac991b0cb048462c9bc75bffce8ff1e354cd901b3c3e62277aac80fa2de",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.unichain-sepolia.json.zst",
+      "offset": 6348024,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 107093,
+      "sha256": "78945a8cd61ca507c434c2eb2c3c972d520950b7448ab56f3aaacb87b98a34a2",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.worldchain-mainnet.json.zst",
+      "offset": 6455128,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77879,
+      "sha256": "1940f0c6b762f1f41d7af4d430ca243798dbb7120abfc0056b9f6c2920542465",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.worldchain-sepolia.json.zst",
+      "offset": 6533016,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77950,
+      "sha256": "5d0cbe639b673b919c3821b43dade4742255bcbb2713a93b90ae567f2425cee2",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.xterio-eth-mainnet.json.zst",
+      "offset": 6610976,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 77675,
+      "sha256": "fab7fdef5e85bab86f725980af60038a7cb956f8cda3066ee6d2554807cce476",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.zora-mainnet.json.zst",
+      "offset": 6688656,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 45392,
+      "sha256": "1551ef5f53f1789bba51e4e7f858b85e91f045d4f24f692bbb5f736024f2bcf1",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.zora-sepolia.json.zst",
+      "offset": 6734056,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 40973,
+      "sha256": "0e558bba2eab4f78a36fddefc3d0f0886c4f5fba1e0c8cfe0149ebe73b4c22dd",
+      "head": "28b52ffd0358cd39"
+    },
+    {
+      "name": "Nethermind.Config.chainspec.dictionary",
+      "offset": 6775040,
+      "flags": 1,
+      "implementation": 0,
+      "bytes": 65536,
+      "sha256": "a0e416edc6f6b5fd394e4f04b0378a8cffa1808500126ac7668e9d90ab756e41",
+      "head": "37a430eccd39634e"
+    }
+  ]
+}

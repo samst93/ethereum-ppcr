@@ -1,0 +1,31 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), options used by the specs, checked against --help",
+  "HelpTextBytes": 188255,
+  "Options": {
+    "--Era.From": true,
+    "--Era.ImportDirectory": true,
+    "--Era.To": true,
+    "--Era.TrustedAccumulatorFile": true,
+    "--EthStats.Enabled": true,
+    "--HealthChecks.Enabled": true,
+    "--Init.ChainSpecPath": true,
+    "--Init.DiscoveryEnabled": true,
+    "--Init.PeerManagerEnabled": true,
+    "--Init.WebSocketsEnabled": true,
+    "--JsonRpc.Enabled": true,
+    "--JsonRpc.Host": true,
+    "--JsonRpc.Port": true,
+    "--Network.DiscoveryPort": true,
+    "--Network.EnableExternalIpResolution": true,
+    "--Network.ExternalIp": true,
+    "--Network.LocalIp": true,
+    "--Network.MaxActivePeers": true,
+    "--Network.P2PPort": true,
+    "--Sync.FastSync": true,
+    "--Sync.SnapSync": true,
+    "--config": true,
+    "--data-dir": true
+  },
+  "Missing": [],
+  "Status": "PASS_OPTIONS"
+}

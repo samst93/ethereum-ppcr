@@ -1,0 +1,165 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), verification self-test",
+  "FinishedUTC": "2026-12-12T16:46:04Z",
+  "Tool": {
+    "ppcr_c6b7d9_pilot_selftest.py": "5caac4da78c1a1e205e4590452e96f8c66196cb1252469103269d10318c5ae6f",
+    "ppcr_c6b7d9_pilot_lib.py": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f",
+    "ppcr_c6b7d9_pilot_rpc.py": "5a67bcb244eb749cb6843b9feed91d210c9f6b1d96bf97d87a0e3597d372c242"
+  },
+  "Inputs": {
+    "expected": {
+      "file": "ppcr_c6b7d9_pilot_expected.json",
+      "sha256": "a010a6b9c556699282cf86169b700d8218a505a582fd621ccee1b72aeefe12c8"
+    },
+    "genesisAlloc": {
+      "file": "core/genesis_alloc.go (go-ethereum v1.10.26, commit e5eb32ac)",
+      "sha256": "113cf4ff4c399c6e08c916bae5867339f4ee479ed1ee3f7e8110111f04ebdc25"
+    }
+  },
+  "GenesisTrie": {
+    "accounts": 8893,
+    "root": "0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544",
+    "seconds": 0.2
+  },
+  "MockNode": {
+    "honest": {
+      "failures": [],
+      "notes": [],
+      "checks": 922
+    },
+    "header": {
+      "failures": [
+        "cp0:headerFieldsEqualArchive: ['stateRoot']",
+        "cp0:recomputedHashEqualsReturned: 0x973e03bdb0b3e1a0f182f8cf25fbc97b45886739a5e8eddb518e4e2cec5a5353"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "proofNode": {
+      "failures": [
+        "cp0:proofVerifies:0x000d836201318ec6899a67540690382780743280: proof node 1 does not hash to its reference"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "balance": {
+      "failures": [
+        "cp0:returnedFieldsEqualProof:0x000d836201318ec6899a67540690382780743280: {'proven': {'nonce': 0, 'balance': 200000000000000000000, 'storageHash': '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421', 'codeHash': '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470'}, 'returned': {'nonce': 0, 'balance': 200000000000000000001, 'storageHash': '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421', 'codeHash': '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470'}}"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "absent": {
+      "failures": [
+        "cp0:absentAccountConsistent:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd: {'nonce': 0, 'balance': 1, 'storageHash': '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421', 'codeHash': '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470'}"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "receiptRoot": {
+      "failures": [
+        "sample46147:intermediateStateRoot:0x5c504ed432: 0xb8519456f17041f29fa194e5896d9a9eb75dbba4a9afded3db707254e05ca8a4",
+        "sample119416:intermediateStateRoot:0xd1c4257757: 0xb8519456f17041f29fa194e5896d9a9eb75dbba4a9afded3db707254e05ca8a4",
+        "sample131070:intermediateStateRoot:0xcd4805cb1f: 0xb8519456f17041f29fa194e5896d9a9eb75dbba4a9afded3db707254e05ca8a4"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "sender": {
+      "failures": [
+        "sample46147:sender:0x5c504ed432: 0x896d9a9eb75dbba4a9afded3db707254e05ca8a4",
+        "sample119416:sender:0xd1c4257757: 0x896d9a9eb75dbba4a9afded3db707254e05ca8a4",
+        "sample131070:sender:0xcd4805cb1f: 0x896d9a9eb75dbba4a9afded3db707254e05ca8a4"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "peers": {
+      "failures": [
+        "noPeers: 0x1"
+      ],
+      "notes": [],
+      "checks": 922
+    },
+    "noTD": {
+      "failures": [],
+      "notes": [
+        "block 0: the node does not report a total difficulty"
+      ],
+      "checks": 921
+    }
+  },
+  "Checks": {
+    "rlpRoundTrip:1df8639a": true,
+    "rlpRoundTrip:38edf226": true,
+    "rlpRoundTrip:da4b43bb": true,
+    "rlpRoundTrip:2978b043": true,
+    "rlpRoundTrip:0e50629b": true,
+    "rlpRoundTrip:48bb7e75": true,
+    "rlpRoundTrip:ce2ac1fd": true,
+    "rlpRoundTrip:4f53cda1": true,
+    "rlpRoundTrip:7f158b8a": true,
+    "rlpRoundTrip:d44c7142": true,
+    "rlpRejects:wrappedSingleByte": true,
+    "rlpRejects:longFormShortString": true,
+    "rlpRejects:truncatedString": true,
+    "rlpRejects:trailingBytes": true,
+    "rlpRejects:lengthLeadingZero": true,
+    "rlpRejects:truncatedList": true,
+    "rlpRejects:longFormShortList": true,
+    "hexPrefix:0:False": true,
+    "hexPrefix:0:True": true,
+    "hexPrefix:1:False": true,
+    "hexPrefix:1:True": true,
+    "hexPrefix:2:False": true,
+    "hexPrefix:2:True": true,
+    "hexPrefix:3:False": true,
+    "hexPrefix:3:True": true,
+    "hexPrefix:16:False": true,
+    "hexPrefix:16:True": true,
+    "snappyRoundTrip:1": true,
+    "snappyRoundTrip:59": true,
+    "snappyRoundTrip:60": true,
+    "snappyRoundTrip:61": true,
+    "snappyRoundTrip:255": true,
+    "snappyRoundTrip:256": true,
+    "snappyRoundTrip:257": true,
+    "snappyRoundTrip:65535": true,
+    "snappyRoundTrip:65536": true,
+    "snappyRoundTrip:65537": true,
+    "snappyRoundTrip:200000": true,
+    "snappyRejectsBadCrc": true,
+    "genesisAccounts8893": true,
+    "genesisStateRootRebuilt": true,
+    "proofPresent:000d8362": true,
+    "proofPresent:fff7ac99": true,
+    "proofPresent:5abfec25": true,
+    "proofPresent:5ed3f1eb": true,
+    "proofAbsent:c40e3f70": true,
+    "proofAbsent:bcbca44e": true,
+    "proofAbsent:47eddc42": true,
+    "proofRejectsTamperedNode": true,
+    "proofRejectsTruncated": true,
+    "proofRejectsExtraNode": true,
+    "proofRejectsWrongRoot": true,
+    "proofNotReusableForAnotherKey": true,
+    "inlineNodeProofs": true,
+    "inlineNodeAbsent": true,
+    "ecrecoverRoundTrip": true,
+    "mock:honest:passes": true,
+    "mock:header:detected": true,
+    "mock:proofNode:detected": true,
+    "mock:balance:detected": true,
+    "mock:absent:detected": true,
+    "mock:receiptRoot:detected": true,
+    "mock:sender:detected": true,
+    "mock:peers:detected": true,
+    "mock:noTD:passes": true,
+    "mock:noTD:noted": true,
+    "rpcRefusesNonLoopback": true,
+    "rpcRefusesHttps": true
+  },
+  "Failures": [],
+  "Seconds": 24.0,
+  "Status": "PASS_SELFTEST"
+}

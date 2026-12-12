@@ -8,7 +8,7 @@ This register lists every known deficiency, open or closed. IDs are stable, and 
 - the "Remaining validation" list of the development status document;
 - the findings of C6B7D8.
 
-C6B7D9 part 1 updated DEF-05 and DEF-06, added DEF-24, and closed DEF-25.
+C6B7D9 part 1 updated DEF-05 and DEF-06, added DEF-24, and closed DEF-25. C6B7D9 pilot P1 updated DEF-05 and added DEF-26.
 
 Classifications follow the owner's directive: VERIFIED, REPORTED, CORROBORATED, ASSUMPTION, OUTSTANDING, NOT_ESTABLISHED, FAILED and BLOCKED.
 
@@ -22,7 +22,7 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-02 | Historical authorization equivalence: the control flow of the 925-byte wallet code is not proved | OUTSTANDING | Development status; C6B7D7B | A control-flow proof of the wallet code, and an authorization model reviewed by qualified experts | Qualified independent experts | C6C, C6D |
 | DEF-03 | Recovery eligibility is not determined | NOT_ESTABLISHED | Development status | An eligibility method approved through independent review. The assistants do not determine eligibility; historical balance, matching code and recorded ownership are not enough | Qualified independent experts | C6C, C7 |
 | DEF-04 | Full historical canonicality | OUTSTANDING | C6B7D3I; C6B7D7B | DEF-07 closed, and a reviewed argument for canonical fork choice. Progress so far: C6B7D8 verified proof of work and the consensus rules for blocks 0 to 4,505,599, and anchored them to the Portal accumulator as a trusted commitment | The project, then independent review | C6B7D9, C8 |
-| DEF-05 | No second execution client | OUTSTANDING | C6B7D7B | Blocks 1 to 4,501,968 executed by an independently developed client, meeting the C6B7D9 comparison framework (CF4 to CF8) and rejecting its negative control. Progress: C6B7D9 part 1 assessed the candidates; a Nethermind pilot awaits the owner's approval | The project, with the owner's approval for software and computing time | C6B7D9 |
+| DEF-05 | No second execution client | OUTSTANDING | C6B7D7B | Blocks 1 to 4,501,968 executed by an independently developed client, meeting the C6B7D9 comparison framework (CF4 to CF8) and rejecting its negative control. Progress: C6B7D9 part 1 assessed the candidates. In pilot P1, Nethermind 2.3.0 executed blocks 1 to 131,071 and agrees with geth at four checkpoints. Its isolation FAILED (DEF-26), and the rejection controls N2 to N5 did not run | The project, with the owner's approval for software and computing time | C6B7D9 |
 | DEF-06 | The header rules and proof of work over the full range rest on one implementation (go-ethereum v1.10.26) | OUTSTANDING | C6B7D8 | Headers checked by independently written code, over the full range or a documented sample that includes every fork boundary. Candidates (C6B7D9 part 1): Besu's block import, which checks proof of work by default, or Nethermind if the pilot shows that it checks seals | The project | C6B7D9 |
 | DEF-07 | The Portal pre-merge accumulator has not been derived independently | OUTSTANDING | C6B7D8 | The accumulator, or at least epochs 0 to 549, derived from headers obtained independently of the Nimbus archives and compared with the published root | An independent third party, or the project with another data source | C6B7D9, C8 |
 | DEF-08 | No third-party reproduction | NOT_ESTABLISHED | C6B7D7B | An independent party reproduces the replay, the state root and C6B7D8 in its own environment and publishes the results | An independent third party | C8 |
@@ -34,6 +34,7 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-14 | Restoration specification: storage choice and fork timestamp | OUTSTANDING | Development status | Depends on DEF-13 and on C7 | Independent review, then the owner | C7 |
 | DEF-15 | Consensus implementation validation of the proposed change | OUTSTANDING | Development status | The change implemented and tested by client teams | Client teams | C7 |
 | DEF-24 | The 550 era1 archives come from one host (Nimbus); no second host's checksums have been compared with the pins | OUTSTANDING | C6B7D9 part 1 | The pins compared with checksums published by a second host, such as ethpandaops, making the archive identity CORROBORATED | The project, with the owner's approval of the download | C6B7D9 |
+| DEF-26 | A client run cannot be shown to be offline. Nethermind 2.3.0 connected to an IP-lookup service (api6.ipify.org) despite `--Network.EnableExternalIpResolution false` and explicit external addresses; the positive runs' 4-second socket sampling could not have seen such a connection | OUTSTANDING | C6B7D9 pilot P1 | Runs isolated by means outside the client (an outbound firewall rule made by the owner, or a computer without outside access), with a fast network watcher showing no outside connection; or the cause found and an option shown to stop it | The owner (isolation), then the project | C6B7D9 |
 
 ## Closed
 

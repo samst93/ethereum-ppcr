@@ -1,0 +1,51 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), test of the second network watcher (plan revision 3)",
+  "Python": "3.15.2",
+  "Cases": {
+    "A1-loopback-only": true,
+    "A2-open-connection": true,
+    "A3-closed-on-node-port": true,
+    "A4-unrelated-closed-ignored": true,
+    "A5-lookup-service": true,
+    "A6-other-program-ignored": true,
+    "A7-udp-recorded-not-finding": true,
+    "A8-redaction": true,
+    "A9-same-entry-recorded-once": true,
+    "B1-process-lookup": true,
+    "B2-live-watch": true,
+    "B3-exe-mode-no-process": true
+  },
+  "Live": {
+    "B2": {
+      "exit": 0,
+      "readings": 74,
+      "errors": 0,
+      "maxGap": 0.1008,
+      "ownedStates": [
+        "CLOSE_WAIT",
+        "ESTABLISHED",
+        "FIN_WAIT2",
+        "LISTEN"
+      ],
+      "counts": {
+        "entriesRecorded": 6,
+        "loopbackEntries": 3,
+        "loopbackEntriesListed": 3,
+        "closedEntriesFollowed": 1,
+        "udpEndpoints": 0
+      },
+      "findings": 3,
+      "pidsRecorded": [
+        0,
+        19452
+      ]
+    },
+    "B3": {
+      "exit": 0,
+      "readings": 8,
+      "processes": {},
+      "findings": 0
+    }
+  },
+  "Status": "PASS_NETWATCH_TEST"
+}

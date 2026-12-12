@@ -1,0 +1,20 @@
+good                   OK status=PASS_PILOT {"P1-R1": "PASS", "P1-N1": "REJECTED_AS_EXPECTED", "P1-N3": "ACCEPTED: the import did not reject block 8,191 with an invalid proof of work"}
+good-cf10-failed       OK status=PARTIAL {}
+stalled-skip           OK status=FAIL {"P1-R1": "FAIL"}
+exited-followup        OK status=PASS_PILOT {"P1-R2": "PASS"}
+exited-no-followup     OK status=INCOMPLETE {"P1-R2": "NEEDS_FOLLOWUP"}
+n4-exited-no-followup  OK status=INCOMPLETE {"P1-N4": "NEEDS_FOLLOWUP"}
+n4-exited-followup     OK status=PASS_PILOT {"P1-N4": "REJECTED_AS_EXPECTED"}
+n4-accepts             OK status=FAIL {"P1-N4": "NOT_REJECTED"}
+n4-too-early           OK status=PARTIAL {"P1-N4": "INCONCLUSIVE"}
+n1-no-reason           OK status=PARTIAL {"P1-N1": "REJECTED_REASON_UNCONFIRMED"}
+n1-reason-in-control   OK status=PARTIAL {"P1-N1": "REJECTED_REASON_UNCONFIRMED"}
+n5-wrong-chain         OK status=PARTIAL {"P1-N5": "INCONCLUSIVE"}
+n3-rejects             OK status=PASS_PILOT {"P1-N3": "REJECTED: the import rejected block 8,191 with an invalid proof of work"}
+network-positive       OK status=FAIL {"P1-R2": "FAIL"}
+network-control        OK status=FAIL {"P1-N2": "FAIL_NETWORK"}
+missing-run            OK status=INCOMPLETE {"P1-N5": "NOT_RUN"}
+r3-samples-skipped     OK status=FAIL {"P1-R3": "FAIL"}
+main-check-fail        OK status=FAIL {"P1-R4": "FAIL"}
+head-overshoot         OK status=FAIL {"P1-R1": "FAIL"}
+PASS_EVALUATOR_TEST

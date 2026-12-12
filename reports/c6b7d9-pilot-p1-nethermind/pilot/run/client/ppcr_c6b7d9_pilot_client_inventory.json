@@ -1,0 +1,176 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), unpacked client",
+  "Zip": {
+    "file": "nethermind-2.3.0-8b187c8c-windows-x64.zip",
+    "bytes": 115362953,
+    "sha256": "83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350"
+  },
+  "Files": 31,
+  "Bytes": 273522438,
+  "TreeSha256": "f148ddbaa40d3f49a86590339989ee4ed59802843b35d6dd37b29b542e180c49",
+  "TreeHashDefinition": "sha256 over the sorted lines '<relative path>\\0<sha256>\\n'",
+  "NethermindExe": [
+    {
+      "path": "nethermind.exe",
+      "bytes": 266173557,
+      "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+    }
+  ],
+  "Inventory": [
+    {
+      "path": "Data/JSTracers/4byteTracer_legacy.js",
+      "bytes": 2946,
+      "sha256": "b07fd6b2a720e6dcc9aa2d503e34da75617c44161e87c5f8e69c609129fb9e6c"
+    },
+    {
+      "path": "Data/JSTracers/_bigInteger.js",
+      "bytes": 21485,
+      "sha256": "edf77dda03052c02a2f65df259e05b56221800ca0ff3ce3808c628e365ae52c7"
+    },
+    {
+      "path": "Data/JSTracers/bigramTracer.js",
+      "bytes": 1712,
+      "sha256": "776c0d24f249bd588bb5d1c9cdcf5b3e5cfb1450e7e3b9d15469e65e45a62c6c"
+    },
+    {
+      "path": "Data/JSTracers/callTracer_legacy.js",
+      "bytes": 8911,
+      "sha256": "4078c7f7756967c8b498d3a2a0983b842a9cb792c13531150f72d1d89ac6f0b7"
+    },
+    {
+      "path": "Data/JSTracers/evmdisTracer.js",
+      "bytes": 4215,
+      "sha256": "13ebca1f5fd32981bbd8c84a3a3810e2e7a4cdde7885c2edee0bd6db5e442816"
+    },
+    {
+      "path": "Data/JSTracers/noopTracer_legacy.js",
+      "bytes": 1271,
+      "sha256": "e30f1c6f65af9031ab0fe0ca5407fdd3a14a14012a9ddcb964698330b12abdfb"
+    },
+    {
+      "path": "Data/JSTracers/opcountTracer.js",
+      "bytes": 1372,
+      "sha256": "270e97889b53bb2044d8f5eb41d27ed6da6bf5af00759fd9220c6e74ac2aa9a7"
+    },
+    {
+      "path": "Data/JSTracers/prestateTracer_legacy.js",
+      "bytes": 4469,
+      "sha256": "631a969bb96732467b6b750877ea63771a8397830cb8e1229d4f738a18224e80"
+    },
+    {
+      "path": "Data/JSTracers/trigramTracer.js",
+      "bytes": 1788,
+      "sha256": "4063e14260071b794701a1bfc466199b2b5a1f823dcfeee760252c4f1397c718"
+    },
+    {
+      "path": "Data/JSTracers/unigramTracer.js",
+      "bytes": 1469,
+      "sha256": "0ce65c8818a7856118c6ec17fcdf9dc01b49f88df1eb35f30d3ef6a3ac8cba74"
+    },
+    {
+      "path": "NLog.config",
+      "bytes": 10923,
+      "sha256": "ca1ea1913e8f1ee86f754cfd90d54a2263516585ef33bc307447dcdb1cae0273"
+    },
+    {
+      "path": "nethermind.exe",
+      "bytes": 266173557,
+      "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+    },
+    {
+      "path": "plugins/Nethermind.Api.dll",
+      "bytes": 74240,
+      "sha256": "3c9e9c25c69c6cce3a776261000a8f941fd50efd28905bc6e5eb350caca34ab4"
+    },
+    {
+      "path": "plugins/Nethermind.CensorshipDetector.Plugin.dll",
+      "bytes": 34304,
+      "sha256": "a91d66041d9d695d9933a3575379a3bffcbc7668bf4f1f15c3e9abba8c527f55"
+    },
+    {
+      "path": "plugins/Nethermind.Consensus.AuRa.dll",
+      "bytes": 717312,
+      "sha256": "96f1456fbbf128e9445cf3509ff0254d3e4f7ec5addebd1307da745d3c75ed1c"
+    },
+    {
+      "path": "plugins/Nethermind.EthStats.dll",
+      "bytes": 172544,
+      "sha256": "aca69dc3006631d000f346040b77c5c2026d8dee091e121e0eecbb7aabfadca2"
+    },
+    {
+      "path": "plugins/Nethermind.ExternalSigner.Plugin.dll",
+      "bytes": 120320,
+      "sha256": "8fcb23328b597a2e7e08fe1a6f67e68d358962ee28c90d43673872f4b8f8b9e3"
+    },
+    {
+      "path": "plugins/Nethermind.Flashbots.dll",
+      "bytes": 177152,
+      "sha256": "979545ae134b19f3a17dde8380cc07cde1e05b3aa2bca10709201121521f9bb7"
+    },
+    {
+      "path": "plugins/Nethermind.HealthChecks.dll",
+      "bytes": 82944,
+      "sha256": "439f2292c8b7fcd4cbf0fa170c9c4128990dfc6da8d22065be711541424861a7"
+    },
+    {
+      "path": "plugins/Nethermind.Init.Snapshot.dll",
+      "bytes": 105984,
+      "sha256": "4ceaef7d21e1d419af213b540641a5b17732db06d2c023435a237743d33edfae"
+    },
+    {
+      "path": "plugins/Nethermind.Init.dll",
+      "bytes": 293376,
+      "sha256": "0781f5eaaa0e84c9b38eee02889c1115a1e54e31a6ab28c7e1cb1e730aece3a5"
+    },
+    {
+      "path": "plugins/Nethermind.JsonRpc.TraceStore.dll",
+      "bytes": 654336,
+      "sha256": "77cf2d9bb048284ac708c838f10a7c2589231ed36bb1b2bdcec2800cf6b80b74"
+    },
+    {
+      "path": "plugins/Nethermind.Merge.AuRa.dll",
+      "bytes": 41984,
+      "sha256": "e4c6519c3b59d2f1e0e57db6eeda380bd698cd97d2595ba62582f4bf29375a1f"
+    },
+    {
+      "path": "plugins/Nethermind.Merge.Plugin.dll",
+      "bytes": 1795584,
+      "sha256": "ff0559d147759f913912871eb1a26771c887d7c7756f7698b712ca6325d36088"
+    },
+    {
+      "path": "plugins/Nethermind.OpcodeTracing.Plugin.dll",
+      "bytes": 171520,
+      "sha256": "14a361133e18d1dd530cc0ddabcfc075a85f4c5dae765339ab094fe57a45f908"
+    },
+    {
+      "path": "plugins/Nethermind.Optimism.dll",
+      "bytes": 1662464,
+      "sha256": "f5cba4414b5c77cc988cc033ee55459b51f79016aaef164a4b080884be04c5e4"
+    },
+    {
+      "path": "plugins/Nethermind.Shutter.dll",
+      "bytes": 212992,
+      "sha256": "ccd41c846c62521980f7ef96994a690a49331710fcb4a3db0593b349d067d01d"
+    },
+    {
+      "path": "plugins/Nethermind.StateDiff.Core.dll",
+      "bytes": 31744,
+      "sha256": "fe4a52a3ace25cd8ecfba212915ec6e9c87ef3c1521732d9f85a2fba0acac34c"
+    },
+    {
+      "path": "plugins/Nethermind.StateDiffsWriter.dll",
+      "bytes": 54784,
+      "sha256": "d491fb322595f265f0030aabca3f1fb0b0ecb74dadcc76ca86cd8205c23a91cf"
+    },
+    {
+      "path": "plugins/Nethermind.Taiko.dll",
+      "bytes": 841216,
+      "sha256": "392f435ea4df54c344ad35f0a34644a5b42214c6c9909c807d96b142ae32a958"
+    },
+    {
+      "path": "plugins/Nethermind.TrustedInput.dll",
+      "bytes": 43520,
+      "sha256": "d0babbd09b99a0cb9bd404008563bf7a7f45d6c5924e94332b32b9fd1fc72f12"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+epoch  0 checked: 0 transactions, 1410 uncles, 1.2s
+epoch  1 checked: 0 transactions, 562 uncles, 1.1s
+epoch  2 checked: 0 transactions, 575 uncles, 1.1s
+epoch  3 checked: 0 transactions, 696 uncles, 1.1s
+epoch  4 checked: 0 transactions, 617 uncles, 1.1s
+epoch  5 checked: 1514 transactions, 645 uncles, 1.3s
+epoch  6 checked: 3916 transactions, 715 uncles, 1.5s
+epoch  7 checked: 2676 transactions, 650 uncles, 1.4s
+epoch  8 checked: 5821 transactions, 693 uncles, 1.7s
+epoch  9 checked: 4204 transactions, 772 uncles, 1.6s
+epoch 10 checked: 4588 transactions, 751 uncles, 1.6s
+epoch 11 checked: 3328 transactions, 636 uncles, 1.5s
+epoch 12 checked: 4168 transactions, 589 uncles, 1.6s
+epoch 13 checked: 4247 transactions, 591 uncles, 1.6s
+epoch 14 checked: 6054 transactions, 543 uncles, 1.7s
+epoch 15 checked: 5852 transactions, 510 uncles, 1.6s
+PASS_PREPARED failures: 0

@@ -1,0 +1,7 @@
+dummy: head 0
+dummy: head 2
+dummy: head 4
+dummy: head 6
+dummy: head 8
+dummy: head 10
+dummy: exiting by itself

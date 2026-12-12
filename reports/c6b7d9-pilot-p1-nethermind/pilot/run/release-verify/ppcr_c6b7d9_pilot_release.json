@@ -1,0 +1,107 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), release verification",
+  "FinishedUTC": "2026-12-12T17:10:46Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_release.py",
+    "sha256": "80afc9d219d37432040ae0f00f5bc16b8fcfdc99de44764275465b48344742bc"
+  },
+  "GpgVersion": "gpg (GnuPG) 2.4.9",
+  "Keyring": "new temporary home directory, deleted afterwards; no existing keyring read or changed",
+  "Files": {
+    "zip": {
+      "file": "nethermind-2.3.0-8b187c8c-windows-x64.zip",
+      "bytes": 115362953,
+      "sha256": "83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350"
+    },
+    "sums": {
+      "file": "SHA256SUMS",
+      "bytes": 646,
+      "sha256": "7d478896371c8bfb4027dc9c5804baf0392c6249b8a734b755a0e38437294691"
+    },
+    "asc": {
+      "file": "SHA256SUMS.asc",
+      "bytes": 833,
+      "sha256": "6cb025ec30c9ef8e004b632019345c2ad17977c4469d8b5dc5aa94b35c5178ff"
+    },
+    "key": {
+      "file": "nethermind-signing-key-AD1279765093C6759CD8A40024A774616F1E617E.asc",
+      "bytes": 3174,
+      "sha256": "326110e770cfdfe92d26471f754c21900d481612c5dd3f03eafdba3f73cf9e2c"
+    },
+    "releaseJson": {
+      "file": "nm_release_api_2.3.0.json",
+      "bytes": 37808,
+      "sha256": "83f9548cd9a41f5f764ccd2dd2dee86d6a4dacd5f23975e4e4d3c3ea98452d7d"
+    },
+    "docs": {
+      "file": "installing-nethermind.html",
+      "bytes": 57601,
+      "sha256": "7a68b2d14784f476fad732759456f88eacaf3c159f46c0bf3fd3bfffbc5d733a"
+    }
+  },
+  "PublishedFingerprint": "AD1279765093C6759CD8A40024A774616F1E617E",
+  "ImportedKeys": [
+    "AD1279765093C6759CD8A40024A774616F1E617E"
+  ],
+  "KeyUserIds": [
+    "Nethermind <devops@nethermind.io>"
+  ],
+  "Signature": {
+    "validsig": [
+      "VALIDSIG",
+      "AD1279765093C6759CD8A40024A774616F1E617E",
+      "2026-12-02",
+      "1796217818",
+      "0",
+      "4",
+      "0",
+      "1",
+      "10",
+      "00",
+      "AD1279765093C6759CD8A40024A774616F1E617E"
+    ],
+    "primaryKeyFingerprint": "AD1279765093C6759CD8A40024A774616F1E617E"
+  },
+  "GpgStatus": [
+    "NEWSIG",
+    "KEY_CONSIDERED AD1279765093C6759CD8A40024A774616F1E617E 0",
+    "SIG_ID RPbGtNrWmSysc1Og8qh3D0uF0Bk 2026-12-02 1796217818",
+    "GOODSIG 24A774616F1E617E Nethermind <devops@nethermind.io>",
+    "VALIDSIG AD1279765093C6759CD8A40024A774616F1E617E 2026-12-02 1796217818 0 4 0 1 10 00 AD1279765093C6759CD8A40024A774616F1E617E",
+    "TRUST_UNDEFINED 0 pgp"
+  ],
+  "Problems": [],
+  "Sha256Sums": {
+    "nethermind-2.3.0-8b187c8c-linux-arm64.zip": "5cfa46422d9cb351a1c07663fda9993998e20d7b2bd5c07eecef5088775f5ea0",
+    "nethermind-2.3.0-8b187c8c-linux-x64.zip": "be8eb5b61df7f2fa9d8768ce8f412de9c12afb24f3484a44ff824ed9d3c4bfe1",
+    "nethermind-2.3.0-8b187c8c-macos-arm64.zip": "f9a8df2448907df0599a3f9c29f43eabed1db2c56172e5c7dfdb74df0d585441",
+    "nethermind-2.3.0-8b187c8c-macos-x64.zip": "7f8aad2d5fe4ac8d62b141900075f8e5f7f8fa3dd0bd842ccc0f7de909cf8402",
+    "nethermind-2.3.0-8b187c8c-windows-arm64.zip": "bc8f58c0a2158d2ee9e1ca85b3fe382d0bbaf72fb9e7b07c6cb3fcc0b6afba26",
+    "nethermind-2.3.0-8b187c8c-windows-x64.zip": "83384699c14f44d0bea8eed002f531fef961e35d0a189f7505407d0aa3ade350"
+  },
+  "Zip": {
+    "entries": 35,
+    "uncompressedBytes": 273522438
+  },
+  "Attestation": "not checked: GitHub's build-provenance attestation needs the gh CLI, which is not installed",
+  "TrustNote": "The key is trusted because GitHub's release notes and docs.nethermind.io publish its fingerprint over HTTPS.",
+  "Checks": {
+    "releaseTag": true,
+    "fingerprintInReleaseNotes": true,
+    "fingerprintOnDocsPage": true,
+    "githubAsset:zip": true,
+    "githubAsset:sums": true,
+    "githubAsset:asc": true,
+    "sha256sumsListsZip": true,
+    "exactlyOneKeyImported": true,
+    "keyUserId": true,
+    "gpgExit0": true,
+    "goodSignature": true,
+    "signedByPublishedKey": true,
+    "noSignatureProblems": true,
+    "safeZipPaths": true,
+    "zipHasNethermindExe": true
+  },
+  "Failures": [],
+  "Status": "PASS_RELEASE_VERIFIED"
+}

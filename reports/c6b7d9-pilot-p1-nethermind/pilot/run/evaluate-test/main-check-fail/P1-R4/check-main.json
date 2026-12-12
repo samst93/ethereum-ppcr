@@ -1,0 +1,1 @@
+{"status": "FAIL", "head": 131071, "checkpoints": [{"block": 0}, {"block": 8191}, {"block": 49151}, {"block": 131071}], "receiptSamples": [{"block": 46147, "transactions": [{}]}, {"block": 119416, "transactions": [{}]}, {"block": 131070, "transactions": [{}]}], "checks": {}}

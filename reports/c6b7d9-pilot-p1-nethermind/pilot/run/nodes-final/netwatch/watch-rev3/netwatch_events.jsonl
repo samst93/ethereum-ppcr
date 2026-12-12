@@ -1,0 +1,19 @@
+{"kind": "start", "mode": "exe", "target": "nethermind.exe", "known": ["5.9.17.229", "2a01:4f8:160:91c1::10", "2607:f2d8:1:3c::4"], "intervalSeconds": 0.25, "utc": "2026-12-12T21:14:12Z", "epoch": 1797110052.012, "s": 0.001}
+{"kind": "process", "event": "seen", "pid": 43500, "utc": "2026-12-12T21:14:24Z", "epoch": 1797110064.803, "s": 12.791}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:30399 -> 0.0.0.0:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:14:43Z", "epoch": 1797110083.834, "s": 31.822}
+{"kind": "finding", "pid": 43500, "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 ESTABLISHED", "remote": "non-loopback", "how": "owned", "rules": ["open connection", "lookup service"], "utc": "2026-12-12T21:14:48Z", "epoch": 1797110088.592, "s": 36.581}
+{"kind": "stop-file", "file": "stop.json", "utc": "2026-12-12T21:14:48Z", "epoch": 1797110088.593, "s": 36.582}
+{"kind": "finding", "pid": 0, "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 TIME_WAIT", "remote": "non-loopback", "how": "closed, on a node port", "rules": ["closed connection on a node port", "lookup service"], "utc": "2026-12-12T21:14:48Z", "epoch": 1797110088.843, "s": 36.831}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:49751 -> 0.0.0.0:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:14:49Z", "epoch": 1797110089.345, "s": 37.334}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:49751 -> 127.0.0.1:64369 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:14:49Z", "epoch": 1797110089.595, "s": 37.584}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:64369 -> 127.0.0.1:49751 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:14:49Z", "epoch": 1797110089.595, "s": 37.584}
+{"kind": "entry", "pid": 0, "entry": "tcp4 127.0.0.1:64369 -> 127.0.0.1:49751 TIME_WAIT", "remote": "loopback", "how": "closed, on a node port", "utc": "2026-12-12T21:14:50Z", "epoch": 1797110090.096, "s": 38.085}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:8551 -> 0.0.0.0:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:14:51Z", "epoch": 1797110091.346, "s": 39.335}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 0.0.0.0:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:14:51Z", "epoch": 1797110091.346, "s": 39.335}
+{"kind": "entry", "pid": 43500, "entry": "tcp6 [::1]:8551 -> [::]:0 LISTEN", "remote": "none", "how": "owned", "utc": "2026-12-12T21:14:51Z", "epoch": 1797110091.346, "s": 39.335}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 127.0.0.1:49598 FIN_WAIT1", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:15:11Z", "epoch": 1797110111.635, "s": 59.624}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 127.0.0.1:49599 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:15:13Z", "epoch": 1797110113.64, "s": 61.628}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 127.0.0.1:64641 FIN_WAIT1", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:15:39Z", "epoch": 1797110139.938, "s": 87.927}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 127.0.0.1:64642 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:15:41Z", "epoch": 1797110141.946, "s": 89.935}
+{"kind": "entry", "pid": 43500, "entry": "tcp4 127.0.0.1:18545 -> 127.0.0.1:64656 ESTABLISHED", "remote": "loopback", "how": "owned", "utc": "2026-12-12T21:16:04Z", "epoch": 1797110164.239, "s": 112.228}
+{"kind": "end", "reason": "until-file present", "utc": "2026-12-12T21:16:51Z", "epoch": 1797110211.348, "s": 159.337}

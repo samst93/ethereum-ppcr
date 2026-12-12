@@ -1,0 +1,35 @@
+{
+ "run": "P1-R3",
+ "wait": {
+  "reason": "target reached",
+  "seconds": 2582.3,
+  "head": 131071,
+  "rpcUpAfterSeconds": 2582.2
+ },
+ "checks": [
+  {
+   "name": "main",
+   "status": "PASS",
+   "failures": 0,
+   "informational": false,
+   "file": "check-main.json"
+  },
+  {
+   "name": "historical-proofs",
+   "status": "FAIL",
+   "failures": 11,
+   "informational": true,
+   "file": "check-historical-proofs.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 43.0
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 1297117184,
+ "dataDirBytes": 2450286008,
+ "nonLoopbackRemotes": []
+}

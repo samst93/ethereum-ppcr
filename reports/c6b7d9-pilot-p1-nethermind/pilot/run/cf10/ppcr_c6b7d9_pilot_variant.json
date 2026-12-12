@@ -1,0 +1,30 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), chain specification for control NC5",
+  "Tool": {
+    "file": "ppcr_c6b7d9_pilot_cf10.py",
+    "sha256": "47fe237d3e304ae30a2513217a500c594b85c40e3ea59c40c8281deea84c5bab"
+  },
+  "Source": {
+    "file": "foundation.json",
+    "sha256": "a31352004f5f8015357cd4ecd3693553300af4113cab97ee724f81f6c14dc89a"
+  },
+  "Variant": {
+    "file": "foundation-homestead-at-block-1.json",
+    "sha256": "2d35fc5ec5f0b56a27721496590765b479f1cfea9338f109feb902cb7f9da378"
+  },
+  "Change": {
+    "key": "config.homesteadBlock",
+    "before": 1150000,
+    "after": 1
+  },
+  "Differences": [
+    "/config/homesteadBlock"
+  ],
+  "Expectation": {
+    "block1DifficultyFrontier": 17171480576,
+    "block1DifficultyHomestead": 16349396992,
+    "block1ActualDifficulty": 17171480576,
+    "why": "Under Homestead's rule (EIP-2) block 1 would need difficulty 16349396992; the real block 1 has 17,171,480,576 (Frontier's rule), so a client applying the configured schedule must reject block 1 in header validation."
+  },
+  "Note": "Re-serialised JSON; the only semantic change is config.homesteadBlock. The genesis is unchanged."
+}

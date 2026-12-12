@@ -1,0 +1,288 @@
+{
+  "identity": {
+    "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+    "eth_chainId": "0x1",
+    "net_version": "1",
+    "net_peerCount": "0x0",
+    "eth_syncing": false,
+    "eth_blockNumber": "0xbfff"
+  },
+  "checkpoints": [
+    {
+      "block": 8191,
+      "hash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+      "totalDifficulty": "not reported",
+      "proofs": [
+        {
+          "address": "0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+          "why": "coinbase of block 8191",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        },
+        {
+          "address": "0x91404fd245647b7a1a62120407201eace266dc64",
+          "why": "coinbase of block 8190",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        },
+        {
+          "address": "0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+          "why": "coinbase of block 8189",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        },
+        {
+          "address": "0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13",
+          "why": "coinbase of block 8188",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        },
+        {
+          "address": "0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+          "why": "coinbase of block 8187",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        },
+        {
+          "address": "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+          "why": "absent-account probe",
+          "error": "RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+        }
+      ]
+    }
+  ],
+  "receiptSamples": [
+    {
+      "block": 46147,
+      "why": [
+        "first block with transactions"
+      ],
+      "transactions": [
+        {
+          "hash": "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060",
+          "from": "0xa1e4380a3b1f749673e270229993ee55f35663b4",
+          "receiptFields": [
+            "blockHash",
+            "blockNumber",
+            "contractAddress",
+            "cumulativeGasUsed",
+            "effectiveGasPrice",
+            "from",
+            "gasUsed",
+            "logs",
+            "logsBloom",
+            "root",
+            "to",
+            "transactionHash",
+            "transactionIndex",
+            "type"
+          ],
+          "root": "0x96a8e009d2b88b1483e6941e6812e32263b05683fac202abc622a3e31aed1957"
+        }
+      ]
+    },
+    {
+      "block": 119416,
+      "why": [
+        "most transactions in epochs 0-15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (49151)"
+    },
+    {
+      "block": 131070,
+      "why": [
+        "last block with transactions in epoch 15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (49151)"
+    }
+  ],
+  "head": 49151,
+  "checks": {
+    "chainId1": true,
+    "noPeers": true,
+    "genesisHash": true,
+    "cp8191:blockReturned": true,
+    "cp8191:headerFieldsEqualArchive": true,
+    "cp8191:recomputedHashEqualsReturned": true,
+    "cp8191:hashEqualsExpected": true,
+    "cp8191:stateRootEqualsGethReported": true,
+    "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210": false,
+    "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64": false,
+    "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1": false,
+    "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13": false,
+    "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7": false,
+    "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd": false,
+    "sample46147:blockHash": true,
+    "sample46147:txReturned:0x5c504ed432": true,
+    "sample46147:sender:0x5c504ed432": true,
+    "sample46147:txBlock:0x5c504ed432": true,
+    "sample46147:intermediateStateRoot:0x5c504ed432": true,
+    "sample46147:cumulativeGas:0x5c504ed432": true,
+    "sample46147:logCount:0x5c504ed432": true
+  },
+  "failures": [
+    "cp8191:proofServed:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+    "cp8191:proofServed:0x91404fd245647b7a1a62120407201eace266dc64: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+    "cp8191:proofServed:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+    "cp8191:proofServed:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+    "cp8191:proofServed:0xacc8decdfdcbed202b8632947c60487494f5d2c7: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})",
+    "cp8191:proofServed:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd: RpcError({'code': -32000, 'message': 'State proofs at historical block 8191 are not supported'})"
+  ],
+  "notes": [
+    "block 8191: the node does not report a total difficulty"
+  ],
+  "url": "http://127.0.0.1:18545",
+  "checkpointsRequested": [
+    8191
+  ],
+  "proofsAt": [
+    8191
+  ],
+  "seconds": 0.1,
+  "rpcCalls": [
+    {
+      "method": "web3_clientVersion",
+      "params": [],
+      "ms": 8
+    },
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "ms": 6
+    },
+    {
+      "method": "net_version",
+      "params": [],
+      "ms": 6
+    },
+    {
+      "method": "net_peerCount",
+      "params": [],
+      "ms": 6
+    },
+    {
+      "method": "eth_syncing",
+      "params": [],
+      "ms": 6
+    },
+    {
+      "method": "eth_blockNumber",
+      "params": [],
+      "ms": 6
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 6
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1fff",
+        false
+      ],
+      "ms": 6
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+        [],
+        "0x1fff"
+      ],
+      "ms": 26,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x91404fd245647b7a1a62120407201eace266dc64",
+        [],
+        "0x1fff"
+      ],
+      "ms": 7,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+        [],
+        "0x1fff"
+      ],
+      "ms": 7,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13",
+        [],
+        "0x1fff"
+      ],
+      "ms": 7,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+        [],
+        "0x1fff"
+      ],
+      "ms": 6,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+        [],
+        "0x1fff"
+      ],
+      "ms": 6,
+      "error": {
+        "code": -32000,
+        "message": "State proofs at historical block 8191 are not supported"
+      }
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0xb443",
+        false
+      ],
+      "ms": 6
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+      ],
+      "ms": 7
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+      ],
+      "ms": 6
+    }
+  ],
+  "status": "FAIL"
+}
