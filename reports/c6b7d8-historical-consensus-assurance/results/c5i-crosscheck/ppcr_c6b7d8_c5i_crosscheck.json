@@ -1,0 +1,53 @@
+{
+  "Stage": "C6B7D8",
+  "Check": "C5I_RECORDED_ARCHIVES_AGAINST_C6B7D8",
+  "Status": "PASS_C5I_ARCHIVES_ARE_THE_VERIFIED_ARCHIVES",
+  "Inputs": {
+    "ppcr_v24_0c5i_batch8_final_report.json": "1b17a1485ae0c52ac31ec0cbbed7eae9d98b7c0f8c700f5cc8a82047db8a2ed8",
+    "nimbus-frozen.json": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b",
+    "ppcr_c6b7d8_epoch_roots.txt": "42debaf4942bffda7faea55bc0fa67c42ee4fa2aa6d78cab1ec2f8cdb8f107e2",
+    "ppcr_c6b7d8_history_result.json": "5205287a78a6cc528aecf2d3af550a57e0ecdfd3aae153de8bc61e18f841f32a"
+  },
+  "C5IReport": {
+    "stage": "V24.0C5I",
+    "status": "PASS_BOUNDED_BULK_REPLAY",
+    "lastBlock": 4501968,
+    "lastHash": "fa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+    "lastStateRoot": "b1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+    "powSealValidation": "NOT_ATTESTED",
+    "canonicality": "NOT_ATTESTED",
+    "stateRootValidation": "DELEGATED_TO_GETH_IMPORT"
+  },
+  "EpochsListed": {
+    "count": 534,
+    "first": 16,
+    "last": 549
+  },
+  "EpochsNotListedInThisReport": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "Mismatches": [],
+  "Checks": {
+    "epochsListedAreDistinct": true,
+    "listedArchivesMatchPinsAndRoots": true,
+    "lastBlockIsSnapshotBlock": true,
+    "lastHashMatchesSnapshot": true,
+    "lastStateRootMatchesSnapshot": true
+  },
+  "ToolSha256": "48e1fe6cd7898e0c99ebb419424235745dcde685c9b19ce638dd97da9204d4b4"
+}

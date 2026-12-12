@@ -1,0 +1,101 @@
+{
+  "Check": "ERA1_HEADER_CHAIN_CONSENSUS_RULES_AND_PROOF_OF_WORK",
+  "Counts": {
+    "accumulatorRootsMatching": 550,
+    "archives": 550,
+    "archivesMatchingPins": 550,
+    "blockIndexesValid": 550,
+    "blocks": 4505600,
+    "fileNamesMatching": 550,
+    "headersVerified": 4505599,
+    "transactions": 78606738,
+    "uncles": 356975,
+    "unclesVerified": 356975
+  },
+  "DurationSeconds": 31367,
+  "Engine": "go-ethereum v1.10.26 consensus/ethash (ModeNormal): VerifyHeaders and VerifyUncles with seal verification against params.MainnetChainConfig",
+  "FailureCount": 0,
+  "Failures": [],
+  "FinishedUTC": "2026-12-12T12:37:33Z",
+  "Inputs": {
+    "era1Directory": "PPCR_ERA1",
+    "pinsFile": "nimbus-frozen.json",
+    "pinsSha256": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+  },
+  "KnownBlocks": [
+    {
+      "actual": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+      "block": 0,
+      "expected": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+      "match": true
+    },
+    {
+      "actual": "0xfacdade369713e281a6a210d29c344ff81a44fc61068bf051eacdf21752b4884",
+      "block": 4501967,
+      "expected": "0xfacdade369713e281a6a210d29c344ff81a44fc61068bf051eacdf21752b4884",
+      "match": true
+    },
+    {
+      "actual": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+      "block": 4501968,
+      "expected": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+      "match": true
+    },
+    {
+      "actual": "0x894f3aac1c8a0c9b05d2cbe6c0c9af907ca44a1c96aeda69a0ec064b9a74b790",
+      "block": 4501969,
+      "expected": "0x894f3aac1c8a0c9b05d2cbe6c0c9af907ca44a1c96aeda69a0ec064b9a74b790",
+      "match": true
+    }
+  ],
+  "Range": {
+    "firstBlock": 0,
+    "firstEpoch": 0,
+    "lastBlock": 4505599,
+    "lastEpoch": 549
+  },
+  "Snapshot": {
+    "block": 4501968,
+    "hash": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+    "stateRoot": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+    "stateRootMatches": true,
+    "totalDifficulty": "1389678654717580798036"
+  },
+  "Stage": "C6B7D8",
+  "StartedUTC": "2026-12-12T03:54:45Z",
+  "Status": "PASS_HEADER_CHAIN_VERIFIED",
+  "Tool": {
+    "executable": "ppcr_c6b7d8_history_check.exe",
+    "executableSha256": "674204c764bc579c234f487c251e7954e5fefb0395567568728aab4c1612df90",
+    "go": "go1.27.4",
+    "goEthereum": "1.10.26-stable",
+    "modules": [
+      "github.com/StackExchange/wmi@v0.0.0-20180116203802-5d049714c4a6",
+      "github.com/VictoriaMetrics/fastcache@v1.6.0",
+      "github.com/btcsuite/btcd/btcec/v2@v2.2.0",
+      "github.com/cespare/xxhash/v2@v2.1.1",
+      "github.com/deckarep/golang-set@v1.8.0",
+      "github.com/decred/dcrd/dcrec/secp256k1/v4@v4.0.1",
+      "github.com/edsrzf/mmap-go@v1.0.0",
+      "github.com/ethereum/go-ethereum@v1.10.26 =\u003e ../../ppcr-ethash-reference-v1.10.26@(devel)",
+      "github.com/go-ole/go-ole@v1.2.1",
+      "github.com/go-stack/stack@v1.8.0",
+      "github.com/golang/snappy@v0.0.4",
+      "github.com/gorilla/websocket@v1.4.2",
+      "github.com/hashicorp/golang-lru@v0.5.5-0.20210104140557-80c98217689d",
+      "github.com/holiman/bloomfilter/v2@v2.0.3",
+      "github.com/holiman/uint256@v1.2.0",
+      "github.com/mattn/go-runewidth@v0.0.9",
+      "github.com/olekukonko/tablewriter@v0.0.5",
+      "github.com/pkg/errors@v0.9.1",
+      "github.com/prometheus/tsdb@v0.7.1",
+      "github.com/shirou/gopsutil@v3.21.4-0.20210419000835-c7a38de76ee5+incompatible",
+      "github.com/syndtr/goleveldb@v1.0.1-0.20210819022825-2ae1ddf74ef7",
+      "golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519",
+      "golang.org/x/sys@v0.0.0-20220520151302-bc2c85ada10a",
+      "gopkg.in/natefinch/npipe.v2@v2.0.0-20160621034901-c1b8fa8bdcce"
+    ],
+    "platform": "windows/amd64"
+  },
+  "Workers": 20
+}

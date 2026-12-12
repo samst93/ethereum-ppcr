@@ -1,0 +1,22 @@
+{
+  "Status": "PASS_EPOCHS_MATCH_PORTAL_ACCUMULATOR",
+  "TrinRoot": {
+    "computed": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9",
+    "pinnedConstant": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9"
+  },
+  "AccumulatorEpochs": 1897,
+  "EpochsCompared": 550,
+  "MismatchCount": 0,
+  "Checks": {
+    "trinOffsetValid": true,
+    "trinConstantFound": true,
+    "trinRootMatchesConstant": true,
+    "trinTestChecksConstant": true,
+    "specOffsetsValid": true,
+    "specCurrentEpochEmpty": true,
+    "bothCopiesHold1897Epochs": true,
+    "copiesIdentical": true,
+    "epochsContiguousFromZero": true,
+    "allEpochsMatchAccumulator": true
+  }
+}

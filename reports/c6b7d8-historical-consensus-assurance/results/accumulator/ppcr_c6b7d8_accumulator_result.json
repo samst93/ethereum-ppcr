@@ -1,0 +1,68 @@
+{
+  "Stage": "C6B7D8",
+  "Check": "ERA1_EPOCH_ROOTS_AGAINST_PORTAL_PRE_MERGE_ACCUMULATOR",
+  "Status": "PASS_EPOCHS_MATCH_PORTAL_ACCUMULATOR",
+  "Sources": {
+    "trinAccumulator": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/assets/merge_macc.bin",
+    "trinConstants": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/constants.rs",
+    "trinTest": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/header_validator.rs",
+    "specAccumulator": "https://github.com/ethereum/portal-spec-tests/blob/938744a83d4f85dcdcf9bac12b798e15f2eac2b1/tests/mainnet/history/accumulator/historical_hashes_accumulator.ssz"
+  },
+  "Files": {
+    "trinAccumulator": {
+      "file": "merge_macc.bin",
+      "bytes": 60708,
+      "sha256": "a2368bfa82a89a898b31dca6f37aa287918bd671bd74058912bc440c2288d791",
+      "gitBlob": "32a7aa2c3c3411343cb28d9797fa7ba8ef8d7e27"
+    },
+    "trinConstants": {
+      "file": "constants.rs",
+      "bytes": 319,
+      "sha256": "05ef036b8543cb97477a0fdbc95c1209ddb2b5303a4ba48629c120ae135cba6e",
+      "gitBlob": "31e68f94d74b28b61566dbb593c9113aef47f90f"
+    },
+    "trinTest": {
+      "file": "header_validator.rs",
+      "bytes": 25015,
+      "sha256": "abfc618bfc2066c1166de0d27a0adec91d4f6959557352954a82fdc4d8a1ad0f",
+      "gitBlob": "c1dc9c9c468bc836ed504cae6ae1ad719efab00d"
+    },
+    "specAccumulator": {
+      "file": "historical_hashes_accumulator.ssz",
+      "bytes": 60712,
+      "sha256": "d9d40597cad5f5ad0485780ea73f2bb512fa9088cdf843b891eba5cde07665cb",
+      "gitBlob": "c3357a3860a15c98a51996b851ac4e6d865ba27f"
+    },
+    "epochsCsv": {
+      "file": "ppcr_c6b7d8_epochs.csv",
+      "bytes": 229372,
+      "sha256": "2b8d52db27ad578c2b47cc6e6653475437ff8cf50d5b3601c715c41d7f3cd32e",
+      "gitBlob": "1e98580248134dc96bf60d9e7a1ae1ce559b6aa5"
+    }
+  },
+  "TrinRoot": {
+    "computed": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9",
+    "pinnedConstant": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9"
+  },
+  "SpecRootComputed": "0xec8e040fd6c557b41ca8ddd38f7e9d58a9281918dc92bdb72342a38fb085e701",
+  "AccumulatorEpochs": 1897,
+  "EpochsCompared": 550,
+  "Mismatches": [],
+  "MismatchCount": 0,
+  "Checks": {
+    "trinOffsetValid": true,
+    "trinConstantFound": true,
+    "trinRootMatchesConstant": true,
+    "trinTestChecksConstant": true,
+    "specOffsetsValid": true,
+    "specCurrentEpochEmpty": true,
+    "bothCopiesHold1897Epochs": true,
+    "copiesIdentical": true,
+    "epochsContiguousFromZero": true,
+    "allEpochsMatchAccumulator": true
+  },
+  "Notes": [
+    "Epochs 0 to 549 (blocks 0 to 4505599) are compared; the accumulator's other 1347 epochs are not covered by these archives."
+  ],
+  "ToolSha256": "8a2285af2539457636c38266e393940fa1339393b9374eb6a941902998b02258"
+}

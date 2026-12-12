@@ -1,0 +1,64 @@
+# PPCR evidence index
+
+Updated: 2026-12-12
+
+This index covers every report on the validation branch: where it is, what kind of evidence it is, and how to check its integrity.
+
+- **Contemporaneous** evidence was produced when the work was done.
+- **Retrospective** evidence re-checks or reconciles it later. It does not replace contemporaneous evidence (C6B7D7B).
+
+To check a folder that has `SHA256SUMS.txt`, run `sha256sum -c SHA256SUMS.txt` inside it.
+
+## Reports on the branch
+
+| Path | Stage | Contents | Kind | Integrity file | Added |
+|---|---|---|---|---|---|
+| `reports/REGRESSION_BASELINE.md` | Regression baseline | Regression results | Contemporaneous | none | 86c483d, 2026-11-26 |
+| `reports/V21_VALIDATION.md` | V21 | Validation record | Contemporaneous | none | 73f3abc, 2026-11-26 |
+| `reports/historical-validation/` | Historical validation | Report index and evidence, 8 files | Contemporaneous | `SHA256SUMS.csv` | 894e006, 2026-11-26 |
+| `reports/ppcr_v20_6_source_fingerprints.csv` | V20.6 | Source fingerprints | Contemporaneous | none | 3d0952e, 2026-11-26 |
+| `reports/research-checkpoint-2/` | V23.7 | Research checkpoint 2, 8 files | Contemporaneous | `SHA256SUMS.txt` | d6dd0ec, 2026-11-27 |
+| `reports/research-checkpoint-3/` | V24.0B3F8 | Research checkpoint 3, 12 files | Contemporaneous | `SHA256SUMS.txt` | 860da78, 2026-11-27 |
+| `reports/c6b7d2c6-environment-validation.md` | C6B7D2C6 | Upstream EVM environment validation | Contemporaneous | none | dc02c2e, 2026-12-06 |
+| `reports/c6b7d2c6-h1b-upstream-regression.md` | C6B7D2C6-H1B | Upstream regression results | Contemporaneous | none | 65f7f42, 2026-12-06 |
+| `reports/c6b7d2c6-h2bc-tracer-regression.md` | C6B7D2C6-H2B, H2C | Upstream tracer regression | Contemporaneous | none | e56c652, 2026-12-06 |
+| `reports/c6b7d3-historical-header-corroboration.md` | C6B7D3 | Historical headers compared across providers | Contemporaneous | none | ad0370c, 2026-12-06 |
+| `reports/c6b7d3f-historical-ethash-seals.md` | C6B7D3F | Historical Ethash seals | Contemporaneous | none | ba06b1d, 2026-12-07 |
+| `reports/c6b7d3g-difficulty-transitions.md` | C6B7D3G | Byzantium difficulty transitions | Contemporaneous | none | 0cd6c2c, 2026-12-07 |
+| `reports/c6b7d3h2-three-header-verification.md` | C6B7D3H2 | Ethash verification of three headers | Contemporaneous | none | 723613b, 2026-12-07 |
+| `reports/c6b7d3i-canonicality-assessment.md` | C6B7D3I | Scoped canonicality assessment | Contemporaneous | none | 618b18f, 2026-12-07 |
+| `reports/c6b7d6-independent-ethash-verification.md` | C6B7D6 | Independent Ethash verification of blocks 4,501,967 to 4,501,969 | Retrospective | none | ec22e40, 2026-12-11 |
+| `reports/independent-review-2026-12-11/` | Independent review | Skeptical review, state root recomputation and RPC cross-check, 7 files. AI review, not third-party review | Retrospective | `SHA256SUMS.txt` | 81f21fe, 2026-12-11 |
+| `reports/c6b7d7-reproducibility-remediation/` | C6B7D7 | Reproducibility remediation, 32 files | Retrospective | `SHA256SUMS.txt`, `ppcr_c6b7d7_manifest.json`, `ppcr_c6b7d7_inputs_manifest.json` | a706be5, 2026-12-11 |
+| `reports/c6b7d7a-geth-signature-verification/` | C6B7D7A | Signature of the geth installer, 11 files | Retrospective | `SHA256SUMS.txt`, `ppcr_c6b7d7a_manifest.json` | a430491, 2026-12-11 |
+| `reports/c6b7d7b-evidence-classification/` | C6B7D7B | Evidence classification, independence, open decisions, 6 files | Documentation | `SHA256SUMS.txt`, `ppcr_c6b7d7b_manifest.json` | 4669edd, 2026-12-11 |
+| `reports/c6b7d7c-authorship-attestation/` | C6B7D7C | The owner's authorship attestation, 6 files | Documentation | `SHA256SUMS.txt`, `ppcr_c6b7d7c_manifest.json` | 1a5badc, 2026-12-11 |
+| `reports/c6b7d8-historical-consensus-assurance/` | C6B7D8 | Header-chain and accumulator checks, C5I cross-check, reproduction guide, run record, results, tools, handoff to ChatGPT | Retrospective | `SHA256SUMS.txt`, `ppcr_c6b7d8_manifest.json` | the commit that adds it, 2026-12-12 |
+
+Kinds:
+- The reports listed as contemporaneous were committed when the work was done. This index records when they were added; it does not re-examine them.
+- The C6B7D7 inputs manifest records the era1 range wrongly. The C6B7D8 final report corrects it (DEF-16), and the file stays unchanged.
+
+## Evidence held outside the repository
+
+**The owner's review package.** It is local and not published. It holds the original contemporaneous evidence:
+
+- the C5I final report;
+- the C6B7B, C6B7C2C, C6B7D1 and C6B7D4 reports;
+- the C6B7D3 console outputs;
+- inside the C6B7D7 reproducibility bundle: the C5I run logs, the C5H baseline and the C6B4 dump log.
+
+It also holds each stage's package files. Each stage's package manifest is published in that stage's folder; the latest, `ppcr_c6b7d8_manifest.json`, lists 42 files. Each stage's record step first checks that the files pinned by the previous stage's manifest are unchanged; its final report records the result as `PreviousManifestVerification`.
+
+**Data held locally.** The 550 era1 archives (18,657,820,713 bytes, from Nimbus) and the C5I replay database are not published. Their pins are: `inputs/nimbus-frozen.json` in the C6B7D8 folder, and C6B7D7's inputs manifest.
+
+**Third-party files.** The four Portal accumulator files are referenced by repository, commit, git blob ID and SHA-256 in the C6B7D8 report, and are not copied.
+
+## Privacy
+
+Published folders contain:
+- no raw account inventories;
+- no personal paths, credentials or email addresses;
+- no tools that act on live networks or on third-party assets.
+
+Each stage's commit is checked for these before the owner approves the push.

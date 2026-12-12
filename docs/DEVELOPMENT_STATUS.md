@@ -1,6 +1,6 @@
 ﻿# PPCR Development Status
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Completed research milestones
 
@@ -17,6 +17,8 @@ Updated: 2026-12-11
 - Ethash seal verification of blocks 4,501,967 to 4,501,969 (C6B7D6).
 - Independent recomputation of the state root at block 4,501,968 (independent review, 2026-12-11).
 - Reproducibility remediation: stream digest defined and reproduced, import-log gap closed, Geth binary traced to the official build, WalletLibrary code and storage at block 4,501,968 verified, reproducibility bundle (C6B7D7).
+- Geth installer signature verification (C6B7D7A), evidence classification and independence record (C6B7D7B), and the owner's authorship attestation (C6B7D7C).
+- Historical consensus assurance: proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599, era1 epoch roots 0 to 549 matched to the Portal pre-merge accumulator (a trusted commitment), and the archives replayed by C5I identified as the archives verified (C6B7D8).
 
 ## Candidate inventory
 
@@ -35,12 +37,19 @@ The figures of 2026-11-26 (284 candidates: 260 consistent, 24 quarantined) are s
 - Deterministic recovery eligibility.
 - Consensus implementation validation.
 - Independent security review.
-- Cross-client testing.
+- Cross-client testing (C6B7D9).
+- A second, independently written check of the header rules and proof of work over the full range.
 - Third-party reproduction of the replay and the state root.
-- Trustless anchoring of history (Portal accumulator, or proof-of-work for every header).
+- Independent anchoring of history: blocks 0 to 4,505,599 match the Portal pre-merge accumulator (C6B7D8), but the accumulator is a trusted commitment that has not been derived independently, and blocks after 4,505,599 are not checked.
 - Population completeness (585 exact matches against the commonly cited 587).
 - Control-flow proof of the wallet code.
 - Restoration specification: storage choice and fork timestamp (the code and code hash are now verified).
+
+## Registers
+
+- Milestone register and roadmap status: `docs/MILESTONE_REGISTER.md`
+- Deficiency register: `docs/DEFICIENCY_REGISTER.md`
+- Evidence index: `docs/EVIDENCE_INDEX.md`
 
 ## Research limitations
 
@@ -52,3 +61,9 @@ Cross-provider state root agreement does not independently
 establish consensus canonicality.
 
 No final recovery eligibility determination has been made.
+
+ConsensusReadiness: NOT_ESTABLISHED.
+
+No independent human review or third-party reproduction has taken place. ChatGPT and Claude are research assistants working for the repository owner; their review is not independent validation.
+
+A valid, anchored history does not establish authorization, eligibility or the safety of restoring code. The library storage policy remains unresolved pending qualified independent security review.

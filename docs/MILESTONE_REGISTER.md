@@ -1,0 +1,68 @@
+# PPCR milestone register and roadmap status
+
+Updated: 2026-12-12
+
+This register is the consolidated roadmap status report that the owner's research directive of 2026-12-12 asks for. It lists the completed, outstanding and blocked milestones.
+
+Claims use the directive's classifications: VERIFIED, REPORTED, CORROBORATED, ASSUMPTION, OUTSTANDING, NOT_ESTABLISHED, FAILED and BLOCKED. VERIFIED means checked by published code on the owner's computer. No milestone has had independent human review or third-party reproduction.
+
+**Repository state on 2026-12-12, before this update:**
+- `validation/c6b7d2c6` was at 1a5badc (C6B7D7C), with no later commits.
+- `main` was at 2ae03ee.
+- C6B7D8 is added by the commit that adds `reports/c6b7d8-historical-consensus-assurance/`.
+
+## Completed milestones
+
+Each milestone is complete within its documented scope.
+
+| Milestone | Date | Scope | Classification of the main result | Evidence | Commit |
+|---|---|---|---|---|---|
+| Regression baseline | 2026-11-26 | Regression results | REPORTED | `reports/REGRESSION_BASELINE.md` | 86c483d |
+| V21 validation | 2026-11-26 | Validation record | REPORTED | `reports/V21_VALIDATION.md` | 73f3abc |
+| Historical validation | 2026-11-26 | Report index and evidence | REPORTED | `reports/historical-validation/` | 894e006 |
+| V20.6 source fingerprints | 2026-11-26 | Source fingerprints | REPORTED | `reports/ppcr_v20_6_source_fingerprints.csv` | 3d0952e |
+| Research checkpoint 2 (V23.7) | 2026-11-27 | Candidate classification (535 consistent, 50 quarantined); includes a Linux rerun of the V23.5 and V23.6 proof verifiers | REPORTED | `reports/research-checkpoint-2/` | d6dd0ec |
+| Research checkpoint 3 (V24.0B3F8) | 2026-11-27 | Checkpoint record | REPORTED | `reports/research-checkpoint-3/` | 860da78 |
+| V24.0C5I bounded historical replay | before 2026-12-04 | Blocks 0 to 4,501,968, executed by geth 1.17.10 from era1 archives, with a test engine that skips proof of work | REPORTED (contemporaneous logs); import-log gap reconciled in C6B7D7 | Owner's review package; reproducibility in C6B7D7 | not in the repository |
+| C6B7B account-state validation | 2026-12-04 | Accounts at block 4,501,968 | REPORTED; stream digest VERIFIED in C6B7D7 | Owner's review package | not in the repository |
+| C6B7C2C state-root reconstruction | 2026-12-04 | State root at block 4,501,968 from the account data | REPORTED; root recomputed and VERIFIED in the independent review | Owner's review package | not in the repository |
+| C6B7D1 runtime classification | 2026-12-04 | 585 accounts whose runtime code equals the wallet code | REPORTED; enumeration VERIFIED in the independent review | Owner's review package | not in the repository |
+| C6B7D2C6 environment validation and regressions | 2026-12-06 | Upstream EVM environment, upstream regression, tracer regression | REPORTED | `reports/c6b7d2c6-*.md` | dc02c2e, 65f7f42, e56c652 |
+| C6B7D3 header corroboration | 2026-12-06 | Historical headers compared across providers | CORROBORATED | `reports/c6b7d3-historical-header-corroboration.md` | ad0370c |
+| C6B7D3F, C6B7D3G, C6B7D3H2 | 2026-12-07 | Ethash seals and Byzantium difficulty transitions of three headers | REPORTED; seals VERIFIED again in C6B7D6 | `reports/c6b7d3f-*.md`, `c6b7d3g-*.md`, `c6b7d3h2-*.md` | ba06b1d, 0cd6c2c, 723613b |
+| C6B7D3I scoped canonicality assessment | 2026-12-07 | Decision to proceed under stated canonicality assumptions | Scoped decision, partly superseded by C6B7D8 | `reports/c6b7d3i-canonicality-assessment.md` | 618b18f |
+| C6B7D4 evidence integrity | 2026-12-07 | Integrity of the evidence files | REPORTED | Owner's review package | not in the repository |
+| Independent review | 2026-12-11 | State root and enumeration recomputed with a second trie implementation; RPC cross-check. AI review, not third-party review | VERIFIED | `reports/independent-review-2026-12-11/` | 81f21fe |
+| C6B7D6 limited Ethash verification | 2026-12-11 | Seals of blocks 4,501,967 to 4,501,969, with independent code and go-ethereum v1.10.26 | VERIFIED | `reports/c6b7d6-independent-ethash-verification.md` | ec22e40 |
+| C6B7D7 reproducibility remediation | 2026-12-11 | Stream digest, import-log gap, geth binary, WalletLibrary code and storage at block 4,501,968, reproducibility bundle | VERIFIED; the import-log gap is reconciled retrospectively, and the logs stay as they are | `reports/c6b7d7-reproducibility-remediation/` | a706be5 |
+| C6B7D7A geth release signature | 2026-12-11 | PGP signature of the geth 1.17.10 installer | VERIFIED | `reports/c6b7d7a-geth-signature-verification/` | a430491 |
+| C6B7D7B evidence classification | 2026-12-11 | Contemporaneous and retrospective evidence; independence; open decisions | Documentation; no new claim | `reports/c6b7d7b-evidence-classification/` | 4669edd |
+| C6B7D7C authorship attestation | 2026-12-11 | Authorship of the 14 placeholder commits | REPORTED (the owner's statement) | `reports/c6b7d7c-authorship-attestation/` | 1a5badc |
+| C6B7D8 historical consensus assurance | 2026-12-12 | Proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599; epoch roots 0 to 549 matched to the Portal pre-merge accumulator; the archives C5I replayed identified as these archives | VERIFIED within scope; canonicality rests on ASSUMPTION A1 | `reports/c6b7d8-historical-consensus-assurance/` | this commit |
+
+The dates of C5I, C6B7B, C6B7C2C, C6B7D1 and C6B7D4 come from their evidence files in the owner's review package. The repository does not hold those files.
+
+## Outstanding milestones
+
+| Milestone | Objective | What the assistants can prepare | What needs people or resources outside the project | Depends on | Status |
+|---|---|---|---|---|---|
+| C6B7D9 Cross-Client Reproducibility | Requirements for independent reproduction with another execution client | Client assessment, comparison framework, run plan | The owner's approval for any software installation, large download or long computation | C6B7D8 | OUTSTANDING (next) |
+| C6C Historical Storage and Authorization Assurance | Expert assurance on storage integrity, authorization semantics and eligibility assumptions | The review brief | Qualified independent experts | DEF-01, DEF-02, DEF-13 | OUTSTANDING |
+| C6D Evidence and Proof Specification Review | Requirements that any evidence-verification system would have to meet | A requirements document, illustrated only with synthetic examples in isolated test environments | Independent review of the requirements | C6C | OUTSTANDING |
+| C7 Protocol Specification and Security Review | Prepare PPCR for assessment by protocol and security specialists | Review preparation: consensus compatibility, invariants, historical against current semantics, state transitions, consent, governance, economics, implementation risk, adversarial assumptions, activation | Ethereum protocol and security specialists, and client teams | C6C, C6D | OUTSTANDING |
+| C8 Independent External Reproducibility | Make the research reviewable outside the owner's environment | Evidence inventory, versioned documentation, provenance and dependency records, reproduction requirements, expected outputs, limitations, open security questions, acceptance criteria, AI-assistance disclosure | Real independent human review, and reproduction in a separate environment | All of the above | OUTSTANDING |
+| C9 EIP Research Submission Preparation (proposed addition) | Material for an informed governance discussion | Motivation, security considerations, alternatives, assumptions, compatibility, governance implications, evidence references, limitations | No readiness claim before C7 and C8 are met; no endorsement claimed without documented evidence | C7, C8 | OUTSTANDING |
+
+## Blocked milestones
+
+None at present.
+
+Work that needs people outside the project is OUTSTANDING, not BLOCKED. It becomes BLOCKED only if a needed party or resource is confirmed to be unavailable.
+
+## Constraints on every milestone
+
+- ConsensusReadiness: NOT_ESTABLISHED, until the required technical, security, reproducibility and governance assessments are actually complete.
+- The library storage policy stays unresolved until qualified independent experts have reviewed it.
+- No live network changes, no broadcast transactions, no operational recovery transactions, and no mechanism that bypasses account authorization.
+- The owner approves every push. No history rewriting, no force-push, and no merge into `main` without explicit approval.
+- ChatGPT and Claude are research assistants working for the owner. Their agreement is not independent human security approval.

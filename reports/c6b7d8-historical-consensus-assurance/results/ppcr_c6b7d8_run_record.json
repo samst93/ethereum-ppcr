@@ -1,0 +1,257 @@
+{
+  "Stage": "C6B7D8",
+  "CreatedUTC": "2026-12-12T13:03:46Z",
+  "Purpose": "Verify the consensus rules, proof of work included, of every header and uncle in the 550 era1 archives used by C5I (blocks 0 to 4,505,599), and compare their epoch roots with the Portal pre-merge accumulator.",
+  "Machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz",
+    "logicalProcessors": 24,
+    "ramBytes": 16838279168
+  },
+  "Toolchain": {
+    "go": "go version go1.27.4 windows/amd64",
+    "python": "3.15.2",
+    "goEthereumSource": {
+      "tag": "v1.10.26",
+      "commit": "e5eb32acee19cc9fca6a03b10283b7484246b15a",
+      "untrackedFiles": [
+        "consensus/ethash/ppcr_historical_seal_test.go",
+        "consensus/ethash/ppcr_three_header_test.go"
+      ],
+      "note": "The untracked files are C6B7D6 test files (_test.go); go build does not compile test files, so they are not part of the verifier."
+    }
+  },
+  "Build": {
+    "directory": "tool",
+    "command": "GOPROXY=off GOSUMDB=off go build -trimpath -o ppcr_c6b7d8_history_check.exe .",
+    "executableSha256": "674204c764bc579c234f487c251e7954e5fefb0395567568728aab4c1612df90",
+    "rebuildSha256": "674204c764bc579c234f487c251e7954e5fefb0395567568728aab4c1612df90",
+    "rebuildIdentical": true,
+    "rebuildNote": "Rebuilt from the same sources on the same machine on 2026-12-12; not an independent environment."
+  },
+  "SourceSha256": {
+    "tool/main.go": "bc4aa9dbd0bcf848ff04dcb3b43b426a4fbcec79acd8c0b424ae0184a718dbdb",
+    "tool/go.mod": "665caa4ffd7dfcee5beaafe7ad5863877c8130ede935513ef537696519aea758",
+    "tool/go.sum": "b18caeda03b3649c6dfeff81e5cf54dc447b8abfb517ddded4efbf0fde53f6a9",
+    "tool/ppcr_c6b7d8_accumulator_check.py": "8a2285af2539457636c38266e393940fa1339393b9374eb6a941902998b02258",
+    "tool/ppcr_c6b7d8_c5i_crosscheck.py": "48e1fe6cd7898e0c99ebb419424235745dcde685c9b19ce638dd97da9204d4b4",
+    "tool/ppcr_c6b7d8_record.py": "c348e206a098ad6ac895c6b4f82c5378c5ecc840f1de96f3fa28dcb178044b95",
+    "tool/ppcr_c6b7d8_run_record.py": "332de1bcf230b8b7ac0f7e2e99f22c596add14f6e2bf8886112ec9a5b90eff2d"
+  },
+  "Inputs": {
+    "era1Archives": 550,
+    "era1Bytes": 18657820713,
+    "era1Source": "https://mainnet.era1.nimbus.team/",
+    "pinsFile": "inputs/nimbus-frozen.json",
+    "pinsSha256": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+  },
+  "Commands": [
+    {
+      "name": "full run",
+      "command": "tool/ppcr_c6b7d8_history_check.exe -era1 <era1 directory> -pins inputs/nimbus-frozen.json -out run/history -from 0 -to 549 -workers 20",
+      "stdout": "run/history_stdout.txt",
+      "stderr": "run/history_stderr.txt",
+      "exitCode": "exit=0",
+      "exitCodeFile": "run/history_exit.txt"
+    },
+    {
+      "name": "accumulator check",
+      "command": "python -I tool/ppcr_c6b7d8_accumulator_check.py <merge_macc.bin> <constants.rs> <header_validator.rs> <historical_hashes_accumulator.ssz> run/history/ppcr_c6b7d8_epochs.csv run/accumulator/ppcr_c6b7d8_accumulator_result.json",
+      "stdout": "run/accumulator_stdout.txt",
+      "stderr": "run/accumulator_stderr.txt",
+      "exitCode": "exit=0 (seen in the working session; not written to a file)",
+      "exitCodeFile": null
+    },
+    {
+      "name": "accumulator check, rerun to record the exit code",
+      "command": "the same, writing run/accumulator-rerun/ppcr_c6b7d8_accumulator_result.json",
+      "stdout": "run/accumulator_rerun_stdout.txt",
+      "stderr": "run/accumulator_rerun_stderr.txt",
+      "exitCode": "exit=0",
+      "exitCodeFile": "run/accumulator_rerun_exit.txt",
+      "resultIdenticalToFirstRun": true
+    },
+    {
+      "name": "C5I cross-check",
+      "command": "python -I tool/ppcr_c6b7d8_c5i_crosscheck.py <ppcr_v24_0c5i_batch8_final_report.json> inputs/nimbus-frozen.json run/history/ppcr_c6b7d8_epoch_roots.txt run/history/ppcr_c6b7d8_history_result.json run/c5i-crosscheck/ppcr_c6b7d8_c5i_crosscheck.json",
+      "stdout": "run/c5i_crosscheck_stdout.txt",
+      "stderr": "run/c5i_crosscheck_stderr.txt",
+      "exitCode": "exit=0",
+      "exitCodeFile": "run/c5i_crosscheck_exit.txt"
+    }
+  ],
+  "DevelopmentRuns": {
+    "e0-1": {
+      "Status": "PASS_HEADER_CHAIN_VERIFIED",
+      "Range": {
+        "firstBlock": 0,
+        "firstEpoch": 0,
+        "lastBlock": 16383,
+        "lastEpoch": 1
+      },
+      "FailureCount": 0,
+      "NegativeControl": null,
+      "Failures": null
+    },
+    "e548-549": {
+      "Status": "PASS_HEADER_CHAIN_VERIFIED",
+      "Range": {
+        "firstBlock": 4489216,
+        "firstEpoch": 548,
+        "lastBlock": 4505599,
+        "lastEpoch": 549
+      },
+      "FailureCount": 0,
+      "NegativeControl": null,
+      "Failures": []
+    },
+    "neg-b100": {
+      "Status": "FAIL",
+      "Range": {
+        "firstBlock": 0,
+        "firstEpoch": 0,
+        "lastBlock": 8191,
+        "lastEpoch": 0
+      },
+      "FailureCount": 5,
+      "NegativeControl": {
+        "change": "one bit of the nonce flipped in memory before verification; failures are expected",
+        "tamperedBlock": 100
+      },
+      "Failures": [
+        {
+          "epoch": 0,
+          "block": 101,
+          "check": "parent link",
+          "detail": "0xdfe2e70d6c116a541101cecbb256d7402d62125f6ddc9b607d49edc989825c64"
+        },
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "accumulator root",
+          "detail": "stored 0x5ec1ffb8c3b146f42606c74ced973dc16ec5a107c0345858c343fc94780b4218, computed 0x5e9df1169fcec0a7d620a82227309d083f056972d5bc326f2078624f855f96c6"
+        },
+        {
+          "epoch": 0,
+          "block": -1,
+          "check": "file name",
+          "detail": "name 5ec1ffb8, computed root 0x5e9df1169fcec0a7d620a82227309d083f056972d5bc326f2078624f855f96c6"
+        },
+        {
+          "epoch": 0,
+          "block": 100,
+          "check": "header consensus rules and proof of work",
+          "detail": "invalid mix digest"
+        },
+        {
+          "epoch": 0,
+          "block": 101,
+          "check": "header consensus rules and proof of work",
+          "detail": "unknown ancestor"
+        }
+      ]
+    },
+    "neg-b4501968": {
+      "Status": "FAIL",
+      "Range": {
+        "firstBlock": 4489216,
+        "firstEpoch": 548,
+        "lastBlock": 4505599,
+        "lastEpoch": 549
+      },
+      "FailureCount": 8,
+      "NegativeControl": {
+        "change": "one bit of the nonce flipped in memory before verification; failures are expected",
+        "tamperedBlock": 4501968
+      },
+      "Failures": [
+        {
+          "epoch": 549,
+          "block": 4501968,
+          "check": "known block hash",
+          "detail": "0x9682a7734a38b1aeca63b4ea4fb6e798060d0046878727b70bfec3b2d13ad924"
+        },
+        {
+          "epoch": 549,
+          "block": 4501969,
+          "check": "parent link",
+          "detail": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91"
+        },
+        {
+          "epoch": 549,
+          "block": -1,
+          "check": "accumulator root",
+          "detail": "stored 0x2dde72e5e61c9eea6351d4ff14794a71685daefea6ed3cf9b62ca9aa99f9313f, computed 0x38cb2ebeea746510a7830d4ee42fd109bdd9792b2fcca5d7e4c0a18e610b1df5"
+        },
+        {
+          "epoch": 549,
+          "block": -1,
+          "check": "file name",
+          "detail": "name 2dde72e5, computed root 0x38cb2ebeea746510a7830d4ee42fd109bdd9792b2fcca5d7e4c0a18e610b1df5"
+        },
+        {
+          "epoch": 549,
+          "block": 4501968,
+          "check": "header consensus rules and proof of work",
+          "detail": "invalid mix digest"
+        },
+        {
+          "epoch": 549,
+          "block": 4501969,
+          "check": "header consensus rules and proof of work",
+          "detail": "unknown ancestor"
+        },
+        {
+          "epoch": 549,
+          "block": 4501969,
+          "check": "uncle consensus rules and proof of work",
+          "detail": "uncle's parent is not ancestor"
+        },
+        {
+          "epoch": 549,
+          "block": 4501973,
+          "check": "uncle consensus rules and proof of work",
+          "detail": "uncle's parent is not ancestor"
+        }
+      ]
+    }
+  },
+  "Timing": {
+    "startedUTC": "2026-12-12T03:54:45Z",
+    "finishedUTC": "2026-12-12T12:37:33Z",
+    "durationSeconds": 31367,
+    "workers": 20,
+    "systemSleeps": [
+      {
+        "clockStoppedAtUTC": "2026-12-12T04:04:57.774043Z",
+        "resumedUTC": "2026-12-12T04:25:01.500000Z",
+        "seconds": 1203.7
+      },
+      {
+        "clockStoppedAtUTC": "2026-12-12T04:25:18.961684Z",
+        "resumedUTC": "2026-12-12T12:32:54.500000Z",
+        "seconds": 29255.5
+      }
+    ],
+    "secondsAsleep": 30459.2,
+    "secondsComputing": 907.8,
+    "slowestEpochs": [
+      {
+        "epoch": 435,
+        "seconds": 1206.1
+      },
+      {
+        "epoch": 443,
+        "seconds": 29264.0
+      }
+    ],
+    "medianEpochSeconds": 1.5,
+    "powerEvents": "run/ppcr_c6b7d8_power_events.txt"
+  },
+  "Resources": {
+    "estimateAtLaunch": "15 to 25 minutes with 20 workers, from the development runs (1 to 3 seconds per archive); stated in the working session before the run",
+    "effectOnExistingData": "None. The archives and the pin list are read-only inputs; outputs go to new folders, and both tools refuse to overwrite their outputs.",
+    "memory": "Not measured. The engine keeps up to 3 Ethash verification caches in memory (CachesInMem 3) and verifies seals with the cache; no full dataset is generated.",
+    "directiveNote": "The full run started before the owner's directive of 2026-12-12 asked for resource estimates to be documented beforehand; this record documents it afterwards."
+  }
+}

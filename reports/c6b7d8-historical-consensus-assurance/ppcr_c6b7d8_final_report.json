@@ -1,0 +1,880 @@
+{
+  "Stage": "C6B7D8",
+  "TimestampUTC": "2026-12-12T13:03:56Z",
+  "Supersedes": "ppcr_c6b7d7c_final_report.json",
+  "Report": "ppcr_c6b7d8_report.md",
+  "Manifest": "ppcr_c6b7d8_manifest.json",
+  "ManifestSha256": "765AA2F5EC8CFBE63EA917549D22CB33EC435B871D0590440633F863FE1821E9",
+  "EvidenceFiles": 42,
+  "PreviousManifestVerification": "PASS",
+  "EvidenceChanged": false,
+  "Resolved": {
+    "AccountRlpStreamDigest": {
+      "status": "RESOLVED",
+      "basis": "Defined from C6B7B's own code and reproduced retrospectively with independent code (C6B7D7).",
+      "externalRegister": "reported resolved"
+    },
+    "ImportLogGap": {
+      "status": "RECONCILED_RETROSPECTIVELY",
+      "contemporaneousLogs": "Unchanged. Blocks 2,449,613-2,449,622 remain absent from the import logs.",
+      "basis": "The replay's archive database holds each block's post-state, matching Tenderly and dRPC (C6B7D7).",
+      "externalRegister": "reported resolved"
+    },
+    "GethBinaryProvenance": "SIGNATURE_VERIFIED (C6B7D7A)",
+    "LibraryCodeAndStorageAt4501968": "VERIFIED (C6B7D7)",
+    "PackageCompleteness": "BUNDLED_OR_REFERENCED_WITH_PINS (C6B7D7)",
+    "RepositoryAuthorshipAttestation": {
+      "status": "ATTESTED_BY_OWNER",
+      "commits": 14,
+      "tags": [
+        "v0.2-research-checkpoint.1",
+        "v0.2-research-checkpoint.2",
+        "v0.2-research-checkpoint.2.1",
+        "v0.2-research-checkpoint.3"
+      ],
+      "ownerStatement": "It was either you or I",
+      "meaning": "Made by the owner, or by Claude, an AI assistant working for the owner; not by a third party.",
+      "localRecords": "The operator's interactive PowerShell history shows user.name YOUR_GITHUB_NAME and user.email YOUR_GITHUB_EMAIL set at repository level between a first attempt at the first commit and its retry. None of the 14 commits carries a Co-Authored-By trailer. This machine holds no Claude Code transcripts from before 2026-12-11, so the records cannot show who entered the commands; they are consistent with the owner's statement.",
+      "laterCommits": {
+        "count": 16,
+        "from": "2026-12-06",
+        "author": "samst",
+        "madeByClaudeCode": 6,
+        "note": "Claude set this clone's identity to samst on 2026-12-11. The author name alone does not show whether the owner or an assistant made a commit; Claude Code's commits carry a Co-Authored-By: Claude Opus 5.5 trailer."
+      },
+      "historyRewritten": false
+    }
+  },
+  "EvidenceClassification": {
+    "contemporaneous": [
+      "C5I replay report and run logs",
+      "C5H baseline evidence",
+      "C6B4 dump log",
+      "C6B7B, C6B7C2C and C6B7D1 reports",
+      "C6B7D3 console outputs",
+      "C6B7D4 integrity report"
+    ],
+    "retrospective": [
+      "C6B7D6 Ethash re-verification",
+      "Independent review (state root, RPC cross-check)",
+      "C6B7D7 checks",
+      "C6B7D7A signature check",
+      "C6B7D8 header-chain and accumulator checks"
+    ],
+    "rule": "Retrospective evidence re-checks or reconciles contemporaneous evidence; it does not replace it."
+  },
+  "Independence": {
+    "IndependentImplementations": {
+      "id": "I1",
+      "status": "PARTIAL",
+      "established": "State root, account counts, total balance and the 585-account enumeration (second trie implementation, independent review); C6B7B stream digest and library storage root (C6B7D7); Ethash seals of blocks 4,501,967 to 4,501,969 (C6B7D6); epoch roots 0 to 549 computed by Claude's Go code and matched with roots published by others, and Trin's accumulator root reproduced by Claude's Python code (C6B7D8)",
+      "notEstablished": "Execution of blocks 1 to 4,501,968 (one client); header rules and proof of work over the full range (one implementation). Apart from go-ethereum, Claude wrote every reproduction: they are independent of the original scripts, not of each other"
+    },
+    "IndependentComputingEnvironments": {
+      "id": "I2",
+      "status": "NOT_ESTABLISHED",
+      "established": "None",
+      "notEstablished": "Every execution and check ran on the owner's single Windows 11 computer. Research checkpoint 2 reports a Linux rerun of the V23.5 and V23.6 proof verifiers only (not re-examined)"
+    },
+    "IndependentDataSources": {
+      "id": "I3",
+      "status": "PARTIAL",
+      "established": "Era1 archives (Nimbus); RPC providers and explorers (C6B7D3, C6B7D7, independent review); the geth build store (C6B7D7A); the Portal accumulator published under three GitHub organisations (ethereum, ethereumjs, status-im)",
+      "notEstablished": "Whether the accumulator copies were derived independently of one another. Nimbus publishes both the archives and one copy of the accumulator"
+    },
+    "IndependentExecutionClients": {
+      "id": "I4",
+      "status": "NOT_ESTABLISHED",
+      "established": "None",
+      "notEstablished": "Only go-ethereum: geth 1.17.10 for execution (C5I) and go-ethereum v1.10.26 for the header rules (C6B7D8)"
+    },
+    "IndependentHumanReviewers": {
+      "id": "I5",
+      "status": "NOT_ESTABLISHED",
+      "established": "None",
+      "notEstablished": "ChatGPT and Claude are AI assistants working for the owner. No human expert or outside organisation has reviewed the evidence or the specification"
+    },
+    "IndependentThirdPartyReproduction": {
+      "id": "I6",
+      "status": "NOT_ESTABLISHED",
+      "established": "None",
+      "notEstablished": "Nothing has been reproduced by anyone outside the project"
+    }
+  },
+  "Outstanding": {
+    "WalletStorageVerification": "OUTSTANDING",
+    "ControlFlowSemantics": "OUTSTANDING",
+    "FullHistoricalCanonicality": {
+      "status": "OUTSTANDING",
+      "progress": "C6B7D8: proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599, and epoch roots 0 to 549 equal to the Portal pre-merge accumulator.",
+      "remaining": "The accumulator is a trusted commitment (A1); canonical fork choice is not established; blocks 4,505,600 to the merge are not checked."
+    },
+    "ThirdPartyReproduction": "OUTSTANDING",
+    "SecondExecutionClient": "OUTSTANDING",
+    "PopulationCompleteness": "OUTSTANDING",
+    "SignedRecords": "OUTSTANDING",
+    "IndependentDerivationOfAccumulator": "OUTSTANDING",
+    "SecondHeaderRuleImplementationFullRange": "OUTSTANDING",
+    "IndependentHumanReview": "OUTSTANDING"
+  },
+  "SecurityDecisions": {
+    "LibraryStoragePolicy": {
+      "status": "UNRESOLVED",
+      "requires": "Independent protocol and security review",
+      "constraint": "Do not select a restoration policy solely from the authenticated historical storage.",
+      "historicalFact": "At block 4,501,968 the library's storage, read by its source layout, holds the state left by initWallet: 0xae7168deb525862f4fee37d987a971b385b96952 is the only owner and the required confirmations are 0 (C6B7D7)."
+    }
+  },
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "Status": "PASS_WITHIN_DOCUMENTED_SCOPE",
+  "Title": "Historical Consensus Assurance",
+  "Reproduce": "ppcr_c6b7d8_REPRODUCE.md",
+  "RunRecord": "ppcr_c6b7d8_run_record.json",
+  "EvidenceZipEntries": 44,
+  "ClassificationVocabulary": {
+    "claims": [
+      "VERIFIED",
+      "REPORTED",
+      "CORROBORATED",
+      "ASSUMPTION",
+      "OUTSTANDING",
+      "NOT_ESTABLISHED",
+      "FAILED",
+      "BLOCKED"
+    ],
+    "summaries": "PARTIAL summarises an independence category whose items have mixed classifications.",
+    "verifiedMeans": "Checked by code published with the stage, written by an AI assistant and run on the owner's computer, unless stated otherwise.",
+    "source": "The owner's PPCR Master Research and Development Directive, received 2026-12-12."
+  },
+  "HistoricalConsensusAssurance": {
+    "HeaderChain": {
+      "status": "VERIFIED",
+      "range": {
+        "firstBlock": 0,
+        "lastBlock": 4505599,
+        "era1Epochs": "0-549"
+      },
+      "archives": 550,
+      "archivesMatchingPins": 550,
+      "accumulatorRootsMatching": 550,
+      "blockIndexesValid": 550,
+      "fileNamesMatching": 550,
+      "blocks": 4505600,
+      "headersVerified": 4505599,
+      "uncles": 356975,
+      "unclesVerified": 356975,
+      "transactionsCounted": 78606738,
+      "engine": "go-ethereum v1.10.26 consensus/ethash (ModeNormal): VerifyHeaders and VerifyUncles with seal verification against params.MainnetChainConfig",
+      "notChecked": "transactions roots, receipts roots, logs blooms and state transitions (C5I's geth import, REPORTED)",
+      "negativeControls": "a flipped nonce bit at block 100 and at block 4,501,968 was rejected (invalid mix digest)",
+      "snapshot": {
+        "block": 4501968,
+        "hash": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+        "stateRoot": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+        "stateRootMatches": true,
+        "totalDifficulty": "1389678654717580798036"
+      },
+      "knownBlocks": [
+        {
+          "actual": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "block": 0,
+          "expected": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "match": true
+        },
+        {
+          "actual": "0xfacdade369713e281a6a210d29c344ff81a44fc61068bf051eacdf21752b4884",
+          "block": 4501967,
+          "expected": "0xfacdade369713e281a6a210d29c344ff81a44fc61068bf051eacdf21752b4884",
+          "match": true
+        },
+        {
+          "actual": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+          "block": 4501968,
+          "expected": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+          "match": true
+        },
+        {
+          "actual": "0x894f3aac1c8a0c9b05d2cbe6c0c9af907ca44a1c96aeda69a0ec064b9a74b790",
+          "block": 4501969,
+          "expected": "0x894f3aac1c8a0c9b05d2cbe6c0c9af907ca44a1c96aeda69a0ec064b9a74b790",
+          "match": true
+        }
+      ]
+    },
+    "PortalAccumulatorAnchor": {
+      "status": "VERIFIED_MATCH_WITH_TRUSTED_COMMITMENT",
+      "epochsCompared": 550,
+      "mismatches": 0,
+      "accumulatorEpochs": 1897,
+      "trinRoot": {
+        "computed": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9",
+        "pinnedConstant": "0x8eac399e24480dce3cfe06f4bdecba51c6e5d0c46200e3e8611a0b44a3a69ff9"
+      },
+      "specRootComputed": "0xec8e040fd6c557b41ca8ddd38f7e9d58a9281918dc92bdb72342a38fb085e701",
+      "checks": {
+        "trinOffsetValid": true,
+        "trinConstantFound": true,
+        "trinRootMatchesConstant": true,
+        "trinTestChecksConstant": true,
+        "specOffsetsValid": true,
+        "specCurrentEpochEmpty": true,
+        "bothCopiesHold1897Epochs": true,
+        "copiesIdentical": true,
+        "epochsContiguousFromZero": true,
+        "allEpochsMatchAccumulator": true
+      },
+      "trustAssumption": "A1: the accumulator commits to the canonical pre-merge chain. It was not derived here; epochs 550 to 1,896 (blocks 4,505,600 to 15,537,393) are not covered."
+    },
+    "C5IArchiveCrossCheck": {
+      "status": "VERIFIED",
+      "epochsListed": {
+        "count": 534,
+        "first": 16,
+        "last": 549
+      },
+      "epochsNotListedInC5IReport": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "checks": {
+        "epochsListedAreDistinct": true,
+        "listedArchivesMatchPinsAndRoots": true,
+        "lastBlockIsSnapshotBlock": true,
+        "lastHashMatchesSnapshot": true,
+        "lastStateRootMatchesSnapshot": true
+      },
+      "meaning": "The archives C5I's contemporaneous final report lists as replayed are the archives verified here, and C5I ended at the snapshot's block, hash and state root."
+    },
+    "AssuranceKinds": [
+      {
+        "ID": "K1",
+        "Kind": "Provider corroboration",
+        "What it would show": "Independent RPC providers and explorers return the same data",
+        "Evidence in this project": "C6B7D3 (headers); cross-provider state roots of three blocks; the independent review's RPC cross-check; C6B7D7 (Tenderly and dRPC post-states)",
+        "Classification": "CORROBORATED"
+      },
+      {
+        "ID": "K2",
+        "Kind": "Cryptographic consistency",
+        "What it would show": "The archived data agrees with its own hashes and roots",
+        "Evidence in this project": "C6B7D8 (every header, parent link, total difficulty, uncle list, block index and accumulator root in 550 archives); C6B7C2C and the independent review (state root recomputed from the account data); C6B7D7 (stream digest, library storage root)",
+        "Classification": "VERIFIED"
+      },
+      {
+        "ID": "K3",
+        "Kind": "Historical commitment authentication",
+        "What it would show": "The data matches a commitment produced, and relied on, outside this project",
+        "Evidence in this project": "C6B7D8: epoch roots 0 to 549 equal the Portal pre-merge accumulator",
+        "Classification": "VERIFIED; ASSUMPTION"
+      },
+      {
+        "ID": "K4",
+        "Kind": "Consensus rule verification",
+        "What it would show": "Each block obeys the protocol rules of its time",
+        "Evidence in this project": "C6B7D8: header and uncle rules with proof of work for blocks 1 to 4,505,599, one implementation. C6B7D6: independent Ethash code for blocks 4,501,967 to 4,501,969. C5I: execution of blocks 1 to 4,501,968 by geth 1.17.10, using a test engine that skips proof of work",
+        "Classification": "VERIFIED; REPORTED"
+      },
+      {
+        "ID": "K5",
+        "Kind": "Full-chain canonicality",
+        "What it would show": "This is the chain the Ethereum network accepted",
+        "Evidence in this project": "K3 and K4 support it, but it rests on assumption A1",
+        "Classification": "NOT_ESTABLISHED"
+      }
+    ],
+    "ChangesSinceC6B7D3I": {
+      "HeaderConsensusValidationAndUncleValidity": "VERIFIED for blocks 0 to 4,505,599 (one implementation)",
+      "CumulativeWorkChainAuthentication": "VERIFIED for blocks 0 to 4,505,599",
+      "CanonicalForkChoice": "NOT_ESTABLISHED (rests on A1)"
+    }
+  },
+  "Claims": [
+    {
+      "ID": "C1",
+      "Claim": "The 550 era1 archives are byte-identical to the files in the pinned Nimbus list",
+      "Classification": "VERIFIED",
+      "Basis": "550 of 550 SHA-256 and size matches"
+    },
+    {
+      "ID": "C2",
+      "Claim": "The pinned list is the one Nimbus published",
+      "Classification": "REPORTED",
+      "Basis": "Recorded with its source in C5I and pinned in C6B7D7; not fetched again. The anchoring in C6 does not depend on it"
+    },
+    {
+      "ID": "C3",
+      "Claim": "The archives are internally consistent: header hashes, numbering, parent links, total difficulty, uncle-list hashes, block indexes, accumulator roots and file names",
+      "Classification": "VERIFIED",
+      "Basis": "C6B7D8 verifier"
+    },
+    {
+      "ID": "C4",
+      "Claim": "Every header from block 1 to 4,505,599, and every uncle, passes go-ethereum v1.10.26's Ethash header and uncle checks, proof of work included",
+      "Classification": "VERIFIED",
+      "Basis": "One implementation; 0 failures"
+    },
+    {
+      "ID": "C5",
+      "Claim": "go-ethereum v1.10.26's checks correctly implement the historical consensus rules",
+      "Classification": "ASSUMPTION",
+      "Basis": "Reference client; compared with independent code only for blocks 4,501,967 to 4,501,969 (C6B7D6)"
+    },
+    {
+      "ID": "C6",
+      "Claim": "The 550 recomputed epoch roots equal entries 0 to 549 of the Portal pre-merge accumulator",
+      "Classification": "VERIFIED",
+      "Basis": "550 of 550"
+    },
+    {
+      "ID": "C7",
+      "Claim": "Trin's accumulator file hashes to the root Trin pins, and the spec test file holds the same 1,897 epoch roots",
+      "Classification": "VERIFIED",
+      "Basis": "SSZ code written for this check"
+    },
+    {
+      "ID": "C8",
+      "Claim": "Trin, Ultralight's test data, the Portal spec tests and Nimbus's network configuration carry the same accumulator",
+      "Classification": "CORROBORATED",
+      "Basis": "Identical git blob IDs; Ultralight and portal-mainnet checked through GitHub metadata only"
+    },
+    {
+      "ID": "C9",
+      "Claim": "The Portal accumulator commits to Ethereum's canonical pre-merge chain",
+      "Classification": "ASSUMPTION",
+      "Basis": "Not derived here (A1)"
+    },
+    {
+      "ID": "C10",
+      "Claim": "The hash, total difficulty and state root of block 4,501,968 are the ones the accumulator commits to",
+      "Classification": "VERIFIED",
+      "Basis": "Epoch 549 matches, and the header with that hash holds that state root. Meaningful only as far as C9 holds"
+    },
+    {
+      "ID": "C11",
+      "Claim": "Blocks 0 to 4,505,599 are the canonical Ethereum chain",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Supported by C4, C6 and provider corroboration; rests on C9"
+    },
+    {
+      "ID": "C12",
+      "Claim": "Blocks 4,505,600 to 15,537,393 extend this chain",
+      "Classification": "OUTSTANDING",
+      "Basis": "Not checked"
+    },
+    {
+      "ID": "C13",
+      "Claim": "The transactions of blocks 1 to 4,501,968 execute to the recorded state roots",
+      "Classification": "REPORTED",
+      "Basis": "C5I contemporaneous logs, one client; reconciled in C6B7D7"
+    },
+    {
+      "ID": "C14",
+      "Claim": "The archived blocks' transactions roots and receipts roots match their contents",
+      "Classification": "REPORTED",
+      "Basis": "Checked by C5I's geth import, not by C6B7D8"
+    },
+    {
+      "ID": "C15",
+      "Claim": "The verifier rejects tampered headers",
+      "Classification": "VERIFIED",
+      "Basis": "Two negative controls"
+    },
+    {
+      "ID": "C16",
+      "Claim": "Rebuilding the verifier from the published sources gives the binary used in the run",
+      "Classification": "VERIFIED",
+      "Basis": "Same machine only; another environment is R4"
+    },
+    {
+      "ID": "C17",
+      "Claim": "The two system sleeps during the run did not affect the results",
+      "Classification": "ASSUMPTION",
+      "Basis": "Sleep suspends a process without changing its memory. An uninterrupted rerun takes about 15 minutes"
+    },
+    {
+      "ID": "C18",
+      "Claim": "C6B7D8 is independent third-party validation",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Tools written by an AI assistant and run on the owner's computer"
+    },
+    {
+      "ID": "C19",
+      "Claim": "The archives C5I replayed for epochs 16 to 549 are the archives C6B7D8 verified, and C5I ended at the snapshot's block, hash and state root",
+      "Classification": "VERIFIED",
+      "Basis": "C5I's contemporaneous final report against the pins and recomputed roots. Epochs 0 to 15 are not listed in that report"
+    }
+  ],
+  "AcceptanceCriteria": [
+    {
+      "ID": "AC1",
+      "Criterion": "Every archive matches its pinned SHA-256 and size, and its file name matches the pin",
+      "Observed": "550 of 550",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC2",
+      "Criterion": "Every archive parses strictly, and its block index is valid",
+      "Observed": "550 of 550",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC3",
+      "Criterion": "Every archive's stored accumulator root equals the root recomputed from its headers and total difficulties",
+      "Observed": "550 of 550",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC4",
+      "Criterion": "Block numbers run 0 to 4,505,599 without a gap; every parent hash equals the previous header's hash; total difficulty adds up",
+      "Observed": "4,505,600 blocks, 0 failures",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC5",
+      "Criterion": "Every header after genesis passes VerifyHeaders with seal verification",
+      "Observed": "4,505,599 of 4,505,599",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC6",
+      "Criterion": "Every uncle passes VerifyUncles, seal included, and every uncle list hashes to its header's uncle hash",
+      "Observed": "356,975 of 356,975",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC7",
+      "Criterion": "The genesis hash and difficulty, the hashes of blocks 4,501,967 to 4,501,969, and the state root of block 4,501,968 match their known values",
+      "Observed": "All match",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC8",
+      "Criterion": "A flipped nonce bit at block 100, and one at block 4,501,968, are each rejected",
+      "Observed": "Both rejected with an invalid mix digest (5 and 8 failures in all); exit code 1",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC9",
+      "Criterion": "Trin's file hashes to Trin's pinned constant, and Trin's test asserts that equality",
+      "Observed": "Equal; test present",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC10",
+      "Criterion": "Both accumulator copies decode to the same list of 1,897 epoch roots",
+      "Observed": "Identical",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC11",
+      "Criterion": "Each of the 550 recomputed epoch roots equals the accumulator's entry for its epoch",
+      "Observed": "550 of 550, 0 mismatches",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC12",
+      "Criterion": "Exit codes are written to files: verifier 0, accumulator check 0",
+      "Observed": "Verifier 0; accumulator check rerun 0, its result identical to the first run's",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC13",
+      "Criterion": "Rebuilding the verifier from the published sources gives the binary used in the run",
+      "Observed": "Same SHA-256, on the same machine",
+      "Met": "Yes"
+    },
+    {
+      "ID": "AC14",
+      "Criterion": "Every archive listed in C5I's final report matches its pin and the accumulator root recomputed here, and C5I's last block, hash and state root equal the snapshot's",
+      "Observed": "534 of 534 listed epochs (16 to 549); last block, hash and state root equal; exit code 0",
+      "Met": "Yes"
+    }
+  ],
+  "UnsupportedAssumptions": [
+    {
+      "ID": "A1",
+      "Assumption": "The Portal pre-merge accumulator commits to the canonical pre-merge chain",
+      "Effect if wrong": "C6 and C10 would no longer anchor anything, and C11 would lose its main support",
+      "How to remove it": "Derive the accumulator from an independently obtained copy of the pre-merge headers, ideally by a third party with another client"
+    },
+    {
+      "ID": "A2",
+      "Assumption": "go-ethereum v1.10.26 implements the historical header and uncle rules correctly",
+      "Effect if wrong": "An error shared by the software that produced the chain and by the checker would go unnoticed",
+      "How to remove it": "Check the headers with independently written code (another client's Ethash, or the Python execution specifications), at least for samples and every fork boundary"
+    },
+    {
+      "ID": "A3",
+      "Assumption": "geth 1.17.10 executed blocks 1 to 4,501,968 correctly (C5I)",
+      "Effect if wrong": "Little effect on the account records at block 4,501,968, which their recomputed state root binds to the anchored header. It matters for claims about how that state arose, and for storage contents until they are verified against their storage roots",
+      "How to remove it": "Re-execute with a second client (C6B7D9), and verify storage contents (C6C)"
+    },
+    {
+      "ID": "A4",
+      "Assumption": "The owner's computer, operating system and toolchain did not alter any result",
+      "Effect if wrong": "Any result could be affected",
+      "How to remove it": "Reproduce in a separate environment (R4)"
+    },
+    {
+      "ID": "A5",
+      "Assumption": "GitHub served the Portal files as committed",
+      "Effect if wrong": "A substituted file would pass, because the expected git blob IDs also came from GitHub",
+      "How to remove it": "Obtain the accumulator through another channel, such as a client release, a Portal node or a third party, and compare"
+    },
+    {
+      "ID": "A6",
+      "Assumption": "The era1 pin list is Nimbus's own publication",
+      "Effect if wrong": "Only the integrity check of the copies is affected; the anchoring comes from the accumulator match",
+      "How to remove it": "Fetch the list from Nimbus again and compare"
+    },
+    {
+      "ID": "A7",
+      "Assumption": "The system sleeps did not affect the results",
+      "Effect if wrong": "Small; see C17",
+      "How to remove it": "Rerun without interruption"
+    }
+  ],
+  "KnownLimitations": [
+    {
+      "ID": "L1",
+      "Limitation": "The accumulator is a trusted commitment. This stage checks agreement with it, not how it was derived"
+    },
+    {
+      "ID": "L2",
+      "Limitation": "Coverage is blocks 0 to 4,505,599, which is 550 of the accumulator's 1,897 epochs"
+    },
+    {
+      "ID": "L3",
+      "Limitation": "One implementation of the header rules covers the full range. Proof of work is checked with the light cache method that nodes use for verification"
+    },
+    {
+      "ID": "L4",
+      "Limitation": "Execution was not re-run here. Transactions roots, receipts roots and state transitions rest on C5I: one client, contemporaneous logs, and an engine without proof-of-work checks"
+    },
+    {
+      "ID": "L5",
+      "Limitation": "One computing environment and one operator. An AI assistant wrote and ran the tools and wrote this report"
+    },
+    {
+      "ID": "L6",
+      "Limitation": "The computer slept twice during the full run; the process resumed and completed"
+    },
+    {
+      "ID": "L7",
+      "Limitation": "No published value of the spec-format accumulator root was found to compare with. The spec copy is tied to Trin's through identical epoch lists"
+    },
+    {
+      "ID": "L8",
+      "Limitation": "Nothing in this stage concerns wallet storage contents, ownership, authorization, eligibility, or the safety of restoring the library. A valid history does not establish any of these"
+    }
+  ],
+  "RemainingRequirements": [
+    {
+      "ID": "R1",
+      "Requirement": "Derive the pre-merge accumulator, or at least epochs 0 to 549, from headers obtained independently of the Nimbus archives, and compare it with the published root",
+      "Who can meet it": "An independent third party, or the project with another data source",
+      "Stage": "C6B7D9, C8"
+    },
+    {
+      "ID": "R2",
+      "Requirement": "Check the header rules and proof of work with independently written code, over the full range or over a documented sample that includes every fork boundary",
+      "Who can meet it": "The project can prepare it; a second client team's code is preferred",
+      "Stage": "C6B7D9"
+    },
+    {
+      "ID": "R3",
+      "Requirement": "Re-execute blocks 1 to 4,501,968 with a second execution client and compare state roots",
+      "Who can meet it": "The project, with the owner's approval for the computing time and software",
+      "Stage": "C6B7D9"
+    },
+    {
+      "ID": "R4",
+      "Requirement": "Reproduce C6B7D8 in a separate environment and compare `ppcr_c6b7d8_epoch_roots.txt` and the result counts",
+      "Who can meet it": "An independent third party",
+      "Stage": "C8"
+    },
+    {
+      "ID": "R5",
+      "Requirement": "Human review of the verifier and the accumulator check, including which checks they make and which they omit",
+      "Who can meet it": "A qualified independent reviewer",
+      "Stage": "C7, C8"
+    },
+    {
+      "ID": "R6",
+      "Requirement": "Check that blocks 4,505,600 to 15,537,393 connect this chain to the merge (era1 epochs 550 to 1,896 against the accumulator)",
+      "Who can meet it": "The project, after downloading a large dataset; only if reviewers require it",
+      "Stage": "Not scheduled"
+    }
+  ],
+  "IndependenceNote": "Restructured into the six categories of the owner's directive. C6B7D7C's IndependentImplementations, IndependentEnvironments and IndependentThirdPartyReview are carried into I1, I2, I5 and I6; no status was raised.",
+  "Corrections": [
+    {
+      "file": "ppcr_c6b7d7_inputs_manifest.json",
+      "item": "block range of the era1 archives",
+      "recorded": "blocks 0-4,505,855",
+      "correct": "blocks 0-4,505,599 (550 epochs of 8,192 blocks)",
+      "note": "The pinned file is unchanged; this record corrects it."
+    }
+  ],
+  "Provenance": {
+    "era1": {
+      "era1Archives": 550,
+      "era1Bytes": 18657820713,
+      "era1Source": "https://mainnet.era1.nimbus.team/",
+      "pinsFile": "inputs/nimbus-frozen.json",
+      "pinsSha256": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+    },
+    "portalFiles": {
+      "sources": {
+        "trinAccumulator": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/assets/merge_macc.bin",
+        "trinConstants": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/constants.rs",
+        "trinTest": "https://github.com/ethereum/trin/blob/30aeef83a32ed30e747141137f0b89e1f7da8cbe/crates/validation/src/header_validator.rs",
+        "specAccumulator": "https://github.com/ethereum/portal-spec-tests/blob/938744a83d4f85dcdcf9bac12b798e15f2eac2b1/tests/mainnet/history/accumulator/historical_hashes_accumulator.ssz"
+      },
+      "files": {
+        "trinAccumulator": {
+          "file": "merge_macc.bin",
+          "bytes": 60708,
+          "sha256": "a2368bfa82a89a898b31dca6f37aa287918bd671bd74058912bc440c2288d791",
+          "gitBlob": "32a7aa2c3c3411343cb28d9797fa7ba8ef8d7e27"
+        },
+        "trinConstants": {
+          "file": "constants.rs",
+          "bytes": 319,
+          "sha256": "05ef036b8543cb97477a0fdbc95c1209ddb2b5303a4ba48629c120ae135cba6e",
+          "gitBlob": "31e68f94d74b28b61566dbb593c9113aef47f90f"
+        },
+        "trinTest": {
+          "file": "header_validator.rs",
+          "bytes": 25015,
+          "sha256": "abfc618bfc2066c1166de0d27a0adec91d4f6959557352954a82fdc4d8a1ad0f",
+          "gitBlob": "c1dc9c9c468bc836ed504cae6ae1ad719efab00d"
+        },
+        "specAccumulator": {
+          "file": "historical_hashes_accumulator.ssz",
+          "bytes": 60712,
+          "sha256": "d9d40597cad5f5ad0485780ea73f2bb512fa9088cdf843b891eba5cde07665cb",
+          "gitBlob": "c3357a3860a15c98a51996b851ac4e6d865ba27f"
+        },
+        "epochsCsv": {
+          "file": "ppcr_c6b7d8_epochs.csv",
+          "bytes": 229372,
+          "sha256": "2b8d52db27ad578c2b47cc6e6653475437ff8cf50d5b3601c715c41d7f3cd32e",
+          "gitBlob": "1e98580248134dc96bf60d9e7a1ae1ce559b6aa5"
+        }
+      }
+    },
+    "copiesCheckedThroughGitHubMetadata": [
+      {
+        "repository": "ethereumjs/ultralight",
+        "commit": "76d287f9c616ab5cea8292303e423aba37511b04",
+        "path": "packages/portalnetwork/test/networks/history/testData/merge_macc.bin",
+        "gitBlob": "32a7aa2c3c3411343cb28d9797fa7ba8ef8d7e27",
+        "sameAs": "Trin merge_macc.bin"
+      },
+      {
+        "repository": "status-im/portal-mainnet",
+        "commit": "aed1792435e2fe2b3220791dcbae1fb7018c6ed6",
+        "path": "config/historical_hashes_accumulator.ssz",
+        "gitBlob": "c3357a3860a15c98a51996b851ac4e6d865ba27f",
+        "sameAs": "Portal spec test file"
+      }
+    ]
+  },
+  "Software": {
+    "machine": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz",
+      "logicalProcessors": 24,
+      "ramBytes": 16838279168
+    },
+    "toolchain": {
+      "go": "go version go1.27.4 windows/amd64",
+      "python": "3.15.2",
+      "goEthereumSource": {
+        "tag": "v1.10.26",
+        "commit": "e5eb32acee19cc9fca6a03b10283b7484246b15a",
+        "untrackedFiles": [
+          "consensus/ethash/ppcr_historical_seal_test.go",
+          "consensus/ethash/ppcr_three_header_test.go"
+        ],
+        "note": "The untracked files are C6B7D6 test files (_test.go); go build does not compile test files, so they are not part of the verifier."
+      }
+    },
+    "build": {
+      "directory": "tool",
+      "command": "GOPROXY=off GOSUMDB=off go build -trimpath -o ppcr_c6b7d8_history_check.exe .",
+      "executableSha256": "674204c764bc579c234f487c251e7954e5fefb0395567568728aab4c1612df90",
+      "rebuildSha256": "674204c764bc579c234f487c251e7954e5fefb0395567568728aab4c1612df90",
+      "rebuildIdentical": true,
+      "rebuildNote": "Rebuilt from the same sources on the same machine on 2026-12-12; not an independent environment."
+    },
+    "modules": [
+      "github.com/StackExchange/wmi@v0.0.0-20180116203802-5d049714c4a6",
+      "github.com/VictoriaMetrics/fastcache@v1.6.0",
+      "github.com/btcsuite/btcd/btcec/v2@v2.2.0",
+      "github.com/cespare/xxhash/v2@v2.1.1",
+      "github.com/deckarep/golang-set@v1.8.0",
+      "github.com/decred/dcrd/dcrec/secp256k1/v4@v4.0.1",
+      "github.com/edsrzf/mmap-go@v1.0.0",
+      "github.com/ethereum/go-ethereum@v1.10.26 => ../../ppcr-ethash-reference-v1.10.26@(devel)",
+      "github.com/go-ole/go-ole@v1.2.1",
+      "github.com/go-stack/stack@v1.8.0",
+      "github.com/golang/snappy@v0.0.4",
+      "github.com/gorilla/websocket@v1.4.2",
+      "github.com/hashicorp/golang-lru@v0.5.5-0.20210104140557-80c98217689d",
+      "github.com/holiman/bloomfilter/v2@v2.0.3",
+      "github.com/holiman/uint256@v1.2.0",
+      "github.com/mattn/go-runewidth@v0.0.9",
+      "github.com/olekukonko/tablewriter@v0.0.5",
+      "github.com/pkg/errors@v0.9.1",
+      "github.com/prometheus/tsdb@v0.7.1",
+      "github.com/shirou/gopsutil@v3.21.4-0.20210419000835-c7a38de76ee5+incompatible",
+      "github.com/syndtr/goleveldb@v1.0.1-0.20210819022825-2ae1ddf74ef7",
+      "golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519",
+      "golang.org/x/sys@v0.0.0-20220520151302-bc2c85ada10a",
+      "gopkg.in/natefinch/npipe.v2@v2.0.0-20160621034901-c1b8fa8bdcce"
+    ],
+    "sourceSha256": {
+      "tool/main.go": "bc4aa9dbd0bcf848ff04dcb3b43b426a4fbcec79acd8c0b424ae0184a718dbdb",
+      "tool/go.mod": "665caa4ffd7dfcee5beaafe7ad5863877c8130ede935513ef537696519aea758",
+      "tool/go.sum": "b18caeda03b3649c6dfeff81e5cf54dc447b8abfb517ddded4efbf0fde53f6a9",
+      "tool/ppcr_c6b7d8_accumulator_check.py": "8a2285af2539457636c38266e393940fa1339393b9374eb6a941902998b02258",
+      "tool/ppcr_c6b7d8_c5i_crosscheck.py": "48e1fe6cd7898e0c99ebb419424235745dcde685c9b19ce638dd97da9204d4b4",
+      "tool/ppcr_c6b7d8_record.py": "c348e206a098ad6ac895c6b4f82c5378c5ecc840f1de96f3fa28dcb178044b95",
+      "tool/ppcr_c6b7d8_run_record.py": "332de1bcf230b8b7ac0f7e2e99f22c596add14f6e2bf8886112ec9a5b90eff2d"
+    }
+  },
+  "Execution": {
+    "timing": {
+      "startedUTC": "2026-12-12T03:54:45Z",
+      "finishedUTC": "2026-12-12T12:37:33Z",
+      "durationSeconds": 31367,
+      "workers": 20,
+      "systemSleeps": [
+        {
+          "clockStoppedAtUTC": "2026-12-12T04:04:57.774043Z",
+          "resumedUTC": "2026-12-12T04:25:01.500000Z",
+          "seconds": 1203.7
+        },
+        {
+          "clockStoppedAtUTC": "2026-12-12T04:25:18.961684Z",
+          "resumedUTC": "2026-12-12T12:32:54.500000Z",
+          "seconds": 29255.5
+        }
+      ],
+      "secondsAsleep": 30459.2,
+      "secondsComputing": 907.8,
+      "slowestEpochs": [
+        {
+          "epoch": 435,
+          "seconds": 1206.1
+        },
+        {
+          "epoch": 443,
+          "seconds": 29264.0
+        }
+      ],
+      "medianEpochSeconds": 1.5,
+      "powerEvents": "run/ppcr_c6b7d8_power_events.txt"
+    },
+    "resources": {
+      "estimateAtLaunch": "15 to 25 minutes with 20 workers, from the development runs (1 to 3 seconds per archive); stated in the working session before the run",
+      "effectOnExistingData": "None. The archives and the pin list are read-only inputs; outputs go to new folders, and both tools refuse to overwrite their outputs.",
+      "memory": "Not measured. The engine keeps up to 3 Ethash verification caches in memory (CachesInMem 3) and verifies seals with the cache; no full dataset is generated.",
+      "directiveNote": "The full run started before the owner's directive of 2026-12-12 asked for resource estimates to be documented beforehand; this record documents it afterwards."
+    },
+    "commands": [
+      {
+        "name": "full run",
+        "command": "tool/ppcr_c6b7d8_history_check.exe -era1 <era1 directory> -pins inputs/nimbus-frozen.json -out run/history -from 0 -to 549 -workers 20",
+        "stdout": "run/history_stdout.txt",
+        "stderr": "run/history_stderr.txt",
+        "exitCode": "exit=0",
+        "exitCodeFile": "run/history_exit.txt"
+      },
+      {
+        "name": "accumulator check",
+        "command": "python -I tool/ppcr_c6b7d8_accumulator_check.py <merge_macc.bin> <constants.rs> <header_validator.rs> <historical_hashes_accumulator.ssz> run/history/ppcr_c6b7d8_epochs.csv run/accumulator/ppcr_c6b7d8_accumulator_result.json",
+        "stdout": "run/accumulator_stdout.txt",
+        "stderr": "run/accumulator_stderr.txt",
+        "exitCode": "exit=0 (seen in the working session; not written to a file)",
+        "exitCodeFile": null
+      },
+      {
+        "name": "accumulator check, rerun to record the exit code",
+        "command": "the same, writing run/accumulator-rerun/ppcr_c6b7d8_accumulator_result.json",
+        "stdout": "run/accumulator_rerun_stdout.txt",
+        "stderr": "run/accumulator_rerun_stderr.txt",
+        "exitCode": "exit=0",
+        "exitCodeFile": "run/accumulator_rerun_exit.txt",
+        "resultIdenticalToFirstRun": true
+      },
+      {
+        "name": "C5I cross-check",
+        "command": "python -I tool/ppcr_c6b7d8_c5i_crosscheck.py <ppcr_v24_0c5i_batch8_final_report.json> inputs/nimbus-frozen.json run/history/ppcr_c6b7d8_epoch_roots.txt run/history/ppcr_c6b7d8_history_result.json run/c5i-crosscheck/ppcr_c6b7d8_c5i_crosscheck.json",
+        "stdout": "run/c5i_crosscheck_stdout.txt",
+        "stderr": "run/c5i_crosscheck_stderr.txt",
+        "exitCode": "exit=0",
+        "exitCodeFile": "run/c5i_crosscheck_exit.txt"
+      }
+    ]
+  },
+  "AIAssistance": "Claude (Anthropic's Claude Code, model Opus 5.5) wrote the tools, ran them and wrote the report at the owner's request; the owner approved each download and push. ChatGPT (OpenAI) planned the stage and reviews it. The assistants' agreement is not independent validation, security approval or consensus validity.",
+  "Roadmap": {
+    "C6B7D8": {
+      "title": "Historical Consensus Assurance",
+      "status": "COMPLETED_WITHIN_DOCUMENTED_SCOPE"
+    },
+    "C6B7D9": {
+      "title": "Cross-Client Reproducibility",
+      "status": "OUTSTANDING",
+      "next": true,
+      "assistantsCanPrepare": "client assessment, comparison framework, run plan",
+      "needs": "the owner's approval before any software installation or long computation"
+    },
+    "C6C": {
+      "title": "Historical Storage and Authorization Assurance",
+      "status": "OUTSTANDING",
+      "assistantsCanPrepare": "the review brief",
+      "needs": "qualified independent experts"
+    },
+    "C6D": {
+      "title": "Evidence and Proof Specification Review",
+      "status": "OUTSTANDING",
+      "assistantsCanPrepare": "requirements, with synthetic examples only"
+    },
+    "C7": {
+      "title": "Protocol Specification and Security Review",
+      "status": "OUTSTANDING",
+      "assistantsCanPrepare": "review preparation",
+      "needs": "Ethereum protocol and security specialists and client teams"
+    },
+    "C8": {
+      "title": "Independent External Reproducibility",
+      "status": "OUTSTANDING",
+      "assistantsCanPrepare": "evidence inventory and reproduction package",
+      "needs": "independent human reviewers and a separate environment"
+    },
+    "C9": {
+      "title": "EIP Research Submission Preparation",
+      "status": "OUTSTANDING",
+      "note": "Proposed additional milestone; no readiness claim before C7 and C8 are met."
+    },
+    "blocked": []
+  }
+}
