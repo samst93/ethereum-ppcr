@@ -1,0 +1,82 @@
+{
+  "check": "PPCR independent state-root recomputation from a geth JSONL dump",
+  "input": "ppcr_c6b4_full_state.jsonl",
+  "expectedStateRoot": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+  "targetCodeHash": "0x5d85058ca470c3561426ba7b1675197b2aa848173843dc79d36e3ec14ce91eeb",
+  "libraryAddress": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+  "pythonVersion": "3.15.2",
+  "pycryptodomeVersion": "3.24.1",
+  "checkerSha256": "9ea1e0500d93474a461b6e252a69a35e2970565b3e206ed09a0a428b74d4b838",
+  "selfTest": {
+    "keccakOfEmpty": true,
+    "emptyTrieRoot": true,
+    "stackVsRecursiveCases": 67,
+    "stackVsRecursiveAgree": 67,
+    "genesisAllocSourceSha256": "113cf4ff4c399c6e08c916bae5867339f4ee479ed1ee3f7e8110111f04ebdc25",
+    "mainnetGenesisAccounts": 8893,
+    "mainnetGenesisRoot": "0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544",
+    "mainnetGenesisRootMatches": true,
+    "pass": true
+  },
+  "inputSha256": "326def62a6711efadf60bd8c225219c543798d3536d5b5a426ee4fe0f31a7bd0",
+  "inputBytes": 6522440450,
+  "dumpRootLine": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+  "counts": {
+    "accounts": 10301327,
+    "contracts": 2349287,
+    "emptyCodeAccounts": 7952040,
+    "addressPreimagesChecked": 10301327,
+    "missingAddress": 0,
+    "preimageMismatches": 0,
+    "contractCodeHashesChecked": 2349287,
+    "codeHashMismatches": 0,
+    "codeMissing": 0,
+    "fundedAccounts": 4821785,
+    "otherLines": 0
+  },
+  "totalBalanceWei": "95560090397479999999999997",
+  "accountRlpStreamSha256": "ca55489576a431e2f4daf1de23cc1e180352432d7422cb1bf3c90c9ebd5846a8",
+  "keyAndAccountRlpStreamSha256": "10f3fd39861f331c20dbd30e8bcb792efbf9856b0120f7e1530f46691c783322",
+  "recomputedStateRoot": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+  "stateRootMatchesExpected": true,
+  "dumpRootLineMatchesExpected": true,
+  "targetFamily": {
+    "accounts": 585,
+    "fundedAccounts": 175,
+    "balanceWei": "513537869434745980492533",
+    "runtimeBytes": 925,
+    "runtimeSha256": "000a8439f1f6d1e6421fdd4f6bff76b4396f431eb514058391c4676dc5b8ca02",
+    "push20LibraryOffsets": [
+      209,
+      620,
+      744
+    ],
+    "delegatecallOffsets": [
+      284,
+      695,
+      819
+    ]
+  },
+  "libraryAccountAtSnapshot": {
+    "address": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+    "nonce": 1,
+    "balanceWei": "0",
+    "codeHash": "0x15e25447f2cb376d8b0f5c72a2f8053c293dbe32dd1c3a354ce1fdb6dc76dfb4",
+    "codeBytes": 5903,
+    "storageRoot": "0xed5b8b35e4a9a6fdc83d92d706416519d4f0d25d60f26d9b35adc29b7921e638"
+  },
+  "otherContractsContainingLibraryAddress": {
+    "codeFamilies": 0,
+    "families": {}
+  },
+  "candidateListSha256": "3b3eef65945d9f1169132e862196d5cfe69990bd8e2963f100191d32bc4c503e",
+  "problems": [],
+  "elapsedSeconds": 345.51,
+  "status": "PASS_INDEPENDENT_STATE_ROOT_RECOMPUTATION",
+  "omitted": "This published copy omits the list of 585 target-code wallet addresses and balances. candidateListSha256 pins that list.",
+  "digestDefinitions": {
+    "candidateListSha256": "SHA-256 of the compact JSON (separators \",\" and \":\") of the list of [address, balanceWei as a decimal string] pairs for the target-code accounts, sorted by address. Reproducible from the C6B7D1 inventory.",
+    "accountRlpStreamSha256": "SHA-256 of the concatenated RLP account values [nonce, balance, storageRoot, codeHash], in trie-key order.",
+    "keyAndAccountRlpStreamSha256": "SHA-256 of the concatenation, in trie-key order, of each 32-byte trie key followed by its RLP account value."
+  }
+}
