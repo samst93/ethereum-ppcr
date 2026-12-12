@@ -1,0 +1,441 @@
+{
+  "Stage": "C6B7D9 part 1",
+  "Check": "baseline and environment for the cross-client feasibility assessment",
+  "Status": "PASS_BASELINE_RECORDED",
+  "StartedUTC": "2026-12-12T14:18:13Z",
+  "FinishedUTC": "2026-12-12T14:18:13Z",
+  "Tool": {
+    "name": "ppcr_c6b7d9_baseline.py",
+    "sha256": "0e7ea3523d34e9dc6cd47d872d42dab56889e9d73ed893eb17ec4cf76e9af5b7"
+  },
+  "Inputs": {
+    "ppcr_c6b7d8_manifest.json": {
+      "bytes": 6522,
+      "sha256": "765aa2f5ec8cfbe63ea917549d22cb33ec435b871d0590440633f863fe1821e9"
+    },
+    "ppcr_v24_0c5i_batch8_final_report.json": {
+      "bytes": 1168752,
+      "sha256": "1b17a1485ae0c52ac31ec0cbbed7eae9d98b7c0f8c700f5cc8a82047db8a2ed8",
+      "pinnedBy": "ppcr_c6b7d8_manifest.json",
+      "matchesPin": true
+    },
+    "ppcr_c6b7d7_reproducibility_bundle.zip": {
+      "bytes": 15406377,
+      "sha256": "0ce208dded6f5f6386a3005380d0be537c1f9a41ea3a4d96627d5b3f7d9508d4",
+      "pinnedBy": "ppcr_c6b7d8_manifest.json",
+      "matchesPin": true
+    },
+    "nimbus-frozen.json": {
+      "bytes": 69018,
+      "sha256": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+    },
+    "ppcr_c6b7d8_epoch_roots.txt": {
+      "bytes": 40150,
+      "sha256": "42debaf4942bffda7faea55bc0fa67c42ee4fa2aa6d78cab1ec2f8cdb8f107e2"
+    },
+    "ppcr_c6b7d8_epochs.csv": {
+      "bytes": 229372,
+      "sha256": "2b8d52db27ad578c2b47cc6e6653475437ff8cf50d5b3601c715c41d7f3cd32e"
+    },
+    "ppcr_v24_0c5g_report.json": {
+      "bytes": 778,
+      "sha256": "94116e9762979c4c81defb0462d3a0a5a4e229ea2fd0453cdd961d4e6302d65b",
+      "pinnedBy": "first pinned by the C6B7D9 package manifest (owner's file, outside the package until now)"
+    },
+    "ppcr_v24_0c5g_replay_report.json": {
+      "bytes": 1365,
+      "sha256": "cafc6bd9cf3f61729cc9bdca8dc16e282cbf641adc9f6b1a2c8a219f2633b7af",
+      "pinnedBy": "first pinned by the C6B7D9 package manifest (owner's file, outside the package until now)"
+    },
+    "ppcr_v24_0c5g2_report.json": {
+      "bytes": 3667,
+      "sha256": "97e5eb51269b8f8dd68f908e9e491be0a0ae216569e6f66c8b1ed2afb861c0bf",
+      "pinnedBy": "first pinned by the C6B7D9 package manifest (owner's file, outside the package until now)"
+    }
+  },
+  "C5IBaseline": {
+    "source": "ppcr_v24_0c5i_batch8_final_report.json (contemporaneous C5I measurement; REPORTED)",
+    "client": "geth 1.17.10 (C6B7D7, C6B7D7A); hash-scheme archive mode with preimages",
+    "status": "PASS_BOUNDED_BULK_REPLAY",
+    "epochsListed": [
+      16,
+      549
+    ],
+    "firstBlock": 131072,
+    "lastBlock": 4501968,
+    "blocks": 4370897,
+    "transactions": 78257104,
+    "epochsWithImportMetrics": 533,
+    "epochsWithoutImportMetrics": [
+      299
+    ],
+    "retriedEpochs": [
+      299
+    ],
+    "gethImportSeconds": 152904.2,
+    "gethImportHours": 42.47,
+    "medianEpochImportSeconds": 125.1,
+    "importByRange": [
+      {
+        "epochs": "16-99",
+        "firstBlock": 131072,
+        "lastBlock": 819199,
+        "epochsWithMetrics": 84,
+        "importSeconds": 811.4,
+        "importHours": 0.23
+      },
+      {
+        "epochs": "100-199",
+        "firstBlock": 819200,
+        "lastBlock": 1638399,
+        "epochsWithMetrics": 100,
+        "importSeconds": 3442.9,
+        "importHours": 0.96
+      },
+      {
+        "epochs": "200-299",
+        "firstBlock": 1638400,
+        "lastBlock": 2457599,
+        "epochsWithMetrics": 99,
+        "importSeconds": 14159.2,
+        "importHours": 3.93
+      },
+      {
+        "epochs": "300-399",
+        "firstBlock": 2457600,
+        "lastBlock": 3276799,
+        "epochsWithMetrics": 100,
+        "importSeconds": 36333.9,
+        "importHours": 10.09
+      },
+      {
+        "epochs": "400-499",
+        "firstBlock": 3276800,
+        "lastBlock": 4095999,
+        "epochsWithMetrics": 100,
+        "importSeconds": 44744.2,
+        "importHours": 12.43
+      },
+      {
+        "epochs": "500-549",
+        "firstBlock": 4096000,
+        "lastBlock": 4501968,
+        "epochsWithMetrics": 50,
+        "importSeconds": 53412.7,
+        "importHours": 14.84
+      }
+    ],
+    "databaseBytesBeforeFirstListedEpoch": 494228393,
+    "databaseBytesAfterLastEpoch": 377027365739,
+    "peakWorkingSetBytesMax": 5441388544,
+    "forkCheckpoints": [
+      {
+        "block": 1150000,
+        "name": "Homestead",
+        "hash": "584bdb5d4e74fe97f5a5222b533fe1322fd0b6ad3eb03f02c3221984e2c0b430",
+        "root": "2eb1445b3abdb7846cc8d19de438773bd3345c2dc06e1ecf49e37a67ad40ea03"
+      },
+      {
+        "block": 1920000,
+        "name": "DAO",
+        "hash": "4985f5ca3d2afbec36529aa96f74de3cc10a2a4a6c44f2157a57d2c6059a11bb",
+        "root": "c5e389416116e3696cce82ec4533cce33efccb24ce245ae9546a4b8f0d5e9a75"
+      },
+      {
+        "block": 2463000,
+        "name": "Tangerine Whistle",
+        "hash": "2086799aeebeae135c246c65021c82b4e15a2c451340993aacfd2751886514f0",
+        "root": "0dbea31323e31a3675544a85e027c78e87d343e7c972ec759dd04d21e6840d15"
+      },
+      {
+        "block": 2675000,
+        "name": "Spurious Dragon",
+        "hash": "58eff9265aedf8a54da8121de1324e1e0d9aac99f694d16c6a41afffe3817d73",
+        "root": "c2039b08fed4f2715ec98ccc19122bd5bc6c679df4082fa6a61bf126acdc0d66"
+      },
+      {
+        "block": 4370000,
+        "name": "Byzantium",
+        "hash": "b1fcff633029ee18ab6482b58ff8b6e95dd7c82a954c852157152a7a6d32785e",
+        "root": "e7a73d3c05829730c750ca483b5a65f8321adb25d8abb9da23a4cbb6473464ee"
+      }
+    ]
+  },
+  "BaselineReplayLink": {
+    "note": "Compares the archive hashes, epoch roots, last block hashes and total difficulties that the baseline reports record with the pins and the C6B7D8 results. It shows which archives those stages read; it does not re-check their execution.",
+    "reports": [
+      {
+        "report": "ppcr_v24_0c5g_report.json",
+        "heldIn": "owner's file",
+        "sha256": "94116e9762979c4c81defb0462d3a0a5a4e229ea2fd0453cdd961d4e6302d65b",
+        "stage": "V24.0C5G",
+        "status": "PASS_ARCHIVE_VALIDATION",
+        "lastBlock": null,
+        "lastStateRoot": "5e184cd804670d251e30fdb3260b92031edc70077b4d1e8d7694bc660895ee7d",
+        "epochsListed": [
+          0
+        ],
+        "compared": {
+          "archiveSha256": 1,
+          "accumulator": 1,
+          "lastHash": 1,
+          "totalDifficulty": 0
+        },
+        "mismatches": []
+      },
+      {
+        "report": "ppcr_v24_0c5g_replay_report.json",
+        "heldIn": "owner's file",
+        "sha256": "cafc6bd9cf3f61729cc9bdca8dc16e282cbf641adc9f6b1a2c8a219f2633b7af",
+        "stage": "V24.0C5G",
+        "status": "PASS_GETH_IMPORT_REEXPORT",
+        "lastBlock": null,
+        "lastStateRoot": "5e184cd804670d251e30fdb3260b92031edc70077b4d1e8d7694bc660895ee7d",
+        "epochsListed": [
+          0
+        ],
+        "compared": {
+          "archiveSha256": 1,
+          "accumulator": 1,
+          "lastHash": 1,
+          "totalDifficulty": 0
+        },
+        "mismatches": []
+      },
+      {
+        "report": "ppcr_v24_0c5g2_report.json",
+        "heldIn": "owner's file",
+        "sha256": "97e5eb51269b8f8dd68f908e9e491be0a0ae216569e6f66c8b1ed2afb861c0bf",
+        "stage": "V24.0C5G2",
+        "status": "PASS_TRANSACTION_BEARING_IMPORT_REEXPORT",
+        "lastBlock": 49151,
+        "lastStateRoot": null,
+        "epochsListed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "compared": {
+          "archiveSha256": 0,
+          "accumulator": 6,
+          "lastHash": 6,
+          "totalDifficulty": 6
+        },
+        "mismatches": []
+      },
+      {
+        "report": "ppcr_v24_0c5h_report.json",
+        "heldIn": "ppcr_c6b7d7_reproducibility_bundle.zip",
+        "sha256": "47829cb1a62b181ab0cd1307bad20a1d0218eadd378b69b0a81692ad71c94bb6",
+        "stage": "V24.0C5H",
+        "status": "PASS_BOUNDED_REPLAY_BENCHMARK",
+        "lastBlock": 131071,
+        "lastStateRoot": "a596f61ac83ff6d065cca420a6151f229f4550c09bfdf358db1d7ebaacf96eed",
+        "epochsListed": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 10,
+          "accumulator": 10,
+          "lastHash": 10,
+          "totalDifficulty": 10
+        },
+        "mismatches": []
+      },
+      {
+        "report": "ppcr_v24_0c5h3_report.json",
+        "heldIn": "ppcr_c6b7d7_reproducibility_bundle.zip",
+        "sha256": "c55107742c560ccdacc3d6942f0b66ee258c4280ff2d25dc2ea47b06cb051fc6",
+        "stage": "V24.0C5H3",
+        "status": "PASS_GO_PYTHON_HISTORICAL_DIFFERENTIAL",
+        "lastBlock": null,
+        "lastStateRoot": null,
+        "epochsListed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 16,
+          "accumulator": 16,
+          "lastHash": 16,
+          "totalDifficulty": 16
+        },
+        "mismatches": []
+      },
+      {
+        "report": "ppcr_v24_0c5h4_report.json",
+        "heldIn": "ppcr_c6b7d7_reproducibility_bundle.zip",
+        "sha256": "9b49bfe3fa1f46a45d5a89d0b47f4866cabdb6a3d80ffc92cb713954a7666f57",
+        "stage": "V24.0C5H4",
+        "status": "PASS_BOUNDED_GO_GETH_REPLAY",
+        "lastBlock": 131070,
+        "lastStateRoot": "593d6a8df3ed8c48b0a61252e15f9fb40c647767c2fd6ef01d3a51f0c35d8e3e",
+        "epochsListed": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 10,
+          "accumulator": 10,
+          "lastHash": 10,
+          "totalDifficulty": 10
+        },
+        "mismatches": []
+      }
+    ],
+    "replayChain": "geth replay: C5G2 epochs 0-5 (blocks 0-49,151), then C5H epochs 6-15 (blocks 49,152-131,071), then C5I epochs 16-549 (blocks 131,072-4,501,968)",
+    "pilotReferences": [
+      {
+        "block": 8191,
+        "hash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+        "totalDifficulty": 1344623723034024,
+        "stateRootRecorded": "0x5e184cd804670d251e30fdb3260b92031edc70077b4d1e8d7694bc660895ee7d",
+        "recordedBy": "C5G (geth import)"
+      },
+      {
+        "block": 49151,
+        "hash": "0x7b9f62b3613d7e41204c5a1c65e2dee968d7bbf2b8a2aebf6ccbb9a7624f2b9d",
+        "totalDifficulty": 47074701306662616,
+        "stateRootRecorded": "0x6b0b504ca589533db4e93591d64b7e2a26d1fd5bbb850040eea0dbc4317bb57f",
+        "recordedBy": "C5G2 (geth import)"
+      },
+      {
+        "block": 131071,
+        "hash": "0x45211a1571c1c9e7fdcd25525d065303adb4c7c17c2dd7db11042fcd94ca97d4",
+        "totalDifficulty": 309205010906057467,
+        "stateRootRecorded": "0xa596f61ac83ff6d065cca420a6151f229f4550c09bfdf358db1d7ebaacf96eed",
+        "recordedBy": "C5H (geth import)"
+      }
+    ],
+    "pilotReferenceClassification": "hashes and total difficulties VERIFIED in C6B7D8; state roots REPORTED by the geth replay stages"
+  },
+  "ForkConfiguration": {
+    "source": "go-ethereum v1.10.26 params/config.go, MainnetChainConfig",
+    "sourceSha256": "4b7ca5f4cf9200f845af7a9a2b3995de4907607d55602e94382d12025e3c8eff",
+    "checkoutCommit": "e5eb32acee19cc9fca6a03b10283b7484246b15a",
+    "forkBlocksInRange": {
+      "HomesteadBlock": 1150000,
+      "DAOForkBlock": 1920000,
+      "EIP150Block": 2463000,
+      "EIP155Block": 2675000,
+      "EIP158Block": 2675000,
+      "ByzantiumBlock": 4370000
+    },
+    "firstForkAfterRange": [
+      "ConstantinopleBlock",
+      7280000
+    ],
+    "daoForkSupport": true,
+    "c5iForkCheckpointsAgree": true
+  },
+  "Environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "windowsBuild": 26200,
+    "cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz",
+    "logicalProcessors": 24,
+    "memoryBytes": 16838279168,
+    "disks": {
+      "C:\\": {
+        "totalBytes": 1999384866816,
+        "freeBytes": 486891851776
+      },
+      "D:\\": {
+        "totalBytes": 2000397791232,
+        "freeBytes": 1213627060224
+      },
+      "H:\\": {
+        "totalBytes": 16000882831360,
+        "freeBytes": 15584362483712
+      }
+    },
+    "python": "3.15.2",
+    "commands": [
+      {
+        "command": [
+          "java",
+          "-version"
+        ],
+        "exitCode": 0,
+        "output": "java version \"1.8.0_471\"\nJava(TM) SE Runtime Environment (build 1.8.0_471-b09)\nJava HotSpot(TM) 64-Bit Server VM (build 25.471-b09, mixed mode)",
+        "profilePathRedactions": 0
+      },
+      {
+        "command": [
+          "dotnet",
+          "--list-runtimes"
+        ],
+        "exitCode": 0,
+        "output": "Microsoft.NETCore.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\nMicrosoft.WindowsDesktop.App 6.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]",
+        "profilePathRedactions": 0
+      },
+      {
+        "command": [
+          "wsl.exe",
+          "-l",
+          "-v"
+        ],
+        "exitCode": 1,
+        "output": "The Windows Subsystem for Linux is not installed. You can install by running 'wsl.exe --install'.\r\nFor more information please visit https://aka.ms/wslinstall",
+        "profilePathRedactions": 0
+      },
+      {
+        "command": [
+          "geth.exe",
+          "version"
+        ],
+        "exitCode": 0,
+        "output": "Geth\nVersion: 1.17.10-stable\nGit Commit: 1df30b18d9ed35ee9d28ffd4648442c2204554ad\nGit Commit Date: 20261023\nArchitecture: amd64\nGo Version: go1.27.3\nOperating System: windows\nGOPATH=%USERPROFILE%\\go\nGOROOT=",
+        "profilePathRedactions": 1
+      }
+    ],
+    "onPath": {
+      "geth": "C:\\Program Files\\Geth\\geth.EXE",
+      "nethermind": null,
+      "besu": null,
+      "reth": null,
+      "erigon": null,
+      "nimbus": null,
+      "java": "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path\\java.EXE",
+      "dotnet": "C:\\Program Files\\dotnet\\dotnet.EXE",
+      "cargo": null,
+      "docker": null,
+      "wsl": "C:\\WINDOWS\\system32\\wsl.EXE"
+    }
+  },
+  "Failures": [],
+  "Note": "Read-only. No client was run against any database; no network request was made."
+}

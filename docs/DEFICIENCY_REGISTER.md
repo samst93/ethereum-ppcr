@@ -8,6 +8,8 @@ This register lists every known deficiency, open or closed. IDs are stable, and 
 - the "Remaining validation" list of the development status document;
 - the findings of C6B7D8.
 
+C6B7D9 part 1 updated DEF-05 and DEF-06, added DEF-24, and closed DEF-25.
+
 Classifications follow the owner's directive: VERIFIED, REPORTED, CORROBORATED, ASSUMPTION, OUTSTANDING, NOT_ESTABLISHED, FAILED and BLOCKED.
 
 The assistants (ChatGPT and Claude) can prepare work toward closing an item. They cannot close an item that requires independent human review, and their agreement does not close anything.
@@ -20,8 +22,8 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-02 | Historical authorization equivalence: the control flow of the 925-byte wallet code is not proved | OUTSTANDING | Development status; C6B7D7B | A control-flow proof of the wallet code, and an authorization model reviewed by qualified experts | Qualified independent experts | C6C, C6D |
 | DEF-03 | Recovery eligibility is not determined | NOT_ESTABLISHED | Development status | An eligibility method approved through independent review. The assistants do not determine eligibility; historical balance, matching code and recorded ownership are not enough | Qualified independent experts | C6C, C7 |
 | DEF-04 | Full historical canonicality | OUTSTANDING | C6B7D3I; C6B7D7B | DEF-07 closed, and a reviewed argument for canonical fork choice. Progress so far: C6B7D8 verified proof of work and the consensus rules for blocks 0 to 4,505,599, and anchored them to the Portal accumulator as a trusted commitment | The project, then independent review | C6B7D9, C8 |
-| DEF-05 | No second execution client | OUTSTANDING | C6B7D7B | Blocks 1 to 4,501,968 executed by an independently developed client, with matching state roots | The project, with the owner's approval for software and computing time | C6B7D9 |
-| DEF-06 | The header rules and proof of work over the full range rest on one implementation (go-ethereum v1.10.26) | OUTSTANDING | C6B7D8 | Headers checked by independently written code, over the full range or a documented sample that includes every fork boundary | The project | C6B7D9 |
+| DEF-05 | No second execution client | OUTSTANDING | C6B7D7B | Blocks 1 to 4,501,968 executed by an independently developed client, meeting the C6B7D9 comparison framework (CF4 to CF8) and rejecting its negative control. Progress: C6B7D9 part 1 assessed the candidates; a Nethermind pilot awaits the owner's approval | The project, with the owner's approval for software and computing time | C6B7D9 |
+| DEF-06 | The header rules and proof of work over the full range rest on one implementation (go-ethereum v1.10.26) | OUTSTANDING | C6B7D8 | Headers checked by independently written code, over the full range or a documented sample that includes every fork boundary. Candidates (C6B7D9 part 1): Besu's block import, which checks proof of work by default, or Nethermind if the pilot shows that it checks seals | The project | C6B7D9 |
 | DEF-07 | The Portal pre-merge accumulator has not been derived independently | OUTSTANDING | C6B7D8 | The accumulator, or at least epochs 0 to 549, derived from headers obtained independently of the Nimbus archives and compared with the published root | An independent third party, or the project with another data source | C6B7D9, C8 |
 | DEF-08 | No third-party reproduction | NOT_ESTABLISHED | C6B7D7B | An independent party reproduces the replay, the state root and C6B7D8 in its own environment and publishes the results | An independent third party | C8 |
 | DEF-09 | No independent computing environment | NOT_ESTABLISHED | C6B7D7B | The checks are rerun on hardware and software outside the owner's control | An independent third party | C8 |
@@ -31,6 +33,7 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-13 | Library storage policy: which storage, if any, a restoration would use | OUTSTANDING; decision kept UNRESOLVED | C6B7D7 | A decision by qualified independent protocol and security review. It must not be chosen from the authenticated historical storage alone | Qualified independent experts and the owner | C6C, C7 |
 | DEF-14 | Restoration specification: storage choice and fork timestamp | OUTSTANDING | Development status | Depends on DEF-13 and on C7 | Independent review, then the owner | C7 |
 | DEF-15 | Consensus implementation validation of the proposed change | OUTSTANDING | Development status | The change implemented and tested by client teams | Client teams | C7 |
+| DEF-24 | The 550 era1 archives come from one host (Nimbus); no second host's checksums have been compared with the pins | OUTSTANDING | C6B7D9 part 1 | The pins compared with checksums published by a second host, such as ethpandaops, making the archive identity CORROBORATED | The project, with the owner's approval of the download | C6B7D9 |
 
 ## Closed
 
@@ -44,3 +47,4 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-21 | Completeness of the review package | Every input bundled or referenced with a pin | VERIFIED | C6B7D7 |
 | DEF-22 | Authorship of the 14 commits made as `YOUR_GITHUB_NAME` | The owner's statement: made by the owner, or by Claude working for the owner | REPORTED | C6B7D7C |
 | DEF-23 | Proof of work verified for only three headers | Proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599 verified with one implementation. The independent-implementation part continues as DEF-06 | VERIFIED | C6B7D8 |
+| DEF-25 | The baseline replay evidence for epochs 0 to 15 was not tied to the verified archives (ChatGPT's qualification on C6B7D8) | The C5G, C5G2, C5H, C5H3 and C5H4 reports compared with the pins and C6B7D8's results: no mismatch. Their execution stays REPORTED | VERIFIED (the records match) | C6B7D9 part 1 |

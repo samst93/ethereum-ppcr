@@ -34,6 +34,7 @@ To check a folder that has `SHA256SUMS.txt`, run `sha256sum -c SHA256SUMS.txt` i
 | `reports/c6b7d7b-evidence-classification/` | C6B7D7B | Evidence classification, independence, open decisions, 6 files | Documentation | `SHA256SUMS.txt`, `ppcr_c6b7d7b_manifest.json` | 4669edd, 2026-12-11 |
 | `reports/c6b7d7c-authorship-attestation/` | C6B7D7C | The owner's authorship attestation, 6 files | Documentation | `SHA256SUMS.txt`, `ppcr_c6b7d7c_manifest.json` | 1a5badc, 2026-12-11 |
 | `reports/c6b7d8-historical-consensus-assurance/` | C6B7D8 | Header-chain and accumulator checks, C5I cross-check, reproduction guide, run record, results, tools, handoff to ChatGPT | Retrospective | `SHA256SUMS.txt`, `ppcr_c6b7d8_manifest.json` | the commit that adds it, 2026-12-12 |
+| `reports/c6b7d9-cross-client-feasibility/` | C6B7D9 part 1 | Cross-client feasibility assessment: candidate clients, comparison framework, plan, sources, baseline record (including the baseline replay link for epochs 0 to 15), tools, handoff to ChatGPT | Documentation; retrospective check of the baseline records | `SHA256SUMS.txt`, `ppcr_c6b7d9_manifest.json` | the commit that adds it, 2026-12-12 |
 
 Kinds:
 - The reports listed as contemporaneous were committed when the work was done. This index records when they were added; it does not re-examine them.
@@ -46,9 +47,10 @@ Kinds:
 - the C5I final report;
 - the C6B7B, C6B7C2C, C6B7D1 and C6B7D4 reports;
 - the C6B7D3 console outputs;
-- inside the C6B7D7 reproducibility bundle: the C5I run logs, the C5H baseline and the C6B4 dump log.
+- inside the C6B7D7 reproducibility bundle: the C5I run logs, the C5H baseline and the C6B4 dump log;
+- from C6B7D9 part 1: the three C5G reports, which record the replay of epochs 0 to 5. Like the C5H reports, they contain the owner's folder paths, so they are not published.
 
-It also holds each stage's package files. Each stage's package manifest is published in that stage's folder; the latest, `ppcr_c6b7d8_manifest.json`, lists 42 files. Each stage's record step first checks that the files pinned by the previous stage's manifest are unchanged; its final report records the result as `PreviousManifestVerification`.
+It also holds each stage's package files. Each stage's package manifest is published in that stage's folder; the latest, `ppcr_c6b7d9_manifest.json`, lists 51 files. Each stage's record step first checks that the files pinned by the previous stage's manifest are unchanged, and records the result as `PreviousManifestVerification` in its final report or, for C6B7D9 part 1, its status file.
 
 **Data held locally.** The 550 era1 archives (18,657,820,713 bytes, from Nimbus) and the C5I replay database are not published. Their pins are: `inputs/nimbus-frozen.json` in the C6B7D8 folder, and C6B7D7's inputs manifest.
 

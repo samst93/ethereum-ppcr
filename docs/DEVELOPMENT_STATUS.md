@@ -18,7 +18,8 @@ Updated: 2026-12-12
 - Independent recomputation of the state root at block 4,501,968 (independent review, 2026-12-11).
 - Reproducibility remediation: stream digest defined and reproduced, import-log gap closed, Geth binary traced to the official build, WalletLibrary code and storage at block 4,501,968 verified, reproducibility bundle (C6B7D7).
 - Geth installer signature verification (C6B7D7A), evidence classification and independence record (C6B7D7B), and the owner's authorship attestation (C6B7D7C).
-- Historical consensus assurance: proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599, era1 epoch roots 0 to 549 matched to the Portal pre-merge accumulator (a trusted commitment), and the archives replayed by C5I identified as the archives verified (C6B7D8).
+- Historical consensus assurance: proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599, era1 epoch roots 0 to 549 matched to the Portal pre-merge accumulator (a trusted commitment), and the archives replayed by C5I identified as the archives verified (C6B7D8). ChatGPT accepted C6B7D8 within its documented scope; that is an AI assistant's review, not independent review.
+- Cross-client feasibility assessment: candidate clients, comparison framework and run plan, with the baseline replay records for epochs 0 to 15 tied to the verified archives (C6B7D9 part 1). No second client has been installed or run.
 
 ## Candidate inventory
 
@@ -37,7 +38,7 @@ The figures of 2026-11-26 (284 candidates: 260 consistent, 24 quarantined) are s
 - Deterministic recovery eligibility.
 - Consensus implementation validation.
 - Independent security review.
-- Cross-client testing (C6B7D9).
+- Cross-client testing (C6B7D9): feasibility assessed; a pilot with Nethermind awaits the owner's approval.
 - A second, independently written check of the header rules and proof of work over the full range.
 - Third-party reproduction of the replay and the state root.
 - Independent anchoring of history: blocks 0 to 4,505,599 match the Portal pre-merge accumulator (C6B7D8), but the accumulator is a trusted commitment that has not been derived independently, and blocks after 4,505,599 are not checked.

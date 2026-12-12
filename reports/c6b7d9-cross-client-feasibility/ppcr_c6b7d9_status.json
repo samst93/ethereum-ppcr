@@ -1,0 +1,849 @@
+{
+  "Stage": "C6B7D9 part 1",
+  "Title": "Cross-client reproducibility: feasibility assessment",
+  "Date": "2026-12-12",
+  "Status": "FEASIBILITY_ASSESSED",
+  "ReproductionStatus": "NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ClassificationVocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "CORROBORATED",
+    "ASSUMPTION",
+    "OUTSTANDING",
+    "NOT_ESTABLISHED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "ChatGPTDispositionOfC6B7D8": {
+    "date": "2026-12-12",
+    "decision": "Accepted as reported complete within its documented scope",
+    "qualifications": [
+      "Historical commitment authentication depends on the published Portal accumulator.",
+      "Full-range header verification uses one reference implementation.",
+      "Different Geth versions do not constitute independent execution clients.",
+      "The C5I cross-check covers the 534 explicitly listed epochs; baseline evidence remains separate.",
+      "Independent human review and separate-environment reproduction remain outstanding.",
+      "The original execution replay was not repeated during C6B7D8."
+    ],
+    "note": "An AI assistant's review for the owner; not independent review."
+  },
+  "Claims": [
+    {
+      "ID": "C1",
+      "Claim": "No execution client other than geth 1.17.10 is on this computer's PATH (Nethermind, Besu, Reth, Erigon and Nimbus not found)",
+      "Classification": "VERIFIED",
+      "Basis": "Baseline `Environment`"
+    },
+    {
+      "ID": "C2",
+      "Claim": "Installed runtimes: Java 1.8.0_471 and .NET 6.0.11. WSL is not installed (exit code 1)",
+      "Classification": "VERIFIED",
+      "Basis": "Baseline `Environment`"
+    },
+    {
+      "ID": "C3",
+      "Claim": "On 2026-12-12: 16.8 GB of memory, 24 logical processors, free disk space C: 486.9 GB, D: 1,213.6 GB, H: 15,584.4 GB",
+      "Classification": "VERIFIED",
+      "Basis": "Baseline `Environment`"
+    },
+    {
+      "ID": "C4",
+      "Claim": "C5I's geth import of blocks 131,072 to 4,501,968 took 152,904 seconds (42.47 hours) of import time; the archive database grew from 0.49 GB to 377.0 GB; peak working set 5.44 GB",
+      "Classification": "REPORTED",
+      "Basis": "The contemporaneous C5I measurement, derived by script from the pinned report"
+    },
+    {
+      "ID": "C5",
+      "Claim": "The C5G, C5G2, C5H, C5H3 and C5H4 reports record, for epochs 0 to 15, archive hashes, epoch roots, last block hashes and total difficulties equal to the pins and C6B7D8's results: 0 mismatches",
+      "Classification": "VERIFIED",
+      "Basis": "Baseline `BaselineReplayLink`"
+    },
+    {
+      "ID": "C6",
+      "Claim": "The mainnet fork blocks in go-ethereum v1.10.26 are Homestead 1,150,000, DAO 1,920,000 (supported), EIP-150 2,463,000, EIP-155 and EIP-158 2,675,000, and Byzantium 4,370,000. They equal C5I's fork checkpoints; Constantinople (7,280,000) is outside the range",
+      "Classification": "VERIFIED",
+      "Basis": "Baseline `ForkConfiguration`, from `params/config.go`"
+    },
+    {
+      "ID": "C7",
+      "Claim": "Reth documents Linux and macOS; Windows support is tracked, not available",
+      "Classification": "REPORTED",
+      "Basis": "S4"
+    },
+    {
+      "ID": "C8",
+      "Claim": "Reth's header validation for pre-merge blocks checks neither the Ethash seal nor the difficulty",
+      "Classification": "REPORTED",
+      "Basis": "S7 (rendered source, version not recorded)"
+    },
+    {
+      "ID": "C9",
+      "Claim": "Reth checks receipts roots and logs blooms only from Byzantium on, and gas used for every block",
+      "Classification": "REPORTED",
+      "Basis": "S6"
+    },
+    {
+      "ID": "C10",
+      "Claim": "Reth imports era1 archives from a local folder and can stop at a chosen block",
+      "Classification": "REPORTED",
+      "Basis": "S1, S3"
+    },
+    {
+      "ID": "C11",
+      "Claim": "Besu's block import checks proof of work (mixHash) unless `--skip-pow-validation-enabled` is given, and takes start and end blocks",
+      "Classification": "REPORTED",
+      "Basis": "S10"
+    },
+    {
+      "ID": "C12",
+      "Claim": "Besu requires Java 25 or later; its installation documentation covers macOS and Linux and does not mention Windows",
+      "Classification": "REPORTED",
+      "Basis": "S11, S12"
+    },
+    {
+      "ID": "C13",
+      "Claim": "Besu's era1 import works only in FULL sync mode, from a local path or a URL",
+      "Classification": "REPORTED",
+      "Basis": "S9"
+    },
+    {
+      "ID": "C14",
+      "Claim": "Nethermind documents Windows 10 or later. Its era import reads a local folder, takes a block range and an optional trusted accumulator, and runs at startup",
+      "Classification": "REPORTED",
+      "Basis": "S15, S18, S19"
+    },
+    {
+      "ID": "C15",
+      "Claim": "Nethermind 2.3.0 (2026-12-02) publishes a Windows x64 package of 115,362,953 bytes with signed SHA-256 checksums",
+      "Classification": "REPORTED",
+      "Basis": "S20 (metadata only)"
+    },
+    {
+      "ID": "C16",
+      "Claim": "Nimbus's execution client is described as a proof of concept, with experimental Windows support",
+      "Classification": "REPORTED",
+      "Basis": "S21, S22"
+    },
+    {
+      "ID": "C17",
+      "Claim": "Erigon began as Turbo-Geth, a fork of go-ethereum; its archive node needs 32 GB of memory",
+      "Classification": "REPORTED",
+      "Basis": "S23, S25 (origin from search results)"
+    },
+    {
+      "ID": "C18",
+      "Claim": "EELS covers Frontier through Byzantium; its repository describes no tool for replaying mainnet blocks",
+      "Classification": "REPORTED",
+      "Basis": "S27"
+    },
+    {
+      "ID": "C19",
+      "Claim": "Since July 2025 execution clients support partial history expiry and may drop pre-merge bodies and receipts",
+      "Classification": "REPORTED",
+      "Basis": "S28 (search result)"
+    },
+    {
+      "ID": "C20",
+      "Claim": "EIP-4747 describes block 2,675,119, where an out-of-gas call touches the empty RIPEMD-160 account, as a special case of state clearing",
+      "Classification": "REPORTED",
+      "Basis": "S29 (search result)"
+    },
+    {
+      "ID": "C21",
+      "Claim": "Whether Nethermind's or Besu's era import executes every block and checks its state root, receipts root and Ethash seal",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Not stated in their documentation; P1"
+    },
+    {
+      "ID": "C22",
+      "Claim": "Compatibility of any second client with these archives and this computer",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "No client installed or run"
+    },
+    {
+      "ID": "C23",
+      "Claim": "Cross-client reproduction of the replay",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Not attempted"
+    },
+    {
+      "ID": "C24",
+      "Claim": "Running Reth on this computer",
+      "Classification": "BLOCKED",
+      "Basis": "C2, C7"
+    },
+    {
+      "ID": "C25",
+      "Claim": "Availability of pre-merge bodies from peers",
+      "Classification": "NOT_ESTABLISHED",
+      "Basis": "Not tested; C19"
+    },
+    {
+      "ID": "C26",
+      "Claim": "Agreement of the 550 pins with a second archive host",
+      "Classification": "OUTSTANDING",
+      "Basis": "S26; P4"
+    },
+    {
+      "ID": "C27",
+      "Claim": "A second client's cost is of the same order as geth's measured cost",
+      "Classification": "ASSUMPTION",
+      "Basis": "A3"
+    },
+    {
+      "ID": "C28",
+      "Claim": "The 2017 state fits in this computer's memory for a second client",
+      "Classification": "ASSUMPTION",
+      "Basis": "A4"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 5,
+    "REPORTED": 15,
+    "CORROBORATED": 0,
+    "ASSUMPTION": 2,
+    "OUTSTANDING": 1,
+    "NOT_ESTABLISHED": 4,
+    "FAILED": 0,
+    "BLOCKED": 1
+  },
+  "AcceptanceCriteria": [
+    {
+      "ID": "AC1",
+      "Criterion": "Candidate clients identified, with language, origin, documented historical support and platform, each with a source",
+      "Met": "Yes",
+      "Evidence": "Section \"Candidate clients\"; S1 to S27"
+    },
+    {
+      "ID": "AC2",
+      "Criterion": "Documented capability kept separate from demonstrated compatibility; every client recorded NOT_ESTABLISHED here",
+      "Met": "Yes",
+      "Evidence": "Candidate table; C21, C22"
+    },
+    {
+      "ID": "AC3",
+      "Criterion": "Local environment recorded by a script with each command's exit code; no personal paths in the published output",
+      "Met": "Yes",
+      "Evidence": "`ppcr_c6b7d9_baseline.json` (exit 0); profile path replaced once"
+    },
+    {
+      "ID": "AC4",
+      "Criterion": "Resource baseline derived by script from the C5I report, after checking its pin",
+      "Met": "Yes",
+      "Evidence": "C4; baseline `Inputs`"
+    },
+    {
+      "ID": "AC5",
+      "Criterion": "Baseline replay evidence for epochs 0 to 15 compared with the pins and C6B7D8, with no mismatch",
+      "Met": "Yes",
+      "Evidence": "Section \"Baseline replay link\"; C5"
+    },
+    {
+      "ID": "AC6",
+      "Criterion": "Comparison framework covers block commitments, execution results, state roots and consensus assumptions, each with a reference and a pass condition",
+      "Met": "Yes",
+      "Evidence": "CF1 to CF11"
+    },
+    {
+      "ID": "AC7",
+      "Criterion": "Blockers and needed approvals recorded; nothing installed, downloaded or run against any database",
+      "Met": "Yes",
+      "Evidence": "B1 to B5; section \"Method\""
+    },
+    {
+      "ID": "AC8",
+      "Criterion": "Every claim classified with the eight classes; independence recorded in six categories",
+      "Met": "Yes",
+      "Evidence": "Claims; I1 to I6"
+    },
+    {
+      "ID": "AC9",
+      "Criterion": "No claim of reproduction; ConsensusReadiness NOT_ESTABLISHED",
+      "Met": "Yes",
+      "Evidence": "C23; status"
+    },
+    {
+      "ID": "AC10",
+      "Criterion": "Previous package manifests still verify, and the new files are pinned",
+      "Met": "Yes",
+      "Evidence": "`ppcr_c6b7d9_status.json`, `PreviousManifestVerification`"
+    }
+  ],
+  "Independence": {
+    "IndependentImplementations": {
+      "ID": "I1",
+      "Status": "PARTIAL",
+      "Basis": "Unchanged from C6B7D8: one header-rule implementation over the full range (go-ethereum v1.10.26), the replay in geth, and the assistants' own tools",
+      "EffectOfPlan": "P1 and P2 add an implementation in another language; P3 a second header-rule implementation"
+    },
+    "IndependentComputingEnvironments": {
+      "ID": "I2",
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "All work runs on the owner's computer. WSL on the same computer would not count",
+      "EffectOfPlan": "Unchanged by P1 to P4; needs P5"
+    },
+    "IndependentDataSources": {
+      "ID": "I3",
+      "Status": "PARTIAL",
+      "Basis": "Archives from one host; the accumulator from Trin and the specification tests",
+      "EffectOfPlan": "P4 adds a second host"
+    },
+    "IndependentExecutionClients": {
+      "ID": "I4",
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "Geth only. Different geth versions are not independent clients",
+      "EffectOfPlan": "P2 would add one, on the owner's computer"
+    },
+    "IndependentHumanReviewers": {
+      "ID": "I5",
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "None. ChatGPT and Claude work for the owner",
+      "EffectOfPlan": "Needs P5"
+    },
+    "IndependentThirdPartyReproduction": {
+      "ID": "I6",
+      "Status": "NOT_ESTABLISHED",
+      "Basis": "None",
+      "EffectOfPlan": "Needs P5"
+    }
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner; their agreement is not independent human approval.",
+  "ComparisonFramework": [
+    {
+      "ID": "CF1",
+      "Level": "Inputs",
+      "Compared": "The archives the client reads, or an RLP stream made from them",
+      "Reference": "550 SHA-256 pins (`nimbus-frozen.json`, VERIFIED in C6B7D8); C5I's recorded RLP hash per epoch",
+      "PassCondition": "Every file read matches its pin; an RLP stream matches C5I's recorded hashes"
+    },
+    {
+      "ID": "CF2",
+      "Level": "Client identity",
+      "Compared": "Release, version, commit, package checksum and signature, and configuration (network, sync mode, chain specification, flags)",
+      "Reference": "The official release; Nethermind 2.3.0 publishes signed SHA-256 checksums (S20)",
+      "PassCondition": "Recorded; checksum and signature verified before first use"
+    },
+    {
+      "ID": "CF3",
+      "Level": "Execution evidence",
+      "Compared": "That each block was executed and checked, not only stored",
+      "Reference": "Client documentation and logs, plus a negative control",
+      "PassCondition": "Logs show execution; a crafted block with a wrong state root is rejected, and the check that rejected it is recorded"
+    },
+    {
+      "ID": "CF4",
+      "Level": "Block commitments",
+      "Compared": "The hash of the last block of each epoch, and of the head",
+      "Reference": "The C6B7D8 per-epoch table (550 hashes); block 4,501,968 = 0xfa31f3dc\u2026ac91",
+      "PassCondition": "All equal"
+    },
+    {
+      "ID": "CF5",
+      "Level": "Total difficulty",
+      "Compared": "Total difficulty of the head",
+      "Reference": "1,389,678,654,717,580,798,036 at block 4,501,968 (C6B7D8)",
+      "PassCondition": "Equal, where the client reports it"
+    },
+    {
+      "ID": "CF6",
+      "Level": "Execution results",
+      "Compared": "Gas used, receipts root, logs bloom and state root of every block",
+      "Reference": "The block headers, which commit to all four",
+      "PassCondition": "Every block accepted; the checks the client performed are recorded, because they differ between clients"
+    },
+    {
+      "ID": "CF7",
+      "Level": "Pre-Byzantium receipts",
+      "Compared": "Intermediate state roots in the receipts of blocks below 4,370,000",
+      "Reference": "Receipts roots in the headers",
+      "PassCondition": "Recorded whether the client computes and checks them. Reth checks receipts roots only from Byzantium on (S6)"
+    },
+    {
+      "ID": "CF8",
+      "Level": "Snapshot state",
+      "Compared": "State root at block 4,501,968; balance, nonce, code hash and storage root of the WalletLibrary and of the 585 wallets",
+      "Reference": "0xb1f01f4c\u2026a53b; the account data of C6B7B. The wallet list stays private and is pinned by its hash",
+      "PassCondition": "Equal; account proofs verify against the state root with independently written code; only aggregates and the list hash are published"
+    },
+    {
+      "ID": "CF9",
+      "Level": "Critical transition",
+      "Compared": "Block 4,501,969: the WalletLibrary account after the self-destruct, and that transaction's receipt",
+      "Reference": "The archive's block and receipts for 4,501,969; earlier stages' values",
+      "PassCondition": "Equal"
+    },
+    {
+      "ID": "CF10",
+      "Level": "Consensus configuration",
+      "Compared": "Fork blocks, DAO fork support and special cases in the client's mainnet configuration",
+      "Reference": "go-ethereum v1.10.26 `MainnetChainConfig` (VERIFIED in this part, C6); section \"Historical rules in range\"",
+      "PassCondition": "Same fork blocks and DAO support; the special cases handled"
+    },
+    {
+      "ID": "CF11",
+      "Level": "Record",
+      "Compared": "Exit codes, durations, peak memory, disk use, power events",
+      "Reference": "\u2014",
+      "PassCondition": "Recorded for every command; the computer kept awake, or every sleep recorded"
+    }
+  ],
+  "Blockers": [
+    {
+      "ID": "B1",
+      "Blocker": "Every candidate client must be downloaded and run, which needs the owner's approval",
+      "Status": "OUTSTANDING",
+      "SafeAlternative": "Documentation-only work until approved (this part)"
+    },
+    {
+      "ID": "B2",
+      "Blocker": "The full run takes days and hundreds of gigabytes, which needs the owner's approval",
+      "Status": "OUTSTANDING",
+      "SafeAlternative": "The pilot first, to measure before committing"
+    },
+    {
+      "ID": "B3",
+      "Blocker": "Reth does not run on Windows, and WSL is not installed",
+      "Status": "BLOCKED",
+      "SafeAlternative": "Nethermind here; Reth on a reviewer's Linux computer. Installing WSL would change the system and needs approval"
+    },
+    {
+      "ID": "B4",
+      "Blocker": "Besu needs Java 25, and its Windows support is not established",
+      "Status": "NOT_ESTABLISHED",
+      "SafeAlternative": "Nethermind for execution; Besu later for proof of work, if it runs"
+    },
+    {
+      "ID": "B5",
+      "Blocker": "An independent environment, human review and third-party reproduction need people outside the project",
+      "Status": "OUTSTANDING",
+      "SafeAlternative": "Prepare the material (this part, C8)"
+    }
+  ],
+  "ProposedPlan": [
+    {
+      "ID": "P1",
+      "Step": "Pilot with Nethermind 2.3.0. Download `nethermind-2.3.0-8b187c8c-windows-x64.zip` (115,362,953 bytes), `SHA256SUMS` and `SHA256SUMS.asc` from its GitHub release, plus Nethermind's public signing key (source and size named before download). Verify them. Copy archives 0 to 15 (67,329,817 bytes) into an isolated folder and re-verify their pins. Import up to block 131,071 into a new data folder on D:, with networking off and JSON-RPC on localhost only. Compare CF2 to CF6 and CF10 at blocks 8,191, 49,151 and 131,071. Verify account proofs with independent code. Run a negative control: a crafted copy of archive 15 whose last block has a wrong state root",
+      "Purpose": "Find out what the client checks, and measure its cost",
+      "Resources": "About 115 MB download, under 5 GB disk, under an hour",
+      "EffectOnExistingData": "None: new folders only; the original archives and databases untouched; nothing installed system-wide",
+      "Approval": "Downloads and running new software",
+      "Started": false
+    },
+    {
+      "ID": "P2",
+      "Step": "Full run of blocks 0 to 4,501,968 with the client chosen after P1. Compare CF4 to CF8, then continue to block 4,501,969 for CF9",
+      "Purpose": "Reproduce C5I with an independent client",
+      "Resources": "One to several days; up to about 400 GB on D:; computer kept awake",
+      "EffectOnExistingData": "None: new data folder",
+      "Approval": "Long computation",
+      "Started": false
+    },
+    {
+      "ID": "P3",
+      "Step": "Besu proof-of-work check over a sample that includes every fork boundary, from an RLP stream made from the archives and checked against C5I's RLP hashes, with a flipped-nonce negative control",
+      "Purpose": "Second header-rule implementation (DEF-06)",
+      "Resources": "Java 25 and Besu downloads (sizes named before download); hours",
+      "EffectOnExistingData": "None",
+      "Approval": "Downloads and running new software",
+      "Started": false
+    },
+    {
+      "ID": "P4",
+      "Step": "Compare the 550 pins with the checksums published by the second archive host",
+      "Purpose": "A second data source for the archives",
+      "Resources": "One small file (name and size confirmed before download)",
+      "EffectOnExistingData": "None",
+      "Approval": "Download",
+      "Started": false
+    },
+    {
+      "ID": "P5",
+      "Step": "Give the framework and the pilot results to a qualified reviewer; a third party repeats the run on its own computer, preferably Linux with Reth or another client",
+      "Purpose": "Independent review and reproduction",
+      "Resources": "The reviewer's own",
+      "EffectOnExistingData": "None",
+      "Approval": "The owner recruits; the assistants prepare the material",
+      "Started": false
+    }
+  ],
+  "Assumptions": [
+    {
+      "ID": "A1",
+      "Assumption": "The documentation and rendered source describe the releases that would be used",
+      "ConsequenceIfWrong": "A client behaves differently; the pilot is there to find out before the full run"
+    },
+    {
+      "ID": "A2",
+      "Assumption": "A client written in another language shares no source code with geth",
+      "ConsequenceIfWrong": "It is still weaker than full independence, because designs and shared errors can travel between projects"
+    },
+    {
+      "ID": "A3",
+      "Assumption": "A second client's time and disk use are of the same order as geth's measured figures",
+      "ConsequenceIfWrong": "The full run takes longer or needs more disk; the pilot measures first"
+    },
+    {
+      "ID": "A4",
+      "Assumption": "The 2017 state fits within 16.8 GB of memory for a second client (geth peaked at 5.44 GB)",
+      "ConsequenceIfWrong": "The run fails or slows; the pilot shows memory use first"
+    },
+    {
+      "ID": "A5",
+      "Assumption": "The pilot's small cost (under an hour, under 5 GB) follows from geth's cost for the same epochs",
+      "ConsequenceIfWrong": "Only the pilot's duration changes"
+    },
+    {
+      "ID": "A6",
+      "Assumption": "The owner can keep the computer awake for a multi-day run",
+      "ConsequenceIfWrong": "Sleeps stretch the run; they are recorded"
+    }
+  ],
+  "KnownLimitations": [
+    {
+      "ID": "L1",
+      "Limitation": "Sources were read through AI tools that summarise pages. No page was archived, and quotations were not kept. Part of the Nethermind configuration reference was read only through a summary. S14, S25, S28 and S29 rest on search-result summaries only"
+    },
+    {
+      "ID": "L2",
+      "Limitation": "The Reth source-code claims come from the source rendered on reth.rs on 2026-12-12; its version was not recorded"
+    },
+    {
+      "ID": "L3",
+      "Limitation": "No client was installed or run, so nothing about a second client's compatibility, speed or resource use was measured"
+    },
+    {
+      "ID": "L4",
+      "Limitation": "The second archive host's listing loads through JavaScript and could not be read"
+    },
+    {
+      "ID": "L5",
+      "Limitation": "The baseline link shows which archives the baseline stages read. It does not re-check their execution or state roots"
+    },
+    {
+      "ID": "L6",
+      "Limitation": "This assessment, and any run proposed for this computer, share the owner's environment and operator"
+    },
+    {
+      "ID": "L7",
+      "Limitation": "The three C5G reports are pinned from this part on, not from when they were made. Like the C5H reports, they contain the owner's folder paths, so they stay in the local package and out of the repository"
+    },
+    {
+      "ID": "L8",
+      "Limitation": "The first two baseline runs printed a path from the owner's profile (geth's build information). They are kept in the local package only; the final run replaces that path"
+    }
+  ],
+  "RemainingRequirements": [
+    {
+      "ID": "R1",
+      "Requirement": "Pilot P1 with Nethermind 2.3.0",
+      "Who": "The project",
+      "Approval": "Downloads and running new software"
+    },
+    {
+      "ID": "R2",
+      "Requirement": "Establish in P1 what the client checks during era import, with a negative control",
+      "Who": "The project",
+      "Approval": "With R1"
+    },
+    {
+      "ID": "R3",
+      "Requirement": "Full run P2 after P1",
+      "Who": "The project",
+      "Approval": "Long computation"
+    },
+    {
+      "ID": "R4",
+      "Requirement": "A second header-rule implementation (DEF-06): Besu (P3), or Nethermind if P1 shows it checks seals",
+      "Who": "The project",
+      "Approval": "Downloads"
+    },
+    {
+      "ID": "R5",
+      "Requirement": "A second archive source (P4)",
+      "Who": "The project",
+      "Approval": "Download"
+    },
+    {
+      "ID": "R6",
+      "Requirement": "Reproduction by a third party on its own computer, and review by qualified people (P5)",
+      "Who": "People outside the project",
+      "Approval": "The owner recruits"
+    },
+    {
+      "ID": "R7",
+      "Requirement": "Record which special cases each client implements: the DAO change, the RIPEMD-160 touch, pre-Byzantium receipts",
+      "Who": "The project, then reviewers",
+      "Approval": "None"
+    },
+    {
+      "ID": "R8",
+      "Requirement": "ChatGPT's challenge of this assessment (handoff in this folder)",
+      "Who": "ChatGPT, for the owner",
+      "Approval": "None"
+    }
+  ],
+  "Baseline": {
+    "file": "ppcr_c6b7d9_baseline.json",
+    "sha256": "c0599ee0be2af7741e8f77db634ff20d9bb7ab6f1de9e6a651f6de3907d335a4",
+    "status": "PASS_BASELINE_RECORDED",
+    "exitCode": 0,
+    "c5iGethImportHours": 42.47,
+    "c5iDatabaseBytesAfter": 377027365739,
+    "c5iPeakWorkingSetBytes": 5441388544,
+    "baselineReplayLink": [
+      {
+        "report": "ppcr_v24_0c5g_report.json",
+        "epochs": [
+          0
+        ],
+        "compared": {
+          "archiveSha256": 1,
+          "accumulator": 1,
+          "lastHash": 1,
+          "totalDifficulty": 0
+        },
+        "mismatches": 0
+      },
+      {
+        "report": "ppcr_v24_0c5g_replay_report.json",
+        "epochs": [
+          0
+        ],
+        "compared": {
+          "archiveSha256": 1,
+          "accumulator": 1,
+          "lastHash": 1,
+          "totalDifficulty": 0
+        },
+        "mismatches": 0
+      },
+      {
+        "report": "ppcr_v24_0c5g2_report.json",
+        "epochs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "compared": {
+          "archiveSha256": 0,
+          "accumulator": 6,
+          "lastHash": 6,
+          "totalDifficulty": 6
+        },
+        "mismatches": 0
+      },
+      {
+        "report": "ppcr_v24_0c5h_report.json",
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 10,
+          "accumulator": 10,
+          "lastHash": 10,
+          "totalDifficulty": 10
+        },
+        "mismatches": 0
+      },
+      {
+        "report": "ppcr_v24_0c5h3_report.json",
+        "epochs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 16,
+          "accumulator": 16,
+          "lastHash": 16,
+          "totalDifficulty": 16
+        },
+        "mismatches": 0
+      },
+      {
+        "report": "ppcr_v24_0c5h4_report.json",
+        "epochs": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "compared": {
+          "archiveSha256": 10,
+          "accumulator": 10,
+          "lastHash": 10,
+          "totalDifficulty": 10
+        },
+        "mismatches": 0
+      }
+    ],
+    "replayChain": "geth replay: C5G2 epochs 0-5 (blocks 0-49,151), then C5H epochs 6-15 (blocks 49,152-131,071), then C5I epochs 16-549 (blocks 131,072-4,501,968)",
+    "pilotReferences": [
+      {
+        "block": 8191,
+        "hash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+        "totalDifficulty": 1344623723034024,
+        "stateRootRecorded": "0x5e184cd804670d251e30fdb3260b92031edc70077b4d1e8d7694bc660895ee7d",
+        "recordedBy": "C5G (geth import)"
+      },
+      {
+        "block": 49151,
+        "hash": "0x7b9f62b3613d7e41204c5a1c65e2dee968d7bbf2b8a2aebf6ccbb9a7624f2b9d",
+        "totalDifficulty": 47074701306662616,
+        "stateRootRecorded": "0x6b0b504ca589533db4e93591d64b7e2a26d1fd5bbb850040eea0dbc4317bb57f",
+        "recordedBy": "C5G2 (geth import)"
+      },
+      {
+        "block": 131071,
+        "hash": "0x45211a1571c1c9e7fdcd25525d065303adb4c7c17c2dd7db11042fcd94ca97d4",
+        "totalDifficulty": 309205010906057467,
+        "stateRootRecorded": "0xa596f61ac83ff6d065cca420a6151f229f4550c09bfdf358db1d7ebaacf96eed",
+        "recordedBy": "C5H (geth import)"
+      }
+    ],
+    "forkConfiguration": {
+      "source": "go-ethereum v1.10.26 params/config.go, MainnetChainConfig",
+      "sourceSha256": "4b7ca5f4cf9200f845af7a9a2b3995de4907607d55602e94382d12025e3c8eff",
+      "checkoutCommit": "e5eb32acee19cc9fca6a03b10283b7484246b15a",
+      "forkBlocksInRange": {
+        "HomesteadBlock": 1150000,
+        "DAOForkBlock": 1920000,
+        "EIP150Block": 2463000,
+        "EIP155Block": 2675000,
+        "EIP158Block": 2675000,
+        "ByzantiumBlock": 4370000
+      },
+      "firstForkAfterRange": [
+        "ConstantinopleBlock",
+        7280000
+      ],
+      "daoForkSupport": true,
+      "c5iForkCheckpointsAgree": true
+    }
+  },
+  "Sources": {
+    "file": "ppcr_c6b7d9_sources.json",
+    "sha256": "99d3bc198866a1b5b4f40cbcaf98d06d35d8d5e359377134a1bd9efb03a98e4b",
+    "count": 29
+  },
+  "Execution": {
+    "baselineRuns": [
+      {
+        "run": 1,
+        "toolSha256": "d47c8789b9fd5fe8c68ca225731611208c6f9ee2381e8c8ddccb20a5e1385de5",
+        "exitCode": 0,
+        "status": "PASS_BASELINE_RECORDED",
+        "outputSha256": "220b2bc540aeb28dfc1c099fae979dbc3b9b5b590356012adb0d464df57298f9",
+        "location": "dev/baseline-run1/ (local package only)",
+        "note": "before the C5G reports were added"
+      },
+      {
+        "run": 2,
+        "toolSha256": "c8e948cd3ec36c8dace0e990a4dc0acb4cc6e91ccc1a1bd3eb152ec036e6a3ee",
+        "exitCode": 0,
+        "status": "PASS_BASELINE_RECORDED",
+        "outputSha256": "0aee1c1e0cc1d383bb2482646a7b453a5ba06c1ea5b9c7dc5e3f695441e97213",
+        "location": "dev/baseline-run2/ (local package only)",
+        "note": "before the profile-path redaction; script rebuilt and matched to its recorded hash"
+      },
+      {
+        "run": 3,
+        "toolSha256": "0e7ea3523d34e9dc6cd47d872d42dab56889e9d73ed893eb17ec4cf76e9af5b7",
+        "exitCode": 0,
+        "status": "PASS_BASELINE_RECORDED",
+        "outputSha256": "c0599ee0be2af7741e8f77db634ff20d9bb7ab6f1de9e6a651f6de3907d335a4",
+        "location": "run/ppcr_c6b7d9_baseline.json",
+        "note": "final"
+      }
+    ],
+    "recordRun": "this script; its exit code is saved beside its output as record_exit.txt"
+  },
+  "Software": {
+    "python": "3.15.2",
+    "os": "Windows-11-10.0.26200-SP0",
+    "gethInstalled": "Version: 1.17.10-stable",
+    "baselineTool": {
+      "file": "ppcr_c6b7d9_baseline.py",
+      "sha256": "0e7ea3523d34e9dc6cd47d872d42dab56889e9d73ed893eb17ec4cf76e9af5b7"
+    },
+    "recordTool": {
+      "file": "ppcr_c6b7d9_record.py",
+      "sha256": "014a4883932e3d939fd9be2b473f6f826bb6615c24df798787691f79e9c4d1d4"
+    }
+  },
+  "PreviousManifestVerification": {
+    "manifest": "ppcr_c6b7d8_manifest.json",
+    "manifestSha256": "765aa2f5ec8cfbe63ea917549d22cb33ec435b871d0590440633f863fe1821e9",
+    "filesChecked": 42,
+    "allMatch": true,
+    "finalReport": "ppcr_c6b7d8_final_report.json",
+    "finalReportSha256": "95fd1fa8d0aad67e12423efd1f26c140295c06b0aa888d898bfdf075d92c49a1"
+  },
+  "PackageFilesAdded": [
+    "ppcr_c6b7d9_report.md",
+    "ppcr_c6b7d9_sources.json",
+    "ppcr_c6b7d9_baseline.json",
+    "ppcr_v24_0c5g_report.json",
+    "ppcr_v24_0c5g_replay_report.json",
+    "ppcr_v24_0c5g2_report.json",
+    "ppcr_c6b7d9_evidence.zip"
+  ],
+  "EvidenceZip": {
+    "file": "ppcr_c6b7d9_evidence.zip",
+    "entries": 16
+  },
+  "Manifest": {
+    "file": "ppcr_c6b7d9_manifest.json",
+    "rows": 51,
+    "sha256": "cec21aefe1f1d2edd0514b3e4ea4a352eac61a89e3ecb74c34c1f31988b30e69"
+  },
+  "LatestFinalReport": "ppcr_c6b7d8_final_report.json, unchanged. This status records progress within C6B7D9 and does not supersede it.",
+  "Roadmap": {
+    "C6B7D8": "COMPLETED_WITHIN_DOCUMENTED_SCOPE; accepted by ChatGPT on 2026-12-12 with six qualifications",
+    "C6B7D9": "IN_PROGRESS: part 1 (feasibility assessment) complete; pilot P1 awaits the owner's approval",
+    "C6C": "OUTSTANDING",
+    "C6D": "OUTSTANDING",
+    "C7": "OUTSTANDING",
+    "C8": "OUTSTANDING",
+    "C9": "OUTSTANDING",
+    "blockedMilestones": [],
+    "blockedOptions": [
+      "Reth on this computer (B3)"
+    ]
+  },
+  "AIAssistance": "Claude (Anthropic) read the sources through AI tools, wrote and ran the scripts, and wrote the report for the repository owner. ChatGPT reviews for the owner. Neither is an independent reviewer.",
+  "StartedUTC": "2026-12-12T14:26:08Z",
+  "FinishedUTC": "2026-12-12T14:26:08Z"
+}

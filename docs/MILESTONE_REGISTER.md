@@ -6,10 +6,11 @@ This register is the consolidated roadmap status report that the owner's researc
 
 Claims use the directive's classifications: VERIFIED, REPORTED, CORROBORATED, ASSUMPTION, OUTSTANDING, NOT_ESTABLISHED, FAILED and BLOCKED. VERIFIED means checked by published code on the owner's computer. No milestone has had independent human review or third-party reproduction.
 
-**Repository state on 2026-12-12, before this update:**
+**Repository state on 2026-12-12, before these updates:**
 - `validation/c6b7d2c6` was at 1a5badc (C6B7D7C), with no later commits.
 - `main` was at 2ae03ee.
 - C6B7D8 is added by the commit that adds `reports/c6b7d8-historical-consensus-assurance/`.
+- C6B7D9 part 1 is added by the next commit, which adds `reports/c6b7d9-cross-client-feasibility/`.
 
 ## Completed milestones
 
@@ -38,7 +39,7 @@ Each milestone is complete within its documented scope.
 | C6B7D7A geth release signature | 2026-12-11 | PGP signature of the geth 1.17.10 installer | VERIFIED | `reports/c6b7d7a-geth-signature-verification/` | a430491 |
 | C6B7D7B evidence classification | 2026-12-11 | Contemporaneous and retrospective evidence; independence; open decisions | Documentation; no new claim | `reports/c6b7d7b-evidence-classification/` | 4669edd |
 | C6B7D7C authorship attestation | 2026-12-11 | Authorship of the 14 placeholder commits | REPORTED (the owner's statement) | `reports/c6b7d7c-authorship-attestation/` | 1a5badc |
-| C6B7D8 historical consensus assurance | 2026-12-12 | Proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599; epoch roots 0 to 549 matched to the Portal pre-merge accumulator; the archives C5I replayed identified as these archives | VERIFIED within scope; canonicality rests on ASSUMPTION A1 | `reports/c6b7d8-historical-consensus-assurance/` | this commit |
+| C6B7D8 historical consensus assurance | 2026-12-12 | Proof of work and consensus rules of every header and uncle in blocks 0 to 4,505,599; epoch roots 0 to 549 matched to the Portal pre-merge accumulator; the archives C5I replayed identified as these archives | VERIFIED within scope; canonicality rests on ASSUMPTION A1. ChatGPT accepted it within its documented scope on 2026-12-12, with six qualifications. That is an AI assistant's review, not independent review | `reports/c6b7d8-historical-consensus-assurance/` | the commit that adds its folder |
 
 The dates of C5I, C6B7B, C6B7C2C, C6B7D1 and C6B7D4 come from their evidence files in the owner's review package. The repository does not hold those files.
 
@@ -46,7 +47,7 @@ The dates of C5I, C6B7B, C6B7C2C, C6B7D1 and C6B7D4 come from their evidence fil
 
 | Milestone | Objective | What the assistants can prepare | What needs people or resources outside the project | Depends on | Status |
 |---|---|---|---|---|---|
-| C6B7D9 Cross-Client Reproducibility | Requirements for independent reproduction with another execution client | Client assessment, comparison framework, run plan | The owner's approval for any software installation, large download or long computation | C6B7D8 | OUTSTANDING (next) |
+| C6B7D9 Cross-Client Reproducibility | Requirements for independent reproduction with another execution client | Part 1, done: client assessment, comparison framework, run plan, and the baseline replay records for epochs 0 to 15 tied to the verified archives (`reports/c6b7d9-cross-client-feasibility/`). Next: a pilot and a full run | The owner's approval for any software installation, large download or long computation | C6B7D8 | IN PROGRESS: part 1 complete; pilot P1 with Nethermind awaits the owner's approval |
 | C6C Historical Storage and Authorization Assurance | Expert assurance on storage integrity, authorization semantics and eligibility assumptions | The review brief | Qualified independent experts | DEF-01, DEF-02, DEF-13 | OUTSTANDING |
 | C6D Evidence and Proof Specification Review | Requirements that any evidence-verification system would have to meet | A requirements document, illustrated only with synthetic examples in isolated test environments | Independent review of the requirements | C6C | OUTSTANDING |
 | C7 Protocol Specification and Security Review | Prepare PPCR for assessment by protocol and security specialists | Review preparation: consensus compatibility, invariants, historical against current semantics, state transitions, consent, governance, economics, implementation risk, adversarial assumptions, activation | Ethereum protocol and security specialists, and client teams | C6C, C6D | OUTSTANDING |
@@ -56,6 +57,8 @@ The dates of C5I, C6B7B, C6B7C2C, C6B7D1 and C6B7D4 come from their evidence fil
 ## Blocked milestones
 
 None at present.
+
+Running Reth on the owner's computer is BLOCKED: Reth does not run on Windows, and WSL is not installed (C6B7D9, B3). C6B7D9 itself is not blocked, because other clients are available.
 
 Work that needs people outside the project is OUTSTANDING, not BLOCKED. It becomes BLOCKED only if a needed party or resource is confirmed to be unavailable.
 

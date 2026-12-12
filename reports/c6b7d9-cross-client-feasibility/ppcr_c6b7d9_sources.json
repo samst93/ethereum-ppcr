@@ -1,0 +1,41 @@
+{
+  "Stage": "C6B7D9 part 1",
+  "Accessed": "2026-12-12",
+  "Methods": {
+    "fetch": "Page read by an AI web-fetch agent, which returned a summary with short excerpts. No copy of the page was kept.",
+    "search": "AI web-search result summary only. The underlying pages were not read in full; weaker than fetch.",
+    "api": "Public JSON metadata read with curl; only names, dates and sizes printed. Nothing downloaded to disk."
+  },
+  "Classification": "Statements taken from these sources are REPORTED: they say what the documentation or source says, not what the software does on this computer.",
+  "Sources": [
+    {"id": "S1", "url": "https://reth.rs/cli/reth/import-era", "method": "fetch", "supports": "Reth import-era reads ERA1 archives from a local directory (--path) or a URL (--url) and can stop after a given block (--to-block). Whether it executes the blocks is not stated."},
+    {"id": "S2", "url": "https://reth.rs/cli/reth/import", "method": "fetch", "supports": "Reth import reads RLP block files; the file import replaces the header and body stages, and the remaining stages run afterwards."},
+    {"id": "S3", "url": "https://reth.rs/cli/reth/node", "method": "fetch", "supports": "Reth node has --debug.max-block (sync only up to a block) and, per the fetch summary, --era.enable, --era.path and --era.url."},
+    {"id": "S4", "url": "https://reth.rs/installation/overview", "method": "fetch", "supports": "Reth runs on Linux and macOS; Windows support is tracked, not available."},
+    {"id": "S5", "url": "https://reth.rs/run/system-requirements", "method": "fetch", "supports": "Mainnet archive node: at least 2.8 TB disk and 16 GB or more memory, as of 2025-06-23 (block 22,700,000)."},
+    {"id": "S6", "url": "https://reth.rs/docs/src/reth_ethereum_consensus/validation.rs.html", "method": "fetch", "supports": "Post-execution validation checks gas used for every block, and the receipts root and logs bloom only when Byzantium is active. Version of the rendered source not recorded."},
+    {"id": "S7", "url": "https://reth.rs/docs/src/reth_ethereum_consensus/lib.rs.html", "method": "fetch", "supports": "Header validation for pre-merge blocks applies a future-timestamp check and no Ethash seal or difficulty check. Version of the rendered source not recorded."},
+    {"id": "S8", "url": "https://reth.rs/guides/history-expiry", "method": "fetch", "supports": "Pre-merge history can be pruned with --prune.bodies.pre-merge and --prune.receipts.pre-merge; ERA1 import through --era.enable or import-era."},
+    {"id": "S9", "url": "https://docs.besu-eth.org/public-networks/how-to/era1-file-full-sync", "method": "fetch", "supports": "Besu ERA1 import (--era1-import-prepipeline-enabled, --era1-data-uri: local path or URL, default the Nimbus host) works only in FULL sync mode; full sync continues afterwards. Whether imported blocks are executed is not stated. Redirected from besu.hyperledger.org."},
+    {"id": "S10", "url": "https://docs.besu-eth.org/public-networks/reference/cli/subcommands", "method": "fetch", "supports": "besu blocks import takes --from block files, --start-block and an exclusive --end-block; --skip-pow-validation-enabled skips mixHash validation (for hive testing), so it is validated otherwise."},
+    {"id": "S11", "url": "https://docs.besu-eth.org/public-networks/get-started/system-requirements", "method": "fetch", "supports": "Besu requires Java 25 or later; mainnet minimum JVM memory 8 GB; snap sync with Bonsai about 1.14 TB."},
+    {"id": "S12", "url": "https://docs.besu-eth.org/public-networks/get-started/install/binary-distribution", "method": "fetch", "supports": "Installation is documented for macOS and Linux; Windows is not mentioned."},
+    {"id": "S13", "url": "https://docs.besu-eth.org/public-networks/how-to/pre-merge-history-expiry", "method": "fetch", "supports": "Besu cannot re-import pre-merge data after pruning; a fresh database and full sync restore it."},
+    {"id": "S14", "url": "https://github.com/besu-eth/besu-native/issues/291", "method": "search", "supports": "Secondary and dated: older Hyperledger wiki pages say 64-bit Windows only; a besu-native issue reports a missing secp256k1 library on Windows. Not confirmed as current."},
+    {"id": "S15", "url": "https://docs.nethermind.io/fundamentals/history-pruning", "method": "fetch", "supports": "Era import options Era.ImportDirectory, Era.From, Era.To and Era.TrustedAccumulatorFile; import at startup (blocking) or through admin_importHistory; accumulator and content always verified; blocks after the head are processed like forward sync. Whether state roots or seals are validated is not stated. Docs version 2.3.0."},
+    {"id": "S16", "url": "https://docs.nethermind.io/fundamentals/configuration", "method": "fetch", "supports": "Era configuration section, read only through a model summary because of page size."},
+    {"id": "S17", "url": "https://docs.nethermind.io/fundamentals/sync", "method": "fetch", "supports": "Snap, fast and archive sync; archive sync logs the Ethash cache used for block seal verification on mainnet."},
+    {"id": "S18", "url": "https://docs.nethermind.io/get-started/system-requirements", "method": "fetch", "supports": "Mainnet 16 GB memory and 4 cores; mainnet archive 128 GB and 8 cores; Windows 10 or later, Windows Server 2012 or later, macOS 14 or later, Linux."},
+    {"id": "S19", "url": "https://docs.nethermind.io/get-started/installing-nethermind", "method": "fetch", "supports": "Windows installation by winget or by zip package."},
+    {"id": "S20", "url": "https://api.github.com/repos/NethermindEth/nethermind/releases/latest", "method": "api", "supports": "Nethermind 2.3.0, published 2026-12-02: nethermind-2.3.0-8b187c8c-windows-x64.zip, 115,362,953 bytes; SHA256SUMS and SHA256SUMS.asc published with the release."},
+    {"id": "S21", "url": "https://nimbus.guide/execution-client.html", "method": "fetch", "supports": "Nimbus execution client imports mainnet from era1 and era files; a mainnet import takes several days; at least 200 GB free; described as a proof of concept, pre-release."},
+    {"id": "S22", "url": "https://github.com/status-im/nimbus-eth1", "method": "fetch", "supports": "Windows build documented as experimental support."},
+    {"id": "S23", "url": "https://docs.erigon.tech/get-started/hardware-requirements", "method": "fetch", "supports": "Erigon mainnet archive node: 32 GB memory required, 64 GB recommended; Linux expected."},
+    {"id": "S24", "url": "https://github.com/erigontech/erigon", "method": "fetch", "supports": "Windows: build natively or under WSL2. Era1 import is not documented on the pages read."},
+    {"id": "S25", "url": "https://github.com/ledgerwatch/turbo-geth/wiki/Criteria-for-transitioning-from-Alpha-to-Beta", "method": "search", "supports": "Erigon began as Turbo-Geth, a fork of go-ethereum, and inherited its downloading code (also a BNB Chain post and the turbo-geth-archive repository, both seen only as search results)."},
+    {"id": "S26", "url": "https://data.ethpandaops.io/era1/mainnet/", "method": "fetch", "supports": "A second host of mainnet era1 archives. Its file listing loads through JavaScript, so names, count and checksums could not be read."},
+    {"id": "S27", "url": "https://github.com/ethereum/execution-specs", "method": "fetch", "supports": "EELS, the executable Python specification, covers Frontier through Byzantium (protocol_history.md); it provides a transition tool (ethereum-spec-evm) and no mainnet replay tool."},
+    {"id": "S28", "url": "https://blog.ethereum.org/2025/07/08/partial-history-exp", "method": "search", "supports": "Since July 2025 all execution clients support partial history expiry; pre-merge block bodies and receipts may be dropped."},
+    {"id": "S29", "url": "https://eips.ethereum.org/EIPS/eip-4747", "method": "search", "supports": "Mainnet block 2,675,119: an out-of-gas call still touches the empty RIPEMD-160 precompile account, a special case of state clearing."}
+  ]
+}
