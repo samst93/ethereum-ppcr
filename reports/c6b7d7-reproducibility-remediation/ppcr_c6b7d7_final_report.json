@@ -1,0 +1,51 @@
+{
+  "Stage": "C6B7D7",
+  "TimestampUTC": "2026-12-12T02:43:06Z",
+  "Supersedes": "ppcr_c6b7d6_final_report.json",
+  "Report": "ppcr_c6b7d7_report.md",
+  "Manifest": "ppcr_c6b7d7_manifest.json",
+  "ManifestSha256": "E2697575E6F8B1DEAA860697DEED91DD9807D04A2B0CD7862AECFBA800117853",
+  "EvidenceFiles": 21,
+  "PreviousManifestVerification": "PASS",
+  "Bundle": "ppcr_c6b7d7_reproducibility_bundle.zip",
+  "BundleSha256": "0CE208DDED6F5F6386A3005380D0BE537C1F9A41EA3A4D96627D5B3F7D9508D4",
+  "BundleFiles": 2260,
+  "BundleFilesMatchingAnExistingPin": 43,
+  "ChecksRun": {
+    "stream_digest": {
+      "exitCode": 0,
+      "status": "PASS_DIGEST_REPRODUCED"
+    },
+    "log_gap": {
+      "exitCode": 0,
+      "status": "PASS_GAP_BLOCK_STATES_PRESENT"
+    },
+    "library_snapshot": {
+      "exitCode": 0,
+      "status": "PASS_LIBRARY_SNAPSHOT_VERIFIED"
+    },
+    "geth_installer": {
+      "exitCode": 0,
+      "status": "PASS_INSTALLED_BINARY_IN_INSTALLER"
+    },
+    "gethstore_listing": {
+      "exitCode": 0,
+      "status": "PASS_INSTALLER_MATCHES_OFFICIAL_LISTING"
+    }
+  },
+  "RunRecordStatus": "PASS_ALL_CHECKS_EXIT_0",
+  "AccountRlpStreamDigest": "DEFINED_AND_REPRODUCED",
+  "ImportLogGap": "CLOSED_BY_DATABASE_EVIDENCE",
+  "GethBinaryProvenance": "OFFICIAL_LISTING_MATCH_SIGNATURE_NOT_VERIFIED",
+  "LibraryCodeAndStorageAt4501968": "VERIFIED",
+  "PackageCompleteness": "BUNDLED_OR_REFERENCED_WITH_PINS",
+  "IndependentStateRoot": "PASS (review 2026-12-11)",
+  "IndependentEthash": "PASS (3 headers, C6B7D6)",
+  "FullChainCanonicality": "NOT_ESTABLISHED",
+  "ExternalReproducibility": "OUTSTANDING",
+  "WalletStorageVerification": "NOT_PERFORMED",
+  "ControlFlowSemantics": "NOT_PROVEN",
+  "PopulationCompleteness": "NOT_ESTABLISHED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "Status": "REPRODUCIBILITY_REMEDIATION_PASS"
+}

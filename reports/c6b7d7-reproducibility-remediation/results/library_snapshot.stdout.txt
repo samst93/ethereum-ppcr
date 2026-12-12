@@ -1,0 +1,43 @@
+{
+  "stage": "C6B7D7",
+  "check": "WalletLibrary account at block 4,501,968: runtime code and storage",
+  "library": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+  "block": 4501968,
+  "blockHash": "0xfa31f3dc57eddd5e481406b66b92d0968a6cec8f27bb459db9b8e97a5731ac91",
+  "stateRoot": "0xb1f01f4c02cf90ffb4011de01da52c6681255654c8767f5b999c65fe1a61a53b",
+  "account": {
+    "key": "0x607c42d0ad177f6e6b874ac5975ef579b11bda6ce7927480bd45d5e54f8653e5",
+    "nonce": 1,
+    "balanceWei": "0",
+    "codeHash": "0x15e25447f2cb376d8b0f5c72a2f8053c293dbe32dd1c3a354ce1fdb6dc76dfb4",
+    "storageRoot": "0xed5b8b35e4a9a6fdc83d92d706416519d4f0d25d60f26d9b35adc29b7921e638"
+  },
+  "runtimeCode": {
+    "bytes": 5903,
+    "keccak256": "0x15e25447f2cb376d8b0f5c72a2f8053c293dbe32dd1c3a354ce1fdb6dc76dfb4",
+    "sha256": "dc3c904e5846b1afaa0004ef81c23b238e136ebef721b3dc6b7c5f4f075e19b2",
+    "file": "ppcr_c6b7d7_wallet_library_runtime_4501968.hex"
+  },
+  "databaseFilesChanged": [
+    "LOCK"
+  ],
+  "checks": {
+    "dumpStateRootIsVerifiedRoot": true,
+    "dumpAddressMatches": true,
+    "codeKeccakEqualsCodeHash": true,
+    "gethExitCode0": true,
+    "gethBlockAndHash": true,
+    "gethStateRootMatches": true,
+    "gethAccountIsLibrary": true,
+    "gethAccountFieldsEqualDump": true,
+    "rebuiltStorageRootMatches": true,
+    "databaseDataUnchanged": true
+  },
+  "checkerSha256": "c978b6d3393f68acae25b429b4ef0cba2f2c0138ec130b8f7ec55741d7a5e20e",
+  "status": "PASS_LIBRARY_SNAPSHOT_VERIFIED"
+}
+0x0000000000000000000000000000000000000000000000000000000000000001 0x02
+0x0000000000000000000000000000000000000000000000000000000000000004 0x4444
+0x0000000000000000000000000000000000000000000000000000000000000006 0xae7168deb525862f4fee37d987a971b385b96952
+0x0000000000000000000000000000000000000000000000000000000000000007 0xae7168deb525862f4fee37d987a971b385b96952
+0x64dc844c661b03668fecb6167617b24b62f1a2e695cbeaa5bd88687febd241e0 0x02

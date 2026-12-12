@@ -1,0 +1,40 @@
+{
+  "stage": "C6B7D7",
+  "check": "Ten-block import-log gap: block states present in the replay archive database",
+  "gapBlocks": [
+    2449613,
+    2449622
+  ],
+  "blocksChecked": [
+    2449612,
+    2449623
+  ],
+  "gethSha256": "42098940cfdd611616a8d7e8b59fec5ec904e4698531586b968f10d2d6ec6cbf",
+  "gethCommand": "geth --datadir <isolated-db> --state.scheme hash --gcmode archive --maxpeers 0 --nodiscover --ipcdisable --http=false --ws=false --cache.preimages dump --limit 1 <block>",
+  "providers": {
+    "tenderly": "https://gateway.tenderly.co/public/mainnet",
+    "drpc": "https://eth.drpc.org"
+  },
+  "gapBlocksMatching": 10,
+  "allBlocksMatching": 12,
+  "databaseFiles": 6996,
+  "databaseFilesChanged": [
+    "LOCK"
+  ],
+  "databaseDataUnchanged": true,
+  "databaseNote": "Only the empty LOCK file's timestamp changed: Pebble takes this lock whenever it opens the database, even read-only. No data file changed.",
+  "checkerSha256": "70ace058ffe9d0fb668b4c4556cf98fa52fe680c483a66b8bf67ea0f925d7617",
+  "status": "PASS_GAP_BLOCK_STATES_PRESENT"
+}
+2449612     exit 0 match 0xe99c354e9032f6c1
+2449613 gap exit 0 match 0x43cb06b2cafcffa5
+2449614 gap exit 0 match 0x3ea7a968bb908b2d
+2449615 gap exit 0 match 0xa5c3d2734395820b
+2449616 gap exit 0 match 0x6747332bb88ca032
+2449617 gap exit 0 match 0x4f7e0f202416c003
+2449618 gap exit 0 match 0x5396c661a1241088
+2449619 gap exit 0 match 0xbc6b312a6bd59754
+2449620 gap exit 0 match 0xd1ce677203e1c920
+2449621 gap exit 0 match 0x86232914c5073671
+2449622 gap exit 0 match 0x7f493fe3db4a1f63
+2449623     exit 0 match 0x6523c8c7c713a5ab

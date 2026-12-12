@@ -1,0 +1,186 @@
+{
+  "stage": "C6B7D7",
+  "check": "Ten-block import-log gap: block states present in the replay archive database",
+  "gapBlocks": [
+    2449613,
+    2449622
+  ],
+  "blocksChecked": [
+    2449612,
+    2449623
+  ],
+  "gethSha256": "42098940cfdd611616a8d7e8b59fec5ec904e4698531586b968f10d2d6ec6cbf",
+  "gethCommand": "geth --datadir <isolated-db> --state.scheme hash --gcmode archive --maxpeers 0 --nodiscover --ipcdisable --http=false --ws=false --cache.preimages dump --limit 1 <block>",
+  "providers": {
+    "tenderly": "https://gateway.tenderly.co/public/mainnet",
+    "drpc": "https://eth.drpc.org"
+  },
+  "rows": [
+    {
+      "block": 2449612,
+      "inGap": false,
+      "gethExitCode": 0,
+      "gethBlock": 2449612,
+      "gethHash": "0xa756bb0ba6c1c30ddf3f5b840f65dc6c385fafa52b62c78c8fbe9c2798368c8f",
+      "gethStateRoot": "0xe99c354e9032f6c106c58be9100b29bea7515041d610bf22da207d40d66a3414",
+      "tenderlyHash": "0xa756bb0ba6c1c30ddf3f5b840f65dc6c385fafa52b62c78c8fbe9c2798368c8f",
+      "tenderlyStateRoot": "0xe99c354e9032f6c106c58be9100b29bea7515041d610bf22da207d40d66a3414",
+      "drpcHash": "0xa756bb0ba6c1c30ddf3f5b840f65dc6c385fafa52b62c78c8fbe9c2798368c8f",
+      "drpcStateRoot": "0xe99c354e9032f6c106c58be9100b29bea7515041d610bf22da207d40d66a3414",
+      "matches": true
+    },
+    {
+      "block": 2449613,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449613,
+      "gethHash": "0x78d9d53a546c1245ae6ab44f565fae24ef239688eeea09848ca537d13c0229e0",
+      "gethStateRoot": "0x43cb06b2cafcffa546b8093a5d95d2d6bba643131ab26f191b5fc50e3a328bd7",
+      "tenderlyHash": "0x78d9d53a546c1245ae6ab44f565fae24ef239688eeea09848ca537d13c0229e0",
+      "tenderlyStateRoot": "0x43cb06b2cafcffa546b8093a5d95d2d6bba643131ab26f191b5fc50e3a328bd7",
+      "drpcHash": "0x78d9d53a546c1245ae6ab44f565fae24ef239688eeea09848ca537d13c0229e0",
+      "drpcStateRoot": "0x43cb06b2cafcffa546b8093a5d95d2d6bba643131ab26f191b5fc50e3a328bd7",
+      "matches": true
+    },
+    {
+      "block": 2449614,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449614,
+      "gethHash": "0x8cd9763a5daacc1ff0c33989bf76867a95e46a0e643067321efc62c872750899",
+      "gethStateRoot": "0x3ea7a968bb908b2d38f2c2e9d73eee5e28777f511a9460d9474864326dc15d2c",
+      "tenderlyHash": "0x8cd9763a5daacc1ff0c33989bf76867a95e46a0e643067321efc62c872750899",
+      "tenderlyStateRoot": "0x3ea7a968bb908b2d38f2c2e9d73eee5e28777f511a9460d9474864326dc15d2c",
+      "drpcHash": "0x8cd9763a5daacc1ff0c33989bf76867a95e46a0e643067321efc62c872750899",
+      "drpcStateRoot": "0x3ea7a968bb908b2d38f2c2e9d73eee5e28777f511a9460d9474864326dc15d2c",
+      "matches": true
+    },
+    {
+      "block": 2449615,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449615,
+      "gethHash": "0x4e505e8f4852d93437185d519c5db5af7a27d3b8bf6426083b3c1f2586c03deb",
+      "gethStateRoot": "0xa5c3d2734395820be348986b04346c2e13939fb50f1ab01cb9fc217f53a324ea",
+      "tenderlyHash": "0x4e505e8f4852d93437185d519c5db5af7a27d3b8bf6426083b3c1f2586c03deb",
+      "tenderlyStateRoot": "0xa5c3d2734395820be348986b04346c2e13939fb50f1ab01cb9fc217f53a324ea",
+      "drpcHash": "0x4e505e8f4852d93437185d519c5db5af7a27d3b8bf6426083b3c1f2586c03deb",
+      "drpcStateRoot": "0xa5c3d2734395820be348986b04346c2e13939fb50f1ab01cb9fc217f53a324ea",
+      "matches": true
+    },
+    {
+      "block": 2449616,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449616,
+      "gethHash": "0x139b1f8d7b1d66627da9ef027cbe9bfc6413372e597f67d497d7a6ff90739efa",
+      "gethStateRoot": "0x6747332bb88ca0320052204770f6dab9c23ca9879411e9d18b4972fda53156c2",
+      "tenderlyHash": "0x139b1f8d7b1d66627da9ef027cbe9bfc6413372e597f67d497d7a6ff90739efa",
+      "tenderlyStateRoot": "0x6747332bb88ca0320052204770f6dab9c23ca9879411e9d18b4972fda53156c2",
+      "drpcHash": "0x139b1f8d7b1d66627da9ef027cbe9bfc6413372e597f67d497d7a6ff90739efa",
+      "drpcStateRoot": "0x6747332bb88ca0320052204770f6dab9c23ca9879411e9d18b4972fda53156c2",
+      "matches": true
+    },
+    {
+      "block": 2449617,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449617,
+      "gethHash": "0x08cc3a6a9cc79b4f356991886d4d34c09d04912fb3dacf593f5d312855ce8cca",
+      "gethStateRoot": "0x4f7e0f202416c003f77d098f91ca8a8af8482447ff03c8234258b9498dd84c7f",
+      "tenderlyHash": "0x08cc3a6a9cc79b4f356991886d4d34c09d04912fb3dacf593f5d312855ce8cca",
+      "tenderlyStateRoot": "0x4f7e0f202416c003f77d098f91ca8a8af8482447ff03c8234258b9498dd84c7f",
+      "drpcHash": "0x08cc3a6a9cc79b4f356991886d4d34c09d04912fb3dacf593f5d312855ce8cca",
+      "drpcStateRoot": "0x4f7e0f202416c003f77d098f91ca8a8af8482447ff03c8234258b9498dd84c7f",
+      "matches": true
+    },
+    {
+      "block": 2449618,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449618,
+      "gethHash": "0x66364ef8b5835a60021d69007369d4e1030be40b0a602f4e2dca9118a194c912",
+      "gethStateRoot": "0x5396c661a12410882d92f9d86eaf8aa47e374697583c578791f0cde06a96be89",
+      "tenderlyHash": "0x66364ef8b5835a60021d69007369d4e1030be40b0a602f4e2dca9118a194c912",
+      "tenderlyStateRoot": "0x5396c661a12410882d92f9d86eaf8aa47e374697583c578791f0cde06a96be89",
+      "drpcHash": "0x66364ef8b5835a60021d69007369d4e1030be40b0a602f4e2dca9118a194c912",
+      "drpcStateRoot": "0x5396c661a12410882d92f9d86eaf8aa47e374697583c578791f0cde06a96be89",
+      "matches": true
+    },
+    {
+      "block": 2449619,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449619,
+      "gethHash": "0xa529814191222d36e5317980ad032fda462d734cfe6f1646dd43c023c2c43852",
+      "gethStateRoot": "0xbc6b312a6bd597543d9be18d4598a5f7fc7d254dcb5000312f1b543a225c1fd5",
+      "tenderlyHash": "0xa529814191222d36e5317980ad032fda462d734cfe6f1646dd43c023c2c43852",
+      "tenderlyStateRoot": "0xbc6b312a6bd597543d9be18d4598a5f7fc7d254dcb5000312f1b543a225c1fd5",
+      "drpcHash": "0xa529814191222d36e5317980ad032fda462d734cfe6f1646dd43c023c2c43852",
+      "drpcStateRoot": "0xbc6b312a6bd597543d9be18d4598a5f7fc7d254dcb5000312f1b543a225c1fd5",
+      "matches": true
+    },
+    {
+      "block": 2449620,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449620,
+      "gethHash": "0xb3fa3094360a1d83f0c9cb20bcdb8c703630f21b381089ca7a9e7168774dcea1",
+      "gethStateRoot": "0xd1ce677203e1c92063d65889b7150956817a1f6ef3a478ab74631c82fca33b9e",
+      "tenderlyHash": "0xb3fa3094360a1d83f0c9cb20bcdb8c703630f21b381089ca7a9e7168774dcea1",
+      "tenderlyStateRoot": "0xd1ce677203e1c92063d65889b7150956817a1f6ef3a478ab74631c82fca33b9e",
+      "drpcHash": "0xb3fa3094360a1d83f0c9cb20bcdb8c703630f21b381089ca7a9e7168774dcea1",
+      "drpcStateRoot": "0xd1ce677203e1c92063d65889b7150956817a1f6ef3a478ab74631c82fca33b9e",
+      "matches": true
+    },
+    {
+      "block": 2449621,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449621,
+      "gethHash": "0x6f1b2bc3f8f82ce69473025b5133e2e10eacc653e8ea8626d05f1c7709bb37ee",
+      "gethStateRoot": "0x86232914c5073671c4dd59f8054c92a1136c6b7bf3edf26a96aba709684c77a6",
+      "tenderlyHash": "0x6f1b2bc3f8f82ce69473025b5133e2e10eacc653e8ea8626d05f1c7709bb37ee",
+      "tenderlyStateRoot": "0x86232914c5073671c4dd59f8054c92a1136c6b7bf3edf26a96aba709684c77a6",
+      "drpcHash": "0x6f1b2bc3f8f82ce69473025b5133e2e10eacc653e8ea8626d05f1c7709bb37ee",
+      "drpcStateRoot": "0x86232914c5073671c4dd59f8054c92a1136c6b7bf3edf26a96aba709684c77a6",
+      "matches": true
+    },
+    {
+      "block": 2449622,
+      "inGap": true,
+      "gethExitCode": 0,
+      "gethBlock": 2449622,
+      "gethHash": "0x973e1935c0ba248847575e9048081101abe3dbc9b08f40f60e6a8e3d3638203a",
+      "gethStateRoot": "0x7f493fe3db4a1f63af26fbd4bb98914b8925d75141a6c75e84ce2e2705d0b52f",
+      "tenderlyHash": "0x973e1935c0ba248847575e9048081101abe3dbc9b08f40f60e6a8e3d3638203a",
+      "tenderlyStateRoot": "0x7f493fe3db4a1f63af26fbd4bb98914b8925d75141a6c75e84ce2e2705d0b52f",
+      "drpcHash": "0x973e1935c0ba248847575e9048081101abe3dbc9b08f40f60e6a8e3d3638203a",
+      "drpcStateRoot": "0x7f493fe3db4a1f63af26fbd4bb98914b8925d75141a6c75e84ce2e2705d0b52f",
+      "matches": true
+    },
+    {
+      "block": 2449623,
+      "inGap": false,
+      "gethExitCode": 0,
+      "gethBlock": 2449623,
+      "gethHash": "0x15c221ab4ac7ddce04302cfd256d72b89010783c901d78e0f543c50bec9a9772",
+      "gethStateRoot": "0x6523c8c7c713a5ab0e8e7338a8c0c916f31e5ac900daba21f816e837a62eae53",
+      "tenderlyHash": "0x15c221ab4ac7ddce04302cfd256d72b89010783c901d78e0f543c50bec9a9772",
+      "tenderlyStateRoot": "0x6523c8c7c713a5ab0e8e7338a8c0c916f31e5ac900daba21f816e837a62eae53",
+      "drpcHash": "0x15c221ab4ac7ddce04302cfd256d72b89010783c901d78e0f543c50bec9a9772",
+      "drpcStateRoot": "0x6523c8c7c713a5ab0e8e7338a8c0c916f31e5ac900daba21f816e837a62eae53",
+      "matches": true
+    }
+  ],
+  "gapBlocksMatching": 10,
+  "allBlocksMatching": 12,
+  "databaseFiles": 6996,
+  "databaseFilesChanged": [
+    "LOCK"
+  ],
+  "databaseDataUnchanged": true,
+  "databaseNote": "Only the empty LOCK file's timestamp changed: Pebble takes this lock whenever it opens the database, even read-only. No data file changed.",
+  "checkerSha256": "70ace058ffe9d0fb668b4c4556cf98fa52fe680c483a66b8bf67ea0f925d7617",
+  "status": "PASS_GAP_BLOCK_STATES_PRESENT"
+}

@@ -1,0 +1,101 @@
+{
+  "stage": "C6B7D7",
+  "runner": "ppcr_c6b7d7_run_checks.py",
+  "runnerSha256": "4d2e93b37a1c04342aef814137c997fa18c774ed3f71d15815c1335dff123c3f",
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "finishedUtc": "2026-12-12T02:39:03Z",
+  "checks": [
+    {
+      "check": "stream_digest",
+      "script": "ppcr_c6b7d7_stream_digest.py",
+      "scriptSha256": "23427a7cf047d5753615fc618420b28f1dc5a93b2c843fcdf93ad03c15c355e1",
+      "arguments": [
+        "ppcr_c6b4_full_state.jsonl",
+        "ppcr_c6b7d7_stream_digest_result.json",
+        "240a491888c5829d084d8cfd5e38fa70250e576002e62d77f18d5d6961c19362"
+      ],
+      "startedUtc": "2026-12-12T02:35:47Z",
+      "elapsedSeconds": 169.18,
+      "exitCode": 0,
+      "stdoutSha256": "fffdee99e0c34149991e36668e258514cbcee37ae487e668cda5852971d28c78",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "ppcr_c6b7d7_stream_digest_result.json",
+      "resultSha256": "de9fa0a2ab842e07f69b811317f5895d3d17511a31216f186f29f5e3b420395a",
+      "resultStatus": "PASS_DIGEST_REPRODUCED"
+    },
+    {
+      "check": "log_gap",
+      "script": "ppcr_c6b7d7_log_gap_check.py",
+      "scriptSha256": "70ace058ffe9d0fb668b4c4556cf98fa52fe680c483a66b8bf67ea0f925d7617",
+      "arguments": [
+        "geth.exe",
+        "isolated-db",
+        "log_gap"
+      ],
+      "startedUtc": "2026-12-12T02:38:37Z",
+      "elapsedSeconds": 12.59,
+      "exitCode": 0,
+      "stdoutSha256": "eca78264a7220421078fa08eb6e2d9cfc0cf4aac34fd49bd1a8939250df24586",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "log_gap/ppcr_c6b7d7_log_gap_result.json",
+      "resultSha256": "8acc179f54640b19a39a9b3f2a62a9ca52ea00ac75a0a9c76f26f89b7f35b8e6",
+      "resultStatus": "PASS_GAP_BLOCK_STATES_PRESENT"
+    },
+    {
+      "check": "library_snapshot",
+      "script": "ppcr_c6b7d7_library_snapshot.py",
+      "scriptSha256": "c978b6d3393f68acae25b429b4ef0cba2f2c0138ec130b8f7ec55741d7a5e20e",
+      "arguments": [
+        "geth.exe",
+        "isolated-db",
+        "ppcr_c6b4_full_state.jsonl",
+        "library"
+      ],
+      "startedUtc": "2026-12-12T02:38:49Z",
+      "elapsedSeconds": 6.1,
+      "exitCode": 0,
+      "stdoutSha256": "92e22ff06f98fa7bd4fb3a27e49f71268661444101c09e0b500b97900415f806",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "library/ppcr_c6b7d7_library_snapshot_result.json",
+      "resultSha256": "467c791a3679bf93e9251aff95ec92ea370f4033fd983a7d2d3df8401dcae00c",
+      "resultStatus": "PASS_LIBRARY_SNAPSHOT_VERIFIED"
+    },
+    {
+      "check": "geth_installer",
+      "script": "ppcr_c6b7d7_geth_installer_check.py",
+      "scriptSha256": "9a77872b392a68b8d28dee7b251b471807741d5f5e697889367d9fc2133d4c35",
+      "arguments": [
+        "geth-windows-amd64-1.17.10-1df30b18.exe",
+        "geth.exe",
+        "ppcr_c6b7d7_geth_installer_result.json"
+      ],
+      "startedUtc": "2026-12-12T02:38:55Z",
+      "elapsedSeconds": 6.34,
+      "exitCode": 0,
+      "stdoutSha256": "f0a2300cfe6a608f96e6e23a57ee17b5105a41c2f4a481e883f5e0a5b5e25aa2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "ppcr_c6b7d7_geth_installer_result.json",
+      "resultSha256": "5ae8872cc3536d4878dc49fd50f1bf68ab73103032a3df31706ca30b4f35458e",
+      "resultStatus": "PASS_INSTALLED_BINARY_IN_INSTALLER"
+    },
+    {
+      "check": "gethstore_listing",
+      "script": "ppcr_c6b7d7_gethstore_check.py",
+      "scriptSha256": "4ffc01898317b052bb858316cf65403fd7d952ef46f0c1878981fff535af0a84",
+      "arguments": [
+        "geth-windows-amd64-1.17.10-1df30b18.exe",
+        "gethstore"
+      ],
+      "startedUtc": "2026-12-12T02:39:02Z",
+      "elapsedSeconds": 0.93,
+      "exitCode": 0,
+      "stdoutSha256": "08ef56a34967f077edefd3339ddb10f9eb9983ce8f2c91cfe34ac7ec30a36649",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "gethstore/ppcr_c6b7d7_gethstore_result.json",
+      "resultSha256": "d2115cf54ca18079304c07dc6adb357bed392ed561a815ad3601c38ac3ea020c",
+      "resultStatus": "PASS_INSTALLER_MATCHES_OFFICIAL_LISTING"
+    }
+  ],
+  "status": "PASS_ALL_CHECKS_EXIT_0"
+}

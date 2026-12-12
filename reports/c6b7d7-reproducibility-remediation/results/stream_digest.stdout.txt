@@ -1,0 +1,19 @@
+{
+  "stage": "C6B7D7",
+  "check": "Independent reproduction of C6B7B accountRlpStreamSha256",
+  "definition": "SHA-256 over, for every account in dump (trie-key) order: the 32-byte trie key, then len(account RLP) as 4 big-endian bytes, then the account RLP RLP([nonce, balance, storageRoot, codeHash]).",
+  "definitionSource": "ppcr_c6b7b_verify.py lines 118-192 (SHA-256 0587d40d3d6df54d1e4ef156477db1dd8e407ee29ab3c42aeb02f142ef69f543)",
+  "input": "ppcr_c6b4_full_state.jsonl",
+  "inputSha256": "326def62a6711efadf60bd8c225219c543798d3536d5b5a426ee4fe0f31a7bd0",
+  "accounts": 10301327,
+  "addressPreimageMismatches": 0,
+  "keyOrderViolations": 0,
+  "reproducedDigest": "240a491888c5829d084d8cfd5e38fa70250e576002e62d77f18d5d6961c19362",
+  "expectedDigest": "240a491888c5829d084d8cfd5e38fa70250e576002e62d77f18d5d6961c19362",
+  "matches": true,
+  "status": "PASS_DIGEST_REPRODUCED",
+  "checkerSha256": "23427a7cf047d5753615fc618420b28f1dc5a93b2c843fcdf93ad03c15c355e1",
+  "pythonVersion": "3.15.2",
+  "pycryptodomeVersion": "3.24.1",
+  "elapsedSeconds": 169.06
+}

@@ -1,0 +1,40 @@
+{
+  "stage": "C6B7D7",
+  "check": "Installed geth.exe versus the geth.exe inside the local NSIS installer",
+  "installer": "geth-windows-amd64-1.17.10-1df30b18.exe",
+  "installerBytes": 76495840,
+  "installerSha256": "c60a49dad2514b89032a012799a9085eb6b7768529ff7a9710b75487183a8528",
+  "installedGethBytes": 128208173,
+  "installedGethSha256": "42098940cfdd611616a8d7e8b59fec5ec904e4698531586b968f10d2d6ec6cbf",
+  "nsis": {
+    "firstHeaderOffset": 101376,
+    "headerBytes": 99650,
+    "dataBytes": 76394464,
+    "lzma": {
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "dictSize": 8388608
+    },
+    "decodedBytes": 285221530,
+    "decoderNote": "stream decoded to the end of the NSIS data",
+    "blocksParsed": 10,
+    "parsedBytes": 285221530
+  },
+  "matchingBlocks": [
+    3
+  ],
+  "checkerSha256": "9a77872b392a68b8d28dee7b251b471807741d5f5e697889367d9fc2133d4c35",
+  "status": "PASS_INSTALLED_BINARY_IN_INSTALLER",
+  "scope": "Shows the installed binary came from this installer file. It does not authenticate the installer."
+}
+{'index': 0, 'bytes': 99650, 'sha256': '678154080b2510d0c9e1437ef128d04dc4f7108786b234fb18eec41890be4517', 'startsWithMZ': False}
+{'index': 1, 'bytes': 29184, 'sha256': 'b89448b9fd7be5ef215cac6d973a57c0e75e1fffa25552afe174855c9b71fdf9', 'startsWithMZ': True}
+{'index': 2, 'bytes': 7168, 'sha256': '5f55afe7117a72467fe8d51b38b2891ea3c0bf60f4bb95bc8e238e5e9aac3a0c', 'startsWithMZ': True}
+{'index': 3, 'bytes': 128208173, 'sha256': '42098940cfdd611616a8d7e8b59fec5ec904e4698531586b968f10d2d6ec6cbf', 'startsWithMZ': True}
+{'index': 4, 'bytes': 179712, 'sha256': '7274fe736fe36cdc8343b04fea6ff598ce384ead99ea94e4b47d4d329037331d', 'startsWithMZ': True}
+{'index': 5, 'bytes': 67063876, 'sha256': '6a754f90e148b9d73d2d53be018f233965e76ca6197085cf9bf122c12dd2c113', 'startsWithMZ': True}
+{'index': 6, 'bytes': 85443698, 'sha256': '49343c5096822756e3287cee33ec77bfc0e751d9b06a633d1ab6c3ef51acb4b9', 'startsWithMZ': True}
+{'index': 7, 'bytes': 4094976, 'sha256': '91483dba41e5a1e6bcb5211150890158d546e3a94d29f8a9f6bfb82393862040', 'startsWithMZ': True}
+{'index': 8, 'bytes': 784, 'sha256': 'a92cf8449425974655b200bba0cabb7e11e33205d7c5439c3f48abbf5b3d399b', 'startsWithMZ': False}
+{'index': 9, 'bytes': 94269, 'sha256': 'cb0a85b4944b4934fc405ad43b5bfc45085a16b210f1eb9bfe1524e01567fea8', 'startsWithMZ': False}
