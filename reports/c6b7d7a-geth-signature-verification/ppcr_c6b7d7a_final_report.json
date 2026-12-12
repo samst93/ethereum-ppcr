@@ -1,0 +1,58 @@
+{
+  "Stage": "C6B7D7A",
+  "TimestampUTC": "2026-12-12T02:54:19Z",
+  "Supersedes": "ppcr_c6b7d7_final_report.json",
+  "Report": "ppcr_c6b7d7a_report.md",
+  "Manifest": "ppcr_c6b7d7a_manifest.json",
+  "ManifestSha256": "87A2F0E22585748435CB160B639C417D025084F03E24C6C6A61A1E8BEDD1120E",
+  "EvidenceFiles": 26,
+  "PreviousManifestVerification": "PASS",
+  "Bundle": "ppcr_c6b7d7_reproducibility_bundle.zip",
+  "BundleSha256": "0CE208DDED6F5F6386A3005380D0BE537C1F9A41EA3A4D96627D5B3F7D9508D4",
+  "BundleFiles": 2260,
+  "BundleFilesMatchingAnExistingPin": 43,
+  "ChecksRun": {
+    "stream_digest": {
+      "exitCode": 0,
+      "status": "PASS_DIGEST_REPRODUCED"
+    },
+    "log_gap": {
+      "exitCode": 0,
+      "status": "PASS_GAP_BLOCK_STATES_PRESENT"
+    },
+    "library_snapshot": {
+      "exitCode": 0,
+      "status": "PASS_LIBRARY_SNAPSHOT_VERIFIED"
+    },
+    "geth_installer": {
+      "exitCode": 0,
+      "status": "PASS_INSTALLED_BINARY_IN_INSTALLER"
+    },
+    "gethstore_listing": {
+      "exitCode": 0,
+      "status": "PASS_INSTALLER_MATCHES_OFFICIAL_LISTING"
+    }
+  },
+  "RunRecordStatus": "PASS_ALL_CHECKS_EXIT_0",
+  "AccountRlpStreamDigest": "DEFINED_AND_REPRODUCED",
+  "ImportLogGap": "CLOSED_BY_DATABASE_EVIDENCE",
+  "GethBinaryProvenance": "SIGNATURE_VERIFIED",
+  "LibraryCodeAndStorageAt4501968": "VERIFIED",
+  "PackageCompleteness": "BUNDLED_OR_REFERENCED_WITH_PINS",
+  "IndependentStateRoot": "PASS (review 2026-12-11)",
+  "IndependentEthash": "PASS (3 headers, C6B7D6)",
+  "FullChainCanonicality": "NOT_ESTABLISHED",
+  "ExternalReproducibility": "OUTSTANDING",
+  "WalletStorageVerification": "NOT_PERFORMED",
+  "ControlFlowSemantics": "NOT_PROVEN",
+  "PopulationCompleteness": "NOT_ESTABLISHED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "Status": "REPRODUCIBILITY_REMEDIATION_PASS",
+  "SignatureEvidence": "ppcr_c6b7d7a_signature_evidence.zip",
+  "SignatureEvidenceSha256": "7F685F95B74F9F902B4045528D0E30FD3A6E2382DC942D9048D5B1CBE44588A0",
+  "GethSignatureCheck": {
+    "status": "PASS_SIGNATURE_VERIFIED",
+    "signingKeyFingerprint": "C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+    "signatureCreatedUtc": "2026-10-23T13:47:41Z"
+  }
+}

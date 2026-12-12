@@ -1,0 +1,91 @@
+[
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--batch",
+      "--no-tty",
+      "--no-autostart",
+      "--no-permission-warning",
+      "--status-fd",
+      "1",
+      "--import",
+      "windows-builder-0x9417309ED2A67EAC.asc"
+    ],
+    "exitCode": 0,
+    "status": [
+      "[GNUPG:] KEY_CONSIDERED C4B32BB1F6034241A9E650A19417309ED2A67EAC 0",
+      "[GNUPG:] IMPORTED 9417309ED2A67EAC Go Ethereum Windows Builder <geth-ci@ethereum.org>",
+      "[GNUPG:] IMPORT_OK 1 C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+      "[GNUPG:] IMPORT_RES 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0"
+    ],
+    "stderr": [
+      "gpg: keybox '<temporary home>/pubring.kbx' created",
+      "gpg: key 9417309ED2A67EAC: 3 signatures not checked due to missing keys",
+      "gpg: <temporary home>/trustdb.gpg: trustdb created",
+      "gpg: key 9417309ED2A67EAC: public key \"Go Ethereum Windows Builder <geth-ci@ethereum.org>\" imported",
+      "gpg: no gpg-agent running in this session",
+      "gpg: Total number processed: 1",
+      "gpg:               imported: 1",
+      "gpg: no ultimately trusted keys found"
+    ]
+  },
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--batch",
+      "--no-tty",
+      "--no-autostart",
+      "--no-permission-warning",
+      "--status-fd",
+      "1",
+      "--with-colons",
+      "--fixed-list-mode",
+      "--list-keys"
+    ],
+    "exitCode": 0,
+    "status": [
+      "tru::1:1797044014:0:3:1:5",
+      "pub:-:4096:1:9417309ED2A67EAC:1478544177:::-:::scSC::::::23::0:",
+      "fpr:::::::::C4B32BB1F6034241A9E650A19417309ED2A67EAC:",
+      "uid:-::::1478544177::15ADFE44DA7AE5F8CBBE057319882A5CD24AA5BD::Go Ethereum Windows Builder <geth-ci@ethereum.org>::::::::::0:"
+    ],
+    "stderr": []
+  },
+  {
+    "args": [
+      "gpg",
+      "--homedir",
+      "<temporary>",
+      "--batch",
+      "--no-tty",
+      "--no-autostart",
+      "--no-permission-warning",
+      "--status-fd",
+      "1",
+      "--verify",
+      "geth-windows-amd64-1.17.10-1df30b18.exe.asc",
+      "geth-windows-amd64-1.17.10-1df30b18.exe"
+    ],
+    "exitCode": 0,
+    "status": [
+      "[GNUPG:] NEWSIG",
+      "[GNUPG:] KEY_CONSIDERED C4B32BB1F6034241A9E650A19417309ED2A67EAC 0",
+      "[GNUPG:] SIG_ID D4yNbnOowqizAwE+xR55VyrFaiU 2026-10-23 1792763261",
+      "[GNUPG:] GOODSIG 9417309ED2A67EAC Go Ethereum Windows Builder <geth-ci@ethereum.org>",
+      "[GNUPG:] VALIDSIG C4B32BB1F6034241A9E650A19417309ED2A67EAC 2026-10-23 1792763261 0 4 0 1 8 00 C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+      "[GNUPG:] TRUST_UNDEFINED 0 pgp"
+    ],
+    "stderr": [
+      "gpg: Signature made Fri Oct 23 13:47:41 2026 GMT",
+      "gpg:                using RSA key 9417309ED2A67EAC",
+      "gpg: Good signature from \"Go Ethereum Windows Builder <geth-ci@ethereum.org>\" [unknown]",
+      "gpg: WARNING: This key is not certified with a trusted signature!",
+      "gpg:          There is no indication that the signature belongs to the owner.",
+      "Primary key fingerprint: C4B3 2BB1 F603 4241 A9E6  50A1 9417 309E D2A6 7EAC"
+    ]
+  }
+]

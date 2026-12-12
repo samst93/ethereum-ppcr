@@ -1,0 +1,81 @@
+{
+  "stage": "C6B7D7A",
+  "check": "PGP signature of the geth 1.17.10 Windows installer",
+  "gpgVersion": "gpg (GnuPG) 2.4.9",
+  "keyring": "new temporary home directory, deleted afterwards; no existing keyring read or changed",
+  "inputs": {
+    "installer": {
+      "name": "geth-windows-amd64-1.17.10-1df30b18.exe",
+      "bytes": 76495840,
+      "sha256": "c60a49dad2514b89032a012799a9085eb6b7768529ff7a9710b75487183a8528"
+    },
+    "signature": {
+      "name": "geth-windows-amd64-1.17.10-1df30b18.exe.asc",
+      "bytes": 800,
+      "sha256": "bebc4c300b45e96b01b1aea936a29b37dbc50b7b2434490d09e3a37103f3dcdb",
+      "source": "https://gethstore.blob.core.windows.net/builds/geth-windows-amd64-1.17.10-1df30b18.exe.asc"
+    },
+    "publicKey": {
+      "name": "windows-builder-0x9417309ED2A67EAC.asc",
+      "bytes": 3463,
+      "sha256": "97880c87250493f1e0aff2ef12fe6bfbb929704d336eece8b7eae9458ab2aab3",
+      "source": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x9417309ED2A67EAC (linked from https://geth.ethereum.org/downloads)"
+    },
+    "downloadsPage": {
+      "name": "downloads.html",
+      "bytes": 6358540,
+      "sha256": "2b94971ca20f17b849beeb7be5bba8a004508d08b93c99b61677d13b3d30fba2",
+      "source": "https://geth.ethereum.org/downloads"
+    }
+  },
+  "publishedKey": {
+    "userId": "Go Ethereum Windows Builder <geth-ci@ethereum.org>",
+    "uniqueId": "D2A67EAC",
+    "fingerprint": "C4B32BB1F6034241A9E650A19417309ED2A67EAC"
+  },
+  "importedKeys": [
+    "C4B32BB1F6034241A9E650A19417309ED2A67EAC"
+  ],
+  "key": {
+    "algorithm": "1",
+    "bits": "4096",
+    "keyId": "9417309ED2A67EAC",
+    "created": "2016-11-07T18:42:57Z",
+    "expires": "never",
+    "fingerprint": "C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+    "userIds": [
+      "Go Ethereum Windows Builder <geth-ci@ethereum.org>"
+    ]
+  },
+  "signature": {
+    "signingKeyFingerprint": "C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+    "created": "2026-10-23T13:47:41Z",
+    "expires": "never",
+    "publicKeyAlgorithm": "1",
+    "hashAlgorithm": "8",
+    "signatureClass": "00",
+    "primaryKeyFingerprint": "C4B32BB1F6034241A9E650A19417309ED2A67EAC"
+  },
+  "gpgStatus": [
+    "NEWSIG",
+    "KEY_CONSIDERED C4B32BB1F6034241A9E650A19417309ED2A67EAC 0",
+    "SIG_ID D4yNbnOowqizAwE+xR55VyrFaiU 2026-10-23 1792763261",
+    "GOODSIG 9417309ED2A67EAC Go Ethereum Windows Builder <geth-ci@ethereum.org>",
+    "VALIDSIG C4B32BB1F6034241A9E650A19417309ED2A67EAC 2026-10-23 1792763261 0 4 0 1 8 00 C4B32BB1F6034241A9E650A19417309ED2A67EAC",
+    "TRUST_UNDEFINED 0 pgp"
+  ],
+  "problems": [],
+  "checks": {
+    "pageListsWindowsBuilderFingerprint": true,
+    "exactlyOneKeyImported": true,
+    "importedKeyIsPublishedKey": true,
+    "importedKeyHasPublishedUserId": true,
+    "gpgExitCode0": true,
+    "goodSignature": true,
+    "signedByPublishedKey": true,
+    "noSignatureProblems": true
+  },
+  "trustNote": "gpg reports that the key is not certified by a trusted signature. That is expected: the key's authenticity rests on the fingerprint published on geth.ethereum.org over HTTPS.",
+  "checkerSha256": "7ac2130324b66a3950aa2378b271ae032b489dfe06c445f60163995b99a0f312",
+  "status": "PASS_SIGNATURE_VERIFIED"
+}
