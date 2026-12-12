@@ -1,0 +1,88 @@
+{
+  "Stage": "C6B7D7B",
+  "TimestampUTC": "2026-12-12T02:57:51Z",
+  "Supersedes": "ppcr_c6b7d7a_final_report.json",
+  "Report": "ppcr_c6b7d7b_report.md",
+  "Manifest": "ppcr_c6b7d7b_manifest.json",
+  "ManifestSha256": "170EC53AF487EA67482FA8283A266F820573F7D83067843FCE132B7D6C1C9522",
+  "EvidenceFiles": 29,
+  "PreviousManifestVerification": "PASS",
+  "EvidenceChanged": false,
+  "Resolved": {
+    "AccountRlpStreamDigest": {
+      "status": "RESOLVED",
+      "basis": "Defined from C6B7B's own code and reproduced retrospectively with independent code (C6B7D7).",
+      "externalRegister": "reported resolved"
+    },
+    "ImportLogGap": {
+      "status": "RECONCILED_RETROSPECTIVELY",
+      "contemporaneousLogs": "Unchanged. Blocks 2,449,613-2,449,622 remain absent from the import logs.",
+      "basis": "The replay's archive database holds each block's post-state, matching Tenderly and dRPC (C6B7D7).",
+      "externalRegister": "reported resolved"
+    },
+    "GethBinaryProvenance": "SIGNATURE_VERIFIED (C6B7D7A)",
+    "LibraryCodeAndStorageAt4501968": "VERIFIED (C6B7D7)",
+    "PackageCompleteness": "BUNDLED_OR_REFERENCED_WITH_PINS (C6B7D7)"
+  },
+  "EvidenceClassification": {
+    "contemporaneous": [
+      "C5I replay report and run logs",
+      "C5H baseline evidence",
+      "C6B4 dump log",
+      "C6B7B, C6B7C2C and C6B7D1 reports",
+      "C6B7D3 console outputs",
+      "C6B7D4 integrity report"
+    ],
+    "retrospective": [
+      "C6B7D6 Ethash re-verification",
+      "Independent review (state root, RPC cross-check)",
+      "C6B7D7 checks",
+      "C6B7D7A signature check"
+    ],
+    "rule": "Retrospective evidence re-checks or reconciles contemporaneous evidence; it does not replace it."
+  },
+  "Independence": {
+    "IndependentImplementations": {
+      "status": "PARTIAL",
+      "established": [
+        "State root at block 4,501,968, account counts, total balance and the 585-account enumeration (second trie implementation, independent review)",
+        "C6B7B account stream digest (C6B7D7)",
+        "Library storage root (C6B7D7)",
+        "Ethash seals of blocks 4,501,967-4,501,969 (independent checker and go-ethereum v1.10.26, C6B7D6)"
+      ],
+      "notEstablished": [
+        "Block execution from genesis to 4,501,968: one client (geth 1.17.10)",
+        "Proof-of-work of every other header"
+      ],
+      "note": "Apart from the go-ethereum v1.10.26 reference, Claude wrote all the reproductions and the review: independent of the original scripts, not of each other."
+    },
+    "IndependentEnvironments": {
+      "status": "NOT_ESTABLISHED",
+      "note": "Every execution and check ran on the operator's single Windows 11 machine; the retrospective checks used Python 3.15.2. RPC providers, the Nimbus archives and the geth build store are independent data sources, not independent execution environments. Research checkpoint 2 reports a Linux rerun of the V23.5/V23.6 proof verifiers only (not re-examined here)."
+    },
+    "IndependentThirdPartyReview": {
+      "status": "NOT_PERFORMED",
+      "note": "ChatGPT and Claude are AI assistants working at the owner's direction; no human expert or outside organisation has reviewed the evidence or the specification."
+    }
+  },
+  "Outstanding": {
+    "WalletStorageVerification": "OUTSTANDING",
+    "ControlFlowSemantics": "OUTSTANDING",
+    "FullHistoricalCanonicality": "OUTSTANDING",
+    "ThirdPartyReproduction": "OUTSTANDING",
+    "SecondExecutionClient": "OUTSTANDING",
+    "PopulationCompleteness": "OUTSTANDING",
+    "SignedRecords": "OUTSTANDING",
+    "RepositoryAuthorshipAttestation": "PENDING_OWNER"
+  },
+  "SecurityDecisions": {
+    "LibraryStoragePolicy": {
+      "status": "UNRESOLVED",
+      "requires": "Independent protocol and security review",
+      "constraint": "Do not select a restoration policy solely from the authenticated historical storage.",
+      "historicalFact": "At block 4,501,968 the library's storage, read by its source layout, holds the state left by initWallet: 0xae7168deb525862f4fee37d987a971b385b96952 is the only owner and the required confirmations are 0 (C6B7D7)."
+    }
+  },
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "Status": "DOCUMENTATION_REMEDIATION_PASS"
+}
