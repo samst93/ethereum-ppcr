@@ -1,0 +1,228 @@
+{
+  "Stage": "C6B7D9 pilot P1B review addendum, with the RF4 resource-assessment plan",
+  "Date": "2026-12-13",
+  "Status": "P1B_CORRECTIONS_RECORDED; RF4_PLANNED_NOT_STARTED",
+  "AppliesTo": {
+    "folder": "reports/c6b7d9-pilot-p1b-nethermind/",
+    "commit": "e49a5fa15ed33f46d5a8818794417633b71693b2",
+    "unchangedFilesSha256": {
+      "ppcr_c6b7d9_p1b_report.md": "b15d92f134c4661d5a8c4bdae049d362897bcf1bdefda98ff1bcc2eb8e2bd9a4",
+      "ppcr_c6b7d9_p1b_status.json": "36a7b125c8557ea97bc854cb6b1cfc5cf064b61bb84d35c38735357c4db55feb",
+      "ppcr_c6b7d9_p1b_chatgpt_handoff.md": "0acceb4f98c594bd82e2c8f4f81ab1605f53b08372a22f21a90b23ab100ae99b",
+      "SHA256SUMS.txt": "436a429788310082ea9d957e798ba9867793cbdf5d117b782831043b023530c7"
+    }
+  },
+  "P1BVerdict": "PARTIAL",
+  "ContainmentVerdict": "CONTAINED",
+  "ContainmentScope": "P1B's 12 runs only; the interfaces monitored (up/down for all, transmit counters for the hardware adapters Wi-Fi, Ethernet and Ethernet 2); the watcher's readings (TCP and bound UDP endpoints every 0.25 s). It does not show that the client's behaviour is corrected or explained.",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ClassificationVocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "CORROBORATED",
+    "ASSUMPTION",
+    "OUTSTANDING",
+    "NOT_ESTABLISHED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "ChatGPTDisposition": {
+    "classification": "REPORTED",
+    "note": "ChatGPT is an AI research assistant working for the same owner; its review is not independent human review.",
+    "accepted": [
+      "P1BVerdict PARTIAL",
+      "ContainmentVerdict CONTAINED within the documented interface coverage, measurement scope and 12 pilot runs"
+    ],
+    "nextMilestone": "RF4, a bounded resource assessment: a plan covering scope, acceptance criteria, disk and memory limits, containment requirements, approval requirements and stop conditions; no substantial computation before the owner approves the resource budget",
+    "instructions": [
+      "preserve every tool version, original report, manifest, unsuccessful attempt and the Git history",
+      "keep the remaining full-replay readiness requirements outstanding"
+    ]
+  },
+  "Corrections": [
+    {
+      "id": "L1",
+      "question": 1,
+      "summary": "Containment evidence accepted as much stronger than P1's; its observational and environmental limitations stay attached. P1B-C2, C3 and C4 restated with their scope.",
+      "classificationChanges": []
+    },
+    {
+      "id": "L2",
+      "question": 2,
+      "summary": "Containment separated from the client's behaviour. New claim P1B-C21 (containment satisfied DEF-26's first alternative for P1B's 12 runs only): REPORTED. The client's outbound connection is unexplained and uncorrected: new DEF-29. DEF-26 stays OUTSTANDING.",
+      "supersedes": [
+        "deficiency register, DEF-26 note: 'This meets the first alternative for those runs.'"
+      ]
+    },
+    {
+      "id": "L3",
+      "question": 3,
+      "summary": "No change: N5 stays REJECTED_REASON_UNCONFIRMED, P1BVerdict stays PARTIAL, the post-run reading stays REPORTED (P1B-C13)."
+    },
+    {
+      "id": "L4",
+      "question": 4,
+      "summary": "P1B-C14 narrowed to the tested header (block 8,191 of archive 0, one nonce bit flipped), Nethermind 2.3.0+8b187c8c windows-x64, and the configuration (mainnet_archive, Era.From 1, Era.To 8191, no trusted accumulator file). VERIFIED for that case only.",
+      "supersedes": [
+        "P1B report section 1, 'Does it check proof of work?' answer",
+        "P1B status P1B-C14 wording",
+        "P1B handoff N3 line",
+        "DEF-05 and milestone register: 'N3 showed that the era import does not check proof of work without trusted accumulators'",
+        "commit message e49a5fa's N3 wording (not rewritten)"
+      ]
+    },
+    {
+      "id": "L5",
+      "question": 5,
+      "summary": "P1B-C16 (allocation and scaling) stays VERIFIED. P1B-C20 (the files are reserved space) reclassified CORROBORATED -> ASSUMPTION, as an inference (K4's precedent); Claude's reading, put to ChatGPT for confirmation. DEF-28 stays OUTSTANDING."
+    },
+    {
+      "id": "L6",
+      "question": 6,
+      "summary": "Revision P1B-2 accepted as justified within its documented scope; attempt 1, the revised criteria and the interface-monitoring limits are kept. The late approval record is procedural limitation PL1; RF4's runner will refuse to start without a prior approval record (TR5)."
+    }
+  ],
+  "ClaimsChanged": [
+    {
+      "id": "P1B-C2",
+      "change": "scope stated",
+      "classification": "VERIFIED, for P1B's 12 runs and 931 gate readings"
+    },
+    {
+      "id": "P1B-C3",
+      "change": "scope stated",
+      "classification": "VERIFIED, for the three hardware adapters and 49 readings"
+    },
+    {
+      "id": "P1B-C4",
+      "change": "scope stated: TCP connections and bound UDP endpoints in 12,340 readings",
+      "classification": "VERIFIED, for the readings taken"
+    },
+    {
+      "id": "P1B-C14",
+      "change": "narrowed to one header, one build, one configuration",
+      "classification": "VERIFIED (that case only)"
+    },
+    {
+      "id": "P1B-C20",
+      "change": "reclassified",
+      "from": "CORROBORATED",
+      "classification": "ASSUMPTION"
+    },
+    {
+      "id": "P1B-C21",
+      "change": "new",
+      "claim": "P1B's containment satisfied the first alternative of DEF-26's closing criterion, for P1B's 12 runs only",
+      "classification": "REPORTED"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 13,
+    "CORROBORATED": 0,
+    "REPORTED": 2,
+    "ASSUMPTION": 2,
+    "NOT_ESTABLISHED": 4,
+    "total": 21
+  },
+  "ProceduralLimitations": [
+    {
+      "id": "PL1",
+      "text": "Attempt 2 ran before the owner's approval reached Claude (the computer was offline); the approval record was written after the run and says so; the run used exactly the approved tool pin and configuration.",
+      "remedy": "RF4 tool requirement TR5"
+    }
+  ],
+  "Gate": {
+    "G1": "REPORTED satisfied for P1B's runs only; OUTSTANDING for P2",
+    "G2": "OUTSTANDING (N5's reason unconfirmed; block-by-block classification not written)",
+    "G3": "OUTSTANDING (RF4 planned, not run)",
+    "G4": "REPORTED met for P1B; must hold again",
+    "G5": "OUTSTANDING",
+    "G6": "recorded by this addendum (REPORTED; not independent review)",
+    "G7": "OUTSTANDING"
+  },
+  "RegisterChanges": {
+    "DEF-05": {
+      "status": "OUTSTANDING",
+      "change": "N3 sentence narrowed (L4)"
+    },
+    "DEF-26": {
+      "status": "OUTSTANDING",
+      "change": "containment REPORTED satisfied for P1B's 12 runs only; client behaviour moved to DEF-29 (L2)"
+    },
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "arena files' purpose is an ASSUMPTION; RF4 plan prepared (L5)"
+    },
+    "DEF-29": {
+      "status": "OUTSTANDING",
+      "change": "new: the cause of Nethermind 2.3.0's outbound connection despite its offline options is unknown; containment neither corrects nor explains it"
+    }
+  },
+  "RF4": {
+    "status": "PLANNED_NOT_STARTED",
+    "plan": "ppcr_c6b7d9_rf4_plan.md",
+    "range": "genuine archives 0-234 (blocks 0-1,925,119), with a trusted accumulator file for archives 0-234",
+    "ceiling": {
+      "block": 1925119,
+      "sessions": 5,
+      "nodeHours": 40
+    },
+    "decisionPoint": "D1 at block 1,048,575",
+    "limits": {
+      "dataFolderGB": 150,
+      "freeOnDriveDMinGB": 300,
+      "nodeWorkingSetGB": 8,
+      "availableMemoryMinGB": 1.0,
+      "sessionHours": 8,
+      "startupMinutes": 30,
+      "stallMinutes": 30
+    },
+    "containment": "as P1B attempt 2: IC1-IC7, tool-v3's gate (P1-P4, A1, transmit counters) every 2 s, the watcher every 0.25 s, IC5 unchanged",
+    "environment": "E3 recommended for RF4; the owner should choose P2's intended environment first, since RF4's figures hold for the environment measured",
+    "approvalsNeeded": [
+      "AP1 the plan",
+      "AP2 the environment",
+      "AP3 the resource budget",
+      "AP4 tool-v4 (pin)",
+      "AP5 each session's start",
+      "AP6 continuing past D1",
+      "AP7 the database afterwards"
+    ],
+    "toolRequirements": [
+      "TR1 preparation",
+      "TR2 launcher",
+      "TR3 query run",
+      "TR4 runner",
+      "TR5 approval check",
+      "TR6 evaluator",
+      "TR7 collect",
+      "TR8 tests"
+    ],
+    "estimates": "formulas fixed in plan section 12; measured inputs VERIFIED, extrapolations ASSUMPTION"
+  },
+  "Facts": {
+    "file": "run/ppcr_c6b7d9_p1b_review_facts.json",
+    "sha256": "990453fe56a6dce7b305fcb7a18c7c52241ff7101fd185c8c4142bc3919c041b",
+    "tool": {
+      "file": "tool/ppcr_c6b7d9_p1b_review_facts.py",
+      "sha256": "575956a04094606affd25109949a0414f260ac9b2a2f0f56e643aa9d597b7368"
+    },
+    "exitCode": 0,
+    "localSourcesNotPublished": {
+      "PPCR_V24_0C5I/validation-recovery-299/checkpoint.json": "4066e483ea842e668cb032dc595170596b3f584dc2b3dc5bfd638dae3a1fddb6",
+      "PPCR_V24_0C5I/nimbus-frozen.json": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+    }
+  },
+  "Independence": {
+    "implementation": "the facts script and plan are by the same AI assistant; not independent",
+    "executionClient": "no new client runs",
+    "computingEnvironment": "no (the owner's computer)",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude wrote the addendum, the facts script, the RF4 plan, this status file and the handoff, from ChatGPT's review as pasted by the owner. Nothing was run except the facts script, which only reads records.",
+  "RecordedUTC": "2026-12-13T16:27:53Z"
+}

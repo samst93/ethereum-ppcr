@@ -1,0 +1,583 @@
+{
+  "Stage": "C6B7D9 P1B review addendum: facts record",
+  "Tool": {
+    "ppcr_c6b7d9_p1b_review_facts.py": "575956a04094606affd25109949a0414f260ac9b2a2f0f56e643aa9d597b7368"
+  },
+  "Python": "3.15.2",
+  "Inputs": {
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-C0/launch_record.json": "2093d5559d5bb631f8d707997eaacfb1a3f75f3db4f45b6b95f67034194eecad",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-C0/spec.json": "bb5059fb818946289f78c4bd1bf813d0bf534bc2c3b2a4533500113d6a2ec7d4",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-C0/stdout.txt": "26ea4237b873fe431d3e6b72ef2cd5c037bcd4681cb92b01e77b10003f5eec59",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N1/launch_record.json": "731d7e382b284c2a7c060ea0ddd73c473404b9cc99c8d55385dceb44b7fce2e9",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N1/spec.json": "de12e7571e2f3e24e3c146dea9adfa7462c2f92b6d6f72c2a114502393a503ca",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N1/stdout.txt": "261bf89a9a00490dfe729ba7059aea52a393c6c3059c552de94739c057ed53a5",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N2/launch_record.json": "3fb6cef2c99517e86a7da1405e4ec0a455cc52832436fc74f4d6fece02e565f0",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N2/spec.json": "56891624b9bb761575485911afd3bd6bf4da6dca82506924954825d1d8e37053",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N2/stdout.txt": "b0edbc5fd0c459773d47c17509ee59046dc638efa4f43a572809930ec3632af7",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N4/launch_record.json": "ac39d3026e26f2963dd4f710277220978ed74182f70b6a76fd2e94637137a431",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N4/spec.json": "e08fd66c0304015121b0d9dd3804cf106bf5638fd9c787252c94417b6633d84b",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N4/stdout.txt": "154df74bbe8265a4329dfa69f1c1920b5cf1728f0ee76584bb9b40558ab6e24c",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N5/launch_record.json": "ba532ec00b4a45fcdd5c131b2a9db10a426eb1a5e37c8ca2b6c493cea16d6c50",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N5/spec.json": "0ca19d45714f9b6263f93c71f2c0996d4d9035f29783385e19dbbd680517fd03",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N5/stdout.txt": "df3083dd7f8eb1510e222281bb2b98768b0e8e50dcacf8eb7098a5ccbf6983d4",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N3/launch_record.json": "2104a2a4e1cbb81223d3a712373aaf42d8d24eb82d53f14cef246da5f0e73aa1",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N3/spec.json": "be58d4e5f3a85ac57116f6c13d6a5b1d3e60d54d0ef1e7a8ccb971c2ebdaaf94",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N3/stdout.txt": "dbce542dbb7002c1910b27c5aff5f738861b3cfbfedcfd2d0c00aa46e25e0e2f",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N6/launch_record.json": "70d12c25b9de62a3b42ff5cfb2f1faa6b7d46868a40d7e2720d899837a7e976f",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N6/spec.json": "c8943a0d8125d2f54652870670358eaec1d79a10559040db9548b7feb847f270",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N6/stdout.txt": "8759633d7c12f006ef65e86a63ecfb995fcd43eccb83ed2c4645af15b9ed1f80",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1a/launch_record.json": "faaf3deaf955e7b45a2203addc6f8af89eaa6e01567da175bdad968b85a8ffd2",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1a/spec.json": "266f5cc51a0ccc074eed0e30af8afc82136d9a49df786aea4f9584c7171cfefa",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1a/stdout.txt": "abb602c69c08838bbba76eac0997c0e82a39eea14086f8d33cf6d4f17bdfe03c",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1b/launch_record.json": "7bf562d805a3da7ed8d4fe83960501275465e1f42a3282cf57a8fe1f963cdcf5",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1b/spec.json": "cd28e839b87cf9f22a596224f78b40aadd19662bd2770eb8fcfcce8bdb29eb20",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1b/stdout.txt": "3b9e89792929bdc7226f08c3316b9b6111d8af7782e96bae89a60392e76855f0",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1c/launch_record.json": "6f078fd45bf2509e3348a05d67f09a2a66a8cdf18a6c4a794b6e37aa508177f1",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1c/spec.json": "94b29c0b100803b517857dd3b657431b04891ac655eb71e76ea70a0e8cea95e5",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF1c/stdout.txt": "9c511f9101bb833a75470d4deba22b8edb976ee06e0fd5d1ff9cb8733632346b",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2/launch_record.json": "ff91556fc832cc77697d38d6811d86d89069c72f9d9bfb8297ee06cb24000ee5",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2/spec.json": "3185701578401b00ac1828092c23706dbe6afa5e75d07bfaaa1852563683c97b",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2/stdout.txt": "c877346fe78092fe5a2b1526424d90a6718b2558a2b5cdc50c17673d62e26846",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2r/launch_record.json": "562d0ddf043ce80a8c7d1a82f64e8cd518a5da139eed22ad857cc384f5bc2e20",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2r/spec.json": "2d73ba9ae2d85035c70c8f087b32c27450119e8791aba0f930d425e4c8c67603",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-RF2r/stdout.txt": "672f3db0e5ad19ed25bcea914acf86a0e619b5baa173597abc1dd07ad2c27f6d",
+    "PPCR_C6B7D9/p1b/run/collect-a2b/runs/P1B-N3/check-observe.json": "177f9e26ee4ee09056166b419f5eeabb15ca376dfbe77d5a1011bb2d4f12a9ed",
+    "PPCR_V24_0C5I/validation-recovery-299/checkpoint.json": "4066e483ea842e668cb032dc595170596b3f584dc2b3dc5bfd638dae3a1fddb6",
+    "PPCR_V24_0C5I/nimbus-frozen.json": "7c05bb08279130ba2aa49f79f1a3bdf3c03f15b9ba2d21639d98d71a1621d34b"
+  },
+  "N3": {
+    "clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+    "executableSha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a",
+    "args": [
+      "--config",
+      "mainnet_archive",
+      "--data-dir",
+      "D:\\PPCR_C6B7D9_P1B\\db\\n3",
+      "--Init.DiscoveryEnabled",
+      "false",
+      "--Init.PeerManagerEnabled",
+      "false",
+      "--Init.WebSocketsEnabled",
+      "false",
+      "--Network.MaxActivePeers",
+      "0",
+      "--Network.EnableExternalIpResolution",
+      "false",
+      "--Network.ExternalIp",
+      "127.0.0.1",
+      "--Network.ExternalIpV4",
+      "127.0.0.1",
+      "--Network.ExternalIpV6",
+      "::1",
+      "--Network.LocalIp",
+      "127.0.0.1",
+      "--Network.P2PPort",
+      "30399",
+      "--Network.DiscoveryPort",
+      "30399",
+      "--EthStats.Enabled",
+      "false",
+      "--HealthChecks.Enabled",
+      "false",
+      "--Sync.FastSync",
+      "false",
+      "--Sync.SnapSync",
+      "false",
+      "--JsonRpc.Enabled",
+      "true",
+      "--JsonRpc.Host",
+      "127.0.0.1",
+      "--JsonRpc.Port",
+      "18545",
+      "--Era.ImportDirectory",
+      "D:\\PPCR_C6B7D9_P1B\\inputs\\nc3-seal",
+      "--Era.From",
+      "1",
+      "--Era.To",
+      "8191"
+    ],
+    "trustedAccumulatorFile": false,
+    "head": 8191,
+    "block8191Hash": "0xe8ba0185134ce4e3658ee25e8ec1d4bb15d61f706b2002194e877db7c65f64fe",
+    "failures": [
+      "cp8191:headerFieldsEqualArchive: ['nonce']",
+      "cp8191:hashEqualsExpected: 0xe8ba0185134ce4e3658ee25e8ec1d4bb15d61f706b2002194e877db7c65f64fe"
+    ],
+    "stateRootEqualsGethReported": true
+  },
+  "P1BRuns": {
+    "P1B-C0": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 199.6,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 196.3,
+      "peakWorkingSetBytes": 935948288,
+      "peakCommitBytes": 1590755328,
+      "dataDirBytesAfter": 2190745735,
+      "progressLines": 113,
+      "progressFirst": [
+        "2026-12-13T08:49:39",
+        225
+      ],
+      "progressLast": [
+        "2026-12-13T08:52:26",
+        8191
+      ],
+      "perArchive": [
+        {
+          "archive": 0,
+          "lastBlock": 8191,
+          "atSeconds": 167.0,
+          "archiveSeconds": 167.0,
+          "blocksPerSecond": 49.0
+        }
+      ]
+    },
+    "P1B-N1": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 109.7,
+      "finalHead": 0,
+      "rpcUpAfterSeconds": 16.9,
+      "peakWorkingSetBytes": 736149504,
+      "peakCommitBytes": 1601060864,
+      "dataDirBytesAfter": 3608040,
+      "progressLines": 1,
+      "progressFirst": [
+        "2026-12-13T08:52:52",
+        0
+      ],
+      "progressLast": [
+        "2026-12-13T08:52:52",
+        0
+      ],
+      "perArchive": []
+    },
+    "P1B-N2": {
+      "trustedAccumulatorFile": true,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 109.2,
+      "finalHead": 0,
+      "rpcUpAfterSeconds": 16.9,
+      "peakWorkingSetBytes": 755515392,
+      "peakCommitBytes": 1603883008,
+      "dataDirBytesAfter": 3608049,
+      "progressLines": 1,
+      "progressFirst": [
+        "2026-12-13T08:54:44",
+        0
+      ],
+      "progressLast": [
+        "2026-12-13T08:54:44",
+        0
+      ],
+      "perArchive": []
+    },
+    "P1B-N4": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 270.2,
+      "finalHead": 8190,
+      "rpcUpAfterSeconds": 175.8,
+      "peakWorkingSetBytes": 894308352,
+      "peakCommitBytes": 1734770688,
+      "dataDirBytesAfter": 2192547075,
+      "progressLines": 96,
+      "progressFirst": [
+        "2026-12-13T08:59:46",
+        200
+      ],
+      "progressLast": [
+        "2026-12-13T09:02:16",
+        8191
+      ],
+      "perArchive": [
+        {
+          "archive": 0,
+          "lastBlock": 8191,
+          "atSeconds": 150.0,
+          "archiveSeconds": 150.0,
+          "blocksPerSecond": 54.6
+        }
+      ]
+    },
+    "P1B-N5": {
+      "trustedAccumulatorFile": true,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 109.2,
+      "finalHead": 0,
+      "rpcUpAfterSeconds": 16.9,
+      "peakWorkingSetBytes": 755494912,
+      "peakCommitBytes": 1609543680,
+      "dataDirBytesAfter": 3609234,
+      "progressLines": 1,
+      "progressFirst": [
+        "2026-12-13T09:04:16",
+        0
+      ],
+      "progressLast": [
+        "2026-12-13T09:04:16",
+        0
+      ],
+      "perArchive": []
+    },
+    "P1B-N3": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 189.3,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 185.0,
+      "peakWorkingSetBytes": 913944576,
+      "peakCommitBytes": 1700012032,
+      "dataDirBytesAfter": 2190975336,
+      "progressLines": 109,
+      "progressFirst": [
+        "2026-12-13T08:56:34",
+        196
+      ],
+      "progressLast": [
+        "2026-12-13T08:59:11",
+        8191
+      ],
+      "perArchive": [
+        {
+          "archive": 0,
+          "lastBlock": 8191,
+          "atSeconds": 157.0,
+          "archiveSeconds": 157.0,
+          "blocksPerSecond": 52.2
+        }
+      ]
+    },
+    "P1B-N6": {
+      "trustedAccumulatorFile": true,
+      "eraFrom": "1",
+      "eraTo": "49151",
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 1819.1,
+      "finalHead": 40959,
+      "rpcUpAfterSeconds": 1696.0,
+      "peakWorkingSetBytes": 1241612288,
+      "peakCommitBytes": 2153844736,
+      "dataDirBytesAfter": 2256745080,
+      "progressLines": 935,
+      "progressFirst": [
+        "2026-12-13T09:06:06",
+        221
+      ],
+      "progressLast": [
+        "2026-12-13T09:33:31",
+        40959
+      ],
+      "perArchive": [
+        {
+          "archive": 0,
+          "lastBlock": 8191,
+          "atSeconds": 168.0,
+          "archiveSeconds": 168.0,
+          "blocksPerSecond": 48.8
+        },
+        {
+          "archive": 1,
+          "lastBlock": 16383,
+          "atSeconds": 628.0,
+          "archiveSeconds": 460.0,
+          "blocksPerSecond": 17.8
+        },
+        {
+          "archive": 2,
+          "lastBlock": 24575,
+          "atSeconds": 784.0,
+          "archiveSeconds": 156.0,
+          "blocksPerSecond": 52.5
+        },
+        {
+          "archive": 3,
+          "lastBlock": 32767,
+          "atSeconds": 1239.0,
+          "archiveSeconds": 455.0,
+          "blocksPerSecond": 18.0
+        },
+        {
+          "archive": 4,
+          "lastBlock": 40959,
+          "atSeconds": 1645.0,
+          "archiveSeconds": 406.0,
+          "blocksPerSecond": 20.2
+        }
+      ]
+    },
+    "P1B-RF1a": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": null,
+      "eraTo": null,
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 66.1,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 61.8,
+      "peakWorkingSetBytes": 588218368,
+      "peakCommitBytes": 1525510144,
+      "dataDirBytesAfter": 29015977175,
+      "progressLines": 0,
+      "progressFirst": null,
+      "progressLast": null,
+      "perArchive": []
+    },
+    "P1B-RF1b": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": null,
+      "eraTo": null,
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 65.1,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 58.2,
+      "peakWorkingSetBytes": 593436672,
+      "peakCommitBytes": 1533460480,
+      "dataDirBytesAfter": 29016753264,
+      "progressLines": 0,
+      "progressFirst": null,
+      "progressLast": null,
+      "perArchive": []
+    },
+    "P1B-RF1c": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": null,
+      "eraTo": null,
+      "arenaFileSizeBytes": "default",
+      "config": "mainnet_archive",
+      "seconds": 17.7,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 16.3,
+      "peakWorkingSetBytes": 588034048,
+      "peakCommitBytes": 1529798656,
+      "dataDirBytesAfter": 29017449229,
+      "progressLines": 0,
+      "progressFirst": null,
+      "progressLast": null,
+      "perArchive": []
+    },
+    "P1B-RF2": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": "1",
+      "eraTo": "8191",
+      "arenaFileSizeBytes": "67108864",
+      "config": "mainnet_archive",
+      "seconds": 145.4,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 142.9,
+      "peakWorkingSetBytes": 1367515136,
+      "peakCommitBytes": 2331529216,
+      "dataDirBytesAfter": 176262037,
+      "progressLines": 101,
+      "progressFirst": [
+        "2026-12-13T09:38:59",
+        217
+      ],
+      "progressLast": [
+        "2026-12-13T09:41:02",
+        8191
+      ],
+      "perArchive": [
+        {
+          "archive": 0,
+          "lastBlock": 8191,
+          "atSeconds": 123.0,
+          "archiveSeconds": 123.0,
+          "blocksPerSecond": 66.6
+        }
+      ]
+    },
+    "P1B-RF2r": {
+      "trustedAccumulatorFile": false,
+      "eraFrom": null,
+      "eraTo": null,
+      "arenaFileSizeBytes": "67108864",
+      "config": "mainnet_archive",
+      "seconds": 15.8,
+      "finalHead": 8191,
+      "rpcUpAfterSeconds": 12.8,
+      "peakWorkingSetBytes": 591241216,
+      "peakCommitBytes": 1476542464,
+      "dataDirBytesAfter": 1835707515,
+      "progressLines": 0,
+      "progressFirst": null,
+      "progressLast": null,
+      "perArchive": []
+    }
+  },
+  "GethC5I": {
+    "epochs": [
+      16,
+      549
+    ],
+    "epochsWithoutImportMetrics": [
+      299
+    ],
+    "importHoursRecorded": 42.47,
+    "databaseBytesBeforeEpoch16": 494228393,
+    "databaseBytesAfterEpoch549": 377027365739,
+    "peakImportWorkingSetBytes": 5441388544,
+    "peakAtEpoch": 296,
+    "byLastEpoch": {
+      "31": {
+        "lastBlock": 262143,
+        "cumulativeImportHours": 0.03,
+        "shareOfImportTime": 0.0007,
+        "databaseBytesAfter": 1155914329,
+        "shareOfGasUsed": 0.0011,
+        "shareOfTransactions": 0.0019,
+        "peakImportWorkingSetBytesSoFar": 350650368
+      },
+      "63": {
+        "lastBlock": 524287,
+        "cumulativeImportHours": 0.1,
+        "shareOfImportTime": 0.0024,
+        "databaseBytesAfter": 2790619983,
+        "shareOfGasUsed": 0.0045,
+        "shareOfTransactions": 0.0064,
+        "peakImportWorkingSetBytesSoFar": 454135808
+      },
+      "127": {
+        "lastBlock": 1048575,
+        "cumulativeImportHours": 0.38,
+        "shareOfImportTime": 0.009,
+        "databaseBytesAfter": 8576881045,
+        "shareOfGasUsed": 0.0201,
+        "shareOfTransactions": 0.0229,
+        "peakImportWorkingSetBytesSoFar": 1043247104
+      },
+      "234": {
+        "lastBlock": 1925119,
+        "cumulativeImportHours": 1.86,
+        "shareOfImportTime": 0.0437,
+        "databaseBytesAfter": 27585296972,
+        "shareOfGasUsed": 0.0783,
+        "shareOfTransactions": 0.094,
+        "peakImportWorkingSetBytesSoFar": 1793933312
+      },
+      "278": {
+        "lastBlock": 2285567,
+        "cumulativeImportHours": 2.92,
+        "shareOfImportTime": 0.0687,
+        "databaseBytesAfter": 37076191418,
+        "shareOfGasUsed": 0.1036,
+        "shareOfTransactions": 0.1298,
+        "peakImportWorkingSetBytesSoFar": 1793933312
+      },
+      "335": {
+        "lastBlock": 2752511,
+        "cumulativeImportHours": 10.74,
+        "shareOfImportTime": 0.2528,
+        "databaseBytesAfter": 105545612677,
+        "shareOfGasUsed": 0.1429,
+        "shareOfTransactions": 0.1722,
+        "peakImportWorkingSetBytesSoFar": 5441388544
+      },
+      "450": {
+        "lastBlock": 3694591,
+        "cumulativeImportHours": 19.69,
+        "shareOfImportTime": 0.4637,
+        "databaseBytesAfter": 142966632886,
+        "shareOfGasUsed": 0.2424,
+        "shareOfTransactions": 0.3018,
+        "peakImportWorkingSetBytesSoFar": 5441388544
+      },
+      "549": {
+        "lastBlock": 4505599,
+        "cumulativeImportHours": 42.47,
+        "shareOfImportTime": 1.0,
+        "databaseBytesAfter": 377027365739,
+        "shareOfGasUsed": 1.0,
+        "shareOfTransactions": 1.0,
+        "peakImportWorkingSetBytesSoFar": 5441388544
+      }
+    },
+    "epochSeconds": {
+      "16-127": {
+        "epochs": [
+          16,
+          127
+        ],
+        "minSeconds": 5.1,
+        "maxSeconds": 29.0,
+        "meanSeconds": 12.3
+      },
+      "128-234": {
+        "epochs": [
+          128,
+          234
+        ],
+        "minSeconds": 23.2,
+        "maxSeconds": 97.0,
+        "meanSeconds": 49.6
+      }
+    },
+    "slowestEpochs": [
+      [
+        330,
+        3811
+      ],
+      [
+        329,
+        2884
+      ],
+      [
+        296,
+        2779
+      ],
+      [
+        327,
+        2383
+      ],
+      [
+        331,
+        2344
+      ],
+      [
+        328,
+        1679
+      ]
+    ],
+    "note": "geth's per-epoch import seconds include its start-up for each epoch; epochs 0 to 15 are not in this record"
+  },
+  "Archives": {
+    "count": 550,
+    "bytes0to63": 336544718,
+    "bytes0to127": 875936480,
+    "bytes0to234": 2355120474,
+    "bytes0to549": 18657820713
+  },
+  "Machine": {
+    "physicalMemoryBytes": 16838279168,
+    "availablePhysicalMemoryBytesNow": 3232587776,
+    "logicalProcessors": 24,
+    "driveD": {
+      "totalBytes": 2000397791232,
+      "freeBytesNow": 1142062546944
+    },
+    "note": "read while the computer was in normal use, online, with no node running"
+  },
+  "RecordedUTC": "2026-12-13T16:22:40Z"
+}
