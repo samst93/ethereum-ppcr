@@ -1,0 +1,191 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R3, for the owner's spare laptop (E1)",
+  "Date": "2026-12-13",
+  "Status": "RF4_PLAN_REVISED_R3; NOT_APPROVED; NOT_STARTED",
+  "AppliesTo": {
+    "R2": {
+      "file": "reports/c6b7d9-rf4-plan-revision-2/ppcr_c6b7d9_rf4_plan_r2.md",
+      "sha256": "4aa18adc9f204f46bf2c77cb2eccc73518bdf4ba446e6839b1a039a489aec854",
+      "changed": false
+    },
+    "R2Review": {
+      "file": "reports/c6b7d9-rf4-plan-revision-2/ppcr_c6b7d9_rf4_r2_review.md",
+      "sha256": "e990d60e018762ed48495fbdefc6b280517db360425c0330fb17a7e06f14345f",
+      "changed": false
+    },
+    "R1": {
+      "commit": "e7c58bce43aa547f59091fce4de397e5a92ff5e2",
+      "sha256": "0869d188e637e63802c8deb5b828df7b0110e5e2fdb4512738e2b2e29155eaed",
+      "changed": false
+    },
+    "originalPlan": {
+      "commit": "030a1cf2af61211c94a96b14670ddef2802f88a9",
+      "sha256": "09852b3dc35a2bbb2d5ba99b59a58347adf38851aa6d6a1bdaa5a88f11d5430b",
+      "changed": false
+    }
+  },
+  "RevisedPlan": {
+    "file": "ppcr_c6b7d9_rf4_plan_r3.md",
+    "sha256": "c89c903d872a49a4bd411c95ea933c826288d9fe5f8259fdb6a814ae22d1b984",
+    "revision": "R3",
+    "script": {
+      "file": "tool/ppcr_c6b7d9_rf4_make_r3.py",
+      "sha256": "05f7d945876501ac82f749bafe6f6b70d50b719701969445940fcff4982e4898",
+      "note": "run on R2, it gives R3's exact bytes"
+    },
+    "status": "NOT_APPROVED; NOT_STARTED",
+    "replacesForExecution": [
+      "original plan",
+      "R1",
+      "R2"
+    ]
+  },
+  "WhyR3": [
+    "ChatGPT's clarifications of R2 (CL-1 to CL-5) written into the plan",
+    "the plan adapted to the owner's spare laptop (E1), at the owner's request ('Write R3')"
+  ],
+  "Laptop": {
+    "classification": "REPORTED (the owner's read-only check on the laptop, 2026-12-13)",
+    "windows": "Windows 11 Home 64-bit, 10.0.26100",
+    "memoryGB": 15.2,
+    "processor": "AMD Ryzen 5 7535HS, 12 logical processors",
+    "storage": "512 GB Samsung NVMe SSD; C: 193 GB free of 448 GB",
+    "python": "not installed",
+    "usbStickGB": 29,
+    "note": "the laptop's user and computer names are not recorded here; records from it are collected with them replaced (TR7)"
+  },
+  "Budget": {
+    "dataFolderGB": {
+      "budget": 120,
+      "stopThreshold": 110,
+      "sampleSeconds": 15
+    },
+    "freeOnLaptopCGB": {
+      "budgetFloor": 50,
+      "stopBelow": 60,
+      "sampleSeconds": 15
+    },
+    "nodeWorkingSetGB": {
+      "budget": 8,
+      "stopThreshold": 7,
+      "sampleSeconds": 2
+    },
+    "availableMemoryGB": {
+      "keepAtLeast": 1.0,
+      "stopIfBelowFor30s": 1.5,
+      "sampleSeconds": 2,
+      "guaranteed": false
+    },
+    "power": {
+      "budget": "mains throughout",
+      "stop": "after 60 s on battery",
+      "sampleSeconds": 15
+    },
+    "sessionHours": {
+      "budget": 24,
+      "importStopAt": "23h15m",
+      "queryRunStopMinutes": 25,
+      "queryRunForceMinutes": 30,
+      "forceAll": "24h"
+    },
+    "rf4Total": {
+      "sessions": 4,
+      "sessionHours": 60
+    },
+    "inputsGB": "about 3",
+    "marginTrigger": {
+      "dataFolderRiseGB": 5,
+      "workingSetRiseGB": 0.5
+    },
+    "note": "the budget is what the owner approves; the thresholds are controls the tools act on; neither is a guarantee; a reassessment never raises the budget"
+  },
+  "ApprovalsNeeded": [
+    {
+      "id": "AP1",
+      "what": "revision R3 by SHA-256",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP2",
+      "what": "the spare laptop as RF4's environment (E1) and as the one intended for P2",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP3",
+      "what": "the budget in R3 section 10",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP4",
+      "what": "tool-v4's pin and the session configurations",
+      "before": "session 1"
+    },
+    {
+      "id": "AP5",
+      "what": "each session's start",
+      "before": "that session"
+    },
+    {
+      "id": "AP6",
+      "what": "continuing past D1 (block 1,048,575)",
+      "before": "the first session after D1"
+    },
+    {
+      "id": "AP7",
+      "what": "RF4's database afterwards",
+      "before": "any deletion"
+    },
+    {
+      "id": "AP8",
+      "what": "the laptop's setup: power options, USB transfers, taking it offline (made by the owner)",
+      "before": "kit 1 going in"
+    },
+    {
+      "id": "AP9",
+      "what": "downloading Python 3.15.2's embeddable package for Windows from python.org (file, address and size named when asked)",
+      "before": "the download"
+    }
+  ],
+  "ChoicesByClaude": [
+    "the laptop budget's numbers",
+    "session 1 straight to D1",
+    "Python's embeddable package, not its installer",
+    "the setup order: tool tests online, then offline, then Nethermind and inputs",
+    "the system-library check by name before Nethermind reaches the laptop",
+    "RF4 on the internal SSD; P2's storage decided from RF4's estimate"
+  ],
+  "KnownGaps": [
+    "the laptop's figures are the owner's report until the setup record (TR10)",
+    "whether Nethermind's native files need a system library the laptop lacks",
+    "the laptop's speed and thermal behaviour",
+    "P2's storage"
+  ],
+  "Unchanged": [
+    "range archives 0-234",
+    "ceiling block 1,925,119 and D1",
+    "Nethermind's options apart from the data folder",
+    "IC1-IC7 and IC5",
+    "acceptance criteria and verdicts (CL-1 written in; AC3 extended)",
+    "three kinds of numbers and the formulas' structure",
+    "memory limits, sampling intervals, margins",
+    "the query-only run in every session"
+  ],
+  "ClaimsChanged": [],
+  "RegisterChanges": {
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "R3, for the laptop, named as the revision awaiting the owner's approvals"
+    }
+  },
+  "Independence": {
+    "implementation": "plan and revision by the same AI assistant; not independent",
+    "executionClient": "no runs",
+    "computingEnvironment": "the laptop is still the owner's computer, not independent (DEF-09), though separate from the geth runs' computer",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude made R3 from R2 by scripted, asserted replacements, at the owner's request, and wrote this record, the status file and the handoff. The laptop's figures come from a read-only check the owner ran on it. Nothing was run on the laptop by Claude, and nothing was downloaded.",
+  "RecordedUTC": "2026-12-13T18:41:31Z"
+}
