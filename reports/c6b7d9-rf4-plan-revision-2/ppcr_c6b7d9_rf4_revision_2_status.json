@@ -1,0 +1,190 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R2, after ChatGPT's review of R1",
+  "Date": "2026-12-13",
+  "Status": "RF4_PLAN_REVISED_R2; ACCEPTED_BY_CHATGPT_AT_RESEARCH_DESIGN_SCOPE; NOT_APPROVED_BY_OWNER; NOT_STARTED",
+  "AppliesTo": {
+    "commit": "e7c58bce43aa547f59091fce4de397e5a92ff5e2",
+    "R1": {
+      "file": "reports/c6b7d9-rf4-plan-revision-1/ppcr_c6b7d9_rf4_plan_r1.md",
+      "sha256": "0869d188e637e63802c8deb5b828df7b0110e5e2fdb4512738e2b2e29155eaed",
+      "changed": false
+    },
+    "originalPlan": {
+      "file": "reports/c6b7d9-p1b-review-addendum/ppcr_c6b7d9_rf4_plan.md",
+      "commit": "030a1cf2af61211c94a96b14670ddef2802f88a9",
+      "sha256": "09852b3dc35a2bbb2d5ba99b59a58347adf38851aa6d6a1bdaa5a88f11d5430b",
+      "changed": false
+    }
+  },
+  "RevisedPlan": {
+    "file": "ppcr_c6b7d9_rf4_plan_r2.md",
+    "sha256": "4aa18adc9f204f46bf2c77cb2eccc73518bdf4ba446e6839b1a039a489aec854",
+    "revision": "R2",
+    "madeFrom": "R1, by exact asserted replacements; passages not listed in the revision record are R1's unchanged",
+    "status": "NOT_APPROVED; NOT_STARTED",
+    "replacesForExecution": [
+      "original plan",
+      "R1"
+    ],
+    "script": {
+      "file": "tool/ppcr_c6b7d9_rf4_make_r2.py",
+      "sha256": "d53eb17182b3a5560a570bd012d27d44f6de6aa5602b51d94d70f2eac0e2a2a6",
+      "reproduced": "run on R1 as published in e7c58bc, it gives R2's exact bytes (checked 2026-12-13)"
+    }
+  },
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ChatGPTReviewOfR1": {
+    "classification": "REPORTED",
+    "note": "ChatGPT is an AI research assistant working for the same owner; its review is not independent human review.",
+    "answers": {
+      "1": "the six corrections are addressed at the documentation level; three inconsistencies remain",
+      "2": "thresholds and sampling sensible as initial controls; keep private memory, commit charge and system memory visible; reassess margins from observations",
+      "3": "keep the first query-only restart; querying inside a completed import in later sessions is an optional efficiency if the evidence is equivalent",
+      "4": "continuity classification right; keep the stronger claim NOT_ESTABLISHED unless qualified independent review supports it",
+      "5": "transfer table covers the major factors; add thermal throttling, storage cache behaviour and system paging as limitations",
+      "6": "accumulator provenance adequate; DEF-07 stays outstanding; correctness stays an assumption",
+      "7": "formulas useful; do not count start-up and shutdown twice; flag negative or implausible fitted estimates; the high estimate is a planning scenario, not a statistical upper bound"
+    }
+  },
+  "Inconsistencies": {
+    "I-1": {
+      "point": "AC6 had no failure verdict",
+      "resolution": "new session verdict INCOMPLETE; verdict order; RF4 PARTIAL covers INCOMPLETE sessions",
+      "sections": [
+        "7"
+      ]
+    },
+    "I-2": {
+      "point": "SC3 only in phases C and D though available memory is monitored B to E",
+      "resolution": "SC3a (working set, C and D) and SC3b (available memory, B to E, action per phase)",
+      "sections": [
+        "11"
+      ]
+    },
+    "I-3": {
+      "point": "a forced stop must not pass for completed evidence collection",
+      "resolution": "AC6 requires completed evidence collection; forced stop before it gives INCOMPLETE; runner still makes phase E's checks; missing final gate reading leaves end-of-session containment NOT_ESTABLISHED",
+      "sections": [
+        "5",
+        "7",
+        "13 (TR4)"
+      ]
+    }
+  },
+  "Qualifications": {
+    "2": {
+      "applied": "node page faults, system commit charge and limit added; side-by-side memory report; not-measured list; margin reassessment rule",
+      "sections": [
+        "6",
+        "10"
+      ]
+    },
+    "3": {
+      "applied": "considered, not adopted: about a minute saved per session; the query-only run also shows the database reopens; one path is simpler to test; evidence equivalent either way",
+      "sections": [
+        "4.5"
+      ]
+    },
+    "4": {
+      "applied": "stronger continuity claim NOT_ESTABLISHED unless qualified independent review supports it",
+      "sections": [
+        "4.6"
+      ]
+    },
+    "5": {
+      "applied": "throttling, caching and paging in the transfer table and the not-measured list",
+      "sections": [
+        "6",
+        "9"
+      ]
+    },
+    "6": {
+      "applied": "DEF-07 stays OUTSTANDING; accumulator correctness an assumption of the experiment",
+      "sections": [
+        "4.2"
+      ]
+    },
+    "7": {
+      "applied": "each second counted once (import time vs overhead); fit checks with flags; simpler ratio model beside a flagged one; disk-ratio trend flag; 'high planning scenario'",
+      "sections": [
+        "2",
+        "14",
+        "13 (TR6)"
+      ]
+    }
+  },
+  "ChoicesByClaude": [
+    "fit-check thresholds: R2 < 0.5, far extrapolation > 10x, slope > 2 SE, last 32 archives for the disk-ratio trend",
+    "the far-extrapolation flag is expected to be raised (3,811 s vs at most 97 s)",
+    "margin rule: a rise of more than half the margin",
+    "verdict order: INVALID, IMPORT_REJECTED, VALIDITY_FAILED, INCOMPLETE, MEASURED_TO_CAP, MEASURED",
+    "SC3b in phase B ends the session without starting the node"
+  ],
+  "Unchanged": [
+    "range archives 0-234",
+    "ceiling: block 1,925,119, 5 sessions, 40 hours of session time",
+    "D1 at block 1,048,575",
+    "configuration",
+    "IC1-IC7 and IC5",
+    "budget values and stop thresholds",
+    "approvals AP1-AP7 (AP1 now names R2)",
+    "tool requirements TR1-TR8 (TR4 and TR6 extended)",
+    "P1B's claims"
+  ],
+  "ApprovalsNeeded": [
+    "AP1 revision R2 by SHA-256",
+    "AP2 P2's intended environment and RF4's environment",
+    "AP3 the budget in R2 section 10",
+    "AP4 tool-v4 pin and session configurations",
+    "AP5 each session's start",
+    "AP6 continuing past D1",
+    "AP7 RF4's database afterwards"
+  ],
+  "ClaimsChanged": [],
+  "RegisterChanges": {
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "R2 named as the revision awaiting the owner's approval"
+    }
+  },
+  "Independence": {
+    "implementation": "plan and revision by the same AI assistant; not independent",
+    "executionClient": "no runs",
+    "computingEnvironment": "no",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude made R2 from R1 by scripted, asserted replacements, and wrote this record, the status file and the handoff, from ChatGPT's review as pasted by the owner. Nothing was run.",
+  "RecordedUTC": "2026-12-13T17:06:52Z",
+  "ChatGPTReviewOfR2": {
+    "classification": "REPORTED",
+    "note": "ChatGPT is an AI research assistant working for the same owner; its review is not independent human review, and it is not the owner's approval.",
+    "disposition": "R2 accepted at its documented research-design scope; no further major research-design revision requested",
+    "answers": {
+      "1": "I-1 to I-3 accepted; missing containment evidence prevents a successful containment verdict but is not an observed violation",
+      "2": "query-only run in every session accepted; its restart and query overhead stays in the measured totals",
+      "3": "fit checks accepted as exploratory diagnostics; thresholds are not validated statistical bounds; keep the far-extrapolation warning",
+      "4": "half-margin rule accepted as an initial review trigger; define the comparison clearly; never increase the approved budget automatically",
+      "5": "no further major revision requested"
+    },
+    "record": {
+      "file": "ppcr_c6b7d9_rf4_r2_review.md",
+      "sha256": "e990d60e018762ed48495fbdefc6b280517db360425c0330fb17a7e06f14345f",
+      "clarifications": [
+        "CL-1 missing containment evidence: NOT_ESTABLISHED, INCOMPLETE, never a violation",
+        "CL-2 the query-only run in the totals",
+        "CL-3 fit checks are exploratory diagnostics; far-extrapolation flag shown with every time estimate",
+        "CL-4 the margin comparison defined (data folder: rise > 5 GB; working set: rise > 0.5 GB; outside start-ups; overshoot; never raises the budget)",
+        "CL-5 conclusions limited to measured resource behaviour and labelled planning estimates"
+      ]
+    },
+    "nextApprovals": [
+      "AP1 R2 with the review record, each by SHA-256",
+      "AP2 RF4's environment and P2's intended environment",
+      "AP3 the budget in R2 section 10 (written for E3)"
+    ]
+  }
+}
