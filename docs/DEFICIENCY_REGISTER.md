@@ -8,7 +8,7 @@ This register lists every known deficiency, open or closed. IDs are stable, and 
 - the "Remaining validation" list of the development status document;
 - the findings of C6B7D8.
 
-C6B7D9 part 1 updated DEF-05 and DEF-06, added DEF-24, and closed DEF-25. C6B7D9 pilot P1 updated DEF-05 and added DEF-26.
+C6B7D9 part 1 updated DEF-05 and DEF-06, added DEF-24, and closed DEF-25. C6B7D9 pilot P1 updated DEF-05 and added DEF-26. Its review addendum added DEF-27 and DEF-28, and kept DEF-05 and DEF-26 OUTSTANDING.
 
 Classifications follow the owner's directive: VERIFIED, REPORTED, CORROBORATED, ASSUMPTION, OUTSTANDING, NOT_ESTABLISHED, FAILED and BLOCKED.
 
@@ -35,6 +35,8 @@ The assistants (ChatGPT and Claude) can prepare work toward closing an item. The
 | DEF-15 | Consensus implementation validation of the proposed change | OUTSTANDING | Development status | The change implemented and tested by client teams | Client teams | C7 |
 | DEF-24 | The 550 era1 archives come from one host (Nimbus); no second host's checksums have been compared with the pins | OUTSTANDING | C6B7D9 part 1 | The pins compared with checksums published by a second host, such as ethpandaops, making the archive identity CORROBORATED | The project, with the owner's approval of the download | C6B7D9 |
 | DEF-26 | A client run cannot be shown to be offline. Nethermind 2.3.0 connected to an IP-lookup service (api6.ipify.org) despite `--Network.EnableExternalIpResolution false` and explicit external addresses; the positive runs' 4-second socket sampling could not have seen such a connection | OUTSTANDING | C6B7D9 pilot P1 | Runs isolated by means outside the client (an outbound firewall rule made by the owner, or a computer without outside access), with a fast network watcher showing no outside connection; or the cause found and an option shown to stop it | The owner (isolation), then the project | C6B7D9 |
+| DEF-27 | The preparation versions of two P1 tools were not kept and could not be recovered: the evaluator `ppcr_c6b7d9_pilot_evaluate.py` (pinned c478ae13...) and its test `ppcr_c6b7d9_pilot_evaluate_test.py` (pinned 09628b34...). No node run depends on them, but the evaluator test's results at preparation cannot be regenerated from a kept tool | OUTSTANDING | C6B7D9 P1 review addendum (K6) | The files found with their pinned hashes. If they are not found, the gap stays recorded, and later pilots keep every tool version before use (P1B rule T1) | The project | C6B7D9 |
+| DEF-28 | Unexplained growth of Nethermind's data folder: from 2,450,286,008 to 29,141,028,492 bytes during a 41-second restart with no import (R4), as 25 arena files of 1,073,741,824 bytes each, the default `--FlatDb.ArenaFileSizeBytes`. No disk budget for a full run can be set until it is explained or bounded | OUTSTANDING (resource planning) | C6B7D9 P1 review addendum (K8) | The growth explained or bounded by measurement (P1B's RF1 to RF3), and P2's disk budget set from it | The project, with the owner's approval for the disk use | C6B7D9 |
 
 ## Closed
 

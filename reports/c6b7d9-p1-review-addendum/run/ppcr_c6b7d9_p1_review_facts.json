@@ -1,0 +1,301 @@
+{
+  "Stage": "C6B7D9 pilot P1 review addendum: facts recorded for the corrections",
+  "RecordedUTC": "2026-12-13T00:02:07Z",
+  "ArenaFiles": {
+    "source": "os.stat of the files in D:\\PPCR_C6B7D9_PILOT\\db (read only; no node running)",
+    "files": [
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/arena_8137.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:28:07Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/arena_8907.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8882.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:28:37Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8883.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8884.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8885.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8886.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8887.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8888.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8889.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8890.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8891.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8892.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8893.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8894.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8895.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8896.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8897.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8898.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8899.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8900.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8901.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8902.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8903.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8904.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8905.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "pos",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_8906.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:30:27Z"
+      },
+      {
+        "db": "c0",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/arena_0024.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:34:13Z"
+      },
+      {
+        "db": "c0",
+        "file": "nethermind_db/mainnet_archive/persistedSnapshot/arena/small_arena_0506.bin",
+        "bytes": 1073741824,
+        "modifiedUTC": "2026-12-12T18:34:26Z"
+      }
+    ],
+    "countsByDb": {
+      "pos": 27,
+      "c0": 2
+    },
+    "distinctSizes": [
+      1073741824
+    ]
+  },
+  "DataFolderBytes": {
+    "P1-R1": 2190966922,
+    "P1-R2": 2267155228,
+    "P1-R3": 2450286008,
+    "P1-R4": 29141028492,
+    "P1-C0": 2190494867
+  },
+  "HelpText": {
+    "source": "pilot/run/nodes-final/probes/help/stdout.txt",
+    "sha256": "3e214e7a1201406f99a944b5997eae8e2da4164f4f605fc5cb2ba9247e4116d9",
+    "options": {
+      "--FlatDb.ArenaFileSizeBytes": "Maximum size in bytes for a single arena file before a new one is started. Defaults to `1073741824`.",
+      "--FlatDb.PersistedSnapshotDedicatedArenaThresholdBytes": "Estimated-size threshold (bytes) at or above which a persisted-snapshot arena write goes to its own dedicated file instead of being packed into a shared arena. Defaults to `1073741824`.",
+      "--FlatDb.PersistedSnapshotPunchHoleOnReclaim": "When reclaiming dead persisted-snapshot arena ranges \u2014 metadata reservation cleanup and blob-file frontier reset \u2014 call fallocate(FALLOC_FL_PUNCH_HOLE) to free the underlying disk blocks. Linux-only; automatically and permanently disabled per arena pool if the filesystem reports the operation unsupported. Set false to skip hole-punching entirely (the page-cache posix_fadvise still runs). Defaults to `true`."
+    }
+  },
+  "TotalDifficultyCheck": {
+    "tool": "pilot/tool/ppcr_c6b7d9_pilot_rpc.py",
+    "sha256": "5a67bcb244eb749cb6843b9feed91d210c9f6b1d96bf97d87a0e3597d372c242",
+    "method": "eth_getBlockByNumber(<block>, false); the field totalDifficulty absent or null is recorded as 'not reported'",
+    "blocks": [
+      0,
+      8191,
+      49151,
+      131071
+    ]
+  },
+  "PeerCountObservations": {
+    "method": "net_peerCount, read once at the start of each check",
+    "checks": [
+      {
+        "file": "pilot/run/nodes-final/runs/P1-C0/check-main.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-N1-a2/check-observe.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-N1/check-observe.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R1/check-main.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R2/check-historical-proofs.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R2/check-main.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R3/check-historical-proofs.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R3/check-main.json",
+        "net_peerCount": "0x0"
+      },
+      {
+        "file": "pilot/run/nodes-final/runs/P1-R4/check-main.json",
+        "net_peerCount": "0x0"
+      }
+    ],
+    "allZero": true
+  },
+  "WatcherFindings": {
+    "source": "pilot/run/nodes-final/netwatch/watch-rev3/netwatch_events.jsonl",
+    "findings": [
+      {
+        "kind": "finding",
+        "pid": 43500,
+        "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 ESTABLISHED",
+        "remote": "non-loopback",
+        "how": "owned",
+        "rules": [
+          "open connection",
+          "lookup service"
+        ],
+        "utc": "2026-12-12T21:14:48Z",
+        "epoch": 1797110088.592,
+        "s": 36.581
+      },
+      {
+        "kind": "finding",
+        "pid": 0,
+        "entry": "tcp6 <own-address>:49754 -> [2607:f2d8:1:3c::4]:443 TIME_WAIT",
+        "remote": "non-loopback",
+        "how": "closed, on a node port",
+        "rules": [
+          "closed connection on a node port",
+          "lookup service"
+        ],
+        "utc": "2026-12-12T21:14:48Z",
+        "epoch": 1797110088.843,
+        "s": 36.831
+      }
+    ],
+    "note": "The watcher writes every local address other than loopback or unspecified as <own-address> when it records an entry, so equality of the two entries' local addresses is not recorded; their local port, remote address and remote port are equal"
+  },
+  "Machine": {
+    "memoryTotalGB": 15.7,
+    "memoryFreeGBAtRecording": 1.6,
+    "logicalProcessors": 24,
+    "os": "Microsoft Windows 11 Home",
+    "dFreeTB": 1.1,
+    "source": "Win32_ComputerSystem and Win32_OperatingSystem (PowerShell Get-CimInstance), df"
+  }
+}
