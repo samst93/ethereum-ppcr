@@ -1,0 +1,83 @@
+{
+  "Stage": "C6B7D9 pilot P1B (Nethermind), environment E3, runner",
+  "Tool": "ppcr_c6b7d9_p1b_runner.py",
+  "Python": "3.15.2",
+  "StartedUTC": "2026-12-13T01:17:47Z",
+  "TestMode": false,
+  "ActiveCheck": true,
+  "Config": {
+    "file": "runner_config_dryrun.json",
+    "sha256": "22e9f9edd0bc95d00e03e1f226adb3ee79fe73afb65ebfc8c5c1b60e77c45969"
+  },
+  "Names": [
+    "P1B-C0",
+    "P1B-N1",
+    "P1B-N2",
+    "P1B-N3",
+    "P1B-N4",
+    "P1B-N5",
+    "P1B-N6",
+    "P1B-RF1a",
+    "P1B-RF1b",
+    "P1B-RF1c",
+    "P1B-RF2",
+    "P1B-RF2r"
+  ],
+  "CtrlCProcessingEnabled": true,
+  "Preflight": {
+    "toolSums": {
+      "file": "SHA256SUMS.txt",
+      "sha256": "fccae6a2f50b130dfca770c3c0517eb2601aa013368fd3595338536a1741c2fb",
+      "expected": "fccae6a2f50b130dfca770c3c0517eb2601aa013368fd3595338536a1741c2fb"
+    },
+    "tools": {
+      "files": 20,
+      "problems": [],
+      "runnerListed": true
+    },
+    "specs": {
+      "manifest": "specs.json",
+      "sha256": "ebabff0ef29c0227d87400edabc736fb4206022d07218cf7e9c30965f3c13b86",
+      "files": 20,
+      "problems": []
+    },
+    "inputs": {
+      "manifest": "inputs.json",
+      "sha256": "c52077929b9a85264d0740a38461fe386f137b6a7ea912eed8e898e3486e2931",
+      "files": 36,
+      "problems": []
+    },
+    "client": {
+      "manifest": "client.json",
+      "sha256": "7ef5edac9aa3168425b2cfaf5a065f1cd0ae11ae6152563726184573772d050b",
+      "files": 31,
+      "problems": []
+    },
+    "expected": {
+      "manifest": "expected.json",
+      "sha256": "d97b191c20566bda59cac1dd770edf94a123f58696835ea07e5209629dbdd2a1",
+      "files": 1,
+      "problems": []
+    },
+    "specChecks": "all specs pass",
+    "nethermindRunning": [],
+    "diskFree": 1180268789760,
+    "problems": []
+  },
+  "TempNetBefore": {
+    "exists": true,
+    "folders": {
+      "nethermind/1cQcSG76FcIB": {
+        "files": 597,
+        "newestUTC": "2026-12-12T21:14:33Z"
+      }
+    }
+  },
+  "Waiting": {
+    "established": false,
+    "waitedSeconds": 6.0,
+    "readings": 3
+  },
+  "Status": "CONTAINMENT_NOT_ESTABLISHED",
+  "FinishedUTC": "2026-12-13T01:17:54Z"
+}

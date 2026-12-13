@@ -1,0 +1,23 @@
+08:11:47  PPCR C6B7D9 pilot P1B, environment E3 (this computer, network adapters off).
+08:11:47  Checking the tools, specs, inputs and client before anything starts ...
+08:11:51  Preflight passed: 20 tools match their pins; 12 specs checked; manifests checked: specs, inputs, client, expected.
+08:11:51  
+08:11:51  NOW TURN THE NETWORK OFF: Airplane mode on (Win+A, then Airplane mode), or Wi-Fi off.
+08:11:51  Do not plug in a network cable. The runs start by themselves once the network is off.
+08:11:51  Waiting up to 30 minutes ...
+08:11:51  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:01  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:11  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:21  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:31  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:41  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:12:51  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:01  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:11  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:21  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:31  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:41  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:51  Waiting for the network to be off: P2 default route: IPv4 on interface 9, IPv6 on interface 9; P4 Windows has a route for: outside address IPv4, outside address IPv6
+08:13:53  
+08:13:53  FINISHED: INTERRUPTED. You can turn the network back on now (Airplane mode off).
+08:13:53  Then tell Claude that P1B has finished.

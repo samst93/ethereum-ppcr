@@ -1,6 +1,6 @@
 # PPCR milestone register and roadmap status
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 This register is the consolidated roadmap status report that the owner's research directive of 2026-12-12 asks for. It lists the completed, outstanding and blocked milestones.
 
@@ -13,6 +13,7 @@ Claims use the directive's classifications: VERIFIED, REPORTED, CORROBORATED, AS
 - C6B7D9 part 1 is added by the next commit, which adds `reports/c6b7d9-cross-client-feasibility/`.
 - C6B7D9 pilot P1 was added by 6c435c0, which adds `reports/c6b7d9-pilot-p1-nethermind/`.
 - The C6B7D9 P1 review addendum is added by the commit after 6c435c0, which adds `reports/c6b7d9-p1-review-addendum/`.
+- C6B7D9 pilot P1B is added by the commit after 26eb50b, which adds `reports/c6b7d9-pilot-p1b-nethermind/`.
 
 ## Completed milestones
 
@@ -49,7 +50,7 @@ The dates of C5I, C6B7B, C6B7C2C, C6B7D1 and C6B7D4 come from their evidence fil
 
 | Milestone | Objective | What the assistants can prepare | What needs people or resources outside the project | Depends on | Status |
 |---|---|---|---|---|---|
-| C6B7D9 Cross-Client Reproducibility | Requirements for independent reproduction with another execution client | Part 1, done: client assessment, comparison framework, run plan, and the baseline replay records for epochs 0 to 15 tied to the verified archives (`reports/c6b7d9-cross-client-feasibility/`). Pilot P1, run on 2026-12-12 (`reports/c6b7d9-pilot-p1-nethermind/`): Nethermind 2.3.0 executed blocks 1 to 131,071 and agrees with geth at four checkpoints. The pilot ended with its isolation criterion FAILED, because the client contacted an IP-lookup service despite its offline settings; rejection controls N2 to N5 did not run. ChatGPT accepted the FAIL verdict on 2026-12-12 and required eight corrections, which are recorded with a revised isolation and reproducibility plan, pilot P1B (`reports/c6b7d9-p1-review-addendum/`). Next: P1B in a contained environment; the full run only after P1B's gate (G1 to G7) | The owner: a way to isolate the client (an outbound firewall rule, or a computer without outside access), and approval for any installation, large download or long computation | C6B7D8 | IN PROGRESS: part 1 complete; pilot P1 ended with PilotVerdict FAIL, accepted by ChatGPT with corrections; pilot P1B is planned and awaits the owner's choice of environment and approvals (DEF-26, DEF-28) |
+| C6B7D9 Cross-Client Reproducibility | Requirements for independent reproduction with another execution client | Part 1, done: client assessment, comparison framework, run plan, and the baseline replay records for epochs 0 to 15 tied to the verified archives (`reports/c6b7d9-cross-client-feasibility/`). Pilot P1, run on 2026-12-12 (`reports/c6b7d9-pilot-p1-nethermind/`): Nethermind 2.3.0 executed blocks 1 to 131,071 and agrees with geth at four checkpoints. The pilot ended with its isolation criterion FAILED, because the client contacted an IP-lookup service despite its offline settings; rejection controls N2 to N5 did not run. ChatGPT accepted the FAIL verdict on 2026-12-12 and required eight corrections, which are recorded with a revised isolation and reproducibility plan, pilot P1B (`reports/c6b7d9-p1-review-addendum/`). Pilot P1B, run on 2026-12-13 (`reports/c6b7d9-pilot-p1b-nethermind/`) on the owner's computer with every network adapter off: containment held (CONTAINED); C0 passed; N1, N2 and N4 were rejected as expected; N5 was rejected with its reason unconfirmed by the criterion fixed before the run, so P1BVerdict is PARTIAL; N3 showed that the era import does not check proof of work without trusted accumulators; N6 was rejected on its receipt root; RF1 to RF3 bounded DEF-28 on Windows. Next: ChatGPT's review of P1B, then RF4 and the gate G1 to G7 before the full run | The owner: a way to isolate the client (an outbound firewall rule, or a computer without outside access), and approval for any installation, large download or long computation | C6B7D8 | IN PROGRESS: part 1 complete; pilot P1 ended with PilotVerdict FAIL, accepted by ChatGPT with corrections; pilot P1B ran with ContainmentVerdict CONTAINED and P1BVerdict PARTIAL, and awaits ChatGPT's review (DEF-26, DEF-28) |
 | C6C Historical Storage and Authorization Assurance | Expert assurance on storage integrity, authorization semantics and eligibility assumptions | The review brief | Qualified independent experts | DEF-01, DEF-02, DEF-13 | OUTSTANDING |
 | C6D Evidence and Proof Specification Review | Requirements that any evidence-verification system would have to meet | A requirements document, illustrated only with synthetic examples in isolated test environments | Independent review of the requirements | C6C | OUTSTANDING |
 | C7 Protocol Specification and Security Review | Prepare PPCR for assessment by protocol and security specialists | Review preparation: consensus compatibility, invariants, historical against current semantics, state transitions, consent, governance, economics, implementation risk, adversarial assumptions, activation | Ethereum protocol and security specialists, and client teams | C6C, C6D | OUTSTANDING |
@@ -62,7 +63,7 @@ None at present.
 
 Running Reth on the owner's computer is BLOCKED: Reth does not run on Windows, and WSL is not installed (C6B7D9, B3). C6B7D9 itself is not blocked, because other clients are available.
 
-Running Nethermind 2.3.0 offline using only its own options is BLOCKED: it contacted an IP-lookup service despite `--Network.EnableExternalIpResolution false` and explicit external addresses (C6B7D9 pilot P1, DEF-26). Isolation from outside the client, which only the owner can set up, is the alternative. The P1B plan compares the options (`reports/c6b7d9-p1-review-addendum/`).
+Running Nethermind 2.3.0 offline using only its own options is BLOCKED: it contacted an IP-lookup service despite `--Network.EnableExternalIpResolution false` and explicit external addresses (C6B7D9 pilot P1, DEF-26). Isolation from outside the client, which only the owner can set up, is the alternative. The P1B plan compares the options (`reports/c6b7d9-p1-review-addendum/`). P1B used one: the owner turned every network adapter off, and containment held for P1B's 12 runs (`reports/c6b7d9-pilot-p1b-nethermind/`).
 
 Work that needs people outside the project is OUTSTANDING, not BLOCKED. It becomes BLOCKED only if a needed party or resource is confirmed to be unavailable.
 

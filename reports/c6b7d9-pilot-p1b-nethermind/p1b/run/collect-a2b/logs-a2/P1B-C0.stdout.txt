@@ -1,0 +1,29 @@
+{
+ "run": "P1B-C0",
+ "wait": {
+  "reason": "target reached",
+  "seconds": 196.4,
+  "head": 8191,
+  "rpcUpAfterSeconds": 196.3
+ },
+ "checks": [
+  {
+   "name": "main",
+   "status": "PASS",
+   "failures": 0,
+   "informational": false,
+   "file": "check-main.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 3.2
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 935948288,
+ "dataDirBytes": 2190745735,
+ "nonLoopbackRemotes": [],
+ "containmentBreach": false
+}

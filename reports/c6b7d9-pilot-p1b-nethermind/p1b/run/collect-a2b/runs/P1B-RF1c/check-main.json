@@ -1,0 +1,275 @@
+{
+  "identity": {
+    "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+    "eth_chainId": "0x1",
+    "net_version": "1",
+    "net_peerCount": "0x0",
+    "eth_syncing": false,
+    "eth_blockNumber": "0x1fff"
+  },
+  "checkpoints": [
+    {
+      "block": 0,
+      "hash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+      "totalDifficulty": "not reported"
+    },
+    {
+      "block": 8191,
+      "hash": "0xa6860fefa339c963e1bb622526cc8dd4344eedd2a9b969e74de5cccc445fbed4",
+      "totalDifficulty": "not reported",
+      "proofs": [
+        {
+          "address": "0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+          "why": "coinbase of block 8191",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "558750000000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0x91404fd245647b7a1a62120407201eace266dc64",
+          "why": "coinbase of block 8190",
+          "nodes": 4,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "6875000000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+          "why": "coinbase of block 8189",
+          "nodes": 4,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "25156250000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13",
+          "why": "coinbase of block 8188",
+          "nodes": 6,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "2959375000000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+          "why": "coinbase of block 8187",
+          "nodes": 5,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "106562500000000000000",
+            "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+            "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+          },
+          "present": true
+        },
+        {
+          "address": "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+          "why": "absent-account probe",
+          "nodes": 4,
+          "verified": true,
+          "returned": {
+            "nonce": 0,
+            "balance": "0",
+            "storageHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "codeHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "present": false
+        }
+      ]
+    }
+  ],
+  "receiptSamples": [
+    {
+      "block": 46147,
+      "why": [
+        "first block with transactions"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    },
+    {
+      "block": 119416,
+      "why": [
+        "most transactions in epochs 0-15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    },
+    {
+      "block": 131070,
+      "why": [
+        "last block with transactions in epoch 15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    }
+  ],
+  "head": 8191,
+  "checks": {
+    "chainId1": true,
+    "noPeers": true,
+    "genesisHash": true,
+    "cp0:blockReturned": true,
+    "cp0:headerFieldsEqualArchive": true,
+    "cp0:recomputedHashEqualsReturned": true,
+    "cp0:hashEqualsExpected": true,
+    "cp8191:blockReturned": true,
+    "cp8191:headerFieldsEqualArchive": true,
+    "cp8191:recomputedHashEqualsReturned": true,
+    "cp8191:hashEqualsExpected": true,
+    "cp8191:stateRootEqualsGethReported": true,
+    "cp8191:returnedFieldsEqualProof:0xb5edd17d2582a94610ebf0c6832c1652ebbbe210": true,
+    "cp8191:returnedFieldsEqualProof:0x91404fd245647b7a1a62120407201eace266dc64": true,
+    "cp8191:returnedFieldsEqualProof:0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1": true,
+    "cp8191:returnedFieldsEqualProof:0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13": true,
+    "cp8191:returnedFieldsEqualProof:0xacc8decdfdcbed202b8632947c60487494f5d2c7": true,
+    "cp8191:absentAccountConsistent:0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd": true,
+    "cp8191:absentProbeIsAbsent": true
+  },
+  "failures": [],
+  "notes": [
+    "block 0: the node does not report a total difficulty",
+    "block 8191: the node does not report a total difficulty"
+  ],
+  "url": "http://127.0.0.1:18545",
+  "checkpointsRequested": [
+    0,
+    8191
+  ],
+  "proofsAt": [
+    8191
+  ],
+  "seconds": 0.1,
+  "rpcCalls": [
+    {
+      "method": "web3_clientVersion",
+      "params": [],
+      "ms": 2
+    },
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "ms": 1
+    },
+    {
+      "method": "net_version",
+      "params": [],
+      "ms": 2
+    },
+    {
+      "method": "net_peerCount",
+      "params": [],
+      "ms": 3
+    },
+    {
+      "method": "eth_syncing",
+      "params": [],
+      "ms": 5
+    },
+    {
+      "method": "eth_blockNumber",
+      "params": [],
+      "ms": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 23
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1fff",
+        false
+      ],
+      "ms": 1
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xb5edd17d2582a94610ebf0c6832c1652ebbbe210",
+        [],
+        "0x1fff"
+      ],
+      "ms": 29
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x91404fd245647b7a1a62120407201eace266dc64",
+        [],
+        "0x1fff"
+      ],
+      "ms": 2
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0x9f29a11e58479e87f4d10413ec0cf7f3ff34c4c1",
+        [],
+        "0x1fff"
+      ],
+      "ms": 1
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xf927a40c8b7f6e07c5af7fa2155b4864a4112b13",
+        [],
+        "0x1fff"
+      ],
+      "ms": 1
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xacc8decdfdcbed202b8632947c60487494f5d2c7",
+        [],
+        "0x1fff"
+      ],
+      "ms": 1
+    },
+    {
+      "method": "eth_getProof",
+      "params": [
+        "0xed6a26f9915d71a4f2bb289c4f2fe7e9ef3260fd",
+        [],
+        "0x1fff"
+      ],
+      "ms": 2
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,62 @@
+{
+  "root": "D:\\PPCR_C6B7D9_P1B",
+  "client": "D:\\PPCR_C6B7D9_PILOT\\client\\nethermind.exe",
+  "specs": "D:\\PPCR_C6B7D9_P1B\\specs",
+  "runs": "D:\\PPCR_C6B7D9_P1B\\runs",
+  "logs": "D:\\PPCR_C6B7D9_P1B\\logs",
+  "dbRoot": "D:\\PPCR_C6B7D9_P1B\\db",
+  "runnerDir": "<home>\\ai-agent\\PPCR_C6B7D9\\p1b\\run\\preflight-dryrun-v3\\runner",
+  "bundleExtractDir": "D:\\PPCR_C6B7D9_P1B\\dotnet-extract",
+  "names": [
+    "P1B-C0",
+    "P1B-N1",
+    "P1B-N2",
+    "P1B-N3",
+    "P1B-N4",
+    "P1B-N5",
+    "P1B-N6",
+    "P1B-RF1a",
+    "P1B-RF1b",
+    "P1B-RF1c",
+    "P1B-RF2",
+    "P1B-RF2r"
+  ],
+  "followups": [
+    "P1B-C0q",
+    "P1B-N1q",
+    "P1B-N2q",
+    "P1B-N3q",
+    "P1B-N4q",
+    "P1B-N5q",
+    "P1B-N6q",
+    "P1B-RF2q"
+  ],
+  "netwatchKnown": [
+    "5.9.17.229",
+    "2a01:4f8:160:91c1::10",
+    "2607:f2d8:1:3c::4"
+  ],
+  "totalCapBytes": 150000000000,
+  "maxRuns": 12,
+  "maxFollowups": 9,
+  "minFreeBytes": 160000000000,
+  "expectedMinutes": "55 to 70",
+  "manifests": {
+    "client": {
+      "path": "D:\\PPCR_C6B7D9_P1B\\manifests\\client.json",
+      "base": "D:\\PPCR_C6B7D9_PILOT\\client"
+    },
+    "inputs": {
+      "path": "D:\\PPCR_C6B7D9_P1B\\manifests\\inputs.json",
+      "base": "D:\\PPCR_C6B7D9_P1B"
+    },
+    "specs": {
+      "path": "D:\\PPCR_C6B7D9_P1B\\manifests\\specs.json",
+      "base": "D:\\PPCR_C6B7D9_P1B\\specs"
+    },
+    "expected": {
+      "path": "D:\\PPCR_C6B7D9_P1B\\manifests\\expected.json",
+      "base": "D:\\PPCR_C6B7D9_P1B\\expected"
+    }
+  }
+}

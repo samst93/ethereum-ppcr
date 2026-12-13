@@ -1,0 +1,415 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_evaluate_test.py",
+  "Scenarios": {
+    "good": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED",
+        "P1B-N3": "REJECTED",
+        "P1B-N6": "ACCEPTED_NODE_RECEIPT",
+        "Resources": "MEASURED",
+        "P1B-N1": "REJECTED_AS_EXPECTED"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED",
+        "P1B-N3": "REJECTED",
+        "P1B-N6": "ACCEPTED_NODE_RECEIPT",
+        "Resources": "MEASURED",
+        "P1B-N1": "REJECTED_AS_EXPECTED"
+      },
+      "problems": []
+    },
+    "breach": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "launcher gate readings failed: {'P1B-N4': ['during the run (at 50 s)']}"
+      ]
+    },
+    "established": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "watcher: {'entry': 'tcp6 <own-address>:50000 -> [2607:f2d8:1:3c::4]:443 ESTABLISHED', 'rules': ['open connection'], 'utc': '2026-12-13T22:25:20Z', 'runs': ['P1B-N2'], 'attributed': 'by process ID'}"
+      ]
+    },
+    "attempt": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED",
+        "clientFindings": 1
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED",
+        "clientFindings": 1
+      },
+      "problems": []
+    },
+    "timewait": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "watcher: {'entry': 'tcp6 <own-address>:50002 -> [2607:f2d8:1:3c::4]:443 TIME_WAIT', 'rules': ['closed connection on a node port'], 'utc': '2026-12-13T22:25:20Z', 'runs': ['P1B-N1', 'P1B-N2'], 'attributed': 'by port and time only: circumstantial (T6)'}"
+      ]
+    },
+    "netstatEstablished": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "P1B-N5: netstat shows an established connection: tcp 0.0.0.0:1 -> 5.9.17.229:443 ESTABLISHED"
+      ]
+    },
+    "n6rejected": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N6": "REJECTED_BY_IMPORT"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N6": "REJECTED_BY_IMPORT"
+      },
+      "problems": []
+    },
+    "n6archive": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N6": "ACCEPTED_ARCHIVE_RECEIPT"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N6": "ACCEPTED_ARCHIVE_RECEIPT"
+      },
+      "problems": []
+    },
+    "n6inconclusive": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N6": "INCONCLUSIVE"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N6": "INCONCLUSIVE"
+      },
+      "problems": []
+    },
+    "n3accepted": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N3": "ACCEPTED"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N3": "ACCEPTED"
+      },
+      "problems": []
+    },
+    "notRejected": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "P1B-N1": "NOT_REJECTED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "P1B-N1": "NOT_REJECTED"
+      },
+      "problems": []
+    },
+    "noReason": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N4": "REJECTED_REASON_UNCONFIRMED"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N4": "REJECTED_REASON_UNCONFIRMED"
+      },
+      "problems": []
+    },
+    "patternInControl": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N2": "REJECTED_REASON_UNCONFIRMED"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N2": "REJECTED_REASON_UNCONFIRMED"
+      },
+      "problems": []
+    },
+    "notEstablished": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "NOT_STARTED",
+        "ContainmentVerdict": "NOT_ESTABLISHED"
+      },
+      "got": {
+        "P1BVerdict": "NOT_STARTED",
+        "ContainmentVerdict": "NOT_ESTABLISHED"
+      },
+      "problems": []
+    },
+    "testMode": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "the runner was in test mode"
+      ]
+    },
+    "sequencerGate": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "sequencer gate readings failed: ['gate-after-P1B-N3.json']",
+        "the sequencer's reading after P1B-N3 recorded no transmit counters"
+      ]
+    },
+    "missing": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "INCOMPLETE",
+        "P1B-N2": "NOT_RUN"
+      },
+      "got": {
+        "P1BVerdict": "INCOMPLETE",
+        "P1B-N2": "NOT_RUN"
+      },
+      "problems": []
+    },
+    "followup": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N1": "REJECTED_AS_EXPECTED"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "P1B-N1": "REJECTED_AS_EXPECTED"
+      },
+      "problems": []
+    },
+    "needsFollowup": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "INCOMPLETE",
+        "P1B-N1": "NEEDS_FOLLOWUP"
+      },
+      "got": {
+        "P1BVerdict": "INCOMPLETE",
+        "P1B-N1": "NEEDS_FOLLOWUP"
+      },
+      "problems": []
+    },
+    "capped": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "Resources": "CAPPED"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "Resources": "CAPPED"
+      },
+      "problems": []
+    },
+    "t2": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL"
+      },
+      "problems": []
+    },
+    "tempChanged": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL"
+      },
+      "problems": []
+    },
+    "unnaturalStop": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N4": "INCONCLUSIVE"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N4": "INCONCLUSIVE"
+      },
+      "problems": []
+    },
+    "n3timeout": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N3": "INCONCLUSIVE"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N3": "INCONCLUSIVE"
+      },
+      "problems": []
+    },
+    "n6floor": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N6": "INCONCLUSIVE"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "P1B-N6": "INCONCLUSIVE"
+      },
+      "problems": []
+    },
+    "passedThenStopped": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "P1B-N5": "NOT_REJECTED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "P1B-N5": "NOT_REJECTED"
+      },
+      "problems": []
+    },
+    "floorCapped": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PARTIAL",
+        "Resources": "CAPPED"
+      },
+      "got": {
+        "P1BVerdict": "PARTIAL",
+        "Resources": "CAPPED"
+      },
+      "problems": []
+    },
+    "transmitted": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "a hardware network interface transmitted between the start of containment and the sequencer's reading after P1B-N3: [{'ifIndex': 9, 'name': 'Wi-Fi', 'change': {'outUcastPkts': 3}}]"
+      ]
+    },
+    "noCountersInALauncherReading": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "the launcher's reading after P1B-N4 stopped recorded no transmit counters"
+      ]
+    },
+    "noCountersAtTheStart": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "ContainmentVerdict": "FAILED"
+      },
+      "problems": [
+        "the reading that established containment recorded no transmit counters"
+      ]
+    },
+    "receiveOnlyChangeIgnored": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED"
+      },
+      "got": {
+        "P1BVerdict": "PASS_P1B",
+        "ContainmentVerdict": "CONTAINED"
+      },
+      "problems": []
+    },
+    "c0fail": {
+      "pass": true,
+      "expected": {
+        "P1BVerdict": "FAIL",
+        "P1B-C0": "FAIL"
+      },
+      "got": {
+        "P1BVerdict": "FAIL",
+        "P1B-C0": "FAIL"
+      },
+      "problems": []
+    }
+  },
+  "Status": "PASS"
+}

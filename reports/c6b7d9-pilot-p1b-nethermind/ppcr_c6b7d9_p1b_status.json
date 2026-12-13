@@ -1,0 +1,550 @@
+{
+  "Stage": "C6B7D9 pilot P1B: Nethermind 2.3.0 controls and resource measurements, run offline on the owner's computer (E3)",
+  "Date": "2026-12-13",
+  "Status": "RUN_COMPLETE_EVALUATED",
+  "P1BVerdict": "PARTIAL",
+  "ContainmentVerdict": "CONTAINED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ClassificationVocabulary": [
+    "VERIFIED",
+    "REPORTED",
+    "CORROBORATED",
+    "ASSUMPTION",
+    "OUTSTANDING",
+    "NOT_ESTABLISHED",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "WhyPartial": "PASS_P1B requires N1, N2, N4 and N5 REJECTED_AS_EXPECTED. N5 is REJECTED_REASON_UNCONFIRMED: head 0 as expected, but the log pattern fixed before the run (invalid ... difficulty, one line) did not match Nethermind's wording ('incorrect difficulty', after a header printed over several lines). The verdict stands.",
+  "Environment": {
+    "name": "E3",
+    "chosenBy": "the owner",
+    "description": "the owner's computer with every network adapter off (Airplane mode), for the length of the sequence",
+    "limits": [
+      "IC2 met only weakly: the client and inputs were already on the computer",
+      "not a dedicated environment",
+      "RF1 measured under Windows only",
+      "containment checked by nobody other than the owner"
+    ]
+  },
+  "Attempts": [
+    {
+      "attempt": 1,
+      "tools": "tool-v2",
+      "config": {
+        "file": "runner_config.json",
+        "sha256": "bf3acf797df1399b9ea1d3dbae942bfbd220da97a1c4f1019fc366d48635c462"
+      },
+      "startedUTC": "2026-12-13T13:11:47Z",
+      "endedUTC": "2026-12-13T13:13:53Z",
+      "status": "INTERRUPTED",
+      "containment": "NOT_ESTABLISHED",
+      "runs": 0,
+      "cause": "62 readings, all failing only P2 and P4: Windows keeps the Wi-Fi's default routes in Airplane mode and tool-v2's gate counted routes whatever their interface's state; the owner stopped the wait with Ctrl+C"
+    },
+    {
+      "attempt": 2,
+      "tools": "tool-v3",
+      "config": {
+        "file": "runner_config_a2.json",
+        "sha256": "86900289da0e69ce4b322c5035c88b2df142d6b352d28a6f45d46bc9cb85c210"
+      },
+      "startedUTC": "2026-12-13T13:48:53Z",
+      "containmentEstablishedUTC": "2026-12-13T13:49:20Z",
+      "endedUTC": "2026-12-13T14:41:30Z",
+      "status": "SEQUENCE_DONE",
+      "runs": 12,
+      "followups": 0,
+      "sequenceSeconds": 3129.3
+    }
+  ],
+  "PlanRevisions": [
+    {
+      "file": "p1b/ppcr_c6b7d9_p1b_plan_revision_1.md",
+      "sha256": "f4eba48791bbd0d9e4e05445fabf036c3126a0b718ea0954566a106ae9dd257a"
+    },
+    {
+      "file": "p1b/ppcr_c6b7d9_p1b_plan_revision_2.md",
+      "rawSha256": "a20a90917070bd920f424cfe18785dd6105988d1c92bb0ae68ac2119f8c3dfbc",
+      "publishedCopySha256": "9878db4da3f8557bfa3a2627616b48c75eeb9a4e9e20b773c0423ec8e1946874",
+      "note": "published as a copy with the home folder replaced (T4); the approval pins the raw file"
+    }
+  ],
+  "Approvals": [
+    {
+      "file": "p1b/run/approval/ppcr_c6b7d9_p1b_owner_approval.md",
+      "sha256": "aa6976191cc88444e6a4789c4a43fcb03fccd4eb5d533041433b901641df1844",
+      "covers": "attempt 1",
+      "recordedUTC": "2026-12-13T01:52:40Z"
+    },
+    {
+      "file": "p1b/run/approval-a2/ppcr_c6b7d9_p1b_owner_approval_a2.md",
+      "sha256": "520b06ba0478d6af676dcc0e5c4a67a118735af2cf4d90f790daee8ef54e014b",
+      "covers": "revision P1B-2 and attempt 2",
+      "recordedUTC": "2026-12-13T14:49:12Z",
+      "note": "the owner's 'Approved' reached Claude after attempt 2 had finished, because the computer was offline; the record says so"
+    }
+  ],
+  "Tools": {
+    "tool-v1": {
+      "status": "FAILED_FREEZE",
+      "pinFileSha256": "7aad6af6db2059fcdb2dbfc67e74b46b9d1c07e836e0120258c0850a27df245d",
+      "used": false
+    },
+    "tool-v2": {
+      "status": "FROZEN",
+      "pinFileSha256": "fccae6a2f50b130dfca770c3c0517eb2601aa013368fd3595338536a1741c2fb",
+      "usedFor": "attempt 1"
+    },
+    "tool-v3": {
+      "status": "FROZEN",
+      "pinFileSha256": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+      "usedFor": "attempt 2",
+      "changedFromToolV2": [
+        "ppcr_c6b7d9_p1b_evaluate.py",
+        "ppcr_c6b7d9_p1b_evaluate_test.py",
+        "ppcr_c6b7d9_p1b_gate.py",
+        "ppcr_c6b7d9_p1b_gate_test.py",
+        "ppcr_c6b7d9_p1b_runner.py",
+        "ppcr_c6b7d9_p1b_runner_test.py"
+      ]
+    }
+  },
+  "Tests": {
+    "tool-v2": {
+      "gate": "19/19",
+      "collect": "9/9",
+      "evaluate": "28/28",
+      "launch": "28/28",
+      "sequence": "13/13",
+      "runner": "13/13"
+    },
+    "tool-v3": {
+      "gate": "45/45",
+      "collect": "9/9",
+      "evaluate": "32/32",
+      "launch": "28/28",
+      "sequence": "13/13",
+      "runner": "16/16"
+    }
+  },
+  "Containment": {
+    "verdict": "CONTAINED",
+    "problems": [],
+    "established": {
+      "atUTC": "2026-12-13T13:49:20Z",
+      "waitedSeconds": 26.1,
+      "canary": "both attempts failed locally with 10065 within 2 ms; no transmission"
+    },
+    "gateReadings": {
+      "sequencer": 24,
+      "launcherBeforeAfter": 24,
+      "launcherDuringRuns": 883,
+      "final": 1,
+      "failed": 0
+    },
+    "transmitCounters": {
+      "readingsCompared": 49,
+      "changes": 0,
+      "values": {
+        "Wi-Fi": {
+          "outOctets": 29130273,
+          "outUcastPkts": 31058,
+          "outNUcastPkts": 655
+        },
+        "Ethernet": 0,
+        "Ethernet 2": 0
+      }
+    },
+    "watcher": {
+      "status": "NO_FINDINGS",
+      "readings": 12340,
+      "errors": 0,
+      "gapSeconds": {
+        "mean": 0.2536,
+        "p99": 0.2514,
+        "max": 2.0498
+      },
+      "startedUTC": "2026-12-13T13:49:21Z",
+      "endedUTC": "2026-12-13T14:41:30Z",
+      "endReason": "until-file present"
+    },
+    "clientFindings": 0,
+    "routesUnderContainment": "the Wi-Fi's immortal IPv4 default route stayed throughout; its IPv6 default route (815 s left at 13:49:20) expired during the sequence; both recorded with interface status down"
+  },
+  "Controls": {
+    "P1B-C0": {
+      "verdict": "PASS",
+      "finalHead": null,
+      "waitReason": null
+    },
+    "P1B-N1": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "finalHead": 0,
+      "waitReason": "head unchanged for 90 s"
+    },
+    "P1B-N2": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "finalHead": 0,
+      "waitReason": "head unchanged for 90 s"
+    },
+    "P1B-N4": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "finalHead": 8190,
+      "waitReason": "head unchanged for 90 s"
+    },
+    "P1B-N5": {
+      "verdict": "REJECTED_REASON_UNCONFIRMED",
+      "finalHead": 0,
+      "waitReason": "head unchanged for 90 s"
+    },
+    "P1B-N3": {
+      "verdict": "ACCEPTED",
+      "finalHead": 8191,
+      "waitReason": "target reached"
+    },
+    "P1B-N6": {
+      "verdict": "REJECTED_BY_IMPORT",
+      "finalHead": 40959,
+      "waitReason": "head unchanged for 120 s"
+    }
+  },
+  "N5PostRunReading": {
+    "classification": "REPORTED",
+    "doesNotChangeVerdict": true,
+    "nodeLines": [
+      "Invalid block header (Hash: 0x88e96d4537bea4d9c05d12549907b32561d3bf31f45aae734cdc119f13406cb6 ... ) - incorrect difficulty 17171480576 instead of 16349396992",
+      "Invalid block header (0x88e96d...6cb6) - seal parameters incorrect",
+      "The import failed with the message: Block validation failed: InvalidSealParameters: Could not be validated."
+    ]
+  },
+  "Resources": {
+    "verdict": "MEASURED",
+    "rows": [
+      {
+        "run": "P1B-C0",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 199.6,
+        "bytes": 2190745148,
+        "bytesOnDisk": 2190745148,
+        "arenaFiles": 2,
+        "arenaBytes": 2147483648,
+        "arenaBytesOnDisk": 2147483648,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 935948288
+      },
+      {
+        "run": "P1B-RF1a",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 66.1,
+        "bytes": 29015976588,
+        "bytesOnDisk": 29015976588,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 588218368
+      },
+      {
+        "run": "P1B-RF1b",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 65.1,
+        "bytes": 29016752677,
+        "bytesOnDisk": 29016752677,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 593436672
+      },
+      {
+        "run": "P1B-RF1c",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 17.7,
+        "bytes": 29017448642,
+        "bytesOnDisk": 29017448642,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 588034048
+      },
+      {
+        "run": "P1B-RF2",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 145.4,
+        "bytes": 176261450,
+        "bytesOnDisk": 176261450,
+        "arenaFiles": 2,
+        "arenaBytes": 134217728,
+        "arenaBytesOnDisk": 134217728,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 1367515136
+      },
+      {
+        "run": "P1B-RF2r",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 15.8,
+        "bytes": 1835706928,
+        "bytesOnDisk": 1835706928,
+        "arenaFiles": 27,
+        "arenaBytes": 1811939328,
+        "arenaBytesOnDisk": 1811939328,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 591241216
+      }
+    ],
+    "RF3": {
+      "dataFolders": 8,
+      "bytes": 37504244862,
+      "bytesOnDisk": 37504244862
+    },
+    "findings": [
+      "the first restart adds 25 arena files of the configured size (2 -> 27), in both data folders",
+      "two further restarts added none (growth under 1 MB each)",
+      "the growth scales with the arena file size: 25 x 1 GiB vs 25 x 64 MiB",
+      "the files are fully allocated on Windows (size on disk equals length; none sparse)"
+    ],
+    "interpretation": "by the plan's pre-stated rule, growth that shrinks with the file size means reserved space; contents not inspected",
+    "notShown": [
+      "larger databases (RF4 excluded)",
+      "Linux",
+      "a full-history database"
+    ]
+  },
+  "ToolRules": {
+    "T1": true,
+    "T2": true,
+    "T3": "no criterion changed after the runs",
+    "T4": "records copied with personal data replaced (collect-a2b; redacted copies of six further files in publish-redacted-a2)",
+    "T5": "kept: tool-v1, attempt 1, the first collection",
+    "T6": "no finding needed attributing",
+    "T7": "the watcher covered the whole sequence"
+  },
+  "MethodErrors": [
+    "tool-v2's gate counted default routes on interfaces that were down (attempt 1); fixed in revision P1B-2",
+    "N5's log pattern was too narrow for Nethermind's wording; found after the run; not changed",
+    "the first collection call repeated an option that keeps only its last value; repeated into collect-a2b",
+    "attempt 2's approval was recorded after the run"
+  ],
+  "Claims": [
+    {
+      "id": "P1B-C1",
+      "claim": "Attempt 2 used the approved tools (tool-v3, all 20 pins checked by its preflight) and the approved configuration",
+      "classification": "VERIFIED",
+      "basis": "runner record Preflight and Config; approval record approval-a2"
+    },
+    {
+      "id": "P1B-C2",
+      "claim": "No network interface other than loopback was up while containment held",
+      "classification": "VERIFIED",
+      "basis": "931 gate readings: 24 sequencer, 24 launcher before/after, 883 launcher during runs (every 2 s), plus the final reading; all passed"
+    },
+    {
+      "id": "P1B-C3",
+      "claim": "No hardware network adapter transmitted from the check that established containment to the final check",
+      "classification": "VERIFIED",
+      "basis": "transmit counters (bytes, unicast, non-unicast) of Wi-Fi, Ethernet and Ethernet 2 equal in 49 readings"
+    },
+    {
+      "id": "P1B-C4",
+      "claim": "No TCP connection to a non-loopback address appeared during the sequence",
+      "classification": "VERIFIED",
+      "basis": "network watcher: 12,340 readings at 0.25 s, no findings, largest gap 2.05 s, covering every run; launcher netstat samples every 4 s"
+    },
+    {
+      "id": "P1B-C5",
+      "claim": "The client attempted no outside connection",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "under containment an attempt fails locally (the canary failed in 2 ms) and a name lookup fails without a DNS server, so attempts are invisible to the watcher"
+    },
+    {
+      "id": "P1B-C6",
+      "claim": "Only interfaces that are up pass packets, so default routes on a down interface cannot carry traffic",
+      "classification": "ASSUMPTION",
+      "basis": "RFC 2863 operational status, as P1's P1 check assumed; the transmit counters are the check on it"
+    },
+    {
+      "id": "P1B-C7",
+      "claim": "The client that ran is the signed release: 596 of 596 bundled files in the extract folder equal P1's bundle manifest",
+      "classification": "VERIFIED",
+      "basis": "run/bundle-a2 (tool status FAIL only for the node's own log.txt); runner preflight checked the client files against P1's inventory"
+    },
+    {
+      "id": "P1B-C8",
+      "claim": "P1B-C0: headers at blocks 0 and 8,191 equal the archive's and hash to the expected values; the state root at 8,191 equals geth's; five present-account proofs and one absent-account proof verify against it",
+      "classification": "VERIFIED",
+      "basis": "runs/P1B-C0/check-main.json"
+    },
+    {
+      "id": "P1B-C9",
+      "claim": "The era import rejects an archive whose checksum line does not match (N1)",
+      "classification": "VERIFIED",
+      "basis": "head 0; checksum line in its own output, none in C0's"
+    },
+    {
+      "id": "P1B-C10",
+      "claim": "The era import rejects an altered archive when run with trusted accumulators (N2)",
+      "classification": "VERIFIED",
+      "basis": "head 0; accumulator line in its own output, none in C0's or P1's R1"
+    },
+    {
+      "id": "P1B-C11",
+      "claim": "The era import rejects a block whose state root is wrong, after executing it (N4)",
+      "classification": "VERIFIED",
+      "basis": "head 8,190; invalid state root lines in its own output, none in C0's"
+    },
+    {
+      "id": "P1B-C12",
+      "claim": "Under a chain specification with Homestead at block 1, the import stops at head 0 (N5)",
+      "classification": "VERIFIED",
+      "basis": "head 0, never higher; genesis matched"
+    },
+    {
+      "id": "P1B-C13",
+      "claim": "N5's rejection was for the block's difficulty",
+      "classification": "REPORTED",
+      "basis": "the node's log: 'incorrect difficulty 17171480576 instead of 16349396992', read after the run; the pattern fixed before the run did not match, so the fixed criterion did not confirm it"
+    },
+    {
+      "id": "P1B-C14",
+      "claim": "Without trusted accumulators, the era import accepts a header whose proof of work is invalid (N3)",
+      "classification": "VERIFIED (block 8,191 only)",
+      "basis": "head 8,191 with hash 0xe8ba0185...64fe; P1's craft record: geth-based checker reports 'invalid mix digest' for that block; input SHA-256 5c35abf8...c8eb"
+    },
+    {
+      "id": "P1B-C15",
+      "claim": "The era import rejects an archive whose receipt does not match the header's receipt root (N6)",
+      "classification": "VERIFIED (block 46,147 only)",
+      "basis": "log: 'Mismatched receipt root. Block number 46147'; head 40,959, never higher"
+    },
+    {
+      "id": "P1B-C16",
+      "claim": "The first restart of a database adds 25 arena files of the configured size, fully allocated; later restarts add none",
+      "classification": "VERIFIED (Windows; two 8,192-block databases, arena sizes 1 GiB and 64 MiB)",
+      "basis": "RF1a-c, RF2, RF2r data folder measurements"
+    },
+    {
+      "id": "P1B-C17",
+      "claim": "The disk budget of a full run can be set",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "RF4 not run; Linux not tested"
+    },
+    {
+      "id": "P1B-C18",
+      "claim": "Nethermind agrees with geth beyond block 8,191",
+      "classification": "NOT_ESTABLISHED by P1B (not tested here)",
+      "basis": "not tested here; P1's checkpoints to 131,071 keep their own classifications"
+    },
+    {
+      "id": "P1B-C19",
+      "claim": "The node serves receipts it computed, not the archive's (N6's purpose)",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "the import rejected archive 5 on its receipt root before any receipt of block 46,147 could be read; P1's K3 stays NOT_ESTABLISHED"
+    },
+    {
+      "id": "P1B-C20",
+      "claim": "The added arena files are reserved space, not data",
+      "classification": "CORROBORATED",
+      "basis": "the plan's rule fixed before the runs (growth that scales with the file size), full allocation, and no growth on later restarts; the files' contents were not inspected"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 13,
+    "NOT_ESTABLISHED": 4,
+    "ASSUMPTION": 1,
+    "REPORTED": 1,
+    "CORROBORATED": 1
+  },
+  "RegisterChanges": {
+    "DEF-05": {
+      "status": "OUTSTANDING",
+      "change": "progress: P1B's controls under containment (C0 PASS; N1, N2, N4 rejected as expected; N5 rejected, reason unconfirmed; N3 accepted; N6 rejected by import)"
+    },
+    "DEF-26": {
+      "status": "OUTSTANDING",
+      "change": "P1B meets the first alternative of the closing criterion for its 12 runs (isolation outside the client, fast watcher, no outside connection); kept open for review: the checks were made by the AI assistant that evaluates them, the client's behaviour is unexplained, and every later run needs the same containment"
+    },
+    "DEF-27": {
+      "status": "OUTSTANDING",
+      "change": "P1's lost files are still lost; P1B kept every tool version (T1), so the gap did not recur"
+    },
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "bounded on Windows for 8,192-block databases: the first restart adds 25 arena files of the configured size, later restarts none; a full run's disk budget still needs RF4"
+    }
+  },
+  "Independence": {
+    "implementation": "execution yes (Nethermind C#, geth Go); checking tools, expected values and containment checks no (same AI assistant)",
+    "executionClient": "Nethermind 2.3.0 for these controls and blocks 1 to 8,191; the full comparison (DEF-05) outstanding",
+    "computingEnvironment": "no (the owner's computer; DEF-09)",
+    "dataSource": "no (C6B7D8's era1 archives and P1's crafted controls)",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "Records": {
+    "evaluation": {
+      "file": "p1b/run/evaluate-a2/ppcr_c6b7d9_p1b_evaluation.json",
+      "sha256": "e9d95bd294083f74bbd2353ce2462cdb316e5c3bd40175e6817895613bf44afb",
+      "exitCode": 1
+    },
+    "collect": {
+      "file": "p1b/run/collect-a2b/ppcr_c6b7d9_p1b_collect.json",
+      "sha256": "4d4e4e3f44ca7fb72ba8fe918643e8fddc65c8a1b75acb6d62852dc40768b373"
+    },
+    "redactedCopies": {
+      "file": "p1b/run/publish-redacted-a2/ppcr_c6b7d9_p1b_collect.json",
+      "sha256": "0c9d18e74a59055cefec358d6b932fb55e72b14b156b8add1d51cf30b4702b63"
+    },
+    "bundleCheck": {
+      "file": "p1b/run/bundle-a2/ppcr_c6b7d9_p1b_unpacked_check.json",
+      "sha256": "2b8427648610adf45d5454f2d6d69a9bc9940369e0b473ba716e16fa7dc7e9ed",
+      "toolStatus": "FAIL",
+      "note": "596 of 596 bundled files equal; one extra file, the node's own log.txt"
+    },
+    "freeze": {
+      "tool-v2": "2d54a6457b7562deefeaae8cbcf1e9f546118752c807144b2ce6f8b94cb20499",
+      "tool-v3": "5ca92a28afdc34c65ca660970e8099935d5936f346ab2f9f994ede594e08c60b"
+    },
+    "bundleManifest": {
+      "file": "P1's pilot/run/bundle/ppcr_c6b7d9_pilot_bundle_manifest.json",
+      "sha256": "75acb4109a6145d52a22379089c606060a9730897c7f686ab9db29f5d5ecfccc"
+    },
+    "notPublished": [
+      "ppcr_c6b7d9_p1b_collect_test.py in tool-v2 and tool-v3 (identical, SHA-256 21c496e4470aa72e0a821ff1af078b0bee3e1ec0482414a0fbcbbf08c4dbf6b7): withheld because the staging screen refuses its test e-mail string, an address at the reserved example.org domain; its pin is in each folder's SHA256SUMS.txt and its results are published",
+      "the databases (37.5 GB) and the raw records on D: (local only)",
+      "the inputs (P1's published archives and crafted controls)",
+      "p1b/dev and p1b/scratch (development)",
+      "the first, incomplete collection run/collect-a2 (a subset of collect-a2b; kept locally)",
+      "the tests' working folders inside run/tests and run/tests-v3 (about 131 MB each); their results, exit codes and output are published"
+    ]
+  },
+  "Software": {
+    "client": "Nethermind 2.3.0+8b187c8c (windows-x64, .NET 11.0.0), P1's verified release, used in place",
+    "python": "3.15.2",
+    "os": "Windows 11 Home 10.0.26200"
+  },
+  "RemainingRequirements": [
+    "N5's reason under a fixed criterion (optional; a revised criterion and an approved run)",
+    "DEF-26: review of whether P1B's containment closes it for P1B's runs; containment of any later run",
+    "DEF-28 and P2's disk budget: RF4 with its own approval; a Linux comparison in an environment the owner chooses",
+    "the gate G1 to G7 before P2",
+    "DEF-05: blocks 1 to 4,501,968 executed by the second client and compared under the framework",
+    "independent human review and third-party reproduction (C8)"
+  ],
+  "AIAssistance": "Claude wrote the tools, tests, plan revisions, evaluation and this report; the owner chose the environment, approved each step, turned the network off and on, and started the runs; ChatGPT has not yet reviewed P1B.",
+  "RecordedUTC": "2026-12-13T14:59:48Z"
+}

@@ -1,0 +1,601 @@
+{
+  "Stage": "C6B7D9 pilot P1B (Nethermind), environment E3, runner",
+  "Tool": "ppcr_c6b7d9_p1b_runner.py",
+  "Python": "3.15.2",
+  "StartedUTC": "2026-12-13T13:48:53Z",
+  "TestMode": false,
+  "ActiveCheck": true,
+  "Config": {
+    "file": "runner_config_a2.json",
+    "sha256": "86900289da0e69ce4b322c5035c88b2df142d6b352d28a6f45d46bc9cb85c210"
+  },
+  "Names": [
+    "P1B-C0",
+    "P1B-N1",
+    "P1B-N2",
+    "P1B-N3",
+    "P1B-N4",
+    "P1B-N5",
+    "P1B-N6",
+    "P1B-RF1a",
+    "P1B-RF1b",
+    "P1B-RF1c",
+    "P1B-RF2",
+    "P1B-RF2r"
+  ],
+  "CtrlCProcessingEnabled": true,
+  "Preflight": {
+    "toolSums": {
+      "file": "SHA256SUMS.txt",
+      "sha256": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+      "expected": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033"
+    },
+    "tools": {
+      "files": 20,
+      "problems": [],
+      "runnerListed": true
+    },
+    "specs": {
+      "manifest": "specs.json",
+      "sha256": "ebabff0ef29c0227d87400edabc736fb4206022d07218cf7e9c30965f3c13b86",
+      "files": 20,
+      "problems": []
+    },
+    "inputs": {
+      "manifest": "inputs.json",
+      "sha256": "c52077929b9a85264d0740a38461fe386f137b6a7ea912eed8e898e3486e2931",
+      "files": 36,
+      "problems": []
+    },
+    "client": {
+      "manifest": "client.json",
+      "sha256": "7ef5edac9aa3168425b2cfaf5a065f1cd0ae11ae6152563726184573772d050b",
+      "files": 31,
+      "problems": []
+    },
+    "expected": {
+      "manifest": "expected.json",
+      "sha256": "d97b191c20566bda59cac1dd770edf94a123f58696835ea07e5209629dbdd2a1",
+      "files": 1,
+      "problems": []
+    },
+    "specChecks": "all specs pass",
+    "nethermindRunning": [],
+    "diskFree": 1180268756992,
+    "problems": []
+  },
+  "TempNetBefore": {
+    "exists": true,
+    "folders": {
+      "nethermind/1cQcSG76FcIB": {
+        "files": 597,
+        "newestUTC": "2026-12-12T21:14:33Z"
+      }
+    }
+  },
+  "Waiting": {
+    "established": true,
+    "atUTC": "2026-12-13T13:49:20Z",
+    "waitedSeconds": 26.1,
+    "readings": 14,
+    "fullCheck": {
+      "utc": "2026-12-13T13:49:20Z",
+      "epoch": 1797169760.949,
+      "activeRequested": true,
+      "passed": true,
+      "failures": [],
+      "interfaces": [
+        {
+          "name": "Ethernet",
+          "ifIndex": 20,
+          "ipv6IfIndex": 20,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Ethernet 2",
+          "ifIndex": 10,
+          "ipv6IfIndex": 10,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 1",
+          "ifIndex": 17,
+          "ipv6IfIndex": 17,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 10",
+          "ifIndex": 16,
+          "ipv6IfIndex": 16,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Wi-Fi",
+          "ifIndex": 9,
+          "ipv6IfIndex": 9,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 8,
+            "global": 6,
+            "link-local": 1,
+            "private": 1
+          },
+          "dnsServers": {
+            "total": 2,
+            "private": 1,
+            "global": 1
+          },
+          "gateways": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          }
+        },
+        {
+          "name": "Loopback Pseudo-Interface 1",
+          "ifIndex": 1,
+          "ipv6IfIndex": 1,
+          "ifType": 24,
+          "loopback": true,
+          "status": "up",
+          "unicast": {
+            "total": 2,
+            "loopback": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        }
+      ],
+      "routesInTable": 45,
+      "defaultRoutes": [
+        {
+          "family": "IPv4",
+          "ifIndex": 9,
+          "metric": 0,
+          "protocol": 3,
+          "immortal": true,
+          "origin": "manual",
+          "validLifetime": 86400,
+          "ifStatus": "down"
+        },
+        {
+          "family": "IPv6",
+          "ifIndex": 9,
+          "metric": 256,
+          "protocol": 3,
+          "immortal": false,
+          "origin": "router advertisement",
+          "validLifetime": 815,
+          "ifStatus": "down"
+        }
+      ],
+      "routing": [
+        {
+          "destination": "outside address IPv4",
+          "family": "IPv4",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        },
+        {
+          "destination": "outside address IPv6",
+          "family": "IPv6",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        }
+      ],
+      "hardwareCounters": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 29130273,
+          "outUcastPkts": 31058,
+          "outNUcastPkts": 655,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 23605091
+        },
+        {
+          "ifIndex": 10,
+          "name": "Ethernet 2",
+          "ifType": 6,
+          "status": "down",
+          "media": "unknown",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 20,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        }
+      ],
+      "canary": [
+        {
+          "destination": "documentation address IPv4 (RFC 5737)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.002,
+          "pass": true
+        },
+        {
+          "destination": "documentation address IPv6 (RFC 3849)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.0,
+          "pass": true
+        }
+      ],
+      "canaryTransmitted": [],
+      "canaryCounterError": null,
+      "canaryNote": null,
+      "seconds": 0.009
+    },
+    "streakStartCounters": [
+      {
+        "ifIndex": 9,
+        "name": "Wi-Fi",
+        "ifType": 71,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 29130273,
+        "outUcastPkts": 31058,
+        "outNUcastPkts": 655,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 23605091
+      },
+      {
+        "ifIndex": 10,
+        "name": "Ethernet 2",
+        "ifType": 6,
+        "status": "down",
+        "media": "unknown",
+        "outOctets": 0,
+        "outUcastPkts": 0,
+        "outNUcastPkts": 0,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 0
+      },
+      {
+        "ifIndex": 20,
+        "name": "Ethernet",
+        "ifType": 6,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 0,
+        "outUcastPkts": 0,
+        "outNUcastPkts": 0,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 0
+      }
+    ]
+  },
+  "Watcher": {
+    "pid": 43204,
+    "heartbeatAfterSeconds": 0.3,
+    "started": true,
+    "exitCode": 0,
+    "status": "NO_FINDINGS",
+    "readings": 12340,
+    "errors": 0,
+    "findings": 0,
+    "maxGap": 2.0498
+  },
+  "Sequence": {
+    "exitCode": 0,
+    "seconds": 3129.3,
+    "record": "sequence.json",
+    "stoppedEarly": null,
+    "runsStarted": 12,
+    "followupsStarted": 0
+  },
+  "FinalGate": {
+    "utc": "2026-12-13T14:41:30Z",
+    "epoch": 1797172890.892,
+    "activeRequested": true,
+    "passed": true,
+    "failures": [],
+    "interfaces": [
+      {
+        "name": "Ethernet",
+        "ifIndex": 20,
+        "ipv6IfIndex": 20,
+        "ifType": 6,
+        "loopback": false,
+        "status": "down",
+        "unicast": {
+          "total": 2,
+          "link-local": 2
+        },
+        "dnsServers": {
+          "total": 3,
+          "fec0-placeholder": 3
+        },
+        "gateways": {
+          "total": 0
+        }
+      },
+      {
+        "name": "Ethernet 2",
+        "ifIndex": 10,
+        "ipv6IfIndex": 10,
+        "ifType": 6,
+        "loopback": false,
+        "status": "down",
+        "unicast": {
+          "total": 2,
+          "link-local": 2
+        },
+        "dnsServers": {
+          "total": 3,
+          "fec0-placeholder": 3
+        },
+        "gateways": {
+          "total": 0
+        }
+      },
+      {
+        "name": "Local Area Connection* 1",
+        "ifIndex": 17,
+        "ipv6IfIndex": 17,
+        "ifType": 71,
+        "loopback": false,
+        "status": "down",
+        "unicast": {
+          "total": 2,
+          "link-local": 2
+        },
+        "dnsServers": {
+          "total": 3,
+          "fec0-placeholder": 3
+        },
+        "gateways": {
+          "total": 0
+        }
+      },
+      {
+        "name": "Local Area Connection* 10",
+        "ifIndex": 16,
+        "ipv6IfIndex": 16,
+        "ifType": 71,
+        "loopback": false,
+        "status": "down",
+        "unicast": {
+          "total": 2,
+          "link-local": 2
+        },
+        "dnsServers": {
+          "total": 3,
+          "fec0-placeholder": 3
+        },
+        "gateways": {
+          "total": 0
+        }
+      },
+      {
+        "name": "Wi-Fi",
+        "ifIndex": 9,
+        "ipv6IfIndex": 9,
+        "ifType": 71,
+        "loopback": false,
+        "status": "down",
+        "unicast": {
+          "total": 7,
+          "global": 5,
+          "link-local": 1,
+          "private": 1
+        },
+        "dnsServers": {
+          "total": 1,
+          "private": 1
+        },
+        "gateways": {
+          "total": 1,
+          "private": 1
+        }
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "ifIndex": 1,
+        "ipv6IfIndex": 1,
+        "ifType": 24,
+        "loopback": true,
+        "status": "up",
+        "unicast": {
+          "total": 2,
+          "loopback": 2
+        },
+        "dnsServers": {
+          "total": 3,
+          "fec0-placeholder": 3
+        },
+        "gateways": {
+          "total": 0
+        }
+      }
+    ],
+    "routesInTable": 43,
+    "defaultRoutes": [
+      {
+        "family": "IPv4",
+        "ifIndex": 9,
+        "metric": 0,
+        "protocol": 3,
+        "immortal": true,
+        "origin": "manual",
+        "validLifetime": 86400,
+        "ifStatus": "down"
+      }
+    ],
+    "routing": [
+      {
+        "destination": "outside address IPv4",
+        "family": "IPv4",
+        "code": 0,
+        "ifIndex": 9,
+        "ifStatus": "down"
+      },
+      {
+        "destination": "outside address IPv6",
+        "family": "IPv6",
+        "code": 1231,
+        "ifIndex": null
+      }
+    ],
+    "hardwareCounters": [
+      {
+        "ifIndex": 9,
+        "name": "Wi-Fi",
+        "ifType": 71,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 29130273,
+        "outUcastPkts": 31058,
+        "outNUcastPkts": 655,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 23605091
+      },
+      {
+        "ifIndex": 10,
+        "name": "Ethernet 2",
+        "ifType": 6,
+        "status": "down",
+        "media": "unknown",
+        "outOctets": 0,
+        "outUcastPkts": 0,
+        "outNUcastPkts": 0,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 0
+      },
+      {
+        "ifIndex": 20,
+        "name": "Ethernet",
+        "ifType": 6,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 0,
+        "outUcastPkts": 0,
+        "outNUcastPkts": 0,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 0
+      }
+    ],
+    "canary": [
+      {
+        "destination": "documentation address IPv4 (RFC 5737)",
+        "outcome": "error",
+        "code": 10065,
+        "meaning": "host unreachable",
+        "seconds": 0.0,
+        "pass": true
+      },
+      {
+        "destination": "documentation address IPv6 (RFC 3849)",
+        "outcome": "error",
+        "code": 10051,
+        "meaning": "network unreachable",
+        "seconds": 0.0,
+        "pass": true
+      }
+    ],
+    "canaryTransmitted": [],
+    "canaryCounterError": null,
+    "canaryNote": null,
+    "seconds": 0.012
+  },
+  "TempNetAfter": {
+    "exists": true,
+    "folders": {
+      "nethermind/1cQcSG76FcIB": {
+        "files": 597,
+        "newestUTC": "2026-12-12T21:14:33Z"
+      }
+    }
+  },
+  "NethermindRunningAfter": [],
+  "Status": "SEQUENCE_DONE",
+  "FinishedUTC": "2026-12-13T14:41:30Z"
+}

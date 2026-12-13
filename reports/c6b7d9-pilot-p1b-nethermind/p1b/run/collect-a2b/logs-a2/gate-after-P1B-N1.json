@@ -1,0 +1,230 @@
+{
+  "utc": "2026-12-13T13:54:32Z",
+  "epoch": 1797170072.806,
+  "activeRequested": true,
+  "passed": true,
+  "failures": [],
+  "interfaces": [
+    {
+      "name": "Ethernet",
+      "ifIndex": 20,
+      "ipv6IfIndex": 20,
+      "ifType": 6,
+      "loopback": false,
+      "status": "down",
+      "unicast": {
+        "total": 2,
+        "link-local": 2
+      },
+      "dnsServers": {
+        "total": 3,
+        "fec0-placeholder": 3
+      },
+      "gateways": {
+        "total": 0
+      }
+    },
+    {
+      "name": "Ethernet 2",
+      "ifIndex": 10,
+      "ipv6IfIndex": 10,
+      "ifType": 6,
+      "loopback": false,
+      "status": "down",
+      "unicast": {
+        "total": 2,
+        "link-local": 2
+      },
+      "dnsServers": {
+        "total": 3,
+        "fec0-placeholder": 3
+      },
+      "gateways": {
+        "total": 0
+      }
+    },
+    {
+      "name": "Local Area Connection* 1",
+      "ifIndex": 17,
+      "ipv6IfIndex": 17,
+      "ifType": 71,
+      "loopback": false,
+      "status": "down",
+      "unicast": {
+        "total": 2,
+        "link-local": 2
+      },
+      "dnsServers": {
+        "total": 3,
+        "fec0-placeholder": 3
+      },
+      "gateways": {
+        "total": 0
+      }
+    },
+    {
+      "name": "Local Area Connection* 10",
+      "ifIndex": 16,
+      "ipv6IfIndex": 16,
+      "ifType": 71,
+      "loopback": false,
+      "status": "down",
+      "unicast": {
+        "total": 2,
+        "link-local": 2
+      },
+      "dnsServers": {
+        "total": 3,
+        "fec0-placeholder": 3
+      },
+      "gateways": {
+        "total": 0
+      }
+    },
+    {
+      "name": "Wi-Fi",
+      "ifIndex": 9,
+      "ipv6IfIndex": 9,
+      "ifType": 71,
+      "loopback": false,
+      "status": "down",
+      "unicast": {
+        "total": 8,
+        "global": 6,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "gateways": {
+        "total": 2,
+        "link-local": 1,
+        "private": 1
+      }
+    },
+    {
+      "name": "Loopback Pseudo-Interface 1",
+      "ifIndex": 1,
+      "ipv6IfIndex": 1,
+      "ifType": 24,
+      "loopback": true,
+      "status": "up",
+      "unicast": {
+        "total": 2,
+        "loopback": 2
+      },
+      "dnsServers": {
+        "total": 3,
+        "fec0-placeholder": 3
+      },
+      "gateways": {
+        "total": 0
+      }
+    }
+  ],
+  "routesInTable": 45,
+  "defaultRoutes": [
+    {
+      "family": "IPv4",
+      "ifIndex": 9,
+      "metric": 0,
+      "protocol": 3,
+      "immortal": true,
+      "origin": "manual",
+      "validLifetime": 86400,
+      "ifStatus": "down"
+    },
+    {
+      "family": "IPv6",
+      "ifIndex": 9,
+      "metric": 256,
+      "protocol": 3,
+      "immortal": false,
+      "origin": "router advertisement",
+      "validLifetime": 503,
+      "ifStatus": "down"
+    }
+  ],
+  "routing": [
+    {
+      "destination": "outside address IPv4",
+      "family": "IPv4",
+      "code": 0,
+      "ifIndex": 9,
+      "ifStatus": "down"
+    },
+    {
+      "destination": "outside address IPv6",
+      "family": "IPv6",
+      "code": 0,
+      "ifIndex": 9,
+      "ifStatus": "down"
+    }
+  ],
+  "hardwareCounters": [
+    {
+      "ifIndex": 9,
+      "name": "Wi-Fi",
+      "ifType": 71,
+      "status": "down",
+      "media": "disconnected",
+      "outOctets": 29130273,
+      "outUcastPkts": 31058,
+      "outNUcastPkts": 655,
+      "outDiscards": 0,
+      "outErrors": 0,
+      "inOctets": 23605091
+    },
+    {
+      "ifIndex": 10,
+      "name": "Ethernet 2",
+      "ifType": 6,
+      "status": "down",
+      "media": "unknown",
+      "outOctets": 0,
+      "outUcastPkts": 0,
+      "outNUcastPkts": 0,
+      "outDiscards": 0,
+      "outErrors": 0,
+      "inOctets": 0
+    },
+    {
+      "ifIndex": 20,
+      "name": "Ethernet",
+      "ifType": 6,
+      "status": "down",
+      "media": "disconnected",
+      "outOctets": 0,
+      "outUcastPkts": 0,
+      "outNUcastPkts": 0,
+      "outDiscards": 0,
+      "outErrors": 0,
+      "inOctets": 0
+    }
+  ],
+  "canary": [
+    {
+      "destination": "documentation address IPv4 (RFC 5737)",
+      "outcome": "error",
+      "code": 10065,
+      "meaning": "host unreachable",
+      "seconds": 0.0,
+      "pass": true
+    },
+    {
+      "destination": "documentation address IPv6 (RFC 3849)",
+      "outcome": "error",
+      "code": 10065,
+      "meaning": "host unreachable",
+      "seconds": 0.013,
+      "pass": true
+    }
+  ],
+  "canaryTransmitted": [],
+  "canaryCounterError": null,
+  "canaryNote": null,
+  "seconds": 0.021
+}

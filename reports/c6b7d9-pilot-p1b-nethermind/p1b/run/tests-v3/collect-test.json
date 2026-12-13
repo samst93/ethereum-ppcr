@@ -1,0 +1,64 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_collect_test.py",
+  "Results": {
+    "exit0": {
+      "pass": true,
+      "detail": ""
+    },
+    "onlyAllowedFilesCopied": {
+      "pass": true,
+      "detail": [
+        "ppcr_c6b7d9_p1b_collect.json",
+        "runner/runner_log.txt",
+        "runs/P1B-X/launch_record.json",
+        "runs/P1B-X/stdout.txt"
+      ]
+    },
+    "noKeystoreFolderCopied": {
+      "pass": true,
+      "detail": null
+    },
+    "noSecretInCopy": {
+      "pass": true,
+      "detail": null
+    },
+    "noKeyFileNamedInRecord": {
+      "pass": true,
+      "detail": null
+    },
+    "skipsRecorded": {
+      "pass": true,
+      "detail": [
+        {
+          "in": "runs/P1B-X",
+          "what": "key-material file, not read"
+        },
+        {
+          "in": "runs/P1B-X",
+          "what": "keystore folder, not entered"
+        },
+        {
+          "in": "runner/.",
+          "what": "key-material file, not read"
+        },
+        {
+          "in": "runner/netwatch",
+          "what": "keystore folder, not entered"
+        }
+      ]
+    },
+    "homeReplaced": {
+      "pass": true,
+      "detail": "{\"LauncherFolder\": \"<home>\"}\n"
+    },
+    "emailReplacedVendorKept": {
+      "pass": true,
+      "detail": "contact <email> or devops@nethermind.io\nplain line\n"
+    },
+    "rawShaRecorded": {
+      "pass": true,
+      "detail": null
+    }
+  },
+  "Status": "PASS"
+}

@@ -1,0 +1,97 @@
+{
+  "Stage": "C6B7D9 pilot P1B (Nethermind), control N6 input",
+  "FinishedUTC": "2026-12-13T01:17:23Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_p1b_craft_n6.py",
+    "sha256": "202a55d02b2029f5a21aa1c164c122d8df7bf5219ef3e9795d5aa3be77a18e0a"
+  },
+  "Block": 46147,
+  "TransactionIndex": 0,
+  "Field": "cumulativeGasUsed",
+  "GenuineValue": 21000,
+  "CraftedValue": 21001,
+  "HeaderReceiptsRoot": "0xfe2bf2a941abf41d72637e5b91750332a30283efd40c424dc522b77e6f0ed8c4",
+  "CraftedReceiptsRoot": "0x6b2bf6cfec6f637a9bb63e4f7ed22d776df9731a6a3093a66b696aaad2b71e21",
+  "BlockHash": "0x4e3a3754410177e6937ef1f84bba68ea139e8d1a2258c5f85db9f1cd715a1bdd",
+  "Accumulator": "0x5cff5a4b7284b1a4a6cebfcc80d876ab0418f71254d03f91d46a9a1fab49fa09",
+  "GenuineArchive": {
+    "file": "mainnet-00005-5cff5a4b.era1",
+    "bytes": 3955501,
+    "sha256": "11207a3fc5c0b392f296dfd6450813e9e994e71fbfe3076a7e050016fc617ef0"
+  },
+  "CraftedArchive": {
+    "file": "mainnet-00005-5cff5a4b.era1",
+    "bytes": 3955744,
+    "sha256": "ec96aa5c3d4f82f71fafbd922c6d9aaacb9b006497cefd304d826f398a810ffe"
+  },
+  "ReceiptsEncoding": "snappy framed, one compressed chunk holding a single literal",
+  "Folder": [
+    {
+      "file": "mainnet-00000-5ec1ffb8.era1",
+      "bytes": 3891337,
+      "sha256": "9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b",
+      "kind": "genuine copy"
+    },
+    {
+      "file": "mainnet-00001-a5364e9a.era1",
+      "bytes": 3647956,
+      "sha256": "8a8337dbb190b27dd547827db62aed42fe9ef0ab323b6895191d48bc7c6a7127",
+      "kind": "genuine copy"
+    },
+    {
+      "file": "mainnet-00002-98cbd8a9.era1",
+      "bytes": 3649286,
+      "sha256": "7da7be2b4b2f6d8ab8543b709928b71d5f3dfac080f82a94b7d07ee7f2adef43",
+      "kind": "genuine copy"
+    },
+    {
+      "file": "mainnet-00003-d8b8a40b.era1",
+      "bytes": 3686426,
+      "sha256": "8ca41709b2306a978f00e608f601741011b543c9d8426493c8f4d3d0939a14cc",
+      "kind": "genuine copy"
+    },
+    {
+      "file": "mainnet-00004-6e3baba7.era1",
+      "bytes": 3657923,
+      "sha256": "b73ad13560e80b13457497a2267e060c02a5ec4ddd92c8d3fa81954b250f7aef",
+      "kind": "genuine copy"
+    },
+    {
+      "file": "mainnet-00005-5cff5a4b.era1",
+      "bytes": 3955744,
+      "sha256": "ec96aa5c3d4f82f71fafbd922c6d9aaacb9b006497cefd304d826f398a810ffe",
+      "kind": "crafted"
+    },
+    {
+      "file": "checksums.txt",
+      "bytes": 558,
+      "sha256": "5a4d83f5af726dab90199cdef7a3ba8912164e87936c56be42f6dc05ad2e3d8c",
+      "kind": "genuine lines for archives 0-4, a line made for the crafted archive 5"
+    }
+  ],
+  "Checks": {
+    "pin:0": true,
+    "pin:1": true,
+    "pin:2": true,
+    "pin:3": true,
+    "pin:4": true,
+    "pin:5": true,
+    "rebuildIdentity": true,
+    "blockNumber": true,
+    "outerReencodes": true,
+    "oneReceipt": true,
+    "genuineReceiptsRoot": true,
+    "receiptReencodes": true,
+    "receiptHasFourFields": true,
+    "genuineGas": true,
+    "onlyGasChanged": true,
+    "alteredRootDiffers": true,
+    "snappyRoundTrip": true,
+    "accumulatorUnchanged": true,
+    "fileNameStillMatches": true,
+    "onlyTargetReceiptsDiffer": true,
+    "craftedGasReadsBack": true
+  },
+  "Failures": [],
+  "Status": "PASS_CRAFTED"
+}

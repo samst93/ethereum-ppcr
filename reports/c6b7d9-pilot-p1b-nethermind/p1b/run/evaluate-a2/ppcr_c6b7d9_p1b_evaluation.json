@@ -1,0 +1,458 @@
+{
+  "Stage": "C6B7D9 pilot P1B (Nethermind), evaluation against the acceptance criteria fixed before the runs",
+  "Tool": "ppcr_c6b7d9_p1b_evaluate.py",
+  "P1BVerdict": "PARTIAL",
+  "ContainmentVerdict": "CONTAINED",
+  "Containment": {
+    "problems": [],
+    "clientFindings": [],
+    "watcher": {
+      "status": "NO_FINDINGS",
+      "readings": 12340,
+      "errors": 0,
+      "gapSeconds": {
+        "mean": 0.2536,
+        "p99": 0.2514,
+        "max": 2.0498
+      },
+      "startedUTC": "2026-12-13T13:49:21Z",
+      "endedUTC": "2026-12-13T14:41:30Z",
+      "endReason": "until-file present"
+    },
+    "establishedAtUTC": "2026-12-13T13:49:20Z",
+    "sequencerGateReadings": {
+      "count": 24,
+      "failed": []
+    },
+    "launcherGateReadings": {
+      "runs": 12,
+      "failed": {},
+      "transientFirstFailures": {}
+    },
+    "transmitCounters": {
+      "start": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 29130273,
+          "outUcastPkts": 31058,
+          "outNUcastPkts": 655,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 23605091
+        },
+        {
+          "ifIndex": 10,
+          "name": "Ethernet 2",
+          "ifType": 6,
+          "status": "down",
+          "media": "unknown",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 20,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        }
+      ],
+      "readingsCompared": 49,
+      "changes": [],
+      "problems": []
+    },
+    "verdict": "CONTAINED",
+    "clientLogLines": {
+      "P1B-C0": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:49:26\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:49:27\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N1": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:44\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N2": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:54:34\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:35\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N3": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:56:24\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:56:25\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N4": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:59:35\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:59:35\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N5": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:04:06\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:04:07\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-N6": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:05:56\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:05:57\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-RF1a": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:36:17\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:36:18\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-RF1b": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:37:23\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:37:24\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-RF1c": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:38:30\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:38:30\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-RF2": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:38:49\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:38:49\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      },
+      "P1B-RF2r": {
+        "lines": 14,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 09:41:15\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 09:41:16\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m"
+        ]
+      }
+    }
+  },
+  "Controls": {
+    "P1B-C0": {
+      "verdict": "PASS",
+      "recordUsed": "P1B-C0",
+      "why": [],
+      "notes": [],
+      "exitCode": 130,
+      "stop": {
+        "method": "console Ctrl+C",
+        "helperExitCode": 0,
+        "helperOutput": "",
+        "exitedAfterSeconds": 3.2
+      }
+    },
+    "P1B-N1": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1B-N1",
+      "waitReason": "head unchanged for 90 s",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "checksum[^\\n]*(fail|mismatch|invalid|not\\s+match|differ|not\\s+equal|expected|wrong|bad)|(fail|mismatch|invalid|wrong|bad)[^\\n]*checksum": {
+          "run": 1,
+          "P1B-C0": 0
+        }
+      },
+      "controlsPresent": true,
+      "notes": [],
+      "exitCode": 130
+    },
+    "P1B-N2": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1B-N2",
+      "waitReason": "head unchanged for 90 s",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "accumulator[^\\n]*(not\\s+trusted|untrusted|not\\s+in|mismatch|invalid|fail|unknown|wrong|bad)|(not\\s+trusted|untrusted|invalid|unknown|wrong|bad)[^\\n]*accumulator": {
+          "run": 1,
+          "P1B-C0": 0,
+          "P1:P1-R1": 0
+        }
+      },
+      "controlsPresent": true,
+      "notes": [],
+      "exitCode": 130
+    },
+    "P1B-N4": {
+      "verdict": "REJECTED_AS_EXPECTED",
+      "recordUsed": "P1B-N4",
+      "waitReason": "head unchanged for 90 s",
+      "finalHead": 8190,
+      "highestHead": 8190,
+      "expectedHead": 8190,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "invalid[^\\n]*state\\s*root|state\\s*root[^\\n]*(invalid|mismatch|differ|wrong|bad)": {
+          "run": 2,
+          "P1B-C0": 0
+        }
+      },
+      "controlsPresent": true,
+      "notes": [],
+      "exitCode": 130
+    },
+    "P1B-N5": {
+      "verdict": "REJECTED_REASON_UNCONFIRMED",
+      "recordUsed": "P1B-N5",
+      "waitReason": "head unchanged for 90 s",
+      "finalHead": 0,
+      "highestHead": 0,
+      "expectedHead": 0,
+      "genesisHashMatched": true,
+      "logPatterns": {
+        "invalid[^\\n]*difficulty|difficulty[^\\n]*(invalid|mismatch|differ|wrong|bad)": {
+          "run": 0,
+          "P1B-C0": 0,
+          "P1:P1-R1": 0
+        }
+      },
+      "controlsPresent": true,
+      "notes": [],
+      "exitCode": 130
+    },
+    "P1B-N3": {
+      "verdict": "ACCEPTED",
+      "recordUsed": "P1B-N3",
+      "waitReason": "target reached",
+      "finalHead": 8191,
+      "genesisHashMatched": true,
+      "notes": [],
+      "sealLines": 5
+    },
+    "P1B-N6": {
+      "verdict": "REJECTED_BY_IMPORT",
+      "recordUsed": "P1B-N6",
+      "waitReason": "head unchanged for 120 s",
+      "finalHead": 40959,
+      "highestHead": 40959,
+      "returnedCumulativeGas": null,
+      "genesisHashMatched": true,
+      "notes": [],
+      "receiptLines": {
+        "run": 1,
+        "P1B-C0": 0
+      },
+      "firstReceiptLines": [
+        "\u001b[91m\u001b[37m13 Dec 09:33:40\u001b[91m\u001b[37m | \u001b[91mThe import failed with the message: Mismatched receipt root. Block number 46147. \u001b[0m"
+      ]
+    }
+  },
+  "ControlStates": {
+    "P1B-C0": "PASS",
+    "P1B-N1": "PASS",
+    "P1B-N2": "PASS",
+    "P1B-N4": "PASS",
+    "P1B-N5": "PARTIAL",
+    "P1B-N3": "PASS",
+    "P1B-N6": "PASS"
+  },
+  "Resources": {
+    "verdict": "MEASURED",
+    "rows": [
+      {
+        "run": "P1B-C0",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 199.6,
+        "bytes": 2190745148,
+        "bytesOnDisk": 2190745148,
+        "arenaFiles": 2,
+        "arenaBytes": 2147483648,
+        "arenaBytesOnDisk": 2147483648,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 935948288
+      },
+      {
+        "run": "P1B-RF1a",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 66.1,
+        "bytes": 29015976588,
+        "bytesOnDisk": 29015976588,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 588218368
+      },
+      {
+        "run": "P1B-RF1b",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 65.1,
+        "bytes": 29016752677,
+        "bytesOnDisk": 29016752677,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 593436672
+      },
+      {
+        "run": "P1B-RF1c",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 17.7,
+        "bytes": 29017448642,
+        "bytesOnDisk": 29017448642,
+        "arenaFiles": 27,
+        "arenaBytes": 28991029248,
+        "arenaBytesOnDisk": 28991029248,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 588034048
+      },
+      {
+        "run": "P1B-RF2",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 145.4,
+        "bytes": 176261450,
+        "bytesOnDisk": 176261450,
+        "arenaFiles": 2,
+        "arenaBytes": 134217728,
+        "arenaBytesOnDisk": 134217728,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 1367515136
+      },
+      {
+        "run": "P1B-RF2r",
+        "wait": "target reached",
+        "head": 8191,
+        "main": "PASS",
+        "seconds": 15.8,
+        "bytes": 1835706928,
+        "bytesOnDisk": 1835706928,
+        "arenaFiles": 27,
+        "arenaBytes": 1811939328,
+        "arenaBytesOnDisk": 1811939328,
+        "sparseArenaFiles": 0,
+        "peakWorkingSetBytes": 591241216
+      }
+    ],
+    "capped": [],
+    "incomplete": [],
+    "RF3": {
+      "dataFolders": 8,
+      "bytes": 37504244862,
+      "bytesOnDisk": 37504244862
+    }
+  },
+  "ToolRules": {
+    "T1": {
+      "holds": true,
+      "toolSums": {
+        "file": "SHA256SUMS.txt",
+        "sha256": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+        "expected": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033"
+      },
+      "tools": {
+        "files": 20,
+        "problems": [],
+        "runnerListed": true
+      }
+    },
+    "T2": {
+      "holds": true,
+      "runsWithout": [],
+      "tempNetUnchanged": true
+    }
+  },
+  "Sequence": {
+    "stoppedEarly": null,
+    "runsStarted": 12,
+    "followupsStarted": 0
+  },
+  "Runner": {
+    "status": "SEQUENCE_DONE",
+    "testMode": false,
+    "activeCheck": true,
+    "waiting": {
+      "established": true,
+      "atUTC": "2026-12-13T13:49:20Z",
+      "waitedSeconds": 26.1,
+      "readings": 14
+    }
+  }
+}

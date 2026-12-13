@@ -1,0 +1,114 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), second network watcher (plan revision 3)",
+  "Tool": "ppcr_c6b7d9_pilot_netwatch.py",
+  "Python": "3.15.2",
+  "StartedUTC": "2026-12-13T13:49:21Z",
+  "FinishedUTC": "2026-12-13T14:41:30Z",
+  "Seconds": 3129.7,
+  "Mode": "exe",
+  "Target": "nethermind.exe",
+  "Known": [
+    "5.9.17.229",
+    "2a01:4f8:160:91c1::10",
+    "2607:f2d8:1:3c::4"
+  ],
+  "IntervalSeconds": 0.25,
+  "Readings": 12340,
+  "Errors": 0,
+  "GapSeconds": {
+    "mean": 0.2536,
+    "p99": 0.2514,
+    "max": 2.0498
+  },
+  "ReadingSeconds": {
+    "mean": 0.0185,
+    "p99": 0.0258,
+    "max": 0.0532
+  },
+  "Processes": {
+    "12984": {
+      "firstSeenS": 1.25,
+      "lastSeenS": 200.58
+    },
+    "22368": {
+      "firstSeenS": 3113.63,
+      "lastSeenS": 3129.16
+    },
+    "23424": {
+      "firstSeenS": 2967.11,
+      "lastSeenS": 3112.13
+    },
+    "23544": {
+      "firstSeenS": 422.75,
+      "lastSeenS": 611.85
+    },
+    "26688": {
+      "firstSeenS": 2814.94,
+      "lastSeenS": 2880.87
+    },
+    "34196": {
+      "firstSeenS": 884.39,
+      "lastSeenS": 993.35
+    },
+    "36968": {
+      "firstSeenS": 613.1,
+      "lastSeenS": 882.89
+    },
+    "37776": {
+      "firstSeenS": 994.61,
+      "lastSeenS": 2813.43
+    },
+    "38004": {
+      "firstSeenS": 2882.12,
+      "lastSeenS": 2947.08
+    },
+    "38156": {
+      "firstSeenS": 312.53,
+      "lastSeenS": 421.5
+    },
+    "43800": {
+      "firstSeenS": 2948.33,
+      "lastSeenS": 2965.86
+    },
+    "50708": {
+      "firstSeenS": 201.83,
+      "lastSeenS": 311.28
+    }
+  },
+  "Counts": {
+    "entriesRecorded": 470,
+    "loopbackEntries": 470,
+    "loopbackEntriesListed": 200,
+    "closedEntriesFollowed": 383,
+    "udpEndpoints": 0
+  },
+  "Listeners": [
+    "tcp4 127.0.0.1:18545",
+    "tcp4 127.0.0.1:30399",
+    "tcp4 127.0.0.1:50569",
+    "tcp4 127.0.0.1:50596",
+    "tcp4 127.0.0.1:50660",
+    "tcp4 127.0.0.1:50765",
+    "tcp4 127.0.0.1:50822",
+    "tcp4 127.0.0.1:50888",
+    "tcp4 127.0.0.1:51704",
+    "tcp4 127.0.0.1:51837",
+    "tcp4 127.0.0.1:51879",
+    "tcp4 127.0.0.1:51922",
+    "tcp4 127.0.0.1:52010",
+    "tcp4 127.0.0.1:52040",
+    "tcp4 127.0.0.1:8551",
+    "tcp6 [::1]:8551"
+  ],
+  "Findings": 0,
+  "FirstFinding": null,
+  "StopFileWritten": false,
+  "EndReason": "until-file present",
+  "Limits": [
+    "UDP sends are not visible in these tables; only bound UDP endpoints are.",
+    "DNS lookups are made by the Windows DNS Client service, so they are not attributed to the node.",
+    "A connection to an address outside --known that opens and closes between two readings can be missed.",
+    "The lookup services could answer from addresses other than those in --known."
+  ],
+  "Status": "NO_FINDINGS"
+}

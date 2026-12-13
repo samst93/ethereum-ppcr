@@ -1,0 +1,1 @@
+NO_FINDINGS readings 12340 errors 0 findings 0 max gap 2.0498

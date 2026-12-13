@@ -1,0 +1,306 @@
+[97m[37m13 Dec 09:04:06[97m | [95mNethermind[97m is starting up [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mVersion: 2.3.0+8b187c8c [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading embedded plugins [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.PortfolioViewer.Plugin.PortfolioViewerPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.BalRecorder.BalRecorderPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.BeaconChain.BeaconChainPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.BlockProfiler.BlockProfilerPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.CensorshipDetector.Plugin.CensorshipDetectorPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Consensus.AuRa.AuRaPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Consensus.Clique.CliquePlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Consensus.Ethash.EthashPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Consensus.Ethash.NethDevPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.EthStats.EthStatsPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Flashbots.Flashbots [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.HealthChecks.HealthChecksPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Hive.HivePlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Init.Snapshot.SnapshotPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Mcp.Plugin.McpPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Merge.AuRa.AuRaMergePlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Merge.Plugin.MergePlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Monitoring.MonitoringPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Optimism.OptimismPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.SendPolicy.Plugin.SendPolicyPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Shutter.ShutterPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Taiko.TaikoPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Xdc.XdcPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.Xdc.XdcSubnetPlugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.StateDiffsWriter.StateDiffsWriterPlugin [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Api [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.CensorshipDetector.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Consensus.AuRa [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.EthStats [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.ExternalSigner.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.ExternalSigner.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Flashbots [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.HealthChecks [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Init [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Init.Snapshot [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.JsonRpc.TraceStore [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.JsonRpc.TraceStore [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Merge.AuRa [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Merge.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.OpcodeTracing.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.OpcodeTracing.Plugin [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Optimism [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Shutter [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.StateDiff.Core [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.StateDiffsWriter [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.Taiko [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading assembly Nethermind.TrustedInput [0m
+[97m[37m13 Dec 09:04:06[97m |   Found plugin type Nethermind.TrustedInput [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading built-in configuration mainnet_archive [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading 19 plugin assemblies from D:\PPCR_C6B7D9_PILOT\client\plugins [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mBaseDbPath: D:\PPCR_C6B7D9_P1B\db\n5\nethermind_db\mainnet_archive [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLogDirectory: D:\PPCR_C6B7D9_P1B\db\n5\logs [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mKeyStoreDirectory: D:\PPCR_C6B7D9_P1B\db\n5\keystore [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mConfiguration complete [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mConfiguration: 42 non-default value(s):[0m
+[97m  Blocks.TargetBlockGasLimit = "[37m0x3938700[97m"[0m
+[97m  Config = "mainnet_archive"[0m
+[97m  Init.WebSocketsEnabled = false[0m
+[97m  Init.DiscoveryEnabled = false[0m
+[97m  Init.PeerManagerEnabled = false[0m
+[97m  Init.ChainSpecPath = "D:\\PPCR_C6B7D9_P1B\\chainspec\\foundation-homestead-at-block-1.json"[0m
+[97m  Init.BaseDbPath = "D:\\PPCR_C6B7D9_P1B\\db\\n5\\nethermind_db/mainnet_archive"[0m
+[97m  Init.GenesisHash = "[37m0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3[97m"[0m
+[97m  Init.LogFileName = "mainnet_archive.log"[0m
+[97m  Init.LogDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n5\\logs"[0m
+[97m  Init.DataDir = "D:\\PPCR_C6B7D9_P1B\\db\\n5"[0m
+[97m  Metrics.NodeName = "Mainnet Archive"[0m
+[97m  JsonRpc.Enabled = true[0m
+[97m  JsonRpc.Port = 18545[0m
+[97m  JsonRpc.WebSocketsPort = 18545[0m
+[97m  JsonRpc.AdditionalRpcUrls = ["[96mhttp://localhost:8551|http;ws|net;eth;subscribe;engine;web3;client[97m"][0m
+[97m  Sync.DownloadBodiesInFastSync = false[0m
+[97m  Sync.DownloadReceiptsInFastSync = false[0m
+[97m  Receipt.TxLookupLimit = "[37m0x0[97m"[0m
+[97m  Snapshot.SnapshotDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n5\\snapshot"[0m
+[97m  Merge.FinalTotalDifficulty = "58750003716598352816469"[0m
+[97m  Merge.FinalTotalDifficultyParsed = "[37m0xc70d815d562d3cfa955[97m"[0m
+[97m  FlatDb.HistoryEnabled = true[0m
+[97m  FlatDb.PersistenceWriteBufferFloor = "[37m0x4000000[97m"[0m
+[97m  Pruning.Mode = 0[0m
+[97m  KeyStore.KeyStoreDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n5\\keystore"[0m
+[97m  Db.SharedBlockCacheSize = "[37m0x80000000[97m"[0m
+[97m  Db.StateDbRowCacheSize = "[37m0x20000000[97m"[0m
+[97m  Discovery.DiscoveryVersion = 3[0m
+[97m  Network.ExternalIp = "127.0.0.1"[0m
+[97m  Network.ExternalIpV4 = "127.0.0.1"[0m
+[97m  Network.ExternalIpV6 = "::1"[0m
+[97m  Network.EnableExternalIpResolution = false[0m
+[97m  Network.LocalIp = "127.0.0.1"[0m
+[97m  Network.ActivePeersMaxCount = 0[0m
+[97m  Network.MaxActivePeers = 0[0m
+[97m  Network.DiscoveryPort = 30399[0m
+[97m  Network.P2PPort = 30399[0m
+[97m  Era.ImportDirectory = "D:\\PPCR_C6B7D9_P1B\\inputs\\nc5-rule"[0m
+[97m  Era.From = "[37m0x1[97m"[0m
+[97m  Era.To = "[37m0x1fff[97m"[0m
+[97m  Era.TrustedAccumulatorFile = "D:\\PPCR_C6B7D9_P1B\\inputs\\trusted\\accumulators.txt" [0m
+[97m[37m13 Dec 09:04:06[97m | [95mRocksDB[97m: v11.13.2 [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mDid not find ChainSpec in embedded resources: D:\PPCR_C6B7D9_P1B\chainspec\foundation-homestead-at-block-1.json [0m
+[97m[37m13 Dec 09:04:06[97m[37m | [97mLoading ChainSpec from file: D:\PPCR_C6B7D9_P1B\chainspec\foundation-homestead-at-block-1.json [0m
+[97m[37m13 Dec 09:04:07[97m[37m | [97mDetected 30 plugins [0m
+[97m[37m13 Dec 09:04:07[97m |   HealthChecks by [95mNethermind[97m     Enabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Clique by [95mNethermind[97m           Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   AuRa by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Ethash by [95mNethermind[97m           Enabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Optimism by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Shutter by [95mNethermind[97m          Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Taiko by [95mNethermind[97m            Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   AuRaMerge by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Merge by [95mNethermind[97m            Enabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Hive by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   BalRecorder by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   BeaconChain by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   BlockProfiler by [95mNethermind[97m    Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   CensorshipDetector by [95mNethermind[97m Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Clef signer by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   EthStats by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Flashbots by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Mcp by [95mNethermind[97m              Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Monitoring by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   NethDev by [95mNethermind[97m          Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Opcode tracing by [95mNethermind[97m   Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   PortfolioViewer by [95mNethermind[97m  Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   SendPolicy by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Snapshot by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   StateDiffsWriter by [95mNethermind[97m Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   TraceStore by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   TrustedInput by [95mNethermind[97m     Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   UPnP by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   Xdc by [95mNethermind[97m              Disabled [0m
+[97m[37m13 Dec 09:04:07[97m |   XdcSubnet by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 09:04:07[97m[37m | [97mPruning.Mode=None on the flat backend: archive mode. State history is kept for every block from genesis on; eth_getProof below the head is not served. [0m
+[97m[37m13 Dec 09:04:07[97m[37m | [97mLoading Ckzg trusted setup from file D:\PPCR_C6B7D9_P1B\dotnet-extract\nethermind\1cQcSG76FcIB\kzg_trusted_setup.txt [0m
+[97m[37m13 Dec 09:04:07[97m[37m | [97mCPU:  (CT) [0m
+[97m[37m13 Dec 09:04:07[97m[37m | [97mGenerating private key for the node (no node key in configuration) - stored in plain + key store for JSON RPC unlocking [0m
+[97m[37m13 Dec 09:04:09[97m[37m | [97mStore this password for unlocking the node key for JSON RPC - this is not secure - this log message will be in your log files. Use only in DEV contexts. [0m
+[97m[37m13 Dec 09:04:09[97m[37m | [97mGrafana / Prometheus metrics are [96mdisabled[97m in configuration [0m
+[97m[37m13 Dec 09:04:09[97m[37m | [97mSystem.Diagnostics.Metrics [96mdisabled[97m [0m
+[97m[37m13 Dec 09:04:09[97m[37m | [97mFlat DB layout: Flat (flat history requires it). [0m
+[97m[37m13 Dec 09:04:11[97m[37m | [97mSetting 307 [37mMB[97m of block cache to account [0m
+[97m[37m13 Dec 09:04:11[97m[37m | [97mSetting 716 [37mMB[97m of block cache to storage [0m
+[97m[37m13 Dec 09:04:12[97m[37m | [97mUsing archive mode State Db config. [0m
+[97m[37m13 Dec 09:04:12[97m[37m | [97mState backend: flat (fresh node, flat DB enabled). [0m
+[93m[37m13 Dec 09:04:12[93m[37m | [93mDetected 15 GB of available memory while running the flat DB with the 'Flat' layout. The 'FlatInTrie' layout is recommended for machines with less than 16 GB of RAM. Set '--FlatDb.Layout FlatInTrie' to switch (requires a fresh flat DB sync). [0m
+[97m[37m13 Dec 09:04:12[97m[37m | [97mBlock tree initialized, last processed is 0, best queued is 0, best known is 0, lowest inserted header , lowest sync inserted block number  [0m
+[97m[37m13 Dec 09:04:13[97m[37m | [97mGenerated new FlatDb compaction offset [93m1545647197[97m [0m
+[97m[37m13 Dec 09:04:14[97m[37m | [97mClient started with TTD: 58750000000000000000000, TTD reached: False, Terminal Block Number , FinalTotalDifficulty: 58750003716598352816469 [0m
+[97m[37m13 Dec 09:04:14[97m[37m | [97mBlockchainProcessor started. [0m
+[97m[37m13 Dec 09:04:14[97m[37m | [97mFlatDbManager FlushCache started. [0m
+[97m[37m13 Dec 09:04:15[97m[37m | [97mFlatDbManager FlushCache completed. Persisted to StateId { BlockNumber = 0, StateRoot = [37m0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544[97m }. [0m
+[97m[37m13 Dec 09:04:15[97m[37m | [97mNo block tree levels to review for fixes. All fine. [0m
+[97m[37m13 Dec 09:04:15[97m[37m | [97mStartup fixer         0 /          0 (  [33m0.00 %[97m) [[90m                                     [97m] current       0 [37mBlk/s[97m [0m
+[97m[37m13 Dec 09:04:15[97m[37m | [97mStarting history import from 1 to 8191 [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mInvalid block header (Hash: [37m0x88e96d4537bea4d9c05d12549907b32561d3bf31f45aae734cdc119f13406cb6[93m[0m
+[93mNumber: 1[0m
+[93mParent: [37m0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3[93m[0m
+[93mBeneficiary: [37m0x05a56e2d52c817161883f50c441c3228cfe54d9f[93m[0m
+[93mGas Limit: 5000[0m
+[93mGas Used: 0[0m
+[93mTimestamp: [93m1438269988[0m
+[93mExtra Data: 476574682f76312e302e302f6c696e75782f676f312e342e32[0m
+[93mDifficulty: [93m17171480576[0m
+[93mMix Hash: [37m0x969b900de27b6ac6a67742365dd65f55a0526c41fd18e1b16f1a1215c2e66f59[93m[0m
+[93mNonce: 6024642674226568900[0m
+[93mUncles Hash: [37m0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347[93m[0m
+[93mTx Root: [37m0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421[93m[0m
+[93mReceipts Root: [37m0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421[93m[0m
+[93mState Root: [37m0xd67e4d450343046425ae4271474353857ab860dbc0a1dde64b41b5cd3a532bf3[93m[0m
+[93mBaseFeePerGas: 0[0m
+[93mIsPostMerge: False[0m
+[93mTotalDifficulty: [0m
+[93m) - incorrect difficulty [93m17171480576 instead of [93m16349396992 [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mInvalid block header ([37m0x88e96d4537bea4d9c05d12549907b32561d3bf31f45aae734cdc119f13406cb6[93m) - seal parameters incorrect [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mEra import            0 /      8,191 (  [33m0.00 %[97m) [[90m                                     [97m] current       0 [37mBlk/s[97m [0m
+[91m[37m13 Dec 09:04:16[91m[37m | [91mThe import failed with the message: Block validation failed: InvalidSealParameters: Could not be validated. [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mNow syncing nodes starting from root of block 0 [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mUsing the local IP override: NetworkConfig.LocalIp = 127.0.0.1 [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIp = 127.0.0.1 [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIpV6 = ::1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIpV6 = ::1 [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mNo current state db key scheme. [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mLoaded 0 nodes from D:\PPCR_C6B7D9_P1B\db\n5\static-nodes.json [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mLoaded 0 nodes from D:\PPCR_C6B7D9_P1B\db\n5\trusted-nodes.json [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mSkipping pivot update [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mSkipping discovery init due to DiscoveryEnabled set to false [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mSkipping peer manager init due to PeerManagerEnabled set to false [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mStarting Ethash block producer & sealer [0m
+[97m[37m13 Dec 09:04:16[97m[37m | [97mGenerating authentication secret... [0m
+[93m[37m13 Dec 09:04:16[93m[37m | [93mThe authentication secret file 'D:\PPCR_C6B7D9_P1B\db\n5\keystore\jwt-secret' was not found or was empty, so it has been automatically created. [0m
+[97m[37m13 Dec 09:04:23[97m[37m | [97mStartup payload pipeline warmup complete. [0m
+[97m[37m13 Dec 09:04:23[97m[37m | [97mJSON-RPC is listening on [96mhttp://127.0.0.1:18545[97m ; [96mhttp://localhost:8551[97m [0m
+[97m[37m13 Dec 09:04:23[97m | [0m
+
+[97m                  [36m        ------                [38;5;208m~~~~~~~~        [0m[0m
+[97m                  [36m     --------- ----        [38;5;208m~~~~~~~~~~~~~~     [0m[0m
+[97m                  [36m   -  -------  ------        [38;5;208m~~~~~~~~~~~~~~   [0m[0m
+[97m                  [36m -----  -      ----           [38;5;208m~~~    ~~~~~~~~ [0m[0m
+[97m                  [36m ------         -                      [38;5;208m~~~        [0m[0m
+[97m                  [36m-------                                   ----[0m[0m
+[97m                  [36m----                                   -------[0m[0m
+[97m                  [38;5;208m    ~~~                  [36m    -         ------ [0m[0m
+[97m                  [38;5;208m ~~~~~~~~      ~         [36m  ----      -  ----- [0m[0m
+[97m                  [38;5;208m   ~~~~~~~~~~~~~~        [36m------  -------  -   [0m[0m
+[97m                  [38;5;208m     ~~~~~~~~~~~~~~      [36m  ---- ---------     [0m[0m
+[97m                  [38;5;208m        ~~~~~~~~         [36m       ------        [0m[0m
+
+[97m[0m
+
+[97m        [2m _   _ ______ _______ _    _ ______ _____  __  __ _____ _   _ _____  [0m[0m
+[97m        [2m| \ | |  ____|__   __| |  | |  ____|  __ \|  \/  |_   _| \ | |  __ \ [0m[0m
+[97m        [2m|  \| | |__     | |  | |__| | |__  | |__) | \  / | | | |  \| | |  | |[0m[0m
+[97m        [2m| . ` |  __|    | |  |  __  |  __| |  _  /| |\/| | | | | . ` | |  | |[0m[0m
+[97m        [2m| |\  | |____   | |  | |  | | |____| | \ \| |  | |_| |_| |\  | |__| |[0m[0m
+[97m        [2m|_| \_|______|  |_|  |_|  |_|______|_|  \_\_|  |_|_____|_| \_|_____/ [0m[0m
+
+[97m[0m
+[97m                              [96mhttps://www.nethermind.io[97m[0m
+[97m[0m
+[97m-----------------------------  Initialization Completed  -----------------------------[0m
+[97m[0m
+[97mThis node    : enode://2367ab0b60c8c4255e17c42860a26865cd8e3bafb852b21d57b2fed249643aa186b95b8b718cd4a1f1c0e997a8c41fa442945073b7e0f37c39ab3ea52461ead8@127.0.0.1:30399 [0m
+[97mRPC modules  : Eth, Health, Net, Parity, Proof, Rpc, Subscribe, Trace, TxPool, Web3[0m
+[97mPublic id    : Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0[0m
+[97mNode address : [37m0x8c27f5f6e681fe94fd06cd57b12f568246742ddd[97m (do not use as an account)[0m
+[97mJSON RPC     : [96mhttp://127.0.0.1:18545[97m ; [96mhttp://localhost:8551[97m[0m
+[97mGenesis hash : [37m0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3[97m[0m
+[97mGaslimit     : 60,000,000[0m
+[97mExtraData    : [95mNethermind[97m v2.3.0[0m
+[97mExternal IP  : 127.0.0.1[0m
+[97mEthereum     : tcp://127.0.0.1:30399 [0m
+[97mClient id    : Nethermind/v2.3.0+8b187c8c/windows-x64/dotnet11.0.0[0m
+[97mChainspec    : D:\PPCR_C6B7D9_P1B\chainspec\foundation-homestead-at-block-1.json[0m
+[97mChain head   : 0[0m
+[97mChain ID     : Mainnet[0m
+[97m-------------------------------------------------------------------------------------- [0m
+[97m[37m13 Dec 09:04:26[97m | [35mPeers[97m: 0[37m | [97mwith best block: 0 | | [37mActive: None[97m | [37mSleeping: All[97m [0m
+[97m[37m13 Dec 09:04:26[97m[37m | [97mWaiting for peers... 10s [0m
+[97m[37m13 Dec 09:04:36[97m[37m | [97mWaiting for peers... 20s [0m
+[97m[37m13 Dec 09:04:46[97m[37m | [97mWaiting for peers... 30s [0m
+[97m[37m13 Dec 09:04:56[97m[37m | [97mWaiting for peers... 40s [0m
+[97m[37m13 Dec 09:05:06[97m[37m | [97mWaiting for peers... 50s [0m
+[97m[37m13 Dec 09:05:16[97m[37m | [97mWaiting for peers... 60s [0m
+[97m[37m13 Dec 09:05:26[97m[37m | [97mWaiting for peers... 70s [0m
+[97m[37m13 Dec 09:05:36[97m[37m | [97mWaiting for peers... 80s [0m
+[97m[37m13 Dec 09:05:46[97m[37m | [97mWaiting for peers... 90s [0m
+[97m[37m13 Dec 09:05:53[97m | [95mNethermind[97m is shutting down... Please wait until all activities are stopped. [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping blockchain processor[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping DisabledLogIndexStorage[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping sync mode selector[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping NullDiscoveryApp[97m [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mSync mode selector stopped [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping log index builder[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping rlpx host[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping block producer[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping peer pool[97m [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mPeer Pool shutdown complete.. please wait for all components to close [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping peer manager[97m [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mBlockchainProcessor shutdown complete. [0m
+[97m[37m13 Dec 09:05:53[97m | [37mStopping TransactionChangesetBuilder[97m [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mPeer Manager shutdown complete. Please wait for all components to close [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mLocal peer shutdown complete.. please wait for all components to close [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mIPC JSON RPC service stopped [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mJSON RPC service stopped [0m
+[97m[37m13 Dec 09:05:53[97m | [96mBeacon[97m headers task completed. [0m
+[97m[37m13 Dec 09:05:53[97m[37m | [97mFull sync block downloader task completed. [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing Background Scheduler[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Receipts.default[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Receipts.Transactions[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Receipts.Blocks[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Code[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB PersistedSnapshotCatalog[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.AccountHistory[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.StorageHistory[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.AvailableBlocks[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.StorageClears[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.AccountCommitments[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.StorageCommitments[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB FlatHistory.TransactionChangesets[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB BlobTransactions.FullBlobTxs[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB BlobTransactions.LightBlobTxs[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB BlobTransactions.ProcessedTxs[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB State0[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.Metadata[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.Account[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.Storage[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.StateNodes[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.StateTopNodes[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.StorageNodes[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB Flat.FallbackNodes[97m [0m
+[97m[37m13 Dec 09:05:53[97m | [37mDisposing DB BadBlocks[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB Metadata[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB BlockInfos[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB BlockAccessLists[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB BlockNumbers[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB Headers[97m [0m
+[97m[37m13 Dec 09:05:54[97m | [37mDisposing DB Blocks[97m [0m
+[97m[37m13 Dec 09:05:54[97m[37m | [97mAll DBs closed [0m
+[97m[37m13 Dec 09:05:54[97m[37m | [97mEthereum runner stopped [0m
+[97m[37m13 Dec 09:05:54[97m | [95mNethermind[97m is shut down [0m

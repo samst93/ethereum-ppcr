@@ -1,0 +1,29 @@
+{
+ "run": "P1B-RF2",
+ "wait": {
+  "reason": "target reached",
+  "seconds": 143.0,
+  "head": 8191,
+  "rpcUpAfterSeconds": 142.9
+ },
+ "checks": [
+  {
+   "name": "main",
+   "status": "PASS",
+   "failures": 0,
+   "informational": false,
+   "file": "check-main.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 2.3
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 1367515136,
+ "dataDirBytes": 176262037,
+ "nonLoopbackRemotes": [],
+ "containmentBreach": false
+}

@@ -1,0 +1,81 @@
+{
+  "Stage": "C6B7D9 pilot P1B, tool freeze (T1), version 3 (plan revision P1B-2)",
+  "FrozenUTC": "2026-12-13T13:38:44Z",
+  "Folder": "tool-v3",
+  "PinFileSha256": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+  "Files": 20,
+  "PinsVerified": true,
+  "PinFileListsItself": false,
+  "StagedPinFile": {
+    "path": "run/freeze-v3/SHA256SUMS.staged.txt",
+    "sha256": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+    "equalsPinFile": true
+  },
+  "ToolFilesEqualDev": true,
+  "ChangedFromToolV2": {
+    "ppcr_c6b7d9_p1b_evaluate.py": {
+      "toolV2": "f9972db7b4659e6873ece3335740a9a79c08eb1686fd56c7b42b644ae4646bfe",
+      "toolV3": "2b910c99aba46859baa3ed101d73310c9c0a8450ff1cf8b8024e51bee8e2e466"
+    },
+    "ppcr_c6b7d9_p1b_evaluate_test.py": {
+      "toolV2": "bc77d843dcb4fd6e3e524ac033c9db46ea2095026dace3238217fc8430f863d4",
+      "toolV3": "2435581c32508f5284e90f4111b8aee3f6e4f2d29acfbb321fab701496312968"
+    },
+    "ppcr_c6b7d9_p1b_gate.py": {
+      "toolV2": "7f9b8301e02ba165f37f59c67b38206cd740435ffa99be2936ec447ff2f3de8c",
+      "toolV3": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06"
+    },
+    "ppcr_c6b7d9_p1b_gate_test.py": {
+      "toolV2": "df3d3e1056f6efa246426a03126a9ff87438723e43681677da677e6c802a3f93",
+      "toolV3": "400140abf663ed3f04f049957c80482b7403644e4135a0a9e0fec61db946d638"
+    },
+    "ppcr_c6b7d9_p1b_runner.py": {
+      "toolV2": "ff6163c52eaf25ee4db2203e3e30dd9b6f46df37f3b7866d6df710bdb9f47a41",
+      "toolV3": "0798732abd1d63393ed599855ad4bc413f504b14da679b6e770896633bbbd152"
+    },
+    "ppcr_c6b7d9_p1b_runner_test.py": {
+      "toolV2": "507907ca1dbbd696ce8ec19fbee843715cc5c81553f658760331f4422cdeaac8",
+      "toolV3": "3d3b2765bacd60c02bbc0d63bbf0e8961104ac679ca9e9b91aa784ff85d3d8f6"
+    }
+  },
+  "UnchangedFromToolV2": [
+    "ppcr_c6b7d9_p1b_collect.py",
+    "ppcr_c6b7d9_p1b_collect_test.py",
+    "ppcr_c6b7d9_p1b_craft_n6.py",
+    "ppcr_c6b7d9_p1b_dummy_node.py",
+    "ppcr_c6b7d9_p1b_launch.py",
+    "ppcr_c6b7d9_p1b_launch_test.py",
+    "ppcr_c6b7d9_p1b_prepare.py",
+    "ppcr_c6b7d9_p1b_rpc.py",
+    "ppcr_c6b7d9_p1b_sequence.py",
+    "ppcr_c6b7d9_p1b_sequence_test.py",
+    "ppcr_c6b7d9_pilot_bundle.py",
+    "ppcr_c6b7d9_pilot_ctrlc.py",
+    "ppcr_c6b7d9_pilot_lib.py",
+    "ppcr_c6b7d9_pilot_netwatch.py"
+  ],
+  "UnchangedP1Tools": {
+    "ppcr_c6b7d9_pilot_bundle.py": {
+      "sha256": "ec452359295896501ff1a9100200e88355452f9cbe7098a4125c49620d65efab",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_ctrlc.py": {
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_lib.py": {
+      "sha256": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_netwatch.py": {
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8",
+      "equalsP1PinnedFile": true
+    }
+  },
+  "ReadOnly": true,
+  "EarlierVersions": {
+    "tool-v1": "FAILED_FREEZE (run/freeze/ppcr_c6b7d9_p1b_freeze.json)",
+    "tool-v2": "FROZEN; used for attempt 1, which stopped at the wait (INTERRUPTED, nothing ran); kept as it is"
+  },
+  "Note": "__pycache__ folders that Python creates when the tools run are not pinned."
+}

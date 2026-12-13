@@ -1,0 +1,115 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_gate_test.py",
+  "Results": {
+    "containedPasses": {
+      "pass": true,
+      "detail": null
+    },
+    "interfaceUpFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi 2"
+      ]
+    },
+    "defaultRouteFails": {
+      "pass": true,
+      "detail": [
+        "P2 default route: IPv6 on interface 9"
+      ]
+    },
+    "dnsOnUpInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi 2",
+        "P3 DNS server on an interface that is up: Wi-Fi 2"
+      ]
+    },
+    "routeFoundFails": {
+      "pass": true,
+      "detail": [
+        "P4 Windows has a route for: outside address IPv4"
+      ]
+    },
+    "loopbackDnsIgnored": {
+      "pass": true,
+      "detail": null
+    },
+    "downInterfaceDnsIgnored": {
+      "pass": true,
+      "detail": null
+    },
+    "canaryNetworkUnreachablePasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryHostUnreachablePasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryAccessDeniedPasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryTimeoutFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: timed out after 3.00 s"
+      ]
+    },
+    "canaryConnectedFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: connected after 0.05 s"
+      ]
+    },
+    "canaryRefusedFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: error (code 10061) after 0.05 s"
+      ]
+    },
+    "canaryResetFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: error (code 10054) after 0.05 s"
+      ]
+    },
+    "canarySlowErrorFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: error (code 10051) after 1.50 s"
+      ]
+    },
+    "realGateOnlineNotContained": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi",
+        "P2 default route: IPv4 on interface 9, IPv6 on interface 9",
+        "P3 DNS server on an interface that is up: Wi-Fi",
+        "P4 Windows has a route for: outside address IPv4, outside address IPv6"
+      ]
+    },
+    "realGateFast": {
+      "pass": true,
+      "detail": 0.011
+    },
+    "noActiveCheckWhenPassiveFails": {
+      "pass": true,
+      "detail": null
+    },
+    "routeTableLayout": {
+      "pass": true,
+      "detail": {
+        "read": 50,
+        "windows": 50
+      }
+    }
+  },
+  "Status": "PASS",
+  "RealReadingFailures": [
+    "P1 interface up: Wi-Fi",
+    "P2 default route: IPv4 on interface 9, IPv6 on interface 9",
+    "P3 DNS server on an interface that is up: Wi-Fi",
+    "P4 Windows has a route for: outside address IPv4, outside address IPv6"
+  ]
+}

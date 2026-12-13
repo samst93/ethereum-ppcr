@@ -1,0 +1,12 @@
+{
+  "Stage": "C6B7D9 pilot P1 (Nethermind), unpacked bundle against the bundle manifest",
+  "ManifestFiles": 596,
+  "UnpackedFiles": 597,
+  "Matching": 596,
+  "Mismatched": [],
+  "MissingFromUnpacked": [],
+  "NotInManifest": [
+    "log.txt"
+  ],
+  "Status": "FAIL"
+}

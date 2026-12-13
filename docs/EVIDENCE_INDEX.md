@@ -1,6 +1,6 @@
 # PPCR evidence index
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 This index covers every report on the validation branch: where it is, what kind of evidence it is, and how to check its integrity.
 
@@ -37,6 +37,7 @@ To check a folder that has `SHA256SUMS.txt`, run `sha256sum -c SHA256SUMS.txt` i
 | `reports/c6b7d9-cross-client-feasibility/` | C6B7D9 part 1 | Cross-client feasibility assessment: candidate clients, comparison framework, plan, sources, baseline record (including the baseline replay link for epochs 0 to 15), tools, handoff to ChatGPT | Documentation; retrospective check of the baseline records | `SHA256SUMS.txt`, `ppcr_c6b7d9_manifest.json` | the commit that adds it, 2026-12-12 |
 | `reports/c6b7d9-pilot-p1-nethermind/` | C6B7D9 pilot P1 | Nethermind 2.3.0 offline import of blocks 1 to 131,071: plan and three revisions, two stop records, tools and their tests, run records with personal data replaced, evaluation, report, status, handoff to ChatGPT; 2,317 files | Contemporaneous run records; retrospective checks of the inputs and of the preparation manifest | `SHA256SUMS.txt`, `ppcr_c6b7d9_p1_manifest.json`, `pilot/PREPARATION_MANIFEST.sha256` | 6c435c0, 2026-12-12 |
 | `reports/c6b7d9-p1-review-addendum/` | C6B7D9 P1 review addendum | ChatGPT's disposition of P1, corrections K1 to K8 (32 claims after correction), the facts record behind them, the revised isolation and reproducibility plan (pilot P1B), handoff to ChatGPT; 7 files. The P1 folder is unchanged | Documentation; retrospective corrections | `SHA256SUMS.txt`, `ppcr_c6b7d9_p1_review_status.json` | the commit that adds it, 2026-12-12 |
+| `reports/c6b7d9-pilot-p1b-nethermind/` | C6B7D9 pilot P1B | Nethermind 2.3.0 controls C0 and N1 to N6 and resource measurements RF1 to RF3, offline on the owner's computer with every network adapter off: plan revisions P1B-1 and P1B-2, the owner's approvals, the frozen tool versions and their test results, the preparation record, attempt 1 (stopped at the wait) and attempt 2's run records with personal data replaced, evaluation, extract-folder check, report, status, handoff to ChatGPT; 277 files | Contemporaneous run records; retrospective evaluation under criteria fixed before the runs | `SHA256SUMS.txt`, `ppcr_c6b7d9_p1b_status.json` | the commit that adds it, 2026-12-13 |
 
 Kinds:
 - The reports listed as contemporaneous were committed when the work was done. This index records when they were added; it does not re-examine them.
@@ -61,6 +62,8 @@ It also holds each stage's package files. Each stage's package manifest is publi
 - the client, the downloads and the crafted control archives.
 
 The published copies replace the personal data. `pilot/run/nodes-final/ppcr_c6b7d9_pilot_collect.json` in the pilot's folder gives each raw file's SHA-256.
+
+**P1B's raw data.** C6B7D9 pilot P1B's data folder (D:\PPCR_C6B7D9_P1B, about 37.5 GB) holds the raw run records, the node databases and keys, and copies of P1's inputs. The published copies replace the personal data; `p1b/run/collect-a2b/ppcr_c6b7d9_p1b_collect.json` in P1B's folder gives each raw file's SHA-256.
 
 **Data held locally.** The 550 era1 archives (18,657,820,713 bytes, from Nimbus) and the C5I replay database are not published. Their pins are: `inputs/nimbus-frozen.json` in the C6B7D8 folder, and C6B7D7's inputs manifest.
 

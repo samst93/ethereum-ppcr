@@ -1,0 +1,703 @@
+[97m[37m13 Dec 08:56:24[97m | [95mNethermind[97m is starting up [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mVersion: 2.3.0+8b187c8c [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading embedded plugins [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.PortfolioViewer.Plugin.PortfolioViewerPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.BalRecorder.BalRecorderPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.BeaconChain.BeaconChainPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.BlockProfiler.BlockProfilerPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.CensorshipDetector.Plugin.CensorshipDetectorPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Consensus.AuRa.AuRaPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Consensus.Clique.CliquePlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Consensus.Ethash.EthashPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Consensus.Ethash.NethDevPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.EthStats.EthStatsPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Flashbots.Flashbots [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.HealthChecks.HealthChecksPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Hive.HivePlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Init.Snapshot.SnapshotPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Mcp.Plugin.McpPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Merge.AuRa.AuRaMergePlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Merge.Plugin.MergePlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Monitoring.MonitoringPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Optimism.OptimismPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.SendPolicy.Plugin.SendPolicyPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Shutter.ShutterPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Taiko.TaikoPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Xdc.XdcPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.Xdc.XdcSubnetPlugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.StateDiffsWriter.StateDiffsWriterPlugin [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Api [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.CensorshipDetector.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Consensus.AuRa [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.EthStats [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.ExternalSigner.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.ExternalSigner.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Flashbots [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.HealthChecks [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Init [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Init.Snapshot [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.JsonRpc.TraceStore [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.JsonRpc.TraceStore [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Merge.AuRa [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Merge.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.OpcodeTracing.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.OpcodeTracing.Plugin [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Optimism [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Shutter [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.StateDiff.Core [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.StateDiffsWriter [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.Taiko [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading assembly Nethermind.TrustedInput [0m
+[97m[37m13 Dec 08:56:24[97m |   Found plugin type Nethermind.TrustedInput [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading built-in configuration mainnet_archive [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLoading 19 plugin assemblies from D:\PPCR_C6B7D9_PILOT\client\plugins [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mBaseDbPath: D:\PPCR_C6B7D9_P1B\db\n3\nethermind_db\mainnet_archive [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mLogDirectory: D:\PPCR_C6B7D9_P1B\db\n3\logs [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mKeyStoreDirectory: D:\PPCR_C6B7D9_P1B\db\n3\keystore [0m
+[97m[37m13 Dec 08:56:24[97m[37m | [97mConfiguration complete [0m
+[97m[37m13 Dec 08:56:25[97m[37m | [97mConfiguration: 40 non-default value(s):[0m
+[97m  Blocks.TargetBlockGasLimit = "[37m0x3938700[97m"[0m
+[97m  Config = "mainnet_archive"[0m
+[97m  Init.WebSocketsEnabled = false[0m
+[97m  Init.DiscoveryEnabled = false[0m
+[97m  Init.PeerManagerEnabled = false[0m
+[97m  Init.BaseDbPath = "D:\\PPCR_C6B7D9_P1B\\db\\n3\\nethermind_db/mainnet_archive"[0m
+[97m  Init.GenesisHash = "[37m0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3[97m"[0m
+[97m  Init.LogFileName = "mainnet_archive.log"[0m
+[97m  Init.LogDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n3\\logs"[0m
+[97m  Init.DataDir = "D:\\PPCR_C6B7D9_P1B\\db\\n3"[0m
+[97m  Metrics.NodeName = "Mainnet Archive"[0m
+[97m  JsonRpc.Enabled = true[0m
+[97m  JsonRpc.Port = 18545[0m
+[97m  JsonRpc.WebSocketsPort = 18545[0m
+[97m  JsonRpc.AdditionalRpcUrls = ["[96mhttp://localhost:8551|http;ws|net;eth;subscribe;engine;web3;client[97m"][0m
+[97m  Sync.DownloadBodiesInFastSync = false[0m
+[97m  Sync.DownloadReceiptsInFastSync = false[0m
+[97m  Receipt.TxLookupLimit = "[37m0x0[97m"[0m
+[97m  Snapshot.SnapshotDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n3\\snapshot"[0m
+[97m  Merge.FinalTotalDifficulty = "58750003716598352816469"[0m
+[97m  Merge.FinalTotalDifficultyParsed = "[37m0xc70d815d562d3cfa955[97m"[0m
+[97m  FlatDb.HistoryEnabled = true[0m
+[97m  FlatDb.PersistenceWriteBufferFloor = "[37m0x4000000[97m"[0m
+[97m  Pruning.Mode = 0[0m
+[97m  KeyStore.KeyStoreDirectory = "D:\\PPCR_C6B7D9_P1B\\db\\n3\\keystore"[0m
+[97m  Db.SharedBlockCacheSize = "[37m0x80000000[97m"[0m
+[97m  Db.StateDbRowCacheSize = "[37m0x20000000[97m"[0m
+[97m  Discovery.DiscoveryVersion = 3[0m
+[97m  Network.ExternalIp = "127.0.0.1"[0m
+[97m  Network.ExternalIpV4 = "127.0.0.1"[0m
+[97m  Network.ExternalIpV6 = "::1"[0m
+[97m  Network.EnableExternalIpResolution = false[0m
+[97m  Network.LocalIp = "127.0.0.1"[0m
+[97m  Network.ActivePeersMaxCount = 0[0m
+[97m  Network.MaxActivePeers = 0[0m
+[97m  Network.DiscoveryPort = 30399[0m
+[97m  Network.P2PPort = 30399[0m
+[97m  Era.ImportDirectory = "D:\\PPCR_C6B7D9_P1B\\inputs\\nc3-seal"[0m
+[97m  Era.From = "[37m0x1[97m"[0m
+[97m  Era.To = "[37m0x1fff[97m" [0m
+[97m[37m13 Dec 08:56:25[97m | [95mRocksDB[97m: v11.13.2 [0m
+[97m[37m13 Dec 08:56:25[97m[37m | [97mLoading ChainSpec from embedded resources [0m
+[97m[37m13 Dec 08:56:25[97m[37m | [97mDetected 30 plugins [0m
+[97m[37m13 Dec 08:56:25[97m |   HealthChecks by [95mNethermind[97m     Enabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Clique by [95mNethermind[97m           Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   AuRa by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Ethash by [95mNethermind[97m           Enabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Optimism by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Shutter by [95mNethermind[97m          Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Taiko by [95mNethermind[97m            Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   AuRaMerge by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Merge by [95mNethermind[97m            Enabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Hive by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   BalRecorder by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   BeaconChain by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   BlockProfiler by [95mNethermind[97m    Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   CensorshipDetector by [95mNethermind[97m Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Clef signer by [95mNethermind[97m      Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   EthStats by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Flashbots by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Mcp by [95mNethermind[97m              Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Monitoring by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   NethDev by [95mNethermind[97m          Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Opcode tracing by [95mNethermind[97m   Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   PortfolioViewer by [95mNethermind[97m  Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   SendPolicy by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Snapshot by [95mNethermind[97m         Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   StateDiffsWriter by [95mNethermind[97m Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   TraceStore by [95mNethermind[97m       Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   TrustedInput by [95mNethermind[97m     Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   UPnP by [95mNethermind[97m             Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   Xdc by [95mNethermind[97m              Disabled [0m
+[97m[37m13 Dec 08:56:25[97m |   XdcSubnet by [95mNethermind[97m        Disabled [0m
+[97m[37m13 Dec 08:56:25[97m[37m | [97mPruning.Mode=None on the flat backend: archive mode. State history is kept for every block from genesis on; eth_getProof below the head is not served. [0m
+[97m[37m13 Dec 08:56:25[97m[37m | [97mLoading Ckzg trusted setup from file D:\PPCR_C6B7D9_P1B\dotnet-extract\nethermind\1cQcSG76FcIB\kzg_trusted_setup.txt [0m
+[97m[37m13 Dec 08:56:26[97m[37m | [97mCPU:  (CT) [0m
+[97m[37m13 Dec 08:56:26[97m[37m | [97mGenerating private key for the node (no node key in configuration) - stored in plain + key store for JSON RPC unlocking [0m
+[97m[37m13 Dec 08:56:27[97m[37m | [97mStore this password for unlocking the node key for JSON RPC - this is not secure - this log message will be in your log files. Use only in DEV contexts. [0m
+[97m[37m13 Dec 08:56:27[97m[37m | [97mGrafana / Prometheus metrics are [96mdisabled[97m in configuration [0m
+[97m[37m13 Dec 08:56:27[97m[37m | [97mSystem.Diagnostics.Metrics [96mdisabled[97m [0m
+[97m[37m13 Dec 08:56:27[97m[37m | [97mFlat DB layout: Flat (flat history requires it). [0m
+[97m[37m13 Dec 08:56:29[97m[37m | [97mSetting 307 [37mMB[97m of block cache to account [0m
+[97m[37m13 Dec 08:56:29[97m[37m | [97mSetting 716 [37mMB[97m of block cache to storage [0m
+[97m[37m13 Dec 08:56:29[97m[37m | [97mUsing archive mode State Db config. [0m
+[97m[37m13 Dec 08:56:30[97m[37m | [97mState backend: flat (fresh node, flat DB enabled). [0m
+[93m[37m13 Dec 08:56:30[93m[37m | [93mDetected 15 GB of available memory while running the flat DB with the 'Flat' layout. The 'FlatInTrie' layout is recommended for machines with less than 16 GB of RAM. Set '--FlatDb.Layout FlatInTrie' to switch (requires a fresh flat DB sync). [0m
+[97m[37m13 Dec 08:56:30[97m[37m | [97mBlock tree initialized, last processed is 0, best queued is 0, best known is 0, lowest inserted header , lowest sync inserted block number  [0m
+[97m[37m13 Dec 08:56:31[97m[37m | [97mGenerated new FlatDb compaction offset [93m1115284541[97m [0m
+[97m[37m13 Dec 08:56:31[97m[37m | [97mClient started with TTD: 58750000000000000000000, TTD reached: False, Terminal Block Number , FinalTotalDifficulty: 58750003716598352816469 [0m
+[97m[37m13 Dec 08:56:32[97m[37m | [97mBlockchainProcessor started. [0m
+[97m[37m13 Dec 08:56:32[97m[37m | [97mFlatDbManager FlushCache started. [0m
+[97m[37m13 Dec 08:56:32[97m[37m | [97mFlatDbManager FlushCache completed. Persisted to StateId { BlockNumber = 0, StateRoot = [37m0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544[97m }. [0m
+[97m[37m13 Dec 08:56:32[97m[37m | [97mNo block tree levels to review for fixes. All fine. [0m
+[97m[37m13 Dec 08:56:32[97m[37m | [97mStartup fixer         0 /          0 (  [33m0.00 %[97m) [[90m                                     [97m] current       0 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:33[97m[37m | [97mStarting history import from 1 to 8191 [0m
+[97m[37m13 Dec 08:56:33[97m | [36mProcessed[97m             0...        1   |      106.5 [37mms[97m  | slot          1,391 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:33[97m |  Blocks  x2              0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:33[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            18.79 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:34[97m[37m | [97mEra import          196 /      8,191 (  [33m2.39 %[97m) [[90m⣷                                    [97m] current     194 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:34[97m | [36mProcessed[97m             2...      230   |    1,067.4 [37mms[97m  | slot          1,236 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:34[97m |  Blocks  x229            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:34[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           214.55 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:35[97m[37m | [97mEra import          230 /      8,191 (  [33m2.81 %[97m) [[90m⣿                                    [97m] current      34 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:35[97m | [36mProcessed[97m           231...      357   |      962.8 [37mms[97m  | slot          1,017 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:35[97m |  Blocks  x127            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:35[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           131.91 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:36[97m[37m | [97mEra import          388 /      8,191 (  [33m4.74 %[97m) [[90m⣿⣧                                   [97m] current     158 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:37[97m[37m | [97mEra import          420 /      8,191 (  [33m5.13 %[97m) [[90m⣿⣿                                   [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:56:38[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 388, StateRoot = [37m0x013e6515796c73f232de6df00db9a8e38dfd97865a134407b7ea600b04043db1[93m }". Took 00:00:02.0083976 [0m
+[93m[37m13 Dec 08:56:38[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 355, StateRoot = [37m0x28d72261b1e90d8a4966659534b215cbb6bdbeb2f4ea32a8e7f779d7017c652d[93m }". Took 00:00:02.0090158 [0m
+[97m[37m13 Dec 08:56:39[97m | [36mProcessed[97m           358...      421   |    3,798.8 [37mms[97m  | slot          3,831 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:39[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:39[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            16.85 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:40[97m[37m | [97mEra import          422 /      8,191 (  [33m5.15 %[97m) [[90m⣿⣿                                   [97m] current       2 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:40[97m | [36mProcessed[97m           422...      518   |    1,031.9 [37mms[97m  | slot          1,083 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:40[97m |  Blocks  x97             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:40[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            94.00 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:41[97m[37m | [97mEra import          548 /      8,191 (  [33m6.69 %[97m) [[90m⣿⣿⡇                                  [97m] current     126 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:42[97m[37m | [97mEra import          772 /      8,191 (  [33m9.42 %[97m) [[90m⣿⣿⣿⡇                                 [97m] current     221 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:43[97m | [36mProcessed[97m           519...      773   |    2,300.6 [37mms[97m  | slot          2,394 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:43[97m |  Blocks  x255            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:43[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           110.84 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:44[97m[37m | [97mEra import          804 /      8,191 (  [33m9.82 %[97m) [[90m⣿⣿⣿⣇                                 [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:56:45[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 772, StateRoot = [37m0xcca2c0abaa0d4ceb9e65276d2df8504d3e8252883376aa8d3a5647baec48d012[93m }". Took 00:00:01.9994418 [0m
+[93m[37m13 Dec 08:56:45[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 739, StateRoot = [37m0x75ca75376eec9c3fe65bf0625e0529232dfce0829367a18451afd26fa6fb2765[93m }". Took 00:00:01.9996120 [0m
+[97m[37m13 Dec 08:56:46[97m | [36mProcessed[97m           774...      805   |    3,750.1 [37mms[97m  | slot          3,759 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:46[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:46[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             8.53 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:47[97m[37m | [97mEra import          805 /      8,191 (  [33m9.83 %[97m) [[90m⣿⣿⣿⣇                                 [97m] current       1 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:56:48[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 773, StateRoot = [37m0x6076c1da86d2acf8f26c7429e22eaed4c4bdb8aeb8267d562e16325fbd6d7e06[93m }". Took 00:00:02.0099079 [0m
+[93m[37m13 Dec 08:56:48[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 740, StateRoot = [37m0x5a4b38b7490e1e2c517b234f1c24df77f041e978fb716b38eaeb322f979427f8[93m }". Took 00:00:02.0100478 [0m
+[97m[37m13 Dec 08:56:49[97m | [36mProcessed[97m                 806         | [38;5;196m   2,306.1[37m [37mms[97m  | slot          2,307 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:49[97m |  Block    5.0000 ETH[94m     0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:49[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             0.43 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:50[97m[37m | [97mEra import          806 /      8,191 (  [33m9.84 %[97m) [[90m⣿⣿⣿⣇                                 [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:50[97m | [36mProcessed[97m                 807         | [38;5;208m   1,012.1[37m [37mms[97m  | slot          1,013 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:50[97m |  Block    5.1563 ETH[94m     0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:50[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             0.99 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:51[97m[37m | [97mEra import          901 /      8,191 ( [33m11.00 %[97m) [[90m⣿⣿⣿⣿                                 [97m] current      94 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:51[97m | [36mProcessed[97m           808...      997   |    1,072.6 [37mms[97m  | slot          1,115 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:51[97m |  Blocks  x190            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:51[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           177.13 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:52[97m[37m | [97mEra import        1,092 /      8,191 ( [33m13.33 %[97m) [[90m⣿⣿⣿⣿⣿                                [97m] current     192 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:53[97m[37m | [97mEra import        1,156 /      8,191 ( [33m14.11 %[97m) [[90m⣿⣿⣿⣿⣿⡀                               [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:53[97m | [36mProcessed[97m           998...     1157   |    2,357.2 [37mms[97m  | slot          2,397 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:53[97m |  Blocks  x160            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:53[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            67.88 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:54[97m[37m | [97mEra import        1,188 /      8,191 ( [33m14.50 %[97m) [[90m⣿⣿⣿⣿⣿⡆                               [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:55[97m | [36mProcessed[97m          1158...     1189   |    1,546.6 [37mms[97m  | slot          1,554 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:55[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:55[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            20.69 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:56[97m[37m | [97mEra import        1,220 /      8,191 ( [33m14.89 %[97m) [[90m⣿⣿⣿⣿⣿⡇                               [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:56[97m | [36mProcessed[97m          1190...     1221   |    1,510.5 [37mms[97m  | slot          1,521 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:56[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:56[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            21.18 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:57[97m[37m | [97mEra import        1,221 /      8,191 ( [33m14.91 %[97m) [[90m⣿⣿⣿⣿⣿⡇                               [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:57[97m | [36mProcessed[97m          1222...     1413   |      978.8 [37mms[97m  | slot          1,022 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:57[97m |  Blocks  x192            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:57[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           196.15 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:56:58[97m[37m | [97mEra import        1,444 /      8,191 ( [33m17.63 %[97m) [[90m⣿⣿⣿⣿⣿⣿⡇                              [97m] current     223 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:56:59[97m | [36mProcessed[97m          1414...     1445   |    1,924.9 [37mms[97m  | slot          1,934 [37mms[97m | [0m
+[97m[37m13 Dec 08:56:59[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:56:59[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            16.62 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:00[97m[37m | [97mEra import        1,476 /      8,191 ( [33m18.02 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣧                              [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:01[97m | [36mProcessed[97m          1446...     1477   |    1,421.6 [37mms[97m  | slot          1,427 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:01[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:01[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            22.51 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:02[97m[37m | [97mEra import        1,540 /      8,191 ( [33m18.80 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿                              [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:02[97m | [36mProcessed[97m          1478...     1573   |    1,001.2 [37mms[97m  | slot          1,027 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:02[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:02[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            95.88 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:03[97m[37m | [97mEra import        1,796 /      8,191 ( [33m21.93 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⡀                            [97m] current     256 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:03[97m | [36mProcessed[97m          1574...     1829   |    1,221.8 [37mms[97m  | slot          1,273 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:03[97m |  Blocks  x256            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:03[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           209.54 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:04[97m[37m | [97mEra import        1,892 /      8,191 ( [33m23.10 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⡇                            [97m] current      97 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:05[97m[37m | [97mEra import        1,924 /      8,191 ( [33m23.49 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣧                            [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:05[97m | [36mProcessed[97m          1830...     1925   |    1,673.9 [37mms[97m  | slot          1,697 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:05[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:05[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            57.35 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:06[97m[37m | [97mEra import        1,956 /      8,191 ( [33m23.88 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣷                            [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:06[97m | [36mProcessed[97m          1926...     1957   |    1,262.6 [37mms[97m  | slot          1,282 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:06[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:06[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            25.34 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:07[97m[37m | [97mEra import        1,988 /      8,191 ( [33m24.27 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿                            [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:57:08[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 1956, StateRoot = [37m0x2ac1ee9508055658d5e7ed04d057c778773b39b73833066d9c464b8e141fe4b3[93m }". Took 00:00:02.0152255 [0m
+[93m[37m13 Dec 08:57:08[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 1923, StateRoot = [37m0xdf7e6add3c3c168b71336aed192ac5c39c0383cd3d3ed49de8d6a29ae28600cf[93m }". Took 00:00:02.0156062 [0m
+[93m[37m13 Dec 08:57:10[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 1923, StateRoot = [37m0xdf7e6add3c3c168b71336aed192ac5c39c0383cd3d3ed49de8d6a29ae28600cf[93m }". Took 00:00:04.0253664 [0m
+[93m[37m13 Dec 08:57:10[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 1956, StateRoot = [37m0x2ac1ee9508055658d5e7ed04d057c778773b39b73833066d9c464b8e141fe4b3[93m }". Took 00:00:04.0250454 [0m
+[93m[37m13 Dec 08:57:12[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 1923, StateRoot = [37m0xdf7e6add3c3c168b71336aed192ac5c39c0383cd3d3ed49de8d6a29ae28600cf[93m }". Took 00:00:06.0340119 [0m
+[93m[37m13 Dec 08:57:12[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 1956, StateRoot = [37m0x2ac1ee9508055658d5e7ed04d057c778773b39b73833066d9c464b8e141fe4b3[93m }". Took 00:00:06.0336803 [0m
+[97m[37m13 Dec 08:57:12[97m | [36mProcessed[97m          1958...     1989   |    6,415.6 [37mms[97m  | slot          6,430 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:12[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:12[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             4.99 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:13[97m[37m | [97mEra import        1,989 /      8,191 ( [33m24.28 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿                            [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:14[97m | [36mProcessed[97m                1990         | [38;5;208m   1,568.3[37m [37mms[97m  | slot          1,569 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:14[97m |  Block    5.0000 ETH[94m     0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:14[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             0.64 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:15[97m[37m | [97mEra import        2,148 /      8,191 ( [33m26.22 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧                           [97m] current     157 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:16[97m[37m | [97mEra import        2,180 /      8,191 ( [33m26.61 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷                           [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:16[97m | [36mProcessed[97m          1991...     2181   |    2,249.2 [37mms[97m  | slot          2,289 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:16[97m |  Blocks  x191            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:16[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            84.92 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:17[97m[37m | [97mEra import        2,212 /      8,191 ( [33m27.01 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                           [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:18[97m[37m | [97mEra import        2,244 /      8,191 ( [33m27.40 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀                          [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:19[97m | [36mProcessed[97m          2182...     2245   |    2,172.5 [37mms[97m  | slot          2,189 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:19[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:19[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            29.46 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:20[97m[37m | [97mEra import        2,276 /      8,191 ( [33m27.79 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄                          [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:20[97m | [36mProcessed[97m          2246...     2277   |    1,414.0 [37mms[97m  | slot          1,491 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:20[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:20[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            22.63 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:21[97m[37m | [97mEra import        2,284 /      8,191 ( [33m27.88 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄                          [97m] current       8 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:21[97m | [36mProcessed[97m          2278...     2285   |        3.2 [37mms[97m  | slot          1,335 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:21[97m |  Blocks  x8              0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:21[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |          2489.11 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:22[97m[37m | [97mEra import        2,308 /      8,191 ( [33m28.18 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆                          [97m] current      24 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:57:22[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 2276, StateRoot = [37m0x1836d02526baccd7d6b43859c59660ed38687d5c1a3fa5a10fb1d92b66520bc2[93m }". Took 00:00:02.0008318 [0m
+[93m[37m13 Dec 08:57:22[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 2243, StateRoot = [37m0xe58f5d819688053e817f2e2b3fbab185ef9505ba1408fb656da45a599c8711b7[93m }". Took 00:00:02.0008992 [0m
+[97m[37m13 Dec 08:57:23[97m | [36mProcessed[97m          2286...     2309   |    1,385.8 [37mms[97m  | slot          1,390 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:23[97m |  Blocks  x24             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:23[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            17.32 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:24[97m[37m | [97mEra import        2,500 /      8,191 ( [33m30.52 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄                         [97m] current     192 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:25[97m[37m | [97mEra import        2,532 /      8,191 ( [33m30.91 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆                         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:25[97m | [36mProcessed[97m          2310...     2533   |    2,224.8 [37mms[97m  | slot          2,279 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:25[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:25[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           100.68 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:26[97m[37m | [97mEra import        2,564 /      8,191 ( [33m31.30 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇                         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:27[97m | [36mProcessed[97m          2534...     2565   |    1,462.8 [37mms[97m  | slot          1,473 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:27[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:27[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            21.88 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:27[97m[37m | [97mEra import        2,596 /      8,191 ( [33m31.69 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧                         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:28[97m | [36mProcessed[97m          2566...     2597   |    1,618.2 [37mms[97m  | slot          1,627 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:28[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:28[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            19.77 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:29[97m[37m | [97mEra import        2,628 /      8,191 ( [33m32.08 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷                         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:30[97m | [36mProcessed[97m          2598...     2629   |    1,579.0 [37mms[97m  | slot          1,590 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:30[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:30[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            20.27 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:31[97m[37m | [97mEra import        2,820 /      8,191 ( [33m34.43 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧                        [97m] current     193 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:31[97m | [36mProcessed[97m          2630...     2853   |    1,003.0 [37mms[97m  | slot          1,061 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:31[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:31[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           223.33 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:32[97m[37m | [97mEra import        2,980 /      8,191 ( [33m36.38 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇                       [97m] current     160 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:32[97m | [36mProcessed[97m          2854...     3013   |    1,005.7 [37mms[97m  | slot          1,041 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:32[97m |  Blocks  x160            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:32[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           159.10 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:33[97m[37m | [97mEra import        3,108 /      8,191 ( [33m37.94 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                       [97m] current     128 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:33[97m | [36mProcessed[97m          3014...     3237   |    1,001.7 [37mms[97m  | slot          1,054 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:33[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:33[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           223.61 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:34[97m[37m | [97mEra import        3,300 /      8,191 ( [33m40.29 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                      [97m] current     190 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:35[97m | [36mProcessed[97m          3238...     3301   |    1,821.9 [37mms[97m  | slot          1,834 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:35[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:35[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            35.13 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:36[97m[37m | [97mEra import        3,332 /      8,191 ( [33m40.68 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                      [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:36[97m | [36mProcessed[97m          3302...     3333   |    1,776.2 [37mms[97m  | slot          1,784 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:36[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:36[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            18.02 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:37[97m[37m | [97mEra import        3,364 /      8,191 ( [33m41.07 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀                     [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:38[97m | [36mProcessed[97m          3334...     3365   |    1,255.8 [37mms[97m  | slot          1,265 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:38[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:38[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            25.48 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:39[97m[37m | [97mEra import        3,620 /      8,191 ( [33m44.19 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆                    [97m] current     257 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:39[97m | [36mProcessed[97m          3366...     3621   |      941.7 [37mms[97m  | slot          1,002 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:39[97m |  Blocks  x256            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:39[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           271.86 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:40[97m[37m | [97mEra import        3,652 /      8,191 ( [33m44.59 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇                    [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:40[97m | [36mProcessed[97m          3622...     3653   |    1,485.1 [37mms[97m  | slot          1,491 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:40[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:40[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            21.55 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:41[97m[37m | [97mEra import        3,684 /      8,191 ( [33m44.98 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇                    [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:42[97m[37m | [97mEra import        3,716 /      8,191 ( [33m45.37 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷                    [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:42[97m | [36mProcessed[97m          3654...     3717   |    1,951.7 [37mms[97m  | slot          1,970 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:42[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:42[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            32.79 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:43[97m[37m | [97mEra import        3,718 /      8,191 ( [33m45.39 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷                    [97m] current       2 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:43[97m | [36mProcessed[97m          3718...     3941   |    1,009.5 [37mms[97m  | slot          1,059 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:43[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:43[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           221.90 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:44[97m[37m | [97mEra import        4,004 /      8,191 ( [33m48.88 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                   [97m] current     287 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:45[97m[37m | [97mEra import        4,036 /      8,191 ( [33m49.27 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄                  [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:57:46[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 3971, StateRoot = [37m0xcf985e22f268c1d660587f7d8f64c9013c3e5e9def4ea57c029a16d2aee5faa1[93m }". Took 00:00:02.0019254 [0m
+[93m[37m13 Dec 08:57:46[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 4004, StateRoot = [37m0x4356ef993c09fecd363e8b05c3ea795255f8d5b0451e19f9968d8767654b0548[93m }". Took 00:00:02.0019363 [0m
+[97m[37m13 Dec 08:57:46[97m | [36mProcessed[97m          3942...     4037   |    3,127.0 [37mms[97m  | slot          3,154 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:46[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:46[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            30.70 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:47[97m[37m | [97mEra import        4,068 /      8,191 ( [33m49.66 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆                  [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:48[97m | [36mProcessed[97m          4038...     4069   |    1,425.7 [37mms[97m  | slot          1,431 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:48[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:48[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            22.45 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:49[97m[37m | [97mEra import        4,100 /      8,191 ( [33m50.05 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇                  [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:49[97m | [36mProcessed[97m          4070...     4165   |    1,034.3 [37mms[97m  | slot          1,060 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:49[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:49[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            92.81 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:50[97m[37m | [97mEra import        4,196 /      8,191 ( [33m51.23 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                  [97m] current      96 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:50[97m | [36mProcessed[97m          4166...     4199   |    1,473.8 [37mms[97m  | slot          1,484 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:50[97m |  Blocks  x34             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:50[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            23.07 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:51[97m[37m | [97mEra import        4,228 /      8,191 ( [33m51.62 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                  [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:51[97m | [36mProcessed[97m          4200...     4389   |    1,027.2 [37mms[97m  | slot          1,066 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:51[97m |  Blocks  x190            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:51[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           184.96 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:52[97m[37m | [97mEra import        4,420 /      8,191 ( [33m53.96 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                 [97m] current     190 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:53[97m[37m | [97mEra import        4,484 /      8,191 ( [33m54.74 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄                [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:53[97m | [36mProcessed[97m          4390...     4485   |    1,805.2 [37mms[97m  | slot          1,825 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:53[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:53[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            53.18 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:54[97m[37m | [97mEra import        4,516 /      8,191 ( [33m55.13 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆                [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:55[97m[37m | [97mEra import        4,548 /      8,191 ( [33m55.52 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇                [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:57:56[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 4483, StateRoot = [37m0x7cbc278a18eb16a84280574842e8e17eb97c80dcf8235132b27803ced39861ac[93m }". Took 00:00:02.0104496 [0m
+[93m[37m13 Dec 08:57:56[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 4516, StateRoot = [37m0x7b226aff4ec4b1f6b325f2e49a69f2af5fcdd9ef5bfbc988defce4429d83a68f[93m }". Took 00:00:02.0103626 [0m
+[97m[37m13 Dec 08:57:57[97m | [36mProcessed[97m          4486...     4549   |    4,018.9 [37mms[97m  | slot          4,035 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:57[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:57[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            15.92 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:57:58[97m[37m | [97mEra import        4,549 /      8,191 ( [33m55.54 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇                [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:59[97m[37m | [97mEra import        4,612 /      8,191 ( [33m56.31 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷                [97m] current      63 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:57:59[97m | [36mProcessed[97m          4550...     4613   |    2,110.4 [37mms[97m  | slot          2,128 [37mms[97m | [0m
+[97m[37m13 Dec 08:57:59[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:57:59[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            30.33 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:00[97m[37m | [97mEra import        4,644 /      8,191 ( [33m56.70 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿                [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:01[97m | [36mProcessed[97m          4614...     4645   |    1,446.4 [37mms[97m  | slot          1,452 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:01[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:01[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            22.12 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:02[97m[37m | [97mEra import        4,708 /      8,191 ( [33m57.48 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄               [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:02[97m | [36mProcessed[97m          4646...     4805   |    1,000.5 [37mms[97m  | slot          1,046 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:02[97m |  Blocks  x160            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:02[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           159.91 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:03[97m[37m | [97mEra import        4,964 /      8,191 ( [33m60.60 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆              [97m] current     257 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:04[97m[37m | [97mEra import        5,028 /      8,191 ( [33m61.38 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧              [97m] current      63 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:04[97m | [36mProcessed[97m          4806...     5029   |    1,937.7 [37mms[97m  | slot          1,995 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:04[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:04[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           115.60 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:05[97m[37m | [97mEra import        5,060 /      8,191 ( [33m61.78 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷              [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:05[97m | [36mProcessed[97m          5030...     5061   |    1,144.1 [37mms[97m  | slot          1,153 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:05[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:05[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            27.97 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:06[97m[37m | [97mEra import        5,073 /      8,191 ( [33m61.93 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿              [97m] current      13 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:07[97m[37m | [97mEra import        5,092 /      8,191 ( [33m62.17 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿              [97m] current      19 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:58:07[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 5027, StateRoot = [37m0x83b532b19a3afaefbbc79103db6fe5b01affb5d4cdfc2751b0435a961e28dfe5[93m }". Took 00:00:02.0125504 [0m
+[93m[37m13 Dec 08:58:07[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 5060, StateRoot = [37m0xc3865d0c94cbafd3a003ba9d5a550a0a60c08ccb3d4dd990af5a82245dad500b[93m }". Took 00:00:02.0125026 [0m
+[93m[37m13 Dec 08:58:09[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 5060, StateRoot = [37m0xc3865d0c94cbafd3a003ba9d5a550a0a60c08ccb3d4dd990af5a82245dad500b[93m }". Took 00:00:04.0235085 [0m
+[93m[37m13 Dec 08:58:09[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 5027, StateRoot = [37m0x83b532b19a3afaefbbc79103db6fe5b01affb5d4cdfc2751b0435a961e28dfe5[93m }". Took 00:00:04.0235691 [0m
+[97m[37m13 Dec 08:58:11[97m | [36mProcessed[97m          5062...     5093   |    4,651.3 [37mms[97m  | slot          5,511 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:11[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:11[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             6.88 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:12[97m[37m | [97mEra import        5,194 /      8,191 ( [33m63.41 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇             [97m] current     102 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:12[97m | [36mProcessed[97m          5094...     5241   |      960.8 [37mms[97m  | slot            999 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:12[97m |  Blocks  x148            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:12[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           154.03 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:13[97m[37m | [97mEra import        5,316 /      8,191 ( [33m64.90 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿             [97m] current     122 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:13[97m | [36mProcessed[97m          5242...     5317   |    1,599.9 [37mms[97m  | slot          1,614 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:13[97m |  Blocks  x76             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:13[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            47.50 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:14[97m[37m | [97mEra import        5,348 /      8,191 ( [33m65.29 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀            [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:58:15[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 5283, StateRoot = [37m0x0a5624042cd20b1762b97a6712009d3108b58dde0cce76fd2e8dd2396425b2a4[93m }". Took 00:00:02.0099174 [0m
+[93m[37m13 Dec 08:58:15[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 5316, StateRoot = [37m0xfe687b1133a458754213073f961c826e29bd367436171bc8dadef8486d864d1f[93m }". Took 00:00:02.0098542 [0m
+[93m[37m13 Dec 08:58:17[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 5316, StateRoot = [37m0xfe687b1133a458754213073f961c826e29bd367436171bc8dadef8486d864d1f[93m }". Took 00:00:04.0212310 [0m
+[93m[37m13 Dec 08:58:17[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 5283, StateRoot = [37m0x0a5624042cd20b1762b97a6712009d3108b58dde0cce76fd2e8dd2396425b2a4[93m }". Took 00:00:04.0213589 [0m
+[97m[37m13 Dec 08:58:19[97m | [36mProcessed[97m          5318...     5349   |    5,389.4 [37mms[97m  | slot          5,395 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:19[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:19[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             5.94 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:20[97m[37m | [97mEra import        5,349 /      8,191 ( [33m65.30 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀            [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:20[97m | [36mProcessed[97m          5350...     5381   |    1,222.0 [37mms[97m  | slot          1,229 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:20[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:20[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            26.19 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:21[97m[37m | [97mEra import        5,540 /      8,191 ( [33m67.64 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿            [97m] current     191 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:21[97m | [36mProcessed[97m          5382...     5541   |    1,115.0 [37mms[97m  | slot          1,149 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:21[97m |  Blocks  x160            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:21[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           143.50 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:22[97m[37m | [97mEra import        5,636 /      8,191 ( [33m68.81 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇           [97m] current      97 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:22[97m | [36mProcessed[97m          5542...     5701   |      976.7 [37mms[97m  | slot          1,034 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:22[97m |  Blocks  x160            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:22[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           163.81 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:23[97m[37m | [97mEra import        5,796 /      8,191 ( [33m70.76 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀          [97m] current     160 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:23[97m | [36mProcessed[97m          5702...     5797   |    1,110.7 [37mms[97m  | slot          1,132 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:23[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:23[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            86.44 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:24[97m[37m | [97mEra import        5,892 /      8,191 ( [33m71.93 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇          [97m] current      96 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:24[97m | [36mProcessed[97m          5798...     6085   |    1,117.7 [37mms[97m  | slot          1,184 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:24[97m |  Blocks  x288            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:24[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           257.67 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:25[97m[37m | [97mEra import        6,116 /      8,191 ( [33m74.67 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇         [97m] current     224 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:26[97m[37m | [97mEra import        6,148 /      8,191 ( [33m75.06 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:26[97m | [36mProcessed[97m          6086...     6149   |    1,445.1 [37mms[97m  | slot          1,463 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:26[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:26[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            44.29 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:27[97m[37m | [97mEra import        6,180 /      8,191 ( [33m75.45 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:27[97m | [36mProcessed[97m          6150...     6181   |    1,208.0 [37mms[97m  | slot          1,215 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:27[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:27[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            26.49 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:28[97m[37m | [97mEra import        6,212 /      8,191 ( [33m75.84 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿         [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:28[97m | [36mProcessed[97m          6182...     6213   |    1,040.9 [37mms[97m  | slot          1,051 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:28[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:28[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            30.74 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:29[97m[37m | [97mEra import        6,340 /      8,191 ( [33m77.40 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇        [97m] current     129 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:30[97m[37m | [97mEra import        6,436 /      8,191 ( [33m78.57 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿        [97m] current      95 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:30[97m | [36mProcessed[97m          6214...     6437   |    2,018.9 [37mms[97m  | slot          2,075 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:30[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:30[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           110.95 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:31[97m[37m | [97mEra import        6,468 /      8,191 ( [33m78.96 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀       [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:32[97m | [36mProcessed[97m          6438...     6469   |    1,750.3 [37mms[97m  | slot          1,756 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:32[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:32[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            18.28 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:33[97m[37m | [97mEra import        6,500 /      8,191 ( [33m79.36 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆       [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:33[97m | [36mProcessed[97m          6470...     6501   |    1,575.7 [37mms[97m  | slot          1,581 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:33[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:33[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            20.31 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:34[97m[37m | [97mEra import        6,526 /      8,191 ( [33m79.67 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇       [97m] current      26 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:35[97m[37m | [97mEra import        6,596 /      8,191 ( [33m80.53 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷       [97m] current      69 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:35[97m | [36mProcessed[97m          6502...     6597   |    1,299.0 [37mms[97m  | slot          1,350 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:35[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:35[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            73.90 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:36[97m[37m | [97mEra import        6,660 /      8,191 ( [33m81.31 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿       [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:36[97m | [36mProcessed[97m          6598...     6661   |    1,550.4 [37mms[97m  | slot          1,565 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:36[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:36[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            41.28 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:37[97m[37m | [97mEra import        6,692 /      8,191 ( [33m81.70 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄      [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:58:38[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 6660, StateRoot = [37m0xdfa193a309e4aa01810dec9a06ae9eac2fe9a054a855c1a3f8999cd21934bce5[93m }". Took 00:00:02.0018040 [0m
+[93m[37m13 Dec 08:58:38[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 6627, StateRoot = [37m0xef3427750db30b55167f475f45e8972f50dd17734291d90d006b76bdee96dbcb[93m }". Took 00:00:02.0019289 [0m
+[93m[37m13 Dec 08:58:40[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 6627, StateRoot = [37m0xef3427750db30b55167f475f45e8972f50dd17734291d90d006b76bdee96dbcb[93m }". Took 00:00:04.0085635 [0m
+[93m[37m13 Dec 08:58:40[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 6660, StateRoot = [37m0xdfa193a309e4aa01810dec9a06ae9eac2fe9a054a855c1a3f8999cd21934bce5[93m }". Took 00:00:04.0084215 [0m
+[97m[37m13 Dec 08:58:41[97m | [36mProcessed[97m          6662...     6693   |    4,622.2 [37mms[97m  | slot          4,638 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:41[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:41[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             6.92 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:42[97m[37m | [97mEra import        6,724 /      8,191 ( [33m82.09 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆      [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:42[97m | [36mProcessed[97m          6694...     6725   |    1,148.9 [37mms[97m  | slot          1,158 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:42[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:42[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            27.85 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:43[97m[37m | [97mEra import        6,788 /      8,191 ( [33m82.87 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇      [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:43[97m | [36mProcessed[97m          6726...     6949   |    1,026.9 [37mms[97m  | slot          1,084 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:43[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:43[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           218.12 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:44[97m[37m | [97mEra import        6,980 /      8,191 ( [33m85.22 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇     [97m] current     190 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:45[97m[37m | [97mEra import        7,044 /      8,191 ( [33m86.00 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:45[97m | [36mProcessed[97m          6950...     7045   |    1,779.7 [37mms[97m  | slot          1,803 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:45[97m |  Blocks  x96             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:45[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            53.94 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:46[97m[37m | [97mEra import        7,076 /      8,191 ( [33m86.39 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:46[97m | [36mProcessed[97m          7046...     7077   |    1,098.3 [37mms[97m  | slot          1,106 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:46[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:46[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            29.14 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:47[97m[37m | [97mEra import        7,108 /      8,191 ( [33m86.78 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:48[97m[37m | [97mEra import        7,140 /      8,191 ( [33m87.17 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄    [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:58:49[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 7075, StateRoot = [37m0xe01bef0f215484f641d6064388668d011ccf3f6e22c675093ddf8ce0cf6789d0[93m }". Took 00:00:02.0000554 [0m
+[93m[37m13 Dec 08:58:49[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 7108, StateRoot = [37m0xb9c0528c8ad7a2f102c44739c32401212fc7aea08dfc358936d4ac036e7eaa16[93m }". Took 00:00:02.0152461 [0m
+[93m[37m13 Dec 08:58:51[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 7075, StateRoot = [37m0xe01bef0f215484f641d6064388668d011ccf3f6e22c675093ddf8ce0cf6789d0[93m }". Took 00:00:04.0059533 [0m
+[93m[37m13 Dec 08:58:51[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 7108, StateRoot = [37m0xb9c0528c8ad7a2f102c44739c32401212fc7aea08dfc358936d4ac036e7eaa16[93m }". Took 00:00:04.0203587 [0m
+[97m[37m13 Dec 08:58:51[97m | [36mProcessed[97m          7078...     7141   |    5,096.4 [37mms[97m  | slot          5,122 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:51[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:51[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            12.56 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:52[97m[37m | [97mEra import        7,141 /      8,191 ( [33m87.18 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄    [97m] current       1 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:53[97m[37m | [97mEra import        7,172 /      8,191 ( [33m87.56 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆    [97m] current      31 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:53[97m | [36mProcessed[97m          7142...     7173   |    1,698.8 [37mms[97m  | slot          1,705 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:53[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:53[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            18.84 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:54[97m[37m | [97mEra import        7,204 /      8,191 ( [33m87.95 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇    [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:54[97m | [36mProcessed[97m          7174...     7205   |    1,306.1 [37mms[97m  | slot          1,314 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:54[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:54[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            24.50 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:55[97m[37m | [97mEra import        7,236 /      8,191 ( [33m88.34 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧    [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:55[97m | [36mProcessed[97m          7206...     7333   |    1,066.7 [37mms[97m  | slot          1,092 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:55[97m |  Blocks  x128            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:55[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           119.99 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:56[97m[37m | [97mEra import        7,364 /      8,191 ( [33m89.90 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄   [97m] current     128 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:57[97m[37m | [97mEra import        7,460 /      8,191 ( [33m91.08 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧   [97m] current      95 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:57[97m | [36mProcessed[97m          7334...     7461   |    1,379.9 [37mms[97m  | slot          1,410 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:57[97m |  Blocks  x128            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:57[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            92.76 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:58[97m[37m | [97mEra import        7,492 /      8,191 ( [33m91.47 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷   [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:58:58[97m | [36mProcessed[97m          7462...     7493   |    1,002.4 [37mms[97m  | slot          1,012 [37mms[97m | [0m
+[97m[37m13 Dec 08:58:58[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:58:58[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            31.92 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:58:59[97m[37m | [97mEra import        7,524 /      8,191 ( [33m91.86 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿   [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:59:00[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 7492, StateRoot = [37m0x75ddaafffe911884d73e032504bf4ccd0fae363c9ded570bd09b3665df64cc07[93m }". Took 00:00:02.0001755 [0m
+[93m[37m13 Dec 08:59:00[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 7459, StateRoot = [37m0xc0d1036e1d02d6749bf47dc1b07246889feccd3e846613119e1038ec590f9e20[93m }". Took 00:00:02.0004299 [0m
+[93m[37m13 Dec 08:59:02[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 7492, StateRoot = [37m0x75ddaafffe911884d73e032504bf4ccd0fae363c9ded570bd09b3665df64cc07[93m }". Took 00:00:04.0078767 [0m
+[93m[37m13 Dec 08:59:02[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 7459, StateRoot = [37m0xc0d1036e1d02d6749bf47dc1b07246889feccd3e846613119e1038ec590f9e20[93m }". Took 00:00:04.0080774 [0m
+[97m[37m13 Dec 08:59:03[97m | [36mProcessed[97m          7494...     7525   |    4,670.0 [37mms[97m  | slot          4,675 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:03[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:03[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |             6.85 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:04[97m[37m | [97mEra import        7,748 /      8,191 ( [33m94.59 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  [97m] current     225 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:04[97m | [36mProcessed[97m          7526...     7749   |    1,024.9 [37mms[97m  | slot          1,076 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:04[97m |  Blocks  x224            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:04[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           218.55 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:05[97m[37m | [97mEra import        7,812 /      8,191 ( [33m95.37 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄ [97m] current      64 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:05[97m | [36mProcessed[97m          7750...     7813   |    1,031.8 [37mms[97m  | slot          1,049 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:05[97m |  Blocks  x64             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:05[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            62.02 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:06[97m[37m | [97mEra import        7,844 /      8,191 ( [33m95.76 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆ [97m] current      32 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:59:07[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 7779, StateRoot = [37m0x195a70b13b19771b35349ac54a117073c9f8ff5ba91ee1e8fc4e348100791cfc[93m }". Took 00:00:02.0041304 [0m
+[93m[37m13 Dec 08:59:07[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 7812, StateRoot = [37m0xe449a0b1f742306b58413edb884dab0fde45b2048ed343db0e8fce6d99bc6fd3[93m }". Took 00:00:02.0039281 [0m
+[97m[37m13 Dec 08:59:07[97m | [36mProcessed[97m          7814...     7845   |    2,721.2 [37mms[97m  | slot          2,732 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:07[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:07[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            11.76 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:08[97m[37m | [97mEra import        7,876 /      8,191 ( [33m96.15 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇ [97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:08[97m | [36mProcessed[97m          7846...     8102   |      950.0 [37mms[97m  | slot          1,001 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:08[97m |  Blocks  x257            0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:08[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |           270.52 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:09[97m[37m | [97mEra import        8,132 /      8,191 ( [33m99.28 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧[97m] current     256 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:10[97m | [36mProcessed[97m          8103...     8133   |    1,443.1 [37mms[97m  | slot          1,448 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:10[97m |  Blocks  x31             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:10[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            21.48 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:11[97m[37m | [97mEra import        8,164 /      8,191 ( [33m99.67 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷[97m] current      32 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:11[97m | [36mProcessed[97m          8134...     8165   |    1,304.0 [37mms[97m  | slot          1,313 [37mms[97m | [0m
+[97m[37m13 Dec 08:59:11[97m |  Blocks  x32             0.00[37m [37mMGas[97m    |        0   [37mtxs[97m | [37mcalls          0[97m[37m [37m(  0)[37m | [37msload       0[97m | [37msstore      0[97m[37m | [37mcreate   0[97m[37m [0m
+[97m[37m13 Dec 08:59:11[97m |  Block throughput [38;5;196m       0.00[37m [37mMGas/s[97m  |        0.0 [37mtps[97m |            24.54 [37mBlk/s[97m[37m | [97mexec code[37m cache       0 |[37m new      0[37m | [97mops           0 🔗 [0m
+[97m[37m13 Dec 08:59:11[97m[37m | [97mFinished history import from 1 to 8191 [0m
+[97m[37m13 Dec 08:59:11[97m[37m | [97mEra import        8,191 /      8,191 ([33m100.00 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿ [97m] current       0 [37mBlk/s[97m [0m
+[93m[37m13 Dec 08:59:13[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8164, StateRoot = [37m0xb2bfddc7ac124b3dcc10124fb548ced46752bb37c1341e1cebd7c25e01d1dee0[93m }". Took 00:00:02.0119680 [0m
+[93m[37m13 Dec 08:59:13[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8131, StateRoot = [37m0x300913bbbdc79585b13cf6e16c76c186dbb85110d7478ddd86ee779ddf5bf4e6[93m }". Took 00:00:02.0123465 [0m
+[93m[37m13 Dec 08:59:15[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8131, StateRoot = [37m0x300913bbbdc79585b13cf6e16c76c186dbb85110d7478ddd86ee779ddf5bf4e6[93m }". Took 00:00:04.0254145 [0m
+[93m[37m13 Dec 08:59:15[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8164, StateRoot = [37m0xb2bfddc7ac124b3dcc10124fb548ced46752bb37c1341e1cebd7c25e01d1dee0[93m }". Took 00:00:04.0250951 [0m
+[93m[37m13 Dec 08:59:17[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8164, StateRoot = [37m0xb2bfddc7ac124b3dcc10124fb548ced46752bb37c1341e1cebd7c25e01d1dee0[93m }". Took 00:00:06.0363832 [0m
+[93m[37m13 Dec 08:59:17[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8131, StateRoot = [37m0x300913bbbdc79585b13cf6e16c76c186dbb85110d7478ddd86ee779ddf5bf4e6[93m }". Took 00:00:06.0367399 [0m
+[93m[37m13 Dec 08:59:19[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8131, StateRoot = [37m0x300913bbbdc79585b13cf6e16c76c186dbb85110d7478ddd86ee779ddf5bf4e6[93m }". Took 00:00:08.0468969 [0m
+[93m[37m13 Dec 08:59:19[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8164, StateRoot = [37m0xb2bfddc7ac124b3dcc10124fb548ced46752bb37c1341e1cebd7c25e01d1dee0[93m }". Took 00:00:08.0465156 [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mNow syncing nodes starting from root of block 0 [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mUsing the local IP override: NetworkConfig.LocalIp = 127.0.0.1 [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIp = 127.0.0.1 [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mExternal IP override: NetworkConfig.ExternalIpV6 = ::1 is not a routable public address and may be discarded by peers. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mUsing the external IP override: NetworkConfig.ExternalIpV6 = ::1 [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mNo current state db key scheme. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mLoaded 0 nodes from D:\PPCR_C6B7D9_P1B\db\n3\static-nodes.json [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mLoaded 0 nodes from D:\PPCR_C6B7D9_P1B\db\n3\trusted-nodes.json [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mSkipping pivot update [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mSkipping discovery init due to DiscoveryEnabled set to false [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mSkipping peer manager init due to PeerManagerEnabled set to false [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mAdding transaction hashes to stored receipts, blocks 1 to 8191. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mStarting Ethash block producer & sealer [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mReceipt hashes     8,191 /      8,191 ([33m100.00 %[97m) [[90m⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿ [97m] current       0 [37mBlk/s[97m [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mTransaction hashes added to stored receipts of 0 blocks, 0 bytes added. [0m
+[97m[37m13 Dec 08:59:20[97m[37m | [97mGenerating authentication secret... [0m
+[93m[37m13 Dec 08:59:20[93m[37m | [93mThe authentication secret file 'D:\PPCR_C6B7D9_P1B\db\n3\keystore\jwt-secret' was not found or was empty, so it has been automatically created. [0m
+[93m[37m13 Dec 08:59:21[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8164, StateRoot = [37m0xb2bfddc7ac124b3dcc10124fb548ced46752bb37c1341e1cebd7c25e01d1dee0[93m }". Took 00:00:10.0580099 [0m
+[93m[37m13 Dec 08:59:21[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8131, StateRoot = [37m0x300913bbbdc79585b13cf6e16c76c186dbb85110d7478ddd86ee779ddf5bf4e6[93m }". Took 00:00:10.0584025 [0m
+[93m[37m13 Dec 08:59:23[93m[37m | [93mSlow task "Persisting StateId { BlockNumber = 8132, StateRoot = [37m0x0c09fab0521dce0a4c471f3834f4d5301bc63a11e9e0f5d9f509a9a0d846c45e[93m }". Took 00:00:02.0059178 [0m
+[93m[37m13 Dec 08:59:23[93m[37m | [93mSlow task "Compacting StateId { BlockNumber = 8165, StateRoot = [37m0xa69e77e259c043cea2eeed1e3b66c0fd7a4c5f29ab6afae1efae1b6c94c862ce[93m }". Took 00:00:02.0059113 [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mStartup payload pipeline warmup complete. [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mJSON-RPC is listening on [96mhttp://127.0.0.1:18545[97m ; [96mhttp://localhost:8551[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [0m
+
+[97m                  [36m        ------                [38;5;208m~~~~~~~~        [0m[0m
+[97m                  [36m     --------- ----        [38;5;208m~~~~~~~~~~~~~~     [0m[0m
+[97m                  [36m   -  -------  ------        [38;5;208m~~~~~~~~~~~~~~   [0m[0m
+[97m                  [36m -----  -      ----           [38;5;208m~~~    ~~~~~~~~ [0m[0m
+[97m                  [36m ------         -                      [38;5;208m~~~        [0m[0m
+[97m                  [36m-------                                   ----[0m[0m
+[97m                  [36m----                                   -------[0m[0m
+[97m                  [38;5;208m    ~~~                  [36m    -         ------ [0m[0m
+[97m                  [38;5;208m ~~~~~~~~      ~         [36m  ----      -  ----- [0m[0m
+[97m                  [38;5;208m   ~~~~~~~~~~~~~~        [36m------  -------  -   [0m[0m
+[97m                  [38;5;208m     ~~~~~~~~~~~~~~      [36m  ---- ---------     [0m[0m
+[97m                  [38;5;208m        ~~~~~~~~         [36m       ------        [0m[0m
+
+[97m[0m
+
+[97m        [2m _   _ ______ _______ _    _ ______ _____  __  __ _____ _   _ _____  [0m[0m
+[97m        [2m| \ | |  ____|__   __| |  | |  ____|  __ \|  \/  |_   _| \ | |  __ \ [0m[0m
+[97m        [2m|  \| | |__     | |  | |__| | |__  | |__) | \  / | | | |  \| | |  | |[0m[0m
+[97m        [2m| . ` |  __|    | |  |  __  |  __| |  _  /| |\/| | | | | . ` | |  | |[0m[0m
+[97m        [2m| |\  | |____   | |  | |  | | |____| | \ \| |  | |_| |_| |\  | |__| |[0m[0m
+[97m        [2m|_| \_|______|  |_|  |_|  |_|______|_|  \_\_|  |_|_____|_| \_|_____/ [0m[0m
+
+[97m[0m
+[97m                              [96mhttps://www.nethermind.io[97m[0m
+[97m[0m
+[97m-----------------------------  Initialization Completed  -----------------------------[0m
+[97m[0m
+[97mThis node    : enode://60a05124add3baa7ba745efbbe7627e02eda657301d99101a4cdd9bc5cf93d41ac07b9007406e5765bf80834b0c42fc3161bb79bf45fabf23adea67ccb4ab4b2@127.0.0.1:30399 [0m
+[97mRPC modules  : Eth, Health, Net, Parity, Proof, Rpc, Subscribe, Trace, TxPool, Web3[0m
+[97mPublic id    : Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0[0m
+[97mNode address : [37m0x637edf0507148d3492f54c8c9be0cdbe94b549b6[97m (do not use as an account)[0m
+[97mJSON RPC     : [96mhttp://127.0.0.1:18545[97m ; [96mhttp://localhost:8551[97m[0m
+[97mGenesis hash : [37m0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3[97m[0m
+[97mGaslimit     : 60,000,000[0m
+[97mExtraData    : [95mNethermind[97m v2.3.0[0m
+[97mExternal IP  : 127.0.0.1[0m
+[97mEthereum     : tcp://127.0.0.1:30399 [0m
+[97mClient id    : Nethermind/v2.3.0+8b187c8c/windows-x64/dotnet11.0.0[0m
+[97mChainspec    : chainspec/foundation.json[0m
+[97mChain head   : 0[0m
+[97mChain ID     : Mainnet[0m
+[97m-------------------------------------------------------------------------------------- [0m
+[97m[37m13 Dec 08:59:30[97m | [95mNethermind[97m is shutting down... Please wait until all activities are stopped. [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping sync mode selector[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping rlpx host[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping NullDiscoveryApp[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping DisabledLogIndexStorage[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping blockchain processor[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping peer pool[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping peer manager[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping log index builder[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping block producer[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mStopping TransactionChangesetBuilder[97m [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mPeer Pool shutdown complete.. please wait for all components to close [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mPeer Manager shutdown complete. Please wait for all components to close [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mSync mode selector stopped [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mBlockchainProcessor shutdown complete. [0m
+[97m[37m13 Dec 08:59:30[97m | [35mPeers[97m: 0[37m | [97mwith best block: 0 | | [37mActive: None[97m | [37mSleeping: All[97m [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mWaiting for peers... 10s [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mLocal peer shutdown complete.. please wait for all components to close [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mIPC JSON RPC service stopped [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mJSON RPC service stopped [0m
+[97m[37m13 Dec 08:59:30[97m | [96mBeacon[97m headers task completed. [0m
+[97m[37m13 Dec 08:59:30[97m[37m | [97mFull sync block downloader task completed. [0m
+[97m[37m13 Dec 08:59:30[97m | [37mDisposing Background Scheduler[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mDisposing DB Receipts.default[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mDisposing DB Receipts.Transactions[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mDisposing DB Receipts.Blocks[97m [0m
+[97m[37m13 Dec 08:59:30[97m | [37mDisposing DB Code[97m [0m
+[97m[37m13 Dec 08:59:31[97m[37m | [97mKept the state of the last 156 blocks for the next start in 393 [37mms[97m. [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB PersistedSnapshotCatalog[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.AccountHistory[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.StorageHistory[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.AvailableBlocks[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.StorageClears[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.AccountCommitments[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.StorageCommitments[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB FlatHistory.TransactionChangesets[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB BlobTransactions.FullBlobTxs[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB BlobTransactions.LightBlobTxs[97m [0m
+[97m[37m13 Dec 08:59:31[97m | [37mDisposing DB BlobTransactions.ProcessedTxs[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB State0[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.Metadata[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.Account[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.Storage[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.StateNodes[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.StateTopNodes[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.StorageNodes[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Flat.FallbackNodes[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB BadBlocks[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Metadata[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB BlockInfos[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB BlockAccessLists[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB BlockNumbers[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Headers[97m [0m
+[97m[37m13 Dec 08:59:32[97m | [37mDisposing DB Blocks[97m [0m
+[97m[37m13 Dec 08:59:32[97m[37m | [97mAll DBs closed [0m
+[97m[37m13 Dec 08:59:32[97m[37m | [97mEthereum runner stopped [0m
+[97m[37m13 Dec 08:59:32[97m | [95mNethermind[97m is shut down [0m

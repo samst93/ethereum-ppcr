@@ -1,0 +1,93 @@
+{
+  "Stage": "C6B7D9 pilot P1B (Nethermind), records copied with personal data replaced (T4)",
+  "Tool": {
+    "file": "ppcr_c6b7d9_p1b_collect.py",
+    "sha256": "4e8c2bc242466ccf539c6a95aa6fc59d5c54673814987770481d0d243d40e37d"
+  },
+  "Patterns": [
+    "home folder",
+    "user name",
+    "computer name",
+    "e-mail address",
+    "anything printed with or after the node-key password notice",
+    "the computer's own global IPv6 addresses (its /64 networks)"
+  ],
+  "KeyMaterial": "IC7: files in a keystore folder, jwt-secret, node.key*, UTC--*: not read, not copied",
+  "Skipped": [],
+  "Folders": {
+    "runs/tests": [
+      {
+        "file": "launch-test.json",
+        "rawBytes": 4645,
+        "rawSha256": "776988be557ddb46293f6167b0fc77be46c7d7524abc6346e4409d2662bc20ba",
+        "copiedBytes": 4635,
+        "copiedSha256": "ef0e3b8ff267eb14990cd2e1e93fa4fb48cca879fffdd1ff256ce17d487d68bc",
+        "replacements": {
+          "<home>": 1
+        }
+      }
+    ],
+    "runs/tests-v3": [
+      {
+        "file": "launch-test.json",
+        "rawBytes": 4726,
+        "rawSha256": "3ea6e323795fff8f2c0c6c9248e4332d1b67b21861ead5741e0d908d57922f2c",
+        "copiedBytes": 4716,
+        "copiedSha256": "c79c5ce43caac492d54f2a2a77b07449798efaa01538c059c4138e31b9aabcc6",
+        "replacements": {
+          "<home>": 1
+        }
+      },
+      {
+        "file": "runner-test.json",
+        "rawBytes": 3123,
+        "rawSha256": "58dabe869a0dde0f799709290ef41cc41401f71e970ec2c6b7f65728c370c08f",
+        "copiedBytes": 3113,
+        "copiedSha256": "a9f280829ab56f7a150826a72da45e74f3ea643372b4b3ba3406ecf3319380c4",
+        "replacements": {
+          "<home>": 1
+        }
+      }
+    ],
+    "runs/preflight-dryrun": [
+      {
+        "file": "runner_config_dryrun.json",
+        "rawBytes": 1522,
+        "rawSha256": "22e9f9edd0bc95d00e03e1f226adb3ee79fe73afb65ebfc8c5c1b60e77c45969",
+        "copiedBytes": 1502,
+        "copiedSha256": "182b3c09cbcbe54f63b9ee711f574c72f4f1e218ebd8d096795f14eed65104b8",
+        "replacements": {
+          "<home>": 2
+        }
+      }
+    ],
+    "runs/preflight-dryrun-v3": [
+      {
+        "file": "runner_config_dryrun.json",
+        "rawBytes": 1512,
+        "rawSha256": "9b2537f98114249d69739edec33f23cfeb6853e31ba44b06145739b528ac409a",
+        "copiedBytes": 1502,
+        "copiedSha256": "908fd1c2d757f0c344173138c6584661f9bf9d37e58708f92b35a846ac7b91b3",
+        "replacements": {
+          "<home>": 1
+        }
+      }
+    ],
+    "runs/plan": [
+      {
+        "file": "ppcr_c6b7d9_p1b_plan_revision_2.md",
+        "rawBytes": 14865,
+        "rawSha256": "a20a90917070bd920f424cfe18785dd6105988d1c92bb0ae68ac2119f8c3dfbc",
+        "copiedBytes": 14849,
+        "copiedSha256": "9878db4da3f8557bfa3a2627616b48c75eeb9a4e9e20b773c0423ec8e1946874",
+        "replacements": {
+          "<home>": 2
+        }
+      }
+    ]
+  },
+  "OwnIpv6Networks": "1 network(s) found; not recorded",
+  "ReplacementsTotal": {
+    "<home>": 8
+  }
+}

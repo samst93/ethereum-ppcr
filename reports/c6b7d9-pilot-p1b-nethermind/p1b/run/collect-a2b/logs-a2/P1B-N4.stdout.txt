@@ -1,0 +1,29 @@
+{
+ "run": "P1B-N4",
+ "wait": {
+  "reason": "head unchanged for 90 s",
+  "seconds": 266.8,
+  "head": 8190,
+  "rpcUpAfterSeconds": 175.8
+ },
+ "checks": [
+  {
+   "name": "observe",
+   "status": "PASS",
+   "failures": 0,
+   "informational": true,
+   "file": "check-observe.json"
+  }
+ ],
+ "stop": {
+  "method": "console Ctrl+C",
+  "helperExitCode": 0,
+  "helperOutput": "",
+  "exitedAfterSeconds": 3.4
+ },
+ "exitCode": 130,
+ "peakWorkingSet": 894308352,
+ "dataDirBytes": 2192547075,
+ "nonLoopbackRemotes": [],
+ "containmentBreach": false
+}

@@ -1,0 +1,116 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_runner_test.py",
+  "ToolSums": "fccae6a2f50b130dfca770c3c0517eb2601aa013368fd3595338536a1741c2fb",
+  "Results": {
+    "ok:exit0": {
+      "pass": true,
+      "detail": {
+        "exit": 0,
+        "stderr": ""
+      }
+    },
+    "ok:status": {
+      "pass": true,
+      "detail": "SEQUENCE_DONE"
+    },
+    "ok:preflightTools": {
+      "pass": true,
+      "detail": {
+        "files": 20,
+        "problems": [],
+        "runnerListed": true
+      }
+    },
+    "ok:watcher": {
+      "pass": true,
+      "detail": {
+        "pid": 44652,
+        "heartbeatAfterSeconds": 0.3,
+        "started": true,
+        "exitCode": 0,
+        "status": "NO_FINDINGS",
+        "readings": 33,
+        "errors": 0,
+        "findings": 0,
+        "maxGap": 0.2506
+      }
+    },
+    "ok:bothRuns": {
+      "pass": true,
+      "detail": null
+    },
+    "ok:finishedSaid": {
+      "pass": true,
+      "detail": null
+    },
+    "ok:tempNetRecorded": {
+      "pass": true,
+      "detail": null
+    },
+    "badsums:refused": {
+      "pass": true,
+      "detail": "PREFLIGHT_FAILED"
+    },
+    "production:refused": {
+      "pass": true,
+      "detail": {
+        "seconds": 0.2,
+        "problems": [
+          "no specs manifest in the config",
+          "no inputs manifest in the config",
+          "no client manifest in the config",
+          "no expected manifest in the config"
+        ]
+      }
+    },
+    "interrupt:nodeStoppedAtOnce": {
+      "pass": true,
+      "detail": {
+        "helper": 0,
+        "wait": {
+          "reason": "operator interrupt",
+          "seconds": 4.7,
+          "head": 4,
+          "rpcUpAfterSeconds": 0.0
+        }
+      }
+    },
+    "interrupt:sequenceStopped": {
+      "pass": true,
+      "detail": "operator interrupt during A"
+    },
+    "interrupt:runnerRecord": {
+      "pass": true,
+      "detail": {
+        "status": "SEQUENCE_STOPPED",
+        "exit": 5
+      }
+    },
+    "interrupt:watcherRanToTheEnd": {
+      "pass": true,
+      "detail": {
+        "ends": [
+          {
+            "kind": "end",
+            "reason": "until-file present",
+            "utc": "2026-12-13T01:17:02Z",
+            "epoch": 1797124622.13,
+            "s": 5.511
+          }
+        ],
+        "watcher": {
+          "pid": 54728,
+          "heartbeatAfterSeconds": 0.3,
+          "started": true,
+          "exitCode": 0,
+          "status": "NO_FINDINGS",
+          "readings": 22,
+          "errors": 0,
+          "findings": 0,
+          "maxGap": 0.2509
+        }
+      }
+    }
+  },
+  "Status": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "Stage": "C6B7D9 pilot P1B, tool freeze (T1)",
+  "Date": "2026-12-12",
+  "Versions": {
+    "tool-v1": {
+      "pinFileSha256": "7aad6af6db2059fcdb2dbfc67e74b46b9d1c07e836e0120258c0850a27df245d",
+      "files": 20,
+      "status": "FAILED_FREEZE",
+      "problem": "SHA256SUMS.txt lists itself with the SHA-256 of an empty file (e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855): the folder listing was taken while the pin file was being created, so the folder fails its own check. Never used by any test or run; kept as made (T1, T5)."
+    },
+    "tool-v2": {
+      "pinFileSha256": "fccae6a2f50b130dfca770c3c0517eb2601aa013368fd3595338536a1741c2fb",
+      "files": 20,
+      "status": "FROZEN",
+      "pinsVerified": true,
+      "toolFilesEqualToolV1": true,
+      "pinFileListsItself": false
+    }
+  },
+  "UnchangedP1Tools": {
+    "ppcr_c6b7d9_pilot_bundle.py": {
+      "sha256": "ec452359295896501ff1a9100200e88355452f9cbe7098a4125c49620d65efab",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_ctrlc.py": {
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_lib.py": {
+      "sha256": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f",
+      "equalsP1PinnedFile": true
+    },
+    "ppcr_c6b7d9_pilot_netwatch.py": {
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8",
+      "equalsP1PinnedFile": true
+    }
+  },
+  "Development": "dev/ holds the development copies (not pinned); scratch/ holds development dry runs (not evidence)"
+}

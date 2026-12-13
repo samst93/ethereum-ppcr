@@ -1,0 +1,71 @@
+{
+  "name": "P1B-RF1c",
+  "note": "RF1: third restart of P1B-C0's database, no import.",
+  "exe": "D:\\PPCR_C6B7D9_PILOT\\client\\nethermind.exe",
+  "args": [
+    "--config",
+    "mainnet_archive",
+    "--data-dir",
+    "D:\\PPCR_C6B7D9_P1B\\db\\c0",
+    "--Init.DiscoveryEnabled",
+    "false",
+    "--Init.PeerManagerEnabled",
+    "false",
+    "--Init.WebSocketsEnabled",
+    "false",
+    "--Network.MaxActivePeers",
+    "0",
+    "--Network.EnableExternalIpResolution",
+    "false",
+    "--Network.ExternalIp",
+    "127.0.0.1",
+    "--Network.ExternalIpV4",
+    "127.0.0.1",
+    "--Network.ExternalIpV6",
+    "::1",
+    "--Network.LocalIp",
+    "127.0.0.1",
+    "--Network.P2PPort",
+    "30399",
+    "--Network.DiscoveryPort",
+    "30399",
+    "--EthStats.Enabled",
+    "false",
+    "--HealthChecks.Enabled",
+    "false",
+    "--Sync.FastSync",
+    "false",
+    "--Sync.SnapSync",
+    "false",
+    "--JsonRpc.Enabled",
+    "true",
+    "--JsonRpc.Host",
+    "127.0.0.1",
+    "--JsonRpc.Port",
+    "18545"
+  ],
+  "runDir": "D:\\PPCR_C6B7D9_P1B\\runs\\P1B-RF1c",
+  "dataDir": "D:\\PPCR_C6B7D9_P1B\\db\\c0",
+  "rpcUrl": "http://127.0.0.1:18545",
+  "expected": "D:\\PPCR_C6B7D9_P1B\\expected\\ppcr_c6b7d9_pilot_expected.json",
+  "target": 8191,
+  "stableSeconds": 60,
+  "startupSeconds": 600,
+  "timeoutSeconds": 3600,
+  "stopTimeoutSeconds": 300,
+  "checks": [
+    {
+      "name": "main",
+      "checkpoints": [
+        0,
+        8191
+      ],
+      "proofsAt": [
+        8191
+      ]
+    }
+  ],
+  "bundleExtractDir": "D:\\PPCR_C6B7D9_P1B\\dotnet-extract",
+  "gate": "required",
+  "dataDirCapBytes": 60000000000
+}

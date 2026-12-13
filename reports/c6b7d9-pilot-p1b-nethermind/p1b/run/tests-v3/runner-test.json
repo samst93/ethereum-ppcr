@@ -1,0 +1,133 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_runner_test.py",
+  "ToolSums": "3fa93fccc7e62ce016e0d641924aa4ff29290e31831105f6ee2fcb855fa34033",
+  "Results": {
+    "ok:exit0": {
+      "pass": true,
+      "detail": {
+        "exit": 0,
+        "stderr": ""
+      }
+    },
+    "ok:status": {
+      "pass": true,
+      "detail": "SEQUENCE_DONE"
+    },
+    "ok:preflightTools": {
+      "pass": true,
+      "detail": {
+        "files": 20,
+        "problems": [],
+        "runnerListed": true
+      }
+    },
+    "ok:watcher": {
+      "pass": true,
+      "detail": {
+        "pid": 10324,
+        "heartbeatAfterSeconds": 0.3,
+        "started": true,
+        "exitCode": 0,
+        "status": "NO_FINDINGS",
+        "readings": 34,
+        "errors": 0,
+        "findings": 0,
+        "maxGap": 0.2515
+      }
+    },
+    "ok:bothRuns": {
+      "pass": true,
+      "detail": null
+    },
+    "ok:finishedSaid": {
+      "pass": true,
+      "detail": null
+    },
+    "ok:tempNetRecorded": {
+      "pass": true,
+      "detail": null
+    },
+    "ok:waitLogFull": {
+      "pass": true,
+      "detail": 8
+    },
+    "ok:waitMessages": {
+      "pass": true,
+      "detail": null
+    },
+    "existing:refused": {
+      "pass": true,
+      "detail": {
+        "exit": 7,
+        "seconds": 0.2,
+        "stdout": "The run folder <home>\\ai-agent\\PPCR_C6B7D9\\p1b\\run\\tests-v3\\runner-test\\ok\\runner already exists: it holds an earlier attempt, which is kept as it is (plan T5).\r\nNothing was started. Each attempt needs a config whose run folder is new.\r\n",
+        "stderr": ""
+      }
+    },
+    "badsums:refused": {
+      "pass": true,
+      "detail": "PREFLIGHT_FAILED"
+    },
+    "production:refused": {
+      "pass": true,
+      "detail": {
+        "seconds": 0.2,
+        "problems": [
+          "no specs manifest in the config",
+          "no inputs manifest in the config",
+          "no client manifest in the config",
+          "no expected manifest in the config"
+        ]
+      }
+    },
+    "interrupt:nodeStoppedAtOnce": {
+      "pass": true,
+      "detail": {
+        "helper": 0,
+        "wait": {
+          "reason": "operator interrupt",
+          "seconds": 4.6,
+          "head": 2,
+          "rpcUpAfterSeconds": 0.0
+        }
+      }
+    },
+    "interrupt:sequenceStopped": {
+      "pass": true,
+      "detail": "operator interrupt during A"
+    },
+    "interrupt:runnerRecord": {
+      "pass": true,
+      "detail": {
+        "status": "SEQUENCE_STOPPED",
+        "exit": 5
+      }
+    },
+    "interrupt:watcherRanToTheEnd": {
+      "pass": true,
+      "detail": {
+        "ends": [
+          {
+            "kind": "end",
+            "reason": "until-file present",
+            "utc": "2026-12-13T13:41:22Z",
+            "epoch": 1797169282.392,
+            "s": 5.262
+          }
+        ],
+        "watcher": {
+          "pid": 56164,
+          "heartbeatAfterSeconds": 0.3,
+          "started": true,
+          "exitCode": 0,
+          "status": "NO_FINDINGS",
+          "readings": 21,
+          "errors": 0,
+          "findings": 0,
+          "maxGap": 0.2512
+        }
+      }
+    }
+  },
+  "Status": "PASS"
+}

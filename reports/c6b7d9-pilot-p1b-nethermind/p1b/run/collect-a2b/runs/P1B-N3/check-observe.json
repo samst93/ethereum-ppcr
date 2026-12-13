@@ -1,0 +1,135 @@
+{
+  "identity": {
+    "web3_clientVersion": "Nethermind/v2.3.0+8b187c8c-f/windows-x64/dotnet11.0.0",
+    "eth_chainId": "0x1",
+    "net_version": "1",
+    "net_peerCount": "0x0",
+    "eth_syncing": false,
+    "eth_blockNumber": "0x1fff"
+  },
+  "checkpoints": [
+    {
+      "block": 0,
+      "hash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+      "totalDifficulty": "not reported"
+    },
+    {
+      "block": 8191,
+      "hash": "0xe8ba0185134ce4e3658ee25e8ec1d4bb15d61f706b2002194e877db7c65f64fe",
+      "totalDifficulty": "not reported"
+    }
+  ],
+  "receiptSamples": [
+    {
+      "block": 46147,
+      "why": [
+        "first block with transactions"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    },
+    {
+      "block": 119416,
+      "why": [
+        "most transactions in epochs 0-15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    },
+    {
+      "block": 131070,
+      "why": [
+        "last block with transactions in epoch 15"
+      ],
+      "transactions": [],
+      "skipped": "above the head (8191)"
+    }
+  ],
+  "head": 8191,
+  "checks": {
+    "chainId1": true,
+    "noPeers": true,
+    "genesisHash": true,
+    "cp0:blockReturned": true,
+    "cp0:headerFieldsEqualArchive": true,
+    "cp0:recomputedHashEqualsReturned": true,
+    "cp0:hashEqualsExpected": true,
+    "cp8191:blockReturned": true,
+    "cp8191:headerFieldsEqualArchive": false,
+    "cp8191:recomputedHashEqualsReturned": true,
+    "cp8191:hashEqualsExpected": false,
+    "cp8191:stateRootEqualsGethReported": true
+  },
+  "failures": [
+    "cp8191:headerFieldsEqualArchive: ['nonce']",
+    "cp8191:hashEqualsExpected: 0xe8ba0185134ce4e3658ee25e8ec1d4bb15d61f706b2002194e877db7c65f64fe"
+  ],
+  "notes": [
+    "block 0: the node does not report a total difficulty",
+    "block 8191: the node does not report a total difficulty"
+  ],
+  "url": "http://127.0.0.1:18545",
+  "checkpointsRequested": [
+    0,
+    8191
+  ],
+  "proofsAt": [],
+  "seconds": 0.1,
+  "rpcCalls": [
+    {
+      "method": "web3_clientVersion",
+      "params": [],
+      "ms": 3
+    },
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "ms": 1
+    },
+    {
+      "method": "net_version",
+      "params": [],
+      "ms": 2
+    },
+    {
+      "method": "net_peerCount",
+      "params": [],
+      "ms": 3
+    },
+    {
+      "method": "eth_syncing",
+      "params": [],
+      "ms": 10
+    },
+    {
+      "method": "eth_blockNumber",
+      "params": [],
+      "ms": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 28
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x0",
+        false
+      ],
+      "ms": 2
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1fff",
+        false
+      ],
+      "ms": 2
+    }
+  ],
+  "status": "FAIL"
+}

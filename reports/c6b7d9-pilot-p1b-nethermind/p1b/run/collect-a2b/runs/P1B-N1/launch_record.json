@@ -1,0 +1,978 @@
+{
+  "Run": "P1B-N1",
+  "Spec": {
+    "name": "P1B-N1",
+    "note": "Crafted state root, genuine checksum line: the checksum check should reject it.",
+    "exe": "D:\\PPCR_C6B7D9_PILOT\\client\\nethermind.exe",
+    "args": [
+      "--config",
+      "mainnet_archive",
+      "--data-dir",
+      "D:\\PPCR_C6B7D9_P1B\\db\\n1",
+      "--Init.DiscoveryEnabled",
+      "false",
+      "--Init.PeerManagerEnabled",
+      "false",
+      "--Init.WebSocketsEnabled",
+      "false",
+      "--Network.MaxActivePeers",
+      "0",
+      "--Network.EnableExternalIpResolution",
+      "false",
+      "--Network.ExternalIp",
+      "127.0.0.1",
+      "--Network.ExternalIpV4",
+      "127.0.0.1",
+      "--Network.ExternalIpV6",
+      "::1",
+      "--Network.LocalIp",
+      "127.0.0.1",
+      "--Network.P2PPort",
+      "30399",
+      "--Network.DiscoveryPort",
+      "30399",
+      "--EthStats.Enabled",
+      "false",
+      "--HealthChecks.Enabled",
+      "false",
+      "--Sync.FastSync",
+      "false",
+      "--Sync.SnapSync",
+      "false",
+      "--JsonRpc.Enabled",
+      "true",
+      "--JsonRpc.Host",
+      "127.0.0.1",
+      "--JsonRpc.Port",
+      "18545",
+      "--Era.ImportDirectory",
+      "D:\\PPCR_C6B7D9_P1B\\inputs\\nc1-checksum",
+      "--Era.From",
+      "1",
+      "--Era.To",
+      "8191"
+    ],
+    "runDir": "D:\\PPCR_C6B7D9_P1B\\runs\\P1B-N1",
+    "dataDir": "D:\\PPCR_C6B7D9_P1B\\db\\n1",
+    "rpcUrl": "http://127.0.0.1:18545",
+    "expected": "D:\\PPCR_C6B7D9_P1B\\expected\\ppcr_c6b7d9_pilot_expected.json",
+    "target": 8191,
+    "stableSeconds": 90,
+    "startupSeconds": 1800,
+    "timeoutSeconds": 3600,
+    "stopTimeoutSeconds": 300,
+    "checks": [
+      {
+        "name": "observe",
+        "checkpoints": [
+          0,
+          8191
+        ],
+        "proofsAt": [],
+        "informational": true
+      }
+    ],
+    "bundleExtractDir": "D:\\PPCR_C6B7D9_P1B\\dotnet-extract",
+    "gate": "required",
+    "dataDirCapBytes": 60000000000
+  },
+  "Executable": {
+    "file": "nethermind.exe",
+    "sha256": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "Command": [
+    "nethermind.exe",
+    "--config",
+    "mainnet_archive",
+    "--data-dir",
+    "D:\\PPCR_C6B7D9_P1B\\db\\n1",
+    "--Init.DiscoveryEnabled",
+    "false",
+    "--Init.PeerManagerEnabled",
+    "false",
+    "--Init.WebSocketsEnabled",
+    "false",
+    "--Network.MaxActivePeers",
+    "0",
+    "--Network.EnableExternalIpResolution",
+    "false",
+    "--Network.ExternalIp",
+    "127.0.0.1",
+    "--Network.ExternalIpV4",
+    "127.0.0.1",
+    "--Network.ExternalIpV6",
+    "::1",
+    "--Network.LocalIp",
+    "127.0.0.1",
+    "--Network.P2PPort",
+    "30399",
+    "--Network.DiscoveryPort",
+    "30399",
+    "--EthStats.Enabled",
+    "false",
+    "--HealthChecks.Enabled",
+    "false",
+    "--Sync.FastSync",
+    "false",
+    "--Sync.SnapSync",
+    "false",
+    "--JsonRpc.Enabled",
+    "true",
+    "--JsonRpc.Host",
+    "127.0.0.1",
+    "--JsonRpc.Port",
+    "18545",
+    "--Era.ImportDirectory",
+    "D:\\PPCR_C6B7D9_P1B\\inputs\\nc1-checksum",
+    "--Era.From",
+    "1",
+    "--Era.To",
+    "8191"
+  ],
+  "Launcher": {
+    "ppcr_c6b7d9_p1b_launch.py": "bf4907e106f48a7bfd8d43454a17c144f3aa6ac7c19954b69fd9dfc4f17bf543",
+    "ppcr_c6b7d9_p1b_gate.py": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06",
+    "ppcr_c6b7d9_p1b_rpc.py": "5e6cb1a2023849420dcd5b0bc188ab78d7c8008101aeb8853906f5eb7e9b5dda",
+    "ppcr_c6b7d9_pilot_lib.py": "5fed40ad03ca4446f3a855f58b90d530b590737659b680df46b6994a9686241f",
+    "ppcr_c6b7d9_pilot_ctrlc.py": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be"
+  },
+  "LauncherFolder": "<home>\\ai-agent\\PPCR_C6B7D9\\p1b\\tool-v3",
+  "Containment": {
+    "mode": "ppcr_c6b7d9_p1b_gate.py, checks that send nothing",
+    "everySeconds": 2.0,
+    "beforeStart": {
+      "utc": "2026-12-13T13:52:42Z",
+      "epoch": 1797169962.897,
+      "activeRequested": false,
+      "passed": true,
+      "failures": [],
+      "interfaces": [
+        {
+          "name": "Ethernet",
+          "ifIndex": 20,
+          "ipv6IfIndex": 20,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Ethernet 2",
+          "ifIndex": 10,
+          "ipv6IfIndex": 10,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 1",
+          "ifIndex": 17,
+          "ipv6IfIndex": 17,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 10",
+          "ifIndex": 16,
+          "ipv6IfIndex": 16,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Wi-Fi",
+          "ifIndex": 9,
+          "ipv6IfIndex": 9,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 8,
+            "global": 6,
+            "link-local": 1,
+            "private": 1
+          },
+          "dnsServers": {
+            "total": 2,
+            "private": 1,
+            "global": 1
+          },
+          "gateways": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          }
+        },
+        {
+          "name": "Loopback Pseudo-Interface 1",
+          "ifIndex": 1,
+          "ipv6IfIndex": 1,
+          "ifType": 24,
+          "loopback": true,
+          "status": "up",
+          "unicast": {
+            "total": 2,
+            "loopback": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        }
+      ],
+      "routesInTable": 45,
+      "defaultRoutes": [
+        {
+          "family": "IPv4",
+          "ifIndex": 9,
+          "metric": 0,
+          "protocol": 3,
+          "immortal": true,
+          "origin": "manual",
+          "validLifetime": 86400,
+          "ifStatus": "down"
+        },
+        {
+          "family": "IPv6",
+          "ifIndex": 9,
+          "metric": 256,
+          "protocol": 3,
+          "immortal": false,
+          "origin": "router advertisement",
+          "validLifetime": 613,
+          "ifStatus": "down"
+        }
+      ],
+      "routing": [
+        {
+          "destination": "outside address IPv4",
+          "family": "IPv4",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        },
+        {
+          "destination": "outside address IPv6",
+          "family": "IPv6",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        }
+      ],
+      "hardwareCounters": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 29130273,
+          "outUcastPkts": 31058,
+          "outNUcastPkts": 655,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 23605091
+        },
+        {
+          "ifIndex": 10,
+          "name": "Ethernet 2",
+          "ifType": 6,
+          "status": "down",
+          "media": "unknown",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 20,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        }
+      ],
+      "canary": null,
+      "canaryTransmitted": null,
+      "canaryCounterError": null,
+      "canaryNote": "not requested",
+      "seconds": 0.008
+    },
+    "readingsDuringRun": 50,
+    "firstReadingsFailed": 0,
+    "breach": null,
+    "afterStop": {
+      "utc": "2026-12-13T13:54:32Z",
+      "epoch": 1797170072.658,
+      "activeRequested": false,
+      "passed": true,
+      "failures": [],
+      "interfaces": [
+        {
+          "name": "Ethernet",
+          "ifIndex": 20,
+          "ipv6IfIndex": 20,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Ethernet 2",
+          "ifIndex": 10,
+          "ipv6IfIndex": 10,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 1",
+          "ifIndex": 17,
+          "ipv6IfIndex": 17,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 10",
+          "ifIndex": 16,
+          "ipv6IfIndex": 16,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Wi-Fi",
+          "ifIndex": 9,
+          "ipv6IfIndex": 9,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 8,
+            "global": 6,
+            "link-local": 1,
+            "private": 1
+          },
+          "dnsServers": {
+            "total": 2,
+            "private": 1,
+            "global": 1
+          },
+          "gateways": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          }
+        },
+        {
+          "name": "Loopback Pseudo-Interface 1",
+          "ifIndex": 1,
+          "ipv6IfIndex": 1,
+          "ifType": 24,
+          "loopback": true,
+          "status": "up",
+          "unicast": {
+            "total": 2,
+            "loopback": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        }
+      ],
+      "routesInTable": 45,
+      "defaultRoutes": [
+        {
+          "family": "IPv4",
+          "ifIndex": 9,
+          "metric": 0,
+          "protocol": 3,
+          "immortal": true,
+          "origin": "manual",
+          "validLifetime": 86400,
+          "ifStatus": "down"
+        },
+        {
+          "family": "IPv6",
+          "ifIndex": 9,
+          "metric": 256,
+          "protocol": 3,
+          "immortal": false,
+          "origin": "router advertisement",
+          "validLifetime": 503,
+          "ifStatus": "down"
+        }
+      ],
+      "routing": [
+        {
+          "destination": "outside address IPv4",
+          "family": "IPv4",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        },
+        {
+          "destination": "outside address IPv6",
+          "family": "IPv6",
+          "code": 0,
+          "ifIndex": 9,
+          "ifStatus": "down"
+        }
+      ],
+      "hardwareCounters": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 29130273,
+          "outUcastPkts": 31058,
+          "outNUcastPkts": 655,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 23605091
+        },
+        {
+          "ifIndex": 10,
+          "name": "Ethernet 2",
+          "ifType": 6,
+          "status": "down",
+          "media": "unknown",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 20,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        }
+      ],
+      "canary": null,
+      "canaryTransmitted": null,
+      "canaryCounterError": null,
+      "canaryNote": "not requested",
+      "seconds": 0.007
+    }
+  },
+  "EnvironmentRemoved": [],
+  "DotnetEnvironmentPresent": [
+    "DOTNET_BUNDLE_EXTRACT_BASE_DIR"
+  ],
+  "BundleExtract": {
+    "DOTNET_BUNDLE_EXTRACT_BASE_DIR": "D:\\PPCR_C6B7D9_P1B\\dotnet-extract",
+    "setBy": "the launcher (T2)",
+    "filesBefore": 597,
+    "filesAfter": 597
+  },
+  "DiskFreeAtStart": 1177821540352,
+  "DataDirCapBytes": 60000000000,
+  "DataDirCap": {
+    "spec": 60000000000,
+    "fromSequencer": 147809254265,
+    "used": 60000000000,
+    "fromTotalCap": false
+  },
+  "FreeFloorBytes": 5000000000,
+  "DataDirBefore": null,
+  "CtrlCProcessingEnabledForChild": true,
+  "StartedUTC": "2026-12-13T13:52:42Z",
+  "Pid": 50708,
+  "Job": {
+    "killOnClose": true,
+    "assigned": true,
+    "error": null
+  },
+  "WaitEnded": {
+    "reason": "head unchanged for 90 s",
+    "seconds": 108.4,
+    "head": 0,
+    "rpcUpAfterSeconds": 16.9
+  },
+  "HeadTimeline": [
+    [
+      16.9,
+      0
+    ]
+  ],
+  "RpcPollCalls": 50,
+  "Checks": [
+    {
+      "name": "observe",
+      "status": "PASS",
+      "failures": 0,
+      "informational": true,
+      "file": "check-observe.json"
+    }
+  ],
+  "Stop": {
+    "method": "console Ctrl+C",
+    "helperExitCode": 0,
+    "helperOutput": "",
+    "exitedAfterSeconds": 1.2
+  },
+  "ExitCode": 130,
+  "FinishedUTC": "2026-12-13T13:54:32Z",
+  "Seconds": 109.7,
+  "PeakWorkingSetBytes": 736149504,
+  "PeakCommitBytes": 1601060864,
+  "Network": {
+    "samples": 27,
+    "tcp": [
+      "127.0.0.1:18545 0.0.0.0:0 LISTENING",
+      "127.0.0.1:30399 0.0.0.0:0 LISTENING",
+      "127.0.0.1:8551 0.0.0.0:0 LISTENING",
+      "[::1]:8551 [::]:0 LISTENING"
+    ],
+    "udpBound": [],
+    "nonLoopbackRemotes": [],
+    "note": "netstat samples every 4 s; short-lived connections and UDP datagrams can be missed"
+  },
+  "DataDirBytes": 3608040,
+  "DataDirLastSizeReading": 3600384,
+  "DataDirAfter": {
+    "files": 119,
+    "bytes": 3607453,
+    "bytesOnDisk": 3607453,
+    "byFolder": {
+      ".": {
+        "files": 2,
+        "bytes": 6,
+        "bytesOnDisk": 6
+      },
+      "logs": {
+        "files": 1,
+        "bytes": 19390,
+        "bytesOnDisk": 19390
+      },
+      "nethermind_db/mainnet_archive/badBlocks": {
+        "files": 8,
+        "bytes": 43629,
+        "bytesOnDisk": 43629
+      },
+      "nethermind_db/mainnet_archive/blobTransactions": {
+        "files": 8,
+        "bytes": 102621,
+        "bytesOnDisk": 102621
+      },
+      "nethermind_db/mainnet_archive/blockAccessLists": {
+        "files": 8,
+        "bytes": 43654,
+        "bytesOnDisk": 43654
+      },
+      "nethermind_db/mainnet_archive/blockInfos": {
+        "files": 8,
+        "bytes": 43885,
+        "bytesOnDisk": 43885
+      },
+      "nethermind_db/mainnet_archive/blockNumbers": {
+        "files": 8,
+        "bytes": 43730,
+        "bytesOnDisk": 43730
+      },
+      "nethermind_db/mainnet_archive/blocks": {
+        "files": 9,
+        "bytes": 71048,
+        "bytesOnDisk": 71048
+      },
+      "nethermind_db/mainnet_archive/code": {
+        "files": 8,
+        "bytes": 43714,
+        "bytesOnDisk": 43714
+      },
+      "nethermind_db/mainnet_archive/flat": {
+        "files": 10,
+        "bytes": 2166178,
+        "bytesOnDisk": 2166178
+      },
+      "nethermind_db/mainnet_archive/flatHistory": {
+        "files": 8,
+        "bytes": 698049,
+        "bytesOnDisk": 698049
+      },
+      "nethermind_db/mainnet_archive/headers": {
+        "files": 8,
+        "bytes": 44249,
+        "bytesOnDisk": 44249
+      },
+      "nethermind_db/mainnet_archive/metadata": {
+        "files": 8,
+        "bytes": 43671,
+        "bytesOnDisk": 43671
+      },
+      "nethermind_db/mainnet_archive/persistedSnapshot": {
+        "files": 8,
+        "bytes": 43694,
+        "bytesOnDisk": 43694
+      },
+      "nethermind_db/mainnet_archive/receipts": {
+        "files": 9,
+        "bytes": 156323,
+        "bytesOnDisk": 156323
+      },
+      "nethermind_db/mainnet_archive/state": {
+        "files": 8,
+        "bytes": 43612,
+        "bytesOnDisk": 43612
+      }
+    },
+    "large": [],
+    "keystore": "not read, not listed",
+    "arenaFiles": 0
+  },
+  "RunDirBytes": 28863,
+  "PowerEvents": {
+    "exitCode": 0,
+    "events": [],
+    "query": "Kernel-Power and Power-Troubleshooter, run window +-60 s"
+  },
+  "KeepAwake": "SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) for the run, reset afterwards",
+  "Log": {
+    "lines": 283,
+    "patterns": {
+      "invalid": {
+        "count": 0,
+        "first": []
+      },
+      "stateRoot": {
+        "count": 1,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:52\u001b[97m\u001b[37m | \u001b[97mFlatDbManager FlushCache completed. Persisted to StateId { BlockNumber = 0, StateRoot = \u001b[37m0xd7f8974fb5ac78d9ac099b9ad5018bedc2ce0a72dad1827a1709da30580f0544\u001b[97m }. \u001b[0m"
+        ]
+      },
+      "checksum": {
+        "count": 2,
+        "first": [
+          "\u001b[97m  Era.ImportDirectory = \"D:\\\\PPCR_C6B7D9_P1B\\\\inputs\\\\nc1-checksum\"\u001b[0m",
+          "\u001b[91m\u001b[37m13 Dec 08:52:53\u001b[91m\u001b[37m | \u001b[91mThe import failed with the message: Checksum verification failed. Checksum: \u001b[37m0x02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f\u001b[91m, Expected: \u001b[37m0x9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b\u001b[91m \u001b[0m"
+        ]
+      },
+      "trusted": {
+        "count": 5,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m\u001b[37m | \u001b[97mLoading assembly Nethermind.TrustedInput \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.TrustedInput \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:44\u001b[97m |   TrustedInput by \u001b[95mNethermind\u001b[97m     Disabled \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:45\u001b[97m\u001b[37m | \u001b[97mLoading Ckzg trusted setup from file D:\\PPCR_C6B7D9_P1B\\dotnet-extract\\nethermind\\1cQcSG76FcIB\\kzg_trusted_setup.txt \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:53\u001b[97m\u001b[37m | \u001b[97mLoaded 0 nodes from D:\\PPCR_C6B7D9_P1B\\db\\n1\\trusted-nodes.json \u001b[0m"
+        ]
+      },
+      "accumulator": {
+        "count": 0,
+        "first": []
+      },
+      "era": {
+        "count": 3,
+        "first": [
+          "\u001b[97m  Era.ImportDirectory = \"D:\\\\PPCR_C6B7D9_P1B\\\\inputs\\\\nc1-checksum\"\u001b[0m",
+          "\u001b[97m  Era.From = \"\u001b[37m0x1\u001b[97m\"\u001b[0m",
+          "\u001b[97m  Era.To = \"\u001b[37m0x1fff\u001b[97m\" \u001b[0m"
+        ]
+      },
+      "import": {
+        "count": 4,
+        "first": [
+          "\u001b[97m  Era.ImportDirectory = \"D:\\\\PPCR_C6B7D9_P1B\\\\inputs\\\\nc1-checksum\"\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:52\u001b[97m\u001b[37m | \u001b[97mStarting history import from 1 to 8191 \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:52\u001b[97m\u001b[37m | \u001b[97mEra import            0 /      8,191 (  \u001b[33m0.00 %\u001b[97m) [\u001b[90m                                     \u001b[97m] current       0 \u001b[37mBlk/s\u001b[97m \u001b[0m",
+          "\u001b[91m\u001b[37m13 Dec 08:52:53\u001b[91m\u001b[37m | \u001b[91mThe import failed with the message: Checksum verification failed. Checksum: \u001b[37m0x02a2e43463b77e18a69de9eee2b797d3d07b19157d9b55fefbbde80c339ab33f\u001b[91m, Expected: \u001b[37m0x9c3f42e0247d5503533f437ada2d44e7e9661170421c1b7844687c8dcfc0eb9b\u001b[91m \u001b[0m"
+        ]
+      },
+      "exception": {
+        "count": 0,
+        "first": []
+      },
+      "error": {
+        "count": 0,
+        "first": []
+      },
+      "warn": {
+        "count": 0,
+        "first": []
+      },
+      "seal": {
+        "count": 4,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.Consensus.Ethash.EthashPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.Consensus.Ethash.NethDevPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:44\u001b[97m |   Ethash by \u001b[95mNethermind\u001b[97m           Enabled \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:53\u001b[97m\u001b[37m | \u001b[97mStarting Ethash block producer & sealer \u001b[0m"
+        ]
+      },
+      "peers": {
+        "count": 22,
+        "first": [
+          "\u001b[97m  Init.PeerManagerEnabled = false\u001b[0m",
+          "\u001b[97m  Network.ActivePeersMaxCount = 0\u001b[0m",
+          "\u001b[97m  Network.MaxActivePeers = 0\u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIpV6 = ::1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mSkipping peer manager init due to PeerManagerEnabled set to false \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:03\u001b[97m | \u001b[35mPeers\u001b[97m: 0\u001b[37m | \u001b[97mwith best block: 0 | | \u001b[37mActive: None\u001b[97m | \u001b[37mSleeping: All\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:03\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 10s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:13\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 20s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:23\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 30s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:33\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 40s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:43\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 50s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:53:53\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 60s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:03\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 70s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:13\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 80s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:23\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 90s \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m"
+        ]
+      },
+      "discovery": {
+        "count": 5,
+        "first": [
+          "\u001b[97m  Init.DiscoveryEnabled = false\u001b[0m",
+          "\u001b[97m  Discovery.DiscoveryVersion = 3\u001b[0m",
+          "\u001b[97m  Network.DiscoveryPort = 30399\u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mSkipping discovery init due to DiscoveryEnabled set to false \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m"
+        ]
+      },
+      "network": {
+        "count": 12,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.EthStats.EthStatsPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m |   Found plugin type Nethermind.UPnP.Plugin.UPnPPlugin \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:43\u001b[97m\u001b[37m | \u001b[97mLoading assembly Nethermind.EthStats \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:44\u001b[97m |   EthStats by \u001b[95mNethermind\u001b[97m         Disabled \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:44\u001b[97m |   UPnP by \u001b[95mNethermind\u001b[97m             Disabled \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIp = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:53\u001b[97m\u001b[37m | \u001b[97mUsing the external IP override: NetworkConfig.ExternalIp = 127.0.0.1 \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:53\u001b[97m\u001b[37m | \u001b[97mUsing the external IP override: NetworkConfig.ExternalIpV4 = 127.0.0.1 \u001b[0m",
+          "\u001b[93m\u001b[37m13 Dec 08:52:53\u001b[93m\u001b[37m | \u001b[93mExternal IP override: NetworkConfig.ExternalIpV6 = ::1 is not a routable public address and may be discarded by peers. \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:52:53\u001b[97m\u001b[37m | \u001b[97mUsing the external IP override: NetworkConfig.ExternalIpV6 = ::1 \u001b[0m",
+          "\u001b[97mExternal IP  : 127.0.0.1\u001b[0m"
+        ]
+      },
+      "shutdown": {
+        "count": 15,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping blockchain processor\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping DisabledLogIndexStorage\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping sync mode selector\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping log index builder\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping rlpx host\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mBlockchainProcessor shutdown complete. \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping block producer\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping TransactionChangesetBuilder\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[95mNethermind\u001b[97m is shut down \u001b[0m"
+        ]
+      },
+      "processed": {
+        "count": 2,
+        "first": [
+          "\u001b[97m\u001b[37m13 Dec 08:52:49\u001b[97m\u001b[37m | \u001b[97mBlock tree initialized, last processed is 0, best queued is 0, best known is 0, lowest inserted header , lowest sync inserted block number  \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB BlobTransactions.ProcessedTxs\u001b[97m \u001b[0m"
+        ]
+      },
+      "receipt": {
+        "count": 5,
+        "first": [
+          "\u001b[97m  Sync.DownloadReceiptsInFastSync = false\u001b[0m",
+          "\u001b[97m  Receipt.TxLookupLimit = \"\u001b[37m0x0\u001b[97m\"\u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.default\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.Transactions\u001b[97m \u001b[0m",
+          "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.Blocks\u001b[97m \u001b[0m"
+        ]
+      },
+      "unreachable": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "tail": [
+      "\u001b[97m\u001b[37m13 Dec 08:53:33\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 40s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:53:43\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 50s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:53:53\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 60s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:03\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 70s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:13\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 80s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:23\u001b[97m\u001b[37m | \u001b[97mWaiting for peers... 90s \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[95mNethermind\u001b[97m is shutting down... Please wait until all activities are stopped. \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping blockchain processor\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping DisabledLogIndexStorage\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping sync mode selector\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping log index builder\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping NullDiscoveryApp\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mSync mode selector stopped \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping rlpx host\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mBlockchainProcessor shutdown complete. \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer pool\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Pool shutdown complete.. please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping peer manager\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping block producer\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mPeer Manager shutdown complete. Please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mStopping TransactionChangesetBuilder\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mLocal peer shutdown complete.. please wait for all components to close \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mIPC JSON RPC service stopped \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mJSON RPC service stopped \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[96mBeacon\u001b[97m headers task completed. \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m\u001b[37m | \u001b[97mFull sync block downloader task completed. \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing Background Scheduler\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.default\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.Transactions\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Receipts.Blocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Code\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB PersistedSnapshotCatalog\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.AccountHistory\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageHistory\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.AvailableBlocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageClears\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.AccountCommitments\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.StorageCommitments\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB FlatHistory.TransactionChangesets\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB BlobTransactions.FullBlobTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB BlobTransactions.LightBlobTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB BlobTransactions.ProcessedTxs\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB State0\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:31\u001b[97m | \u001b[37mDisposing DB Flat.Metadata\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.Account\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.Storage\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.StateNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.StateTopNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.StorageNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Flat.FallbackNodes\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB BadBlocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Metadata\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB BlockInfos\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB BlockAccessLists\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB BlockNumbers\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Headers\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[37mDisposing DB Blocks\u001b[97m \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m\u001b[37m | \u001b[97mAll DBs closed \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m\u001b[37m | \u001b[97mEthereum runner stopped \u001b[0m",
+      "\u001b[97m\u001b[37m13 Dec 08:54:32\u001b[97m | \u001b[95mNethermind\u001b[97m is shut down \u001b[0m"
+    ]
+  },
+  "StderrBytes": 0,
+  "PathNote": "The user's home folder is written as <home> in this record and in spec.json. stdout.txt and stderr.txt are the process's own output, unedited."
+}

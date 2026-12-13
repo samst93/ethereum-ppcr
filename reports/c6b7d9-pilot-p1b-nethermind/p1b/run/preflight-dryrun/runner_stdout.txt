@@ -1,0 +1,12 @@
+20:17:47  PPCR C6B7D9 pilot P1B, environment E3 (this computer, network adapters off).
+20:17:47  Checking the tools, specs, inputs and client before anything starts ...
+20:17:48  Preflight passed: 20 tools match their pins; 12 specs checked; manifests checked: specs, inputs, client, expected.
+20:17:48  
+20:17:48  NOW TURN THE NETWORK OFF: Airplane mode on (Win+A, then Airplane mode), or Wi-Fi off.
+20:17:48  Do not plug in a network cable. The runs start by themselves once the network is off.
+20:17:48  Waiting up to 0.1 minutes ...
+20:17:48  Waiting for the network to be off: P1 interface up: Wi-Fi; P2 default route: IPv4 on interface 9, IPv6 on interface 9; P3 DNS server on an interface that is up: Wi-Fi; P4 Windows has a route for:
+20:17:54  The network did not go off within 0.1 minutes. Nothing was run.
+20:17:54  
+20:17:54  FINISHED: CONTAINMENT_NOT_ESTABLISHED. You can turn the network back on now (Airplane mode off).
+20:17:54  Then tell Claude that P1B has finished.

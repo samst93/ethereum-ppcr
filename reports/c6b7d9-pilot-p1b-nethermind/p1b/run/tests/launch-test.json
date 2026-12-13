@@ -1,0 +1,195 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_launch_test.py",
+  "Results": {
+    "normal:exit0": {
+      "pass": true,
+      "detail": ""
+    },
+    "normal:targetReached": {
+      "pass": true,
+      "detail": {
+        "reason": "target reached",
+        "seconds": 2.6,
+        "head": 118,
+        "rpcUpAfterSeconds": 0.0
+      }
+    },
+    "normal:gracefulStop": {
+      "pass": true,
+      "detail": null
+    },
+    "normal:t2VariableReachedNode": {
+      "pass": true,
+      "detail": {
+        "DOTNET_BUNDLE_EXTRACT_BASE_DIR": "<home>\\ai-agent\\PPCR_C6B7D9\\p1b\\run\\tests\\launch-test\\normal\\bundle"
+      }
+    },
+    "normal:t2Recorded": {
+      "pass": true,
+      "detail": null
+    },
+    "normal:job": {
+      "pass": true,
+      "detail": {
+        "killOnClose": true,
+        "assigned": true,
+        "error": null
+      }
+    },
+    "normal:arenaListed": {
+      "pass": true,
+      "detail": [
+        {
+          "file": "nethermind_db/x/persistedSnapshot/arena/arena_0000.bin",
+          "bytes": 41943040,
+          "bytesOnDisk": 41943040,
+          "sparse": false,
+          "modifiedUTC": "2026-12-13T01:14:45Z"
+        }
+      ]
+    },
+    "normal:keystoreNotListed": {
+      "pass": true,
+      "detail": {
+        "nethermind_db/x/persistedSnapshot": {
+          "files": 1,
+          "bytes": 41943040,
+          "bytesOnDisk": 41943040
+        }
+      }
+    },
+    "t2missing:exit4": {
+      "pass": true,
+      "detail": 4
+    },
+    "t2missing:notStarted": {
+      "pass": true,
+      "detail": "T2: the spec has no bundleExtractDir; the node was not started"
+    },
+    "t2relative:exit4": {
+      "pass": true,
+      "detail": 4
+    },
+    "t2relative:notStarted": {
+      "pass": true,
+      "detail": "T2: bundleExtractDir is not an absolute path; the node was not started"
+    },
+    "gatereal:exit5": {
+      "pass": true,
+      "detail": 5
+    },
+    "gatereal:notStarted": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi",
+        "P2 default route: IPv4 on interface 9, IPv6 on interface 9",
+        "P3 DNS server on an interface that is up: Wi-Fi",
+        "P4 Windows has a route for: outside address IPv4, outside address IPv6"
+      ]
+    },
+    "breach:exit0": {
+      "pass": true,
+      "detail": ""
+    },
+    "breach:waitReason": {
+      "pass": true,
+      "detail": {
+        "reason": "containment check failed during the run",
+        "seconds": 4.8,
+        "head": 2,
+        "rpcUpAfterSeconds": 0.0
+      }
+    },
+    "breach:terminatedAtOnce": {
+      "pass": true,
+      "detail": {
+        "method": "terminated at once: containment check failed during the run",
+        "forced": true
+      }
+    },
+    "breach:recorded": {
+      "pass": true,
+      "detail": null
+    },
+    "breach:nodeGone": {
+      "pass": true,
+      "detail": null
+    },
+    "datacap:waitReason": {
+      "pass": true,
+      "detail": {
+        "reason": "data folder cap (10000000 bytes) passed: 30000000 bytes",
+        "seconds": 6.6,
+        "head": 4,
+        "rpcUpAfterSeconds": 0.0
+      }
+    },
+    "datacap:gracefulStop": {
+      "pass": true,
+      "detail": null
+    },
+    "jobkill:nodeEndsWithLauncher": {
+      "pass": true,
+      "detail": {
+        "pid": 48656,
+        "wasAlive": true
+      }
+    },
+    "interrupt:recorded": {
+      "pass": true,
+      "detail": [
+        {
+          "reason": "operator interrupt",
+          "seconds": 3.4,
+          "head": 2,
+          "rpcUpAfterSeconds": 0.0
+        },
+        {
+          "method": "terminated at once: operator interrupt (Ctrl+C in the launcher's console)",
+          "forced": true
+        }
+      ]
+    },
+    "interrupt:nodeGone": {
+      "pass": true,
+      "detail": {
+        "helperExit": 0
+      }
+    },
+    "capbytes:stoppedAtSmallerCap": {
+      "pass": true,
+      "detail": [
+        {
+          "reason": "data folder cap (10000000 bytes, from the RF3 total cap) passed: 30000000 bytes",
+          "seconds": 6.6,
+          "head": 4,
+          "rpcUpAfterSeconds": 0.0
+        },
+        {
+          "spec": 1000000000,
+          "fromSequencer": 10000000,
+          "used": 10000000,
+          "fromTotalCap": true
+        }
+      ]
+    },
+    "capbytes:gracefulStop": {
+      "pass": true,
+      "detail": null
+    },
+    "freefloor:stopped": {
+      "pass": true,
+      "detail": {
+        "reason": "free disk space below the floor (1000000000000000 bytes): 499489546240 bytes free",
+        "seconds": 6.6,
+        "head": 4,
+        "rpcUpAfterSeconds": 0.0
+      }
+    },
+    "freefloor:gracefulStop": {
+      "pass": true,
+      "detail": null
+    }
+  },
+  "Status": "PASS"
+}

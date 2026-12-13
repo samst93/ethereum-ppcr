@@ -1,0 +1,121 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_sequence_test.py",
+  "Results": {
+    "normal:done": {
+      "pass": true,
+      "detail": null
+    },
+    "normal:gateReadings": {
+      "pass": true,
+      "detail": [
+        "gate-after-A.json",
+        "gate-after-B.json",
+        "gate-before-A.json",
+        "gate-before-B.json"
+      ]
+    },
+    "normal:progressFile": {
+      "pass": true,
+      "detail": null
+    },
+    "gatebefore:stopped": {
+      "pass": true,
+      "detail": "containment check failed before B: simulated failure (test stand-in)"
+    },
+    "gateafter:stopped": {
+      "pass": true,
+      "detail": "containment check failed after A: simulated failure (test stand-in)"
+    },
+    "followup:ran": {
+      "pass": true,
+      "detail": [
+        "A",
+        "Aq",
+        "B"
+      ]
+    },
+    "capskip:skippedThenRan": {
+      "pass": true,
+      "detail": [
+        {
+          "name": "C",
+          "skipped": "its data folder holds more than its cap of 1000 bytes"
+        },
+        {
+          "name": "D",
+          "startedUTC": "2026-12-13T13:40:20Z",
+          "seconds": 4.0,
+          "launcherExitCode": 0,
+          "capBytesPassed": 149999995000,
+          "wait": {
+            "reason": "target reached",
+            "seconds": 2.6,
+            "head": 117,
+            "rpcUpAfterSeconds": 0.0
+          },
+          "checks": [],
+          "exitCode": 0,
+          "refused": null,
+          "nonLoopbackRemotes": [],
+          "containmentBreach": false,
+          "dataDirBytes": null,
+          "gateAfterPassed": true
+        }
+      ]
+    },
+    "totalcap:nothingRan": {
+      "pass": true,
+      "detail": "RF3: the data folders hold 5000 bytes, over the cap of 1000"
+    },
+    "runcap:stopped": {
+      "pass": true,
+      "detail": "run cap (1) reached before B"
+    },
+    "refusal:stopped": {
+      "pass": true,
+      "detail": "launcher exit code 4 in A"
+    },
+    "breach:stopped": {
+      "pass": true,
+      "detail": "containment check failed during A"
+    },
+    "totalshare:capPassed": {
+      "pass": true,
+      "detail": [
+        [
+          {
+            "name": "A",
+            "startedUTC": "2026-12-13T13:40:34Z",
+            "seconds": 8.1,
+            "launcherExitCode": 0,
+            "capBytesPassed": 10000000,
+            "wait": {
+              "reason": "data folder cap (10000000 bytes, from the RF3 total cap) passed: 30000000 bytes",
+              "seconds": 6.6,
+              "head": 4,
+              "rpcUpAfterSeconds": 0.0
+            },
+            "checks": [],
+            "exitCode": 0,
+            "refused": null,
+            "nonLoopbackRemotes": [],
+            "containmentBreach": false,
+            "dataDirBytes": 30000000,
+            "gateAfterPassed": true
+          }
+        ],
+        {
+          "reason": "data folder cap (10000000 bytes, from the RF3 total cap) passed: 30000000 bytes",
+          "seconds": 6.6,
+          "head": 4,
+          "rpcUpAfterSeconds": 0.0
+        }
+      ]
+    },
+    "totalshare:nextNotStarted": {
+      "pass": true,
+      "detail": "RF3: the data folders hold 30005000 bytes, over the cap of 10005000"
+    }
+  },
+  "Status": "PASS"
+}

@@ -1,0 +1,431 @@
+{
+  "Test": "ppcr_c6b7d9_p1b_gate_test.py",
+  "Results": {
+    "containedPasses": {
+      "pass": true,
+      "detail": null
+    },
+    "interfaceUpFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi 2"
+      ]
+    },
+    "staleDefaultRoutesOnDownInterfacePass": {
+      "pass": true,
+      "detail": null
+    },
+    "defaultRouteOnUpInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi",
+        "P2 default route that can carry traffic: IPv4 on interface 9 (up), IPv6 on interface 9 (up)",
+        "P3 DNS server on an interface that is up: Wi-Fi"
+      ]
+    },
+    "defaultRouteOnUnlistedInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P2 default route that can carry traffic: IPv4 on interface 77 (not listed)"
+      ]
+    },
+    "defaultRouteOnLoopbackRecorded": {
+      "pass": true,
+      "detail": null
+    },
+    "routeOnInterfaceOnlyInTableDownPasses": {
+      "pass": true,
+      "detail": null
+    },
+    "routeOnInterfaceOnlyInTableUpFails": {
+      "pass": true,
+      "detail": [
+        "P2 default route that can carry traffic: IPv4 on interface 9 (up), IPv6 on interface 9 (up)"
+      ]
+    },
+    "routeOnInterfaceInNeitherListFails": {
+      "pass": true,
+      "detail": [
+        "P2 default route that can carry traffic: IPv4 on interface 9 (not listed), IPv6 on interface 9 (not listed)"
+      ]
+    },
+    "routeOnDormantInterfacePasses": {
+      "pass": true,
+      "detail": null
+    },
+    "ipv6IndexMatched": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Tunnel",
+        "P2 default route that can carry traffic: IPv6 on interface 31 (up)"
+      ]
+    },
+    "dnsOnUpInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi 2",
+        "P3 DNS server on an interface that is up: Wi-Fi 2"
+      ]
+    },
+    "loopbackDnsIgnored": {
+      "pass": true,
+      "detail": null
+    },
+    "downInterfaceDnsIgnored": {
+      "pass": true,
+      "detail": null
+    },
+    "lookupThroughDownInterfacePasses": {
+      "pass": true,
+      "detail": null
+    },
+    "lookupThroughUpInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi 2",
+        "P4 Windows would send: outside address IPv4 through interface 21 (up)"
+      ]
+    },
+    "lookupThroughUnlistedInterfaceFails": {
+      "pass": true,
+      "detail": [
+        "P4 Windows would send: outside address IPv4 through interface 55 (not listed)"
+      ]
+    },
+    "lookupThroughLoopbackRecorded": {
+      "pass": true,
+      "detail": null
+    },
+    "canaryNetworkUnreachablePasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryHostUnreachablePasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryTimeoutWithoutTransmitPasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canarySlowErrorWithoutTransmitPasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryErrorWithoutCodePasses": {
+      "pass": true,
+      "detail": []
+    },
+    "canaryConnectedFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: connected after 0.05 s"
+      ]
+    },
+    "canaryRefusedFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: error (code 10061) after 0.05 s"
+      ]
+    },
+    "canaryResetFails": {
+      "pass": true,
+      "detail": [
+        "A1 doc: error (code 10054) after 0.05 s"
+      ]
+    },
+    "canaryWithTransmitFails": {
+      "pass": true,
+      "detail": [
+        "A1 a hardware network interface transmitted during the attempts: Wi-Fi {'outUcastPkts': 1}"
+      ]
+    },
+    "canaryCountersNotComparedFails": {
+      "pass": true,
+      "detail": [
+        "A1 the transmit counters around the attempts could not be compared"
+      ]
+    },
+    "canaryNotMadeFails": {
+      "pass": true,
+      "detail": [
+        "A1 the transmit counters around the attempts could not be compared"
+      ]
+    },
+    "countersUnchanged": {
+      "pass": true,
+      "detail": null
+    },
+    "countersIncreased": {
+      "pass": true,
+      "detail": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "change": {
+            "outOctets": 100,
+            "outUcastPkts": 2
+          }
+        }
+      ]
+    },
+    "receiveOnlyIgnored": {
+      "pass": true,
+      "detail": null
+    },
+    "newInterfaceThatTransmittedCounts": {
+      "pass": true,
+      "detail": [
+        {
+          "ifIndex": 30,
+          "name": "New",
+          "change": {
+            "outOctets": 5,
+            "outUcastPkts": 1
+          }
+        }
+      ]
+    },
+    "vanishedIdleInterfaceIgnored": {
+      "pass": true,
+      "detail": []
+    },
+    "counterResetCounts": {
+      "pass": true,
+      "detail": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "change": {
+            "outOctets": -1000,
+            "outUcastPkts": -10,
+            "outNUcastPkts": -2
+          }
+        }
+      ]
+    },
+    "realGateOnlineNotContained": {
+      "pass": true,
+      "detail": [
+        "P1 interface up: Wi-Fi",
+        "P2 default route that can carry traffic: IPv4 on interface 9 (up), IPv6 on interface 9 (up)",
+        "P3 DNS server on an interface that is up: Wi-Fi",
+        "P4 Windows would send: outside address IPv4 through interface 9 (up), outside address IPv6 through interface 9 (up)"
+      ]
+    },
+    "realGateFast": {
+      "pass": true,
+      "detail": 0.009
+    },
+    "noActiveCheckWhenPassiveFails": {
+      "pass": true,
+      "detail": null
+    },
+    "realReadingHasHardwareCounters": {
+      "pass": true,
+      "detail": [
+        {
+          "ifIndex": 9,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "up",
+          "media": "connected",
+          "outOctets": 19051283,
+          "outUcastPkts": 21386,
+          "outNUcastPkts": 533,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 18053880
+        },
+        {
+          "ifIndex": 10,
+          "name": "Ethernet 2",
+          "ifType": 6,
+          "status": "down",
+          "media": "unknown",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 20,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        }
+      ]
+    },
+    "realReadingAnnotatesRoutes": {
+      "pass": true,
+      "detail": {
+        "routes": [
+          {
+            "family": "IPv4",
+            "ifIndex": 9,
+            "metric": 0,
+            "protocol": 3,
+            "immortal": true,
+            "origin": "manual",
+            "validLifetime": 86400,
+            "ifStatus": "up"
+          },
+          {
+            "family": "IPv6",
+            "ifIndex": 9,
+            "metric": 256,
+            "protocol": 3,
+            "immortal": false,
+            "origin": "router advertisement",
+            "validLifetime": 850,
+            "ifStatus": "up"
+          }
+        ],
+        "routing": [
+          {
+            "destination": "outside address IPv4",
+            "family": "IPv4",
+            "code": 0,
+            "ifIndex": 9,
+            "ifStatus": "up"
+          },
+          {
+            "destination": "outside address IPv6",
+            "family": "IPv6",
+            "code": 0,
+            "ifIndex": 9,
+            "ifStatus": "up"
+          }
+        ]
+      }
+    },
+    "interfaceTableCoversAdapters": {
+      "pass": true,
+      "detail": []
+    },
+    "routeTableLayout": {
+      "pass": true,
+      "detail": {
+        "read": 45,
+        "windows": 45
+      }
+    },
+    "defaultRouteFieldsAgree": {
+      "pass": true,
+      "detail": {
+        "read": [
+          {
+            "family": "IPv4",
+            "ifIndex": 9,
+            "metric": 0,
+            "protocol": 3,
+            "immortal": true,
+            "origin": "manual",
+            "validLifetime": 86400
+          },
+          {
+            "family": "IPv6",
+            "ifIndex": 9,
+            "metric": 256,
+            "protocol": 3,
+            "immortal": false,
+            "origin": "router advertisement",
+            "validLifetime": 846
+          }
+        ],
+        "windows": [
+          {
+            "family": "IPv4",
+            "ifIndex": 9,
+            "metric": 0,
+            "validLifetime": 86400
+          },
+          {
+            "family": "IPv6",
+            "ifIndex": 9,
+            "metric": 256,
+            "validLifetime": 846
+          }
+        ]
+      }
+    },
+    "hardwareInterfacesArePhysicalAdapters": {
+      "pass": true,
+      "detail": {
+        "read": [
+          "Ethernet",
+          "Ethernet 2",
+          "Wi-Fi"
+        ],
+        "windows": [
+          "Ethernet",
+          "Ethernet 2",
+          "Wi-Fi"
+        ]
+      }
+    },
+    "transmitCountersBracketWindows": {
+      "pass": true,
+      "detail": {
+        "Wi-Fi": {
+          "before": [
+            19052792,
+            21408
+          ],
+          "windows": [
+            19090879,
+            21427
+          ],
+          "after": [
+            19090879,
+            21427
+          ]
+        },
+        "Ethernet 2": {
+          "before": [
+            0,
+            0
+          ],
+          "windows": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        "Ethernet": {
+          "before": [
+            0,
+            0
+          ],
+          "windows": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "Status": "PASS",
+  "RealReadingFailures": [
+    "P1 interface up: Wi-Fi",
+    "P2 default route that can carry traffic: IPv4 on interface 9 (up), IPv6 on interface 9 (up)",
+    "P3 DNS server on an interface that is up: Wi-Fi",
+    "P4 Windows would send: outside address IPv4 through interface 9 (up), outside address IPv6 through interface 9 (up)"
+  ]
+}
