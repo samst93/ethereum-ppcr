@@ -1,0 +1,203 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R1, after ChatGPT's review of the P1B review addendum and the RF4 plan",
+  "Date": "2026-12-13",
+  "Status": "RF4_PLAN_REVISED_R1; NOT_APPROVED; NOT_STARTED",
+  "AppliesTo": {
+    "commit": "030a1cf2af61211c94a96b14670ddef2802f88a9",
+    "originalPlan": {
+      "file": "reports/c6b7d9-p1b-review-addendum/ppcr_c6b7d9_rf4_plan.md",
+      "sha256": "09852b3dc35a2bbb2d5ba99b59a58347adf38851aa6d6a1bdaa5a88f11d5430b",
+      "changed": false
+    },
+    "addendum": {
+      "file": "reports/c6b7d9-p1b-review-addendum/ppcr_c6b7d9_p1b_review_addendum.md",
+      "sha256": "738c3b863132e9319a4f9a7c11e2f584d47c7429a33d56acd11351c600243e44",
+      "changed": false
+    }
+  },
+  "RevisedPlan": {
+    "file": "ppcr_c6b7d9_rf4_plan_r1.md",
+    "sha256": "0869d188e637e63802c8deb5b828df7b0110e5e2fdb4512738e2b2e29155eaed",
+    "revision": "R1",
+    "status": "NOT_APPROVED; NOT_STARTED",
+    "replacesOriginalForExecution": true
+  },
+  "P1BVerdict": "PARTIAL",
+  "ContainmentVerdict": "CONTAINED (within the documented scope)",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "ChatGPTDisposition": {
+    "classification": "REPORTED",
+    "note": "ChatGPT is an AI research assistant working for the same owner; its review is not independent human review.",
+    "addendum": "accepted at its documented scope",
+    "rf4Plan": "conditionally accepted, subject to a prospective documented revision",
+    "answers": {
+      "1": "P1B-C20 accepted as ASSUMPTION",
+      "2": "DEF-29 accepted as separate; DEF-26 kept for experimental containment; P1B-C21 REPORTED within scope",
+      "3": "RF4's bounded range accepted as a resource-assessment experiment; coverage insufficient to guarantee full-replay resources; G3's limitations preserved",
+      "4": "formulas accepted as exploratory planning estimates, not validated upper bounds; distinguish measurement, extrapolation and operational limits",
+      "5": "interrupted-session continuity accepted as a research question; a successful restart does not establish complete execution continuity",
+      "6": "decide P2's intended environment before RF4 begins; document limits of transferring estimates between environments",
+      "7": "preserve the trusted accumulator's external provenance and trust assumptions; trusted commitment authentication is not Nethermind proof-of-work verification"
+    },
+    "requiredChanges": [
+      "R-1 correct the first-restart sequencing",
+      "R-2 account for query, restart and shutdown overhead in resource reporting",
+      "R-3 containment and resource protections throughout the complete session",
+      "R-4 distinguish sampled peaks from guaranteed operational limits",
+      "R-5 preserve the original plan and every revision",
+      "R-6 recorded owner approval before execution"
+    ],
+    "instructions": [
+      "no substantial computation until the revised plan, environment and resource budget are approved by the owner",
+      "P2 stays behind its readiness gate",
+      "authorization, eligibility, restoration safety and specification security stay with qualified independent reviewers"
+    ]
+  },
+  "ChangesInR1": {
+    "R-1": {
+      "sections": [
+        "4.5"
+      ],
+      "summary": "session 1's query-only run is the first restart; growth measured at every restart"
+    },
+    "R-2": {
+      "sections": [
+        "4.4",
+        "5",
+        "6",
+        "14"
+      ],
+      "summary": "phase events; overheads reported separately and included in totals; 40-hour ceiling counts session time; overhead terms in estimates"
+    },
+    "R-3": {
+      "sections": [
+        "5",
+        "8",
+        "11"
+      ],
+      "summary": "phases A-E; gate and watcher from B to E including between runs, shutdowns and the query-only run; stop conditions by phase"
+    },
+    "R-4": {
+      "sections": [
+        "2",
+        "6",
+        "10"
+      ],
+      "summary": "three kinds of numbers; sampled peaks with intervals; budget separate from stop thresholds; controls, not guarantees"
+    },
+    "R-5": {
+      "sections": [
+        "15"
+      ],
+      "summary": "original unchanged at 030a1cf; R1 a new file; later revisions new files; approvals name revisions by SHA-256"
+    },
+    "R-6": {
+      "sections": [
+        "12",
+        "13 (TR5)"
+      ],
+      "summary": "recorded approval before every step; runner checks AP4 and AP5; relayed approvals do not count"
+    }
+  },
+  "OtherChangesByClaude": [
+    "stop thresholds below the budget (140 GB of 150 GB; 310 GB free for a 300 GB floor; 7 GB of 8 GB working set; 1.5 GB available for 30 s)",
+    "disk sampled every 15 s (was 60 s), memory every 2 s (was 5 s)",
+    "import stopped at 7 h 15 min; query-only run stopped at 25 min, forced at 30; everything forced at 8 h; new SC11",
+    "AC4 names the plan revision",
+    "DEF-07 named for the accumulator's independent derivation"
+  ],
+  "Budget": {
+    "dataFolderGB": {
+      "budget": 150,
+      "stopThreshold": 140,
+      "sampleSeconds": 15
+    },
+    "freeOnDriveDGB": {
+      "budgetFloor": 300,
+      "stopBelow": 310,
+      "sampleSeconds": 15
+    },
+    "nodeWorkingSetGB": {
+      "budget": 8,
+      "stopThreshold": 7,
+      "sampleSeconds": 2
+    },
+    "availableMemoryGB": {
+      "keepAtLeast": 1.0,
+      "stopIfBelowFor30s": 1.5,
+      "sampleSeconds": 2,
+      "guaranteed": false
+    },
+    "sessionHours": {
+      "budget": 8,
+      "importStopAt": "7h15m",
+      "queryRunStopMinutes": 25,
+      "queryRunForceMinutes": 30,
+      "forceAll": "8h"
+    },
+    "rf4Total": {
+      "sessions": 5,
+      "sessionHours": 40
+    },
+    "inputsGB": 2.36,
+    "note": "the budget is what the owner approves; the thresholds are controls the tools act on; neither is a guarantee"
+  },
+  "ApprovalsNeeded": [
+    {
+      "id": "AP1",
+      "what": "revision R1 by SHA-256",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP2",
+      "what": "P2's intended environment and RF4's environment",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP3",
+      "what": "the budget in R1 section 10",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP4",
+      "what": "tool-v4's pin and the session configurations",
+      "before": "session 1"
+    },
+    {
+      "id": "AP5",
+      "what": "each session's start",
+      "before": "that session"
+    },
+    {
+      "id": "AP6",
+      "what": "continuing past D1 (block 1,048,575)",
+      "before": "the first session after D1"
+    },
+    {
+      "id": "AP7",
+      "what": "RF4's database afterwards",
+      "before": "any deletion"
+    }
+  ],
+  "ClaimsChanged": [],
+  "ClaimNote": "P1B's 21 claims stay as the P1B review addendum left them; ChatGPT accepted P1B-C20 as ASSUMPTION and P1B-C21 as REPORTED.",
+  "RegisterChanges": {
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "RF4's plan accepted on condition of a revision; R1 awaits the owner's approvals"
+    }
+  },
+  "Gate": "G1 to G7 unchanged from the P1B review addendum, section 4; G3 OUTSTANDING with its limitations preserved",
+  "Independence": {
+    "implementation": "plan and revision by the same AI assistant; not independent",
+    "executionClient": "no runs",
+    "computingEnvironment": "no",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude wrote R1, this record, the status file and the handoff from ChatGPT's review as pasted by the owner. Nothing was run.",
+  "RecordedUTC": "2026-12-13T16:52:15Z"
+}
