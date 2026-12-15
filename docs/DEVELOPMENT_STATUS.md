@@ -40,7 +40,7 @@ The figures of 2026-11-26 (284 candidates: 260 consistent, 24 quarantined) are s
 - Deterministic recovery eligibility.
 - Consensus implementation validation.
 - Independent security review.
-- Cross-client testing (C6B7D9): pilot P1 failed its isolation criterion; pilot P1B ran the rejection controls under containment (P1BVerdict PARTIAL). Next: ChatGPT's review of RF4's revised plan (R4), then the owner's decisions on the plan, its environment (the owner's spare laptop, also intended for P2) and its budget (a bounded import to at most block 1,925,119, for exploratory estimates of P2's disk, memory and time, not upper bounds), and the full run only after the gate G1 to G7 (DEF-26, DEF-28, DEF-29, DEF-30).
+- Cross-client testing (C6B7D9): pilot P1 failed its isolation criterion; pilot P1B ran the rejection controls under containment (P1BVerdict PARTIAL). Next: the owner's decisions on RF4's revised plan (R4, which ChatGPT accepted with clarifications CL-6 to CL-14), its environment (the owner's spare laptop, also intended for P2) and its budget (a bounded import to at most block 1,925,119, for exploratory estimates of P2's disk, memory and time, not upper bounds), and the full run only after the gate G1 to G7 (DEF-26, DEF-28, DEF-29, DEF-30).
 - A second, independently written check of the header rules and proof of work over the full range.
 - Third-party reproduction of the replay and the state root.
 - Independent anchoring of history: blocks 0 to 4,505,599 match the Portal pre-merge accumulator (C6B7D8), but the accumulator is a trusted commitment that has not been derived independently, and blocks after 4,505,599 are not checked.

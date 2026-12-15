@@ -1,0 +1,135 @@
+{
+  "Stage": "C6B7D9 RF4: ChatGPT's review of plan revision R4, and binding clarifications CL-6 to CL-14",
+  "Date": "2026-12-15",
+  "Status": "R4_ACCEPTED_BY_CHATGPT_WITH_CLARIFICATIONS; NOT_APPROVED; NOT_STARTED",
+  "AppliesTo": {
+    "file": "reports/c6b7d9-rf4-plan-revision-4/ppcr_c6b7d9_rf4_plan_r4.md",
+    "commit": "0bb1d3d4055f185b6ac7c6e7944338bf66c9f399",
+    "sha256": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "changed": false
+  },
+  "ChatGPTReview": {
+    "date": "2026-12-15",
+    "reviewedCommit": "0bb1d3d4055f185b6ac7c6e7944338bf66c9f399",
+    "disposition": "R4 RESEARCH DESIGN ACCEPTED SUBJECT TO BINDING CLARIFICATIONS BEFORE OWNER APPROVAL",
+    "class": "REPORTED; advisory AI review, not an approval and not independent human review",
+    "furtherRevisionRequested": false
+  },
+  "Record": {
+    "file": "ppcr_c6b7d9_rf4_r4_review.md",
+    "sha256": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "bindingWithR4": true,
+    "approvedTogetherWithR4": "AP1 names both, each by SHA-256"
+  },
+  "Facts": {
+    "file": "run/ppcr_c6b7d9_rf4_r4_review_facts.json",
+    "sha256": "cfd953a907668fc4a47e506356548883a2598bd597a5afbabea0d268190832de",
+    "script": {
+      "file": "tool/ppcr_c6b7d9_rf4_r4_review_facts.py",
+      "sha256": "faad933e5f366c7d8c5ff4dd204e3400d44a48175df07eb8d23a020203637518"
+    },
+    "readOnly": true,
+    "exitCode": 0
+  },
+  "Clarifications": {
+    "CL-6": "records of AP4, AP5 and AP6 may enter the laptop offline, with manifests; each AP5 record is for one session and used once",
+    "CL-7": "phase D's admission check is always repeated after the import's shutdown; the import-time reserve does not guarantee it; a disk-limited import normally ends INCOMPLETE",
+    "CL-8": "a missing reading prevents a start; failed readings stop a node after 30 s (disk, memory, commit) or count as battery after 60 s (power); every budget breach recorded; containment first",
+    "CL-9": "targeting edge cases: fewer than 2, 2 to 7, 8 to 15 archives; negative growth as zero; undefined projections never start a session; cumulative sums; derived archive-end sizes",
+    "CL-10": "phase D's actual start at least 40 minutes before L; never a third node run in a session",
+    "CL-11": "conditions, 5-minute limit, records and failure handling for the client start check",
+    "CL-12": "statistics of the fit checks; disk totals for a continued database count existing restart arenas once; an unmeasured g is unavailable, not zero",
+    "CL-13": "RF4's verdict in every case, first match of seven",
+    "CL-14": "TR11's Keccak-256 tests, and that it is not SHA3-256"
+  },
+  "Definitions": {
+    "missingReadingSeconds": {
+      "diskMemoryCommit": 30,
+      "power": 60
+    },
+    "minimumProjectedSessionGrowthBytes": 1073741824,
+    "archiveEndSampleWithinSeconds": 60,
+    "probeTimeoutSeconds": 300,
+    "probeForceAfterSeconds": 30,
+    "note": "chosen by Claude; none changes a number or threshold in R4"
+  },
+  "KeyFacts": {
+    "gethAfterD1": {
+      "archives": [
+        128,
+        234
+      ],
+      "secondsMin": 23.16,
+      "secondsMax": 96.99,
+      "secondsMissing": [],
+      "growthBytesMin": -12772293,
+      "growthBytesMax": 567227079,
+      "growthBytesMean": 177648747,
+      "growthNotPositive": [
+        220
+      ]
+    },
+    "gethWindowsAfterD1": {
+      "size": 8,
+      "archives": [
+        128,
+        234
+      ],
+      "smallestMeanSeconds": 25.73,
+      "smallestMeanGrowthBytes": 120190576,
+      "nonPositiveMeanGrowthWindows": 0
+    },
+    "farExtrapolationFactor": 39.3,
+    "targetWindow24h": "19:45:45",
+    "p1bLargestLaterRestartGrowthBytes": 776089
+  },
+  "ApprovalsAskedNext": [
+    {
+      "id": "AP1",
+      "what": "R4 together with this record, each by SHA-256",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP2",
+      "what": "the spare laptop as RF4's environment (E1) and as the one intended for P2",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP3",
+      "what": "the budget in R4 section 10",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP8",
+      "what": "the laptop's setup, made by the owner",
+      "before": "kit 1 going in"
+    },
+    {
+      "id": "AP9",
+      "what": "downloading Python 3.15.3's embeddable package (R4 names it)",
+      "before": "the download"
+    }
+  ],
+  "ApprovalsRecorded": [],
+  "RegisterChanges": {
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "ChatGPT's acceptance of R4 with these clarifications; R4 and this record await the owner's approvals"
+    },
+    "DEF-30": {
+      "status": "OUTSTANDING (effect size NOT_ESTABLISHED)",
+      "change": "none; kept OUTSTANDING"
+    }
+  },
+  "Independence": {
+    "implementation": "plan and clarifications by the same AI assistant; not independent",
+    "executionClient": "no runs",
+    "computingEnvironment": "the laptop is still the owner's computer, not independent (DEF-09)",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude wrote the record from ChatGPT's review, which the owner passed on, and ran a read-only script on this computer. Nothing was run on the laptop, and nothing was downloaded.",
+  "RecordedUTC": "2026-12-15T18:37:38Z"
+}

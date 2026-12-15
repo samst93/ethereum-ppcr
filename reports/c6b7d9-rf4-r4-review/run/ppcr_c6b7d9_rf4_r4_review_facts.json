@@ -1,0 +1,77 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R4: facts behind its clarifications",
+  "RecordedUTC": "2026-12-15T18:34:51Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_rf4_r4_review_facts.py",
+    "sha256": "faad933e5f366c7d8c5ff4dd204e3400d44a48175df07eb8d23a020203637518"
+  },
+  "Sources": {
+    "c5iRecordSha256": "4066e483ea842e668cb032dc595170596b3f584dc2b3dc5bfd638dae3a1fddb6",
+    "p1bFactsSha256": "990453fe56a6dce7b305fcb7a18c7c52241ff7101fd185c8c4142bc3919c041b"
+  },
+  "GethPerArchive": {
+    "afterD1": {
+      "archives": [
+        128,
+        234
+      ],
+      "secondsMin": 23.16,
+      "secondsMax": 96.99,
+      "secondsMissing": [],
+      "growthBytesMin": -12772293,
+      "growthBytesMax": 567227079,
+      "growthBytesMean": 177648747,
+      "growthNotPositive": [
+        220
+      ]
+    },
+    "all": {
+      "archives": [
+        16,
+        549
+      ],
+      "secondsMin": 5.09,
+      "secondsMax": 3811.48,
+      "secondsMissing": [
+        299
+      ],
+      "growthBytesMin": -1702057149,
+      "growthBytesMax": 13946912034,
+      "growthBytesMean": 701794570,
+      "growthNotPositive": [
+        220,
+        299,
+        301,
+        332
+      ]
+    },
+    "windowsAfterD1": {
+      "size": 8,
+      "archives": [
+        128,
+        234
+      ],
+      "smallestMeanSeconds": 25.73,
+      "smallestMeanGrowthBytes": 120190576,
+      "nonPositiveMeanGrowthWindows": 0
+    }
+  },
+  "FarExtrapolation": {
+    "largestSecondsWithin16to234": 97.0,
+    "largestSecondsBeyond234": 3811.5,
+    "factor": 39.3
+  },
+  "P1BLaterRestartGrowthBytes": {
+    "RF1bMinusRF1a": 776089,
+    "RF1cMinusRF1b": 695965,
+    "largest": 776089
+  },
+  "TargetWindow24h": {
+    "seconds": 71145.0,
+    "hms": "19:45:45"
+  },
+  "EmptyInput": {
+    "keccak256": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "sha3_256": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+  }
+}
