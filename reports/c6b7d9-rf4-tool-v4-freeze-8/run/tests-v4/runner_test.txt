@@ -1,0 +1,54 @@
+d1                     PASS  15.1 s
+rule                   PASS  38.3 s
+real parts             PASS  16.0 s
+time limit             PASS  30.5 s
+gate fails             PASS  12.7 s
+adapter transmits      PASS  13.4 s
+battery comes back     PASS  23.8 s
+battery brief          PASS  21.1 s
+battery stays          PASS  23.8 s
+disk reserve           PASS   6.8 s
+memory missing         PASS  17.8 s
+import error           PASS   7.9 s
+node exits             PASS   6.5 s
+stall                  PASS  16.1 s
+passes target          PASS  15.3 s
+forced stop            PASS  21.8 s
+wrong state root       PASS  11.2 s
+approvals              PASS   5.0 s
+reconnected            PASS  12.3 s
+not offline            PASS  33.6 s
+owner stops waiting    PASS   8.2 s
+late start             PASS  20.3 s
+sleeps                 PASS  13.0 s
+closed window          PASS  22.1 s
+TV4-01 start check first PASS  15.3 s
+TV4-02 gate            PASS   5.7 s
+TV4-02 watcher         PASS   5.7 s
+TV4-02 owner           PASS   5.2 s
+TV4-02 power           PASS  19.2 s
+TV4-02 deadline        PASS  31.0 s
+TV4-02 query           PASS   9.9 s
+TV4-02 probe           PASS   3.0 s
+TV4-03 final gate      PASS  11.5 s
+TV4-03 final counters  PASS  12.0 s
+TV4-03 final unmade    PASS  12.0 s
+TV4-05 query overshoot PASS  28.1 s
+TV4-06 crash           PASS   9.1 s
+TV4-08 node unreadable PASS  12.6 s
+TV4-10 first block     PASS  33.2 s
+TV4-11 job object      PASS   5.7 s
+fault deadline         PASS  14.5 s
+node refused           PASS  15.6 s
+stuck window           PASS  16.7 s
+runner fault           PASS   9.4 s
+watcher finds          PASS   9.0 s
+silent watcher         PASS   8.7 s
+start check finds      PASS   6.5 s
+start check            PASS   3.2 s
+start check exit code  PASS   3.1 s
+start check timeout    PASS   9.3 s
+start check database   PASS   2.6 s
+dry run                PASS   4.1 s
+owner stops            PASS   9.8 s
+runner test: 53 cases, 0 failed

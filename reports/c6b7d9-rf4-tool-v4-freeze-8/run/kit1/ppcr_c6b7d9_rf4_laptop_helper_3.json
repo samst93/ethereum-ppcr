@@ -1,0 +1,14 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 3 (plan R4, section 9, steps 3 and 4; TR8)",
+  "RecordedUTC": "2026-12-15T23:12:00Z",
+  "What": "On the offline laptop: kit 1 with freeze 8, its tests, the saved networks counted, the gate's full check, Windows' network logs since the laptop went offline; then, only if all of that passed, kit 2 and a dry run. Nethermind is unpacked and not started.",
+  "Files": {
+    "START HERE 3 - final tools.cmd": "47401e9b230f1b92d054a3613836a9a29868b6446f6f8319426fcdffb3d0c434",
+    "rf4_helper_3/final_tools.ps1": "fc953018cdd521844719d6db5696dbfdf462ea21837f9e94644b1c6690a8c571"
+  },
+  "TestedOnTheOwnersPC": [
+    "online: it stops at the offline check, and no research input is copied",
+    "as if offline, with a pretend stick and laptop: every step up to the dry run passed. The dry run then failed because the pretend laptop lay in the owner's home folder, whose name the configuration writer hides. With that path restored it passed. The real laptop's folder is not in a home folder"
+  ],
+  "Status": "Not part of tool-v4. It runs from the stick, and its log holds its own SHA-256"
+}

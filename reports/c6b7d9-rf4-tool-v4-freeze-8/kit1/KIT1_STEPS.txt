@@ -1,0 +1,17 @@
+PPCR RF4, kit 1 again: the final tools, for the laptop while it is OFFLINE
+====================================================================
+
+This folder replaces the kit the laptop got on 2026-12-15 (freeze 5). Keep the laptop offline: nothing here needs a network.
+
+The helper on the USB stick, "START HERE 3 - final tools", does everything below. Use it. This list only says what it does.
+
+1. It checks three files of this kit with Windows' own Get-FileHash. You compare them with the hashes Claude gave you in
+   chat (not on the stick).
+2. It keeps the laptop's earlier copy under another name, and puts this one in C:\PPCR_C6B7D9_RF4.
+3. It unpacks Python, and checks every other file of the kit against KIT1_MANIFEST.json.
+4. It runs tool-v4's tests.
+5. It checks that the laptop is still offline, that it has not been online since 2026-12-15 22:18 UTC, and how many Wi-Fi
+   networks it has saved.
+6. It writes everything to the stick.
+
+No Nethermind is started, and nothing of the research reaches the laptop in this step.

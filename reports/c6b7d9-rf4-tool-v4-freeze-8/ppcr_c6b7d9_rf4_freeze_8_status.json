@@ -1,0 +1,263 @@
+{
+  "Stage": "C6B7D9 RF4: ChatGPT's review of tool-v4 freeze 7, and freeze 8",
+  "Date": "2026-12-15",
+  "Status": "TOOL_V4_FROZEN_FREEZE_8; READY_FOR_CHATGPT_REVIEW; AP4_DEFERRED; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Review": {
+    "by": "ChatGPT",
+    "date": "2026-12-15",
+    "commit": "b1bb458ada3433c5fb502d782051e9eeba7ea686",
+    "disposition": "FREEZE 8 REQUIRED BEFORE AP4",
+    "kind": "static source review; advisory; not an approval and not independent human review"
+  },
+  "Findings": [
+    {
+      "id": "TV4-01",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-01 start check first"
+      ]
+    },
+    {
+      "id": "TV4-02",
+      "onFreeze7": "CONFIRMED, except phase D's deadline, which freeze 7 checked again",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-02 gate",
+        "TV4-02 watcher",
+        "TV4-02 owner",
+        "TV4-02 power",
+        "TV4-02 query",
+        "TV4-02 probe",
+        "TV4-02 deadline"
+      ]
+    },
+    {
+      "id": "TV4-03",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-03 final gate",
+        "TV4-03 final counters",
+        "TV4-03 final unmade"
+      ]
+    },
+    {
+      "id": "TV4-04",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "gate_failures"
+      ]
+    },
+    {
+      "id": "TV4-05",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-05 query overshoot",
+        "overshoot_after_a_stop"
+      ]
+    },
+    {
+      "id": "TV4-06",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-06 crash",
+        "interrupted_sessions"
+      ]
+    },
+    {
+      "id": "TV4-07",
+      "onFreeze7": "PARTLY: the timing followed CL-8; the first failed reading was not recorded",
+      "inFreeze8": "recorded, and the limit now runs from it",
+      "tests": [
+        "missing_disk"
+      ]
+    },
+    {
+      "id": "TV4-08",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "node_memory_missing",
+        "TV4-08 node unreadable"
+      ]
+    },
+    {
+      "id": "TV4-09",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "no_time_fit"
+      ]
+    },
+    {
+      "id": "TV4-10",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-10 first block"
+      ]
+    },
+    {
+      "id": "TV4-11",
+      "onFreeze7": "CONFIRMED",
+      "inFreeze8": "corrected",
+      "tests": [
+        "TV4-11 job object"
+      ]
+    }
+  ],
+  "NewTestsOnFreeze7": {
+    "run": 24,
+    "failed": 21,
+    "passed": [
+      "TV4-02 deadline",
+      "day_of_readings",
+      "full_day"
+    ]
+  },
+  "ToolV4": {
+    "freeze": 8,
+    "files": 32,
+    "pin": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad",
+    "changedSinceFreeze7": [
+      "ppcr_c6b7d9_rf4_approval.py",
+      "ppcr_c6b7d9_rf4_common.py",
+      "ppcr_c6b7d9_rf4_dummy_node.py",
+      "ppcr_c6b7d9_rf4_evaluate.py",
+      "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "ppcr_c6b7d9_rf4_monitor.py",
+      "ppcr_c6b7d9_rf4_node.py",
+      "ppcr_c6b7d9_rf4_parts_test.py",
+      "ppcr_c6b7d9_rf4_patched_runner.py",
+      "ppcr_c6b7d9_rf4_runner.py",
+      "ppcr_c6b7d9_rf4_runner_test.py",
+      "ppcr_c6b7d9_rf4_target.py",
+      "ppcr_c6b7d9_rf4_testkit.py",
+      "ppcr_c6b7d9_rf4_tool_v4_notes.md"
+    ],
+    "freeze7Pin": "60f28dc26bddb5b1710d90b9d13f8cb13bc5ebd3539909ac0fd67babdedcc885"
+  },
+  "Tests": {
+    "parts": {
+      "tests": 22,
+      "failed": 0
+    },
+    "kit": {
+      "tests": 11,
+      "failed": 0
+    },
+    "runner": {
+      "tests": 53,
+      "failed": 0
+    },
+    "evaluate": {
+      "tests": 14,
+      "failed": 0
+    },
+    "total": 100,
+    "failed": 0
+  },
+  "Kit1ManifestSha256": "456f605c9a8cbf273da7f949ce894e4b3f0ad2a201de586d328e735eda94db9b",
+  "Kit2ManifestSha256": "f7a02a06907ac81c4d5610b7a4569fcd41a6240b0f1a0c9844c732ac6c36f4e5",
+  "ConfigurationSha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notAsked": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "F8-C1",
+      "claim": "Freeze 8 passes its 100 tests from the frozen copy, under the embedded Python, on the owner's PC",
+      "classification": "VERIFIED",
+      "basis": "run/tests-v4"
+    },
+    {
+      "id": "F8-C2",
+      "claim": "Freeze 7 showed the faults of TV4-01 to TV4-06 and TV4-08 to TV4-11 in the tests",
+      "classification": "VERIFIED",
+      "basis": "run/review-freeze-7"
+    },
+    {
+      "id": "F8-C3",
+      "claim": "Freeze 8 passes its tests on the laptop",
+      "classification": "OUTSTANDING",
+      "basis": "not yet run there"
+    },
+    {
+      "id": "F8-C4",
+      "claim": "A complete dry run in real mode finishes on the owner's PC when the gate's answer is replaced",
+      "classification": "VERIFIED",
+      "basis": "run/dry-run-as-if-offline"
+    },
+    {
+      "id": "F8-C5",
+      "claim": "A dry run on the offline laptop",
+      "classification": "OUTSTANDING",
+      "basis": "follows its tests"
+    },
+    {
+      "id": "F8-C6",
+      "claim": "Kit 2's archives equal C6B7D8's pins",
+      "classification": "VERIFIED",
+      "basis": "checked again when its configuration was made; run/kit2"
+    },
+    {
+      "id": "F8-C7",
+      "claim": "The laptop has stayed offline since 2026-12-15T22:18:00Z, and its saved networks are forgotten",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "checked by the next laptop step"
+    },
+    {
+      "id": "F8-C8",
+      "claim": "Nethermind starts, suspended and then resumed, and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check"
+    },
+    {
+      "id": "F8-C9",
+      "claim": "No other fault of these kinds remains",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "the same author wrote the code and the tests"
+    },
+    {
+      "id": "F8-C10",
+      "claim": "Independent human review of the tools",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 4,
+    "OUTSTANDING": 3,
+    "NOT_ESTABLISHED": 3
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "RemainingRequirements": [
+    "freeze 8's tests, the network status and the dry run on the laptop",
+    "ChatGPT's review of freeze 8 and that evidence",
+    "AP4, the client start check, AP5"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, tests and record. ChatGPT reviewed. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-15T23:12:00Z"
+}

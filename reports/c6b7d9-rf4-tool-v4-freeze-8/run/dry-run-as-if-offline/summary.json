@@ -1,0 +1,56 @@
+{
+  "Stage": "C6B7D9 RF4: freeze 8's dry run in real mode on the owner's PC, with only the gate's answer replaced (tool/runner_as_if_offline.py)",
+  "Shows": "that the whole path runs, with real file checks, watcher, Windows logs and verdict. It shows nothing about the laptop, or about being offline",
+  "Status": "FINISHED",
+  "StartedUTC": "2026-12-15T22:59:44Z",
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad",
+    "configuration": "780af00d57bbe268ef5241f95f427592ffa01ca163f7ca0674516899f10c71f8",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "ContainmentState": {
+    "containmentFailed": false,
+    "containmentEvidenceComplete": true,
+    "watcherFinding": false,
+    "executionSuspended": false,
+    "containmentWhy": []
+  },
+  "GateReadings": {
+    "count": 40,
+    "simulated": true
+  },
+  "Watcher": {
+    "status": "NO_FINDINGS",
+    "readings": 243,
+    "errors": 0,
+    "maxGap": 0.251
+  },
+  "FilesCheckedInPhaseA": {
+    "inputs": 238,
+    "client": 31,
+    "expected": 2,
+    "python": 39
+  },
+  "FilesUnchangedInPhaseE": {
+    "inputs": {
+      "files": 238,
+      "problems": [],
+      "unchanged": true
+    },
+    "client": {
+      "files": 31,
+      "problems": [],
+      "unchanged": true
+    },
+    "expected": {
+      "files": 2,
+      "problems": [],
+      "unchanged": true
+    }
+  },
+  "PhaseESeconds": 18.8,
+  "PhaseELimitSeconds": 480,
+  "RecordSha256": "3898bce300bb5e3ea25198ced26ec21cad86a9a56afff1aa2073dcc0e2bce700"
+}

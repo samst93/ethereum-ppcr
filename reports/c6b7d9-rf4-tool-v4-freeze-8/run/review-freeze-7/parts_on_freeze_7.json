@@ -1,0 +1,24 @@
+{
+ "tests": [
+  {
+   "name": "gate_failures",
+   "passed": false,
+   "note": "an interface up once: a containment failure?: got (False, 0), want (True, 1)"
+  },
+  {
+   "name": "missing_disk",
+   "passed": false,
+   "note": "stopped 1.49 s after the first failed reading, not 1.5 to 2.1"
+  },
+  {
+   "name": "node_memory_missing",
+   "passed": false,
+   "note": "unreadable for the limit; no node; a new node; readable again: got ([], [], [], []), want (['SC3a'], [], [], [])"
+  },
+  {
+   "name": "day_of_readings",
+   "passed": true,
+   "note": "6 s; memory -1 MB; slowest rule check 0 ms"
+  }
+ ]
+}

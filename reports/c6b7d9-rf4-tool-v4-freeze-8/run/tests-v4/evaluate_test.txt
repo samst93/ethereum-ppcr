@@ -1,0 +1,15 @@
+least_squares          PASS 
+squared_term           PASS 
+time_model_checks      PASS 
+geth_figures           PASS 
+worked_example         PASS 
+no_time_fit            PASS 
+odd_durations_and_partial_imports PASS 
+full_day               PASS 0.9 s for 177701 lines
+overshoot_after_a_stop PASS 
+interrupted_sessions   PASS 
+whole_verdicts         PASS 
+margin_triggers        PASS 
+session_verdicts       PASS 
+bad_endings            PASS 
+evaluate test: 14 tests, 0 failed

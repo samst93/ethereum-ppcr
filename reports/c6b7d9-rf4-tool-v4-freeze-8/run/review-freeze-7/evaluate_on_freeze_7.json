@@ -1,0 +1,29 @@
+{
+ "tests": [
+  {
+   "name": "no_time_fit",
+   "passed": false,
+   "note": "no number of sessions, and no total that needs one: got (1, 426803184784.3562, 426804736962.3562), want (None, None, None)"
+  },
+  {
+   "name": "odd_durations_and_partial_imports",
+   "passed": false,
+   "note": "nor those that took no time or less: got [150, 160], want []"
+  },
+  {
+   "name": "full_day",
+   "passed": true,
+   "note": "0.9 s for 177701 lines"
+  },
+  {
+   "name": "overshoot_after_a_stop",
+   "passed": false,
+   "note": "verdict (['stopped by SC4']): got 'MEASURED_TO_CAP', want 'INCOMPLETE'"
+  },
+  {
+   "name": "interrupted_sessions",
+   "passed": false,
+   "note": "TV4-06 crash: what is used of it: got ('INCOMPLETE', {1: 0.0, 2: 1.0, 3: 0.0, 4: 1.0}, {0: 2097152, 1: 2097152, 2: 2097152, 3: 2097152, 4: 2097152}, 0.0), want ('INCOMPLETE', {}, {}, 0.0)"
+  }
+ ]
+}

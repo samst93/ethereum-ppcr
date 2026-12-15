@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "name": "TV4-01 start check first",
+   "passed": false,
+   "seconds": 11.5,
+   "why": "none was made: 17:50:45  C6B7D9 RF4, session: checking everything before it starts ...\r\n17:50:45  Note: Windows is waiting to restart. It is better to restart the laptop, still offline, before a session.\r\n17:50:45  The checks passed.\r\n17:50:45  Checking that the laptop is offline ...\r\n17:50:46  Offline: every check passed 5 times, and the full check passed.\r\n17:50:47  Target: block 99 (D1)\r\n17:50:47  Import run started.\r\n17:50:50  The import reached block 99. Stopping the node.\r\n17:50:51  Import run ended: block 99, exit code 0.\r\n17:50:51  Query-only run started.\r\n17:50:53  Query-only run ended: block -, exit code 0.\r\n17:50:53  Final checks ...\r\n17:50:53  Final checks took 0:00.\r\n17:50:53  \r"
+  },
+  {
+   "name": "TV4-02 gate",
+   "passed": false,
+   "seconds": 9.5,
+   "why": "the program never ran: ['import']"
+  },
+  {
+   "name": "TV4-02 watcher",
+   "passed": false,
+   "seconds": 12.1,
+   "why": "the program never ran: ['import']"
+  },
+  {
+   "name": "TV4-02 owner",
+   "passed": false,
+   "seconds": 9.2,
+   "why": "the program never ran: ['import']"
+  },
+  {
+   "name": "TV4-02 power",
+   "passed": false,
+   "seconds": 16.2,
+   "why": "it starts only once mains power is back and steady: 0.003000020980834961"
+  },
+  {
+   "name": "TV4-02 deadline",
+   "passed": true,
+   "seconds": 32.7,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 query",
+   "passed": false,
+   "seconds": 14.3,
+   "why": "the program never ran: ['import', 'query']"
+  },
+  {
+   "name": "TV4-02 probe",
+   "passed": false,
+   "seconds": 5.7,
+   "why": "the program never ran: ['probe']"
+  },
+  {
+   "name": "TV4-03 final gate",
+   "passed": false,
+   "seconds": 18.9,
+   "why": "no later session starts: 17:50:58  C6B7D9 RF4, session: checking everything before it starts ...\r\n17:50:58  Note: Windows is waiting to restart. It is better to restart the laptop, still offline, before a session.\r\n17:50:59  The checks passed.\r\n17:50:59  Checking that the laptop is offline ...\r\n17:50:59  Offline: every check passed 5 times, and the full check passed.\r\n17:51:00  Target: block 199 (targeting rule)\r\n17:51:00  Import run started.\r\n17:51:03  The import reached block 199. Stopping the node.\r\n17:51:04  Import run ended: block 199, exit code 0.\r\n17:51:04  Query-only run started.\r\n17:51:06  Query-only run ended: block -, exit code 0.\r\n17:51:06  Final checks ...\r\n17:51:06  Final check"
+  },
+  {
+   "name": "TV4-03 final counters",
+   "passed": false,
+   "seconds": 19.5,
+   "why": "no later session starts: 17:51:03  C6B7D9 RF4, session: checking everything before it starts ...\r\n17:51:03  Note: Windows is waiting to restart. It is better to restart the laptop, still offline, before a session.\r\n17:51:03  The checks passed.\r\n17:51:03  Checking that the laptop is offline ...\r\n17:51:03  Offline: every check passed 5 times, and the full check passed.\r\n17:51:04  Target: block 199 (targeting rule)\r\n17:51:04  Import run started.\r\n17:51:07  The import reached block 199. Stopping the node.\r\n17:51:08  Import run ended: block 199, exit code 0.\r\n17:51:08  Query-only run started.\r\n17:51:10  Query-only run ended: block -, exit code 0.\r\n17:51:10  Final checks ...\r\n17:51:10  Final check"
+  },
+  {
+   "name": "TV4-05 query overshoot",
+   "passed": false,
+   "seconds": 27.0,
+   "why": "SC8: ['SC4']"
+  },
+  {
+   "name": "TV4-08 node unreadable",
+   "passed": false,
+   "seconds": 41.6,
+   "why": "the node is stopped: {}"
+  },
+  {
+   "name": "TV4-10 first block",
+   "passed": false,
+   "seconds": 19.6,
+   "why": "first block 50 is refused: 17:51:11  C6B7D9 RF4, session: checking everything before it starts ...\r\n17:51:11  Note: Windows is waiting to restart. It is better to restart the laptop, still offline, before a session.\r\n17:51:11  The checks passed.\r\n17:51:11  Checking that the laptop is offline ...\r\n17:51:11  Offline: every check passed 5 times, and the full check passed.\r\n17:51:12  Target: block 99 (D1)\r\n17:51:12  Import run started.\r\n17:51:12  Stop rule SC6: the node reports: From 50 does not follow head 99\r\n17:51:13  Import run ended: block 49, exit code 0.\r\n17:51:13  Final checks ...\r\n17:51:13  Final checks took 0:00.\r\n17:51:13  \r\n17:51:13  FINISHED. Keep the laptop offline, and copy the fo"
+  },
+  {
+   "name": "TV4-11 job object",
+   "passed": false,
+   "seconds": 10.9,
+   "why": "the program never ran: [{'epoch': 1797375060.847, 'utc': '2026-12-15T22:51:00Z', 'event': 'processStart', 'run': 'session1-import', 'pid': 40480, 'at': 1797375060.838}, {'epoch': 1797375064.787, 'utc': '2026-12-15T22:51:04Z', 'event': 'processStart', 'run': 'session1-query', 'pid': 18392, 'at': 1797375064.777}]"
+  },
+  {
+   "name": "fault deadline",
+   "passed": false,
+   "seconds": 33.2,
+   "why": "ended by the critical-memory limit, not the long one: (28.585000038146973, {'ids': ['runner'], 'why': \"the runner had an error: ValueError('a fault made for the test')\", 'requested': 1797375065.728, 'forceAt': 1797375090.728, 'also': [], 'helper': {'exitCode': 0, 'output': ''}}, None)"
+  }
+ ]
+}
