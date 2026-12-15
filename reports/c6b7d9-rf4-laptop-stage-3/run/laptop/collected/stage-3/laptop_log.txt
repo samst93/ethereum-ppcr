@@ -1,0 +1,225 @@
+﻿PPCR RF4, stage 3: the final tools, the research inputs and a dry run
+Keep the laptop offline and plugged in. This takes about 15 minutes. Leave the stick in.
+Nethermind is unpacked, but not started.
+Started 2026-12-15 18:16:41; PowerShell 5.1.26100.6899; helper FC953018CDD521844719D6DB5696DBFDF462EA21837F9E94644B1C6690A8C571
+Close the programs you do not need (browsers, games, office programs). Leave the antivirus programs on.
+Memory available now: 7.8 of 16.4 GB
+
+== Four files on the stick, checked by Windows itself
+  KIT1_MANIFEST.json
+    456F605C 9A8CBF27 3DA7F949 CE894E4B 3F0AD2A2 01DE586D 328E735E DA94DB9B
+  tool-v4\ppcr_c6b7d9_rf4_check.py
+    BB348C38 F5B54E15 4A031AF5 E83CDAE8 BE379D24 1921A005 6DCB3ED3 A3CF6C1B
+  python-3.15.3-embed-amd64.zip
+    7A81E95E 5D28752C 0A22B3EB 6511738C E22749C7 8D58785B CD416784 77B1BE50
+  KIT2_MANIFEST.json
+    F7A02A06 907AC81C 4D5610B7 A4569FCD 41A6240B 0F1A0C98 44C732AC 6C36F4E5
+Compare these four with the ones in Claude's message. Are all four the same? -> y
+
+== A fresh copy of the kit
+The earlier copy was kept, as PPCR_C6B7D9_RF4-old-20261215-181641.
+
+== Every other file of the kit, checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT1_MANIFEST.json --root . --ignore python results
+PASS: 36 files checked, 0 problems
+   done
+
+== Python's own files
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_python_record.py --zip python-3.15.3-embed-amd64.zip --dir python --out results\python_record.json
+{
+ "Zip": {
+  "bytes": 13724207,
+  "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+ },
+ "ImportPathFiles": {
+  "python315._pth": "python315.zip\n.\n\n# Uncomment to run site.main() automatically\n#import site\n"
+ },
+ "Interpreter": {
+  "version": "3.15.3",
+  "executableIsInFolder": true,
+  "isolated": true,
+  "noUserSite": true,
+  "sysPathEntriesInsideFolder": 2,
+  "sysPathEntries": 2
+ },
+ "Problems": [],
+ "Status": "PASS_PYTHON_RECORDED",
+ "files": 39,
+ "manifestSha256": "98d57f8ab44cb37c20e81b34401b8736b957c994960ab8eb3498b7a137530ebe"
+}
+   done
+
+== The saved Wi-Fi networks
+Saved on this laptop: 0 (netsh exit code 1; it says: Profiles on interface Wi-Fi: / Group policy profiles (read only) /     <None> / User profiles /     <None>)
+
+== Is the laptop still offline?
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out results\offline_check.json
+The laptop is offline: confirmed at 2026-12-15T23:17:31Z.
+   done
+
+== Windows' network logs since the laptop went offline
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_netevents.py --since 2026-12-15T22:18:00Z --out results\network_events.json
+NO_CONNECTION_FOUND connections: 0
+   done
+
+Now the four tests, about 5 minutes. Two of them show nothing for a minute or two, and small windows may flash.
+
+== Test: parts
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_parts_test.py --out results\parts_test.json
+keccak_vectors                 PASS 
+keccak_differential            PASS skipped: PyCryptodome is not installed here
+target_worked_example          PASS 
+target_few_archives            PASS 
+target_partial_first_archive   PASS 
+target_growth_rules            PASS 
+target_missing_size            PASS 
+target_geth_edge_cases         PASS 
+target_limits                  PASS 
+target_full_session_window     PASS 
+r4_numbers                     PASS 
+admission_rules                PASS 
+stop_rules                     PASS 
+gate_failures                  PASS 
+missing_disk                   PASS 
+node_memory_missing            PASS 
+day_of_readings                PASS 5 s; memory -1 MB; slowest rule check 0 ms
+mains_steady                   PASS 
+progress_lines                 PASS 
+windows_readings               PASS 
+windows_state_rules            PASS here: off
+network_events                 PASS 
+parts test: 22 tests, 0 failed
+   done
+
+== Test: kit
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_kit_test.py --out results\kit_test.json
+checker              PASS 
+kit1_screen          PASS 
+collector            PASS 
+library_check        PASS 
+client_unpacking     PASS 
+power_options        PASS here: lid 0, sleep 0, hibernate 0
+approval_records     PASS 
+approvals_manifest   PASS 
+publishing_screen    PASS 
+archive_pins         PASS 
+tool_pins            PASS 
+kit test: 11 tests, 0 failed
+   done
+
+== Test: runner
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner_test.py --out results\runner_test.json
+d1                     PASS  13.1 s
+rule                   PASS  36.0 s
+real parts             PASS  14.1 s
+time limit             PASS  28.7 s
+gate fails             PASS  11.2 s
+adapter transmits      PASS  11.5 s
+battery comes back     PASS  22.1 s
+battery brief          PASS  19.5 s
+battery stays          PASS  23.7 s
+disk reserve           PASS   6.4 s
+memory missing         PASS  17.2 s
+import error           PASS   7.2 s
+node exits             PASS   5.9 s
+stall                  PASS  15.2 s
+passes target          PASS  14.0 s
+forced stop            PASS  20.8 s
+wrong state root       PASS  10.6 s
+approvals              PASS   4.1 s
+reconnected            PASS  11.0 s
+not offline            PASS  33.2 s
+owner stops waiting    PASS   7.8 s
+late start             PASS  19.9 s
+sleeps                 PASS  11.7 s
+closed window          PASS  20.2 s
+TV4-01 start check first PASS  13.7 s
+TV4-02 gate            PASS   4.2 s
+TV4-02 watcher         PASS   4.2 s
+TV4-02 owner           PASS   4.4 s
+TV4-02 power           PASS  16.5 s
+TV4-02 deadline        PASS  29.2 s
+TV4-02 query           PASS   8.4 s
+TV4-02 probe           PASS   1.8 s
+TV4-03 final gate      PASS  10.7 s
+TV4-03 final counters  PASS  10.7 s
+TV4-03 final unmade    PASS  10.7 s
+TV4-05 query overshoot PASS  27.0 s
+TV4-06 crash           PASS   8.1 s
+TV4-08 node unreadable PASS  12.1 s
+TV4-10 first block     PASS  31.1 s
+TV4-11 job object      PASS   4.2 s
+fault deadline         PASS  13.0 s
+node refused           PASS  13.7 s
+stuck window           PASS  15.8 s
+runner fault           PASS   8.6 s
+watcher finds          PASS   8.0 s
+silent watcher         PASS   7.8 s
+start check finds      PASS   5.1 s
+start check            PASS   2.7 s
+start check exit code  PASS   2.5 s
+start check timeout    PASS   8.9 s
+start check database   PASS   2.3 s
+dry run                PASS   3.8 s
+owner stops            PASS   9.1 s
+runner test: 53 cases, 0 failed
+   done
+
+== Test: evaluate
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_evaluate_test.py --out results\evaluate_test.json
+least_squares          PASS 
+squared_term           PASS 
+time_model_checks      PASS 
+geth_figures           PASS 
+worked_example         PASS 
+no_time_fit            PASS 
+odd_durations_and_partial_imports PASS 
+full_day               PASS 0.6 s for 177701 lines
+overshoot_after_a_stop PASS 
+interrupted_sessions   PASS 
+whole_verdicts         PASS 
+margin_triggers        PASS 
+session_verdicts       PASS 
+bad_endings            PASS 
+evaluate test: 14 tests, 0 failed
+   done
+
+== The research inputs and Nethermind, from the stick (about 2.5 GB)
+
+== Kit 2, every file checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT2_MANIFEST.json --root . --ignore python results --known KIT1_MANIFEST.json
+PASS: 282 files checked, 0 problems
+   done
+
+== Nethermind unpacked and checked (not started)
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py client --zip nethermind-2.3.0-8b187c8c-windows-x64.zip --manifest manifests\client.json --dest C:\PPCR_C6B7D9_RF4\client --out results\client_unpacked.json
+PASS: 31 files unpacked and checked, 0 problems
+   done
+
+== The dry run: every check of a session, with no node started (about 2 minutes)
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner.py dry-run --config config\rf4_config.json --tool-sums 6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad --no-message-box
+18:22:31  C6B7D9 RF4, dry-run: checking everything before it starts ...
+18:22:34  The checks passed.
+18:22:34  Checking that the laptop is offline ...
+18:22:42  Offline: every check passed 5 times, and the full check passed.
+18:23:43  Final checks ...
+18:23:45  Final checks took 0:02.
+18:23:45  
+18:23:45  FINISHED. Keep the laptop offline, and copy the folder dry-run-20261215T232231Z to the USB stick.
+   done
+
+== Summary
+  ok      Every other file of the kit, checked against its list
+  ok      Python's own files
+  ok      Is the laptop still offline?
+  ok      Windows' network logs since the laptop went offline
+  ok      Test: parts
+  ok      Test: kit
+  ok      Test: runner
+  ok      Test: evaluate
+  ok      Kit 2, every file checked against its list
+  ok      Nethermind unpacked and checked (not started)
+  ok      The dry run: every check of a session, with no node started (about 2 minutes)
+  Every step ran. Claude reads the details from the stick.
+Finished 2026-12-15 18:23:47. Either way, eject the stick and bring it back to the PC where Claude works.
+Leave the laptop OFFLINE and plugged in.

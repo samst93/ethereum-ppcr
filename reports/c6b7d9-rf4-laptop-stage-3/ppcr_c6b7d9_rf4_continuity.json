@@ -1,0 +1,133 @@
+{
+  "Stage": "C6B7D9 RF4, laptop stage 3: the Wi-Fi adapter between the two offline checks",
+  "Readings": [
+    {
+      "what": "stage 2, Wi-Fi off before the online test",
+      "utc": "2026-12-15T22:16:07Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 9213688,
+        "outUcastPkts": 23224,
+        "outNUcastPkts": 568,
+        "inOctets": 88430954
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "ipv6RouteSecondsLeft": 808,
+      "routeEndEpoch": 1797373775.2,
+      "routeEndModulo900": 875.2
+    },
+    {
+      "what": "stage 2, Wi-Fi on for the online test",
+      "utc": "2026-12-15T22:16:28Z",
+      "gatePassed": false,
+      "wifi": "up",
+      "media": "connected",
+      "counters": {
+        "outOctets": 61689,
+        "outUcastPkts": 374,
+        "outNUcastPkts": 68,
+        "inOctets": 204754
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "ipv6RouteSecondsLeft": 896,
+      "routeEndEpoch": 1797373884.4,
+      "routeEndModulo900": 84.4
+    },
+    {
+      "what": "stage 2, offline",
+      "utc": "2026-12-15T22:18:00Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "ipv6RouteSecondsLeft": 804,
+      "routeEndEpoch": 1797373884.7,
+      "routeEndModulo900": 84.7
+    },
+    {
+      "what": "stage 3, before the tests",
+      "utc": "2026-12-15T23:17:31Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 832,
+      "routeEndEpoch": 1797377483.9,
+      "routeEndModulo900": 83.9
+    },
+    {
+      "what": "stage 3, the dry run's start",
+      "utc": "2026-12-15T23:22:42Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 522,
+      "routeEndEpoch": 1797377484.4,
+      "routeEndModulo900": 84.4
+    },
+    {
+      "what": "stage 3, the dry run's end",
+      "utc": "2026-12-15T23:23:43Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 461,
+      "routeEndEpoch": 1797377484.1,
+      "routeEndModulo900": 84.1
+    }
+  ],
+  "SecondsBetweenTheOfflineChecks": 3571.2,
+  "CountersSame": true,
+  "RouteEndMovedBySeconds": 3599.2,
+  "AssumedRouterLifetimeSeconds": 900,
+  "Prediction": "If nothing renews the route and the adapter is not reset, a later offline reading gives routeEndModulo900 between 82 and 86 again"
+}

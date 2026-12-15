@@ -1,0 +1,58 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Folder": "dry-run-20261215T232231Z",
+  "files": {
+    "disk.jsonl": {
+      "bytes": 2012,
+      "sha256": "1169d9d52b246243eb0c56171c606a409f70eee2eaac96f73c434ee43b0f3b45"
+    },
+    "events.jsonl": {
+      "bytes": 451,
+      "sha256": "d67b01fc714240b59c16049e1650c81e066876ce2703a222056a3cc3e2924043"
+    },
+    "gate-wait.jsonl": {
+      "bytes": 16439,
+      "sha256": "00b9a4ddabfd0ae4b4e6c2cfa7cf31ea97fb5bdb3b9f0e0334974334e8fd1f00"
+    },
+    "gate.jsonl": {
+      "bytes": 3550,
+      "sha256": "b8c5a17fb04b979cc53b8653e9d573551163d86a828b3c350b0acedf1c316cd7"
+    },
+    "memory.jsonl": {
+      "bytes": 5236,
+      "sha256": "af177653f94593c2c8880dab375ecc97a7c6d068ae750310d69683ca43414ec7"
+    },
+    "runner_log.txt": {
+      "bytes": 405,
+      "sha256": "574df752d3b246ca30fcd36e77fa1d6817a753ff00b7e0d152623838bd69e2fa"
+    },
+    "session_record.json": {
+      "bytes": 17311,
+      "sha256": "781e82697c87176819e6ea36e9747066be5fce3ba050291e8d5d3eeb4866e6a5"
+    },
+    "netwatch/heartbeat.txt": {
+      "bytes": 34,
+      "sha256": "3db42fc1a63a2f10b5a21824fd818e6c6881a86e7f339f6ba175290d5ab8c9d9"
+    },
+    "netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "netwatch/stdout.txt": {
+      "bytes": 61,
+      "sha256": "36eca0a8fcd4013d2f3d8f77769ccf1689634cf8fe00c889871f33c02d43b480"
+    },
+    "netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f"
+    },
+    "netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 341,
+      "sha256": "c83bd6d2a8867235d10ba687a4619539aad499d1476f98d693a451bf9ece9e18"
+    },
+    "netwatch/watch/netwatch_summary.json": {
+      "bytes": 1335,
+      "sha256": "c3036641efabc9daf19ccd35e25ddbec3b3326bc6793442961aeabfb9db0efd2"
+    }
+  }
+}

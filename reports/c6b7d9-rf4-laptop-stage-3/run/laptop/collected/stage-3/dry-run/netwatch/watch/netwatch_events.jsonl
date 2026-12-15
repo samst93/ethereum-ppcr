@@ -1,0 +1,2 @@
+{"kind": "start", "mode": "exe", "target": "nethermind.exe", "known": ["5.9.17.229", "2a01:4f8:160:91c1::10", "2607:f2d8:1:3c::4"], "intervalSeconds": 0.25, "utc": "2026-12-15T23:22:42Z", "epoch": 1797376962.46, "s": 0.007}
+{"kind": "end", "reason": "until-file present", "utc": "2026-12-15T23:23:43Z", "epoch": 1797377023.126, "s": 60.674}

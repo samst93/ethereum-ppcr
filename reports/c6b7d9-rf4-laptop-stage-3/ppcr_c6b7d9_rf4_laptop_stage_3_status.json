@@ -1,0 +1,134 @@
+{
+  "Stage": "C6B7D9 RF4: freeze 8 and the dry run on the offline laptop",
+  "Date": "2026-12-15",
+  "Status": "PASS_WITH_ONE_OBSERVATION_NOT_EXPLAINED; READY_FOR_CHATGPT_REVIEW; AP4_NOT_GIVEN; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "Freeze8Commit": "3f865a8ec44c0c9cb05fa720115ae673eb655ae6",
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notGiven": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "L3-C1",
+      "claim": "kit 1 with freeze 8, and the embedded Python",
+      "classification": "VERIFIED",
+      "basis": "36 files, 0 problems; 39 files, the same as in stage 2"
+    },
+    {
+      "id": "L3-C2",
+      "claim": "freeze 8's tests",
+      "classification": "VERIFIED",
+      "basis": "100 tests, 0 failed (parts 22, kit 11, runner 53, evaluate 14). The comparison with PyCryptodome inside one of them was skipped: the library is not there"
+    },
+    {
+      "id": "L3-C3",
+      "claim": "the saved Wi-Fi networks are forgotten (open since stage 2)",
+      "classification": "VERIFIED",
+      "basis": "0 saved; Windows' list says <None>"
+    },
+    {
+      "id": "L3-C4",
+      "claim": "the laptop is offline at 2026-12-15T23:17:31Z",
+      "classification": "VERIFIED",
+      "basis": "the gate's full check passed"
+    },
+    {
+      "id": "L3-C5",
+      "claim": "no connection since 2026-12-15T22:18:00Z",
+      "classification": "CORROBORATED",
+      "basis": "none in Windows' two network logs up to 23:22:34Z; the Wi-Fi counters are the same"
+    },
+    {
+      "id": "L3-C6",
+      "claim": "why the IPv6 route's lifetime was 804 s at 22:18:00Z and 832 s at 23:17:31Z",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "its end moved by 3,599 s, four times 900 s; a test is fixed for the next laptop step"
+    },
+    {
+      "id": "L3-C7",
+      "claim": "kit 2",
+      "classification": "VERIFIED",
+      "basis": "282 files with kit 1's, 0 problems"
+    },
+    {
+      "id": "L3-C8",
+      "claim": "Nethermind unpacked, not started",
+      "classification": "VERIFIED",
+      "basis": "31 files, 0 problems"
+    },
+    {
+      "id": "L3-C9",
+      "claim": "the dry run in real mode, no node",
+      "classification": "VERIFIED",
+      "basis": "FINISHED; CONTAINED by the runner, and by the frozen evaluator on the owner's PC"
+    },
+    {
+      "id": "L3-C10",
+      "claim": "phase E within 8 minutes (TR8)",
+      "classification": "VERIFIED",
+      "basis": "2.0 s in the dry run, probably with the files still in memory"
+    },
+    {
+      "id": "L3-C11",
+      "claim": "Phase E stays within 8 minutes after a long session",
+      "classification": "OUTSTANDING",
+      "basis": "each session records it"
+    },
+    {
+      "id": "L3-C12",
+      "claim": "Nethermind starts and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check, then session 1"
+    },
+    {
+      "id": "L3-C13",
+      "claim": "Independent human review of the tools and this evidence",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 8,
+    "CORROBORATED": 1,
+    "NOT_ESTABLISHED": 2,
+    "OUTSTANDING": 2
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Software": {
+    "python": "3.15.3 (embeddable)",
+    "toolV4": "freeze 8",
+    "nethermind": "2.3.0, unpacked, not run"
+  },
+  "RemainingRequirements": [
+    "ChatGPT's review of freeze 8 and this evidence",
+    "AP4",
+    "the client start check, with the route test",
+    "AP5, then session 1"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, their tests and this record. It is not an independent human reviewer.",
+  "RecordedUTC": "2026-12-15T23:32:47Z"
+}
