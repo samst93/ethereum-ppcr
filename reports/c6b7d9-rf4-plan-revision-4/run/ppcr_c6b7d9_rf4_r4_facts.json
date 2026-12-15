@@ -1,0 +1,158 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R4: facts record",
+  "RecordedUTC": "2026-12-15T18:07:58Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_rf4_r4_facts.py",
+    "sha256": "2406cd6ef62f147ec887a664f036cb7b0a659d047592e2ee4aa832e12e50c7b0"
+  },
+  "Python": "3.15.2",
+  "Units": {
+    "GB": 1000000000,
+    "GiB": 1073741824
+  },
+  "DisksNow": {
+    "method": "Get-Partition, Get-PhysicalDisk and the device's first-install date, read now",
+    "exitCode": 0,
+    "volumes": [
+      {
+        "Volume": "C:",
+        "Model": "WD_BLACK  SN750 2TB",
+        "MediaType": "SSD",
+        "BusType": "NVMe",
+        "SizeBytes": 2000398934016,
+        "SpindleSpeed": "not reported by Windows",
+        "FirstInstalledUTC": "2025-08-27T21:22:03Z"
+      },
+      {
+        "Volume": "D:",
+        "Model": "ST2000DM008-2FR102",
+        "MediaType": "HDD",
+        "BusType": "RAID",
+        "SizeBytes": 2000398934016,
+        "SpindleSpeed": "Unknown",
+        "FirstInstalledUTC": "2025-08-27T21:22:02Z"
+      }
+    ]
+  },
+  "NethermindRuns": {
+    "P1": {
+      "root": "D:\\PPCR_C6B7D9_PILOT",
+      "folders": [
+        {
+          "folder": "db/c0",
+          "createdUTC": "2026-12-12T18:30:44Z"
+        },
+        {
+          "folder": "db/n1",
+          "createdUTC": "2026-12-12T18:34:32Z"
+        },
+        {
+          "folder": "db/n1-a2",
+          "createdUTC": "2026-12-12T21:14:33Z"
+        },
+        {
+          "folder": "db/pos",
+          "createdUTC": "2026-12-12T17:23:35Z"
+        }
+      ],
+      "databasePathsInRunRecords": [
+        "D:\\PPCR_C6B7D9_PILOT\\db\\c0",
+        "D:\\PPCR_C6B7D9_PILOT\\db\\n1",
+        "D:\\PPCR_C6B7D9_PILOT\\db\\n1-a2",
+        "D:\\PPCR_C6B7D9_PILOT\\db\\pos"
+      ]
+    },
+    "P1B": {
+      "root": "D:\\PPCR_C6B7D9_P1B",
+      "folders": [
+        {
+          "folder": "db/c0",
+          "createdUTC": "2026-12-13T13:49:27Z"
+        },
+        {
+          "folder": "db/n1",
+          "createdUTC": "2026-12-13T13:52:44Z"
+        },
+        {
+          "folder": "db/n2",
+          "createdUTC": "2026-12-13T13:54:34Z"
+        },
+        {
+          "folder": "db/n3",
+          "createdUTC": "2026-12-13T13:56:24Z"
+        },
+        {
+          "folder": "db/n4",
+          "createdUTC": "2026-12-13T13:59:35Z"
+        },
+        {
+          "folder": "db/n5",
+          "createdUTC": "2026-12-13T14:04:06Z"
+        },
+        {
+          "folder": "db/n6",
+          "createdUTC": "2026-12-13T14:05:56Z"
+        },
+        {
+          "folder": "db/rf2",
+          "createdUTC": "2026-12-13T14:38:49Z"
+        }
+      ],
+      "databasePathsInRunRecords": [
+        "D:\\PPCR_C6B7D9_P1B\\db\\c0",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n1",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n2",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n3",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n4",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n5",
+        "D:\\PPCR_C6B7D9_P1B\\db\\n6",
+        "D:\\PPCR_C6B7D9_P1B\\db\\rf2"
+      ],
+      "allocationInLaunchRecords": {
+        "runs": 12,
+        "bytesEqualBytesOnDisk": true,
+        "sparseFiles": 0,
+        "largeFiles": 119
+      }
+    }
+  },
+  "GethC5I": {
+    "logFiles": 2468,
+    "logFilesDigest": "84bd4f36f92f2e145add50b9730658b11ea2aaef52bf63047eeda1b17189ae10",
+    "digestOver": "SHA-256 over the sorted lines '<file sha256>  <path under the C5I folder>'",
+    "driveLetters": [
+      "C:"
+    ],
+    "databaseLines": {
+      "<home>\\ai-agent\\PPCR_V24_0C5I\\validation\\isolated-db\\geth\\chaindata": 1710,
+      "<home>\\ai-agent\\PPCR_V24_0C5I\\validation\\isolated-db\\geth\\chaindata\\ancient\\chain": 1710,
+      "<home>\\ai-agent\\PPCR_V24_0C5I\\validation-recovery-299\\isolated-db\\geth\\chaindata": 758,
+      "<home>\\ai-agent\\PPCR_V24_0C5I\\validation-recovery-299\\isolated-db\\geth\\chaindata\\ancient\\chain": 758
+    }
+  },
+  "ArenaFilesNow": {
+    "database": "db/c0 after its three restarts (RF1a to RF1c)",
+    "arenaFiles1GiB": 27,
+    "logicalBytes": 28991029248,
+    "allocatedBytes": 28991029248,
+    "sparse": 0
+  },
+  "FirstRestartReserve": {
+    "arenaFiles": 25,
+    "bytesEach": 1073741824,
+    "bytes": 26843545600,
+    "source": "P1B (DEF-28): the first restart added 25 arena files of 1 GiB"
+  },
+  "CountersWithoutInstallation": {
+    "performanceCountersAdded": [
+      "\\PhysicalDisk(_Total)\\Avg. Disk sec/Read",
+      "\\PhysicalDisk(_Total)\\Avg. Disk sec/Write",
+      "\\PhysicalDisk(_Total)\\Current Disk Queue Length",
+      "\\PhysicalDisk(_Total)\\Disk Read Bytes/sec",
+      "\\PhysicalDisk(_Total)\\Disk Write Bytes/sec",
+      "\\Processor(_Total)\\% Processor Time"
+    ],
+    "processIoCounters": true,
+    "administrator": false
+  }
+}

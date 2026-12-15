@@ -1,0 +1,299 @@
+{
+  "Stage": "C6B7D9 RF4 plan revision R4, after ChatGPT's review of R3",
+  "Date": "2026-12-15",
+  "Status": "RF4_PLAN_REVISED_R4; NOT_APPROVED; NOT_STARTED",
+  "AppliesTo": {
+    "R3": {
+      "file": "reports/c6b7d9-rf4-plan-revision-3/ppcr_c6b7d9_rf4_plan_r3.md",
+      "commit": "f4b8042cb463fdedece25fa4cf10538dd70ca98d",
+      "sha256": "c89c903d872a49a4bd411c95ea933c826288d9fe5f8259fdb6a814ae22d1b984",
+      "changed": false
+    },
+    "R2": {
+      "commit": "922b777c96a92edbe54867e8fc91591cc5dc0dab",
+      "sha256": "4aa18adc9f204f46bf2c77cb2eccc73518bdf4ba446e6839b1a039a489aec854",
+      "changed": false
+    },
+    "R1": {
+      "commit": "e7c58bce43aa547f59091fce4de397e5a92ff5e2",
+      "sha256": "0869d188e637e63802c8deb5b828df7b0110e5e2fdb4512738e2b2e29155eaed",
+      "changed": false
+    },
+    "originalPlan": {
+      "commit": "030a1cf2af61211c94a96b14670ddef2802f88a9",
+      "sha256": "09852b3dc35a2bbb2d5ba99b59a58347adf38851aa6d6a1bdaa5a88f11d5430b",
+      "changed": false
+    }
+  },
+  "ChatGPTReview": {
+    "file": "ppcr_c6b7d9_rf4_r3_review.md",
+    "sha256": "d2c3d6fc7ff2489214d8366e306d3da19af92201ce89a5aa4fd4247ed92e0d8d",
+    "disposition": "TARGETED R4 REVISION REQUIRED BEFORE OWNER APPROVAL (REPORTED; advisory AI review, not an approval)"
+  },
+  "RevisedPlan": {
+    "file": "ppcr_c6b7d9_rf4_plan_r4.md",
+    "sha256": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "revision": "R4",
+    "script": {
+      "file": "tool/ppcr_c6b7d9_rf4_make_r4.py",
+      "sha256": "fb0ed06554becc2eff5adb3a72e866db5454e35baecf6da3980b58bcbd4fce0a",
+      "note": "run on the published R3, it gives R4's exact bytes"
+    },
+    "status": "NOT_APPROVED; NOT_STARTED",
+    "replacesForExecution": [
+      "original plan",
+      "R1",
+      "R2",
+      "R3"
+    ]
+  },
+  "Facts": {
+    "file": "run/ppcr_c6b7d9_rf4_r4_facts.json",
+    "sha256": "8c570db08866b5171c416cd262af4f411a19c1318d4755d2de17b3750ffd99c0",
+    "script": {
+      "file": "tool/ppcr_c6b7d9_rf4_r4_facts.py",
+      "sha256": "2406cd6ef62f147ec887a664f036cb7b0a659d047592e2ee4aa832e12e50c7b0"
+    },
+    "readOnly": true,
+    "exitCode": 0
+  },
+  "WhyR4": [
+    "ChatGPT's review of R3 asked for a targeted revision",
+    "the published plans left out which disks held the earlier databases"
+  ],
+  "Storage": {
+    "nethermindP1andP1B": {
+      "volume": "D:",
+      "disk": "ST2000DM008-2FR102",
+      "kind": "hard disk"
+    },
+    "gethC5I": {
+      "volume": "C:",
+      "disk": "WD_BLACK SN750 2TB",
+      "kind": "NVMe SSD"
+    },
+    "rf4": "the laptop's internal NVMe SSD",
+    "classes": {
+      "disksNow": "VERIFIED",
+      "databasePathsInRecords": "VERIFIED",
+      "disksDuringTheRuns": "CORROBORATED",
+      "effectOnImportTimes": "NOT_ESTABLISHED"
+    },
+    "disksFirstInstalledUTC": {
+      "C:": "2025-08-27T21:22:03Z",
+      "D:": "2025-08-27T21:22:02Z"
+    }
+  },
+  "Laptop": {
+    "classification": "REPORTED (the owner's read-only check on the laptop, 2026-12-13)",
+    "memoryGiB": 15.2,
+    "cDriveFreeGiB": 193,
+    "cDriveTotalGiB": 448,
+    "roundedTo": "whole GiB",
+    "correction": "R3 labelled these GB"
+  },
+  "Units": {
+    "GB": 1000000000,
+    "GiB": 1073741824,
+    "budgetsAndThresholdsIn": "GB, with exact bytes in section 10"
+  },
+  "Budget": {
+    "dataFolderBytes": {
+      "budget": 120000000000,
+      "stopThreshold": 110000000000,
+      "sampleSeconds": 15
+    },
+    "freeOnLaptopCBytes": {
+      "budgetFloor": 50000000000,
+      "stopBelow": 60000000000,
+      "sampleSeconds": 15
+    },
+    "nodeWorkingSetBytes": {
+      "budget": 8000000000,
+      "stopThreshold": 7000000000,
+      "sampleSeconds": 2
+    },
+    "availableMemoryBytes": {
+      "keepAtLeast": 1000000000,
+      "stopIfBelowFor30s": 1500000000,
+      "criticalBelowAtTwoSamples": 500000000,
+      "sampleSeconds": 2,
+      "guaranteed": false
+    },
+    "commitChargeShareOfLimit": {
+      "noStartAbove": 0.8,
+      "stopIfAboveFor30s": 0.9,
+      "criticalAboveAtTwoSamples": 0.95,
+      "sampleSeconds": 2
+    },
+    "power": {
+      "budget": "mains throughout",
+      "stop": "after 60 s on battery",
+      "noStartOnBattery": true,
+      "waitForMainsMinutes": 30
+    },
+    "sessionHours": {
+      "max": 24,
+      "orRestOf": 60,
+      "min": 2,
+      "importStopBeforeLimitMinutes": 45,
+      "reserveMinutes": {
+        "importShutdown": 5,
+        "queryOnlyRun": 30,
+        "phaseE": 10
+      }
+    },
+    "rf4Total": {
+      "sessions": 4,
+      "sessionHours": 60,
+      "overrun": "phase E always finishes; any overrun is recorded and counted"
+    },
+    "note": "the budget is what the owner approves; no check or reassessment raises it"
+  },
+  "AdmissionChecks": {
+    "rule": "start only if A + R + H <= 110,000,000,000 and F - R - H >= 60,000,000,000 bytes, with memory and commit within limits",
+    "restartReserveBytes": {
+      "creation": 0,
+      "firstRestart": 26843545600,
+      "laterRestart": 1073741824
+    },
+    "shutdownAllowanceBytes": 4294967296,
+    "importStops": {
+      "session1": {
+        "dataFolderPasses": 78861487104,
+        "freeBelow": 91138512896
+      },
+      "laterSessions": {
+        "dataFolderPasses": 104631290880,
+        "freeBelow": 65368709120
+      }
+    },
+    "refusedStart": "the database and records are kept; phase D refused means AC6 fails and the session is INCOMPLETE; an import run refused means NOT_RUN"
+  },
+  "TargetingRule": {
+    "appliesTo": "sessions after D1; until D1, the target is D1",
+    "window": "last 8 archives and the whole previous session, the slower",
+    "timeShareOfImportWindow": 0.85,
+    "gethTimes": "used only as ratios",
+    "ratesFromThisComputer": "not used"
+  },
+  "Python": {
+    "version": "3.15.3",
+    "file": "python-3.15.3-embed-amd64.zip",
+    "url": "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-amd64.zip",
+    "bytes": 13724207,
+    "sha256PublishedByPythonOrg": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50",
+    "readFromPythonOrg": "2026-12-15",
+    "downloaded": false,
+    "needs": "AP9"
+  },
+  "ApprovalsNeeded": [
+    {
+      "id": "AP1",
+      "what": "revision R4 by SHA-256",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP2",
+      "what": "the spare laptop as RF4's environment (E1) and as the one intended for P2",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP3",
+      "what": "the budget in R4 section 10",
+      "before": "any tool-v4 work"
+    },
+    {
+      "id": "AP4",
+      "what": "tool-v4's pin, the session configurations and the client start check",
+      "before": "the client start check and session 1"
+    },
+    {
+      "id": "AP5",
+      "what": "each session's start",
+      "before": "that session"
+    },
+    {
+      "id": "AP6",
+      "what": "continuing past D1 (block 1,048,575)",
+      "before": "the first session after D1"
+    },
+    {
+      "id": "AP7",
+      "what": "RF4's database afterwards",
+      "before": "any deletion"
+    },
+    {
+      "id": "AP8",
+      "what": "the laptop's setup: power options, USB transfers, checking kit 1 with Get-FileHash, taking it offline (made by the owner)",
+      "before": "kit 1 going in"
+    },
+    {
+      "id": "AP9",
+      "what": "downloading Python 3.15.3's embeddable package for 64-bit Windows from python.org",
+      "before": "the download"
+    }
+  ],
+  "ChoicesByClaude": [
+    "restart reserve: 25 GiB first, 1 GiB later",
+    "shutdown allowance of 4 GiB",
+    "commit and critical-memory limits",
+    "at least 2 hours for a session, and the 45-minute reserve's split",
+    "30 minutes for mains power to return",
+    "the targeting rule's numbers",
+    "the fit checks' thresholds",
+    "Python 3.15.3",
+    "the client start check",
+    "CORROBORATED for the disks during the runs"
+  ],
+  "KnownGaps": [
+    "the laptop's page file and commit limit",
+    "whether the laptop's network event logs are readable without administrator rights",
+    "the tools under the embedded Python",
+    "Nethermind's system needs on the laptop",
+    "the storage effect on P1B's rates will not be measured",
+    "P2's storage"
+  ],
+  "Unchanged": [
+    "range archives 0-234",
+    "ceiling block 1,925,119 and D1",
+    "budget amounts",
+    "IC1-IC7 and IC5",
+    "AC1, AC2, AC4, AC5, AC6 and the order of verdicts",
+    "margins and their triggers",
+    "CL-1 to CL-5",
+    "G1 to G7"
+  ],
+  "ClaimsChanged": [
+    {
+      "claim": "RF4 11-30 h and P2 25-70 h",
+      "from": "extrapolations (ASSUMPTION)",
+      "to": "historical hard-disk scenarios (ASSUMPTION), not forecasts for the laptop"
+    },
+    {
+      "claim": "P2 takes several days in any environment",
+      "to": "withdrawn"
+    }
+  ],
+  "RegisterChanges": {
+    "DEF-28": {
+      "status": "OUTSTANDING (resource planning)",
+      "change": "R4 named as the revision awaiting approval; first-restart growth reserved in advance"
+    },
+    "DEF-30": {
+      "status": "OUTSTANDING (effect size NOT_ESTABLISHED)",
+      "change": "new: the storage confounder"
+    }
+  },
+  "Independence": {
+    "implementation": "plan and revision by the same AI assistant; not independent",
+    "executionClient": "no runs",
+    "computingEnvironment": "the laptop is still the owner's computer, not independent (DEF-09)",
+    "dataSource": "no new data",
+    "humanReviewers": "no",
+    "thirdPartyReproduction": "no"
+  },
+  "IndependenceNote": "ChatGPT and Claude are research assistants working for the repository owner. Their agreement is not independent human approval.",
+  "AIAssistance": "Claude made R4 from R3 by scripted, asserted replacements, answering ChatGPT's review, which the owner passed on. Claude read this computer's disk information, P1's and P1B's records and geth's logs. Nothing was run on the laptop, and nothing was downloaded.",
+  "RecordedUTC": "2026-12-15T18:10:45Z"
+}
