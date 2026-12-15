@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 13724207
+etag: "6b181346-d16a2f"
+x-clacks-overhead: GNU Terry Pratchett, GNU Tim Peters
+content-type: application/zip
+server: nginx
+last-modified: Tue, 08 Dec 2026 14:25:10 GMT
+via: 1.1 varnish, 1.1 varnish, 1.1 varnish
+Accept-Ranges: bytes
+Date: Tue, 15 Dec 2026 18:42:45 GMT
+Age: 463240
+X-Served-By: cache-lga-kjfk8660072-LGA, cache-lga-kjfk8660072-LGA, cache-lga-kjfk8660022-LGA, cache-ewr-kewr1740085-EWR
+X-Cache: MISS, HIT, HIT
+X-Cache-Hits: 0, 326, 2
+X-Timer: S1797360166.941451,VS0,VE0
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+

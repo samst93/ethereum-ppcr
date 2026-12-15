@@ -1,0 +1,150 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Kit": 1,
+  "MadeUTC": "2026-12-15T20:26:41Z",
+  "Root": "C:\\PPCR_C6B7D9_RF4",
+  "files": {
+    "KIT1_STEPS.txt": {
+      "bytes": 2711,
+      "sha256": "680fefcd5ca286be5449318d0c67d290ec9fb949e1dc53aaa7e71172fe6e4a00"
+    },
+    "libs_needed.json": {
+      "bytes": 5839,
+      "sha256": "a87b4d68dcf8f2ba53e8049235f208b3a6b806d6e3429286f2f50a15c330807c"
+    },
+    "python-3.15.3-embed-amd64.zip": {
+      "bytes": 13724207,
+      "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+    },
+    "tool-v4/ppcr_c6b7d9_p1b_collect.py": {
+      "bytes": 10951,
+      "sha256": "4e8c2bc242466ccf539c6a95aa6fc59d5c54673814987770481d0d243d40e37d"
+    },
+    "tool-v4/ppcr_c6b7d9_p1b_gate.py": {
+      "bytes": 20358,
+      "sha256": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06"
+    },
+    "tool-v4/ppcr_c6b7d9_pilot_ctrlc.py": {
+      "bytes": 1246,
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be"
+    },
+    "tool-v4/ppcr_c6b7d9_pilot_netwatch.py": {
+      "bytes": 17487,
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_approval.py": {
+      "bytes": 3213,
+      "sha256": "5058acae83e6364db2acc7424f2c3abd89361f8106a3cbbe68dff3c0673bc7b4"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_check.py": {
+      "bytes": 3067,
+      "sha256": "bb348c38f5b54e154a031af5e83cdae8be379d241921a0056dcb3ed3a3cf6c1b"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_collect.py": {
+      "bytes": 3872,
+      "sha256": "121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_common.py": {
+      "bytes": 7233,
+      "sha256": "b760c863a06b59f8fb089e6a2a2fc2d052a94c1c7962e449a146398f314038fa"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_dummy_node.py": {
+      "bytes": 7155,
+      "sha256": "db7438d293c19db8994e1b9f29ae4312e542a9b4c09caad63928326dc85d7329"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_evaluate.py": {
+      "bytes": 35019,
+      "sha256": "832afd5d3d1efb5905918a1e11c6977cf7ea2a133794f6e59810d5d399f3d977"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py": {
+      "bytes": 10080,
+      "sha256": "94320bacbace79e3793d4b7f30f7ae686b9bd0a7c8eccd38b5407be777660477"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_keccak.py": {
+      "bytes": 2193,
+      "sha256": "a70bc187ed1ed840e75d84f6139e2b4f2921692fcb8cfd46838697515fcf561c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_kit.py": {
+      "bytes": 11022,
+      "sha256": "d7cde15fa0fc9a78e5686357d110e189dcec32a4874331b39d93e26602f1306f"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_kit_test.py": {
+      "bytes": 11105,
+      "sha256": "0fa12e4ee81ef73a6fce1881ad6dc97cf34e24f07f9f806ccc47458826aaa84b"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_lib.py": {
+      "bytes": 15200,
+      "sha256": "fd1eed10cb4743f6f26024b2090d4cb29129a389555d60ceba4d266cba14001a"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_monitor.py": {
+      "bytes": 18560,
+      "sha256": "3871e99ed2b2ef0208b60ae4624432602b1a57f702cd29b63ba2646bce4c1bc5"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_netevents.py": {
+      "bytes": 3710,
+      "sha256": "016e6550925281bc9de7a7d8c4d0be03f815aafc62e9484d28cf8f4dbd3eb729"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_node.py": {
+      "bytes": 14994,
+      "sha256": "362f9981256df69555b841805b53b251d0d189dc9d90156ae25f54891e70cb15"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_parts_test.py": {
+      "bytes": 21708,
+      "sha256": "1e8d4ff051c20182d296bacf99dfa26dcdd3853f01586cb6e7b88fd43cbda072"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_pe.py": {
+      "bytes": 6620,
+      "sha256": "1fec1709b1254a0e5ca01dd3245982cfd64640bf38c2a16ed3d70755bdb788ea"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_prepare.py": {
+      "bytes": 9851,
+      "sha256": "de063c82beb6aa99ab3c63f486079b3085e24c4cb475b09c03bb4512ce79b112"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_python_record.py": {
+      "bytes": 4521,
+      "sha256": "4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_query.py": {
+      "bytes": 6550,
+      "sha256": "f35b33213d48d0bb21b4d6c5f6b0e41ed97d3a26f6721117d0e98a0d6b7f90d6"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_runner.py": {
+      "bytes": 55490,
+      "sha256": "0472988d6ce6f1baf0f02a374c40b6b48edafc7d52430cdce1b2688ffcdb5c8e"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_runner_test.py": {
+      "bytes": 28048,
+      "sha256": "17843c2ef00490c5632aad4c8b372ebddc88bde17fd851471401d0d6e7db5dcd"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_setup.py": {
+      "bytes": 10851,
+      "sha256": "31d10de1e0bbf7cf0be095013584ceaba461678c54709f35e014a601bdad239c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_sysread.py": {
+      "bytes": 11839,
+      "sha256": "396db3c68a22f4c3796cddf40331acb4d95c0483d02e09ebb978c95f35d5a88c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_target.py": {
+      "bytes": 6645,
+      "sha256": "454843d2a73453ae4657a892914e5ca177bdfebc25dcd528ab8fa3a4384eea5d"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_testkit.py": {
+      "bytes": 8906,
+      "sha256": "c626a2861c86adbfc0839f49ca1e6699c3424c893a48edfde636fac095a43ba1"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md": {
+      "bytes": 7897,
+      "sha256": "dc9bfc0af18e70c5861de03f3beb3814351ec9905206ecbca84c0cf61778fe23"
+    },
+    "tool-v4/SHA256SUMS.txt": {
+      "bytes": 2797,
+      "sha256": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a"
+    }
+  },
+  "Screen": {
+    "genuineFilesChecked": 587,
+    "genuineValuesChecked": 1651,
+    "problems": [],
+    "status": "PASS"
+  }
+}

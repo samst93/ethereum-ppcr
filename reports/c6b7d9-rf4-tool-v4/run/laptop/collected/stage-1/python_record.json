@@ -1,0 +1,233 @@
+{
+  "Stage": "C6B7D9 RF4: the embeddable Python, as unpacked",
+  "RecordedUTC": "2026-12-15T21:50:42Z",
+  "Tool": {
+    "file": "ppcr_c6b7d9_rf4_python_record.py",
+    "sha256": "4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56"
+  },
+  "Approved": {
+    "file": "python-3.15.3-embed-amd64.zip",
+    "bytes": 13724207,
+    "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50",
+    "url": "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-amd64.zip",
+    "version": "3.15.3"
+  },
+  "Zip": {
+    "bytes": 13724207,
+    "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+  },
+  "Folder": {
+    "files": 39,
+    "manifestSha256": "98d57f8ab44cb37c20e81b34401b8736b957c994960ab8eb3498b7a137530ebe",
+    "list": [
+      {
+        "file": "LICENSE.txt",
+        "bytes": 35407,
+        "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68"
+      },
+      {
+        "file": "_asyncio.pyd",
+        "bytes": 79584,
+        "sha256": "c2ca9d043c5c278e77fd3554c0e4523704b36727a296efa9e9ec1a753c32e5b1"
+      },
+      {
+        "file": "_bz2.pyd",
+        "bytes": 86240,
+        "sha256": "738184ad0872066e38ef549600b1f49459f38e6b9b4af564312ca3cc150cd3bd"
+      },
+      {
+        "file": "_ctypes.pyd",
+        "bytes": 144608,
+        "sha256": "6262ce6ec412f061dbd832d60f8e50108a62a781270b8dc32d99ce1ea9943ead"
+      },
+      {
+        "file": "_decimal.pyd",
+        "bytes": 325856,
+        "sha256": "925c12b304e2ace8bbcb4c2b6a11dc4b9278923d06318333d9be4e61f3177815"
+      },
+      {
+        "file": "_elementtree.pyd",
+        "bytes": 152800,
+        "sha256": "09a26609ec66a1115dbc09f534b8bda893fe82e1cb4308c4270fd75ad0f1b77c"
+      },
+      {
+        "file": "_hashlib.pyd",
+        "bytes": 72928,
+        "sha256": "a0efb349afd22dae1f68131d4df4a725e776da6d3e066a4b79f1723df9b9e719"
+      },
+      {
+        "file": "_lzma.pyd",
+        "bytes": 171232,
+        "sha256": "efad2ef0f3497e6a19936d5fd035c0977f18af0631a93a1c62c0675c0f8d93d7"
+      },
+      {
+        "file": "_multiprocessing.pyd",
+        "bytes": 37600,
+        "sha256": "3f99b330a1baecb921e174c07aaffc448fd3c9b30d6e47dbd28f74524528866a"
+      },
+      {
+        "file": "_overlapped.pyd",
+        "bytes": 58080,
+        "sha256": "c2fa6278d8b6014e247639ab17498a38d8e2032dc46eb4ddb700d0f798e36b98"
+      },
+      {
+        "file": "_queue.pyd",
+        "bytes": 36064,
+        "sha256": "dfa0e01949d00e68d254fd7ac7c56c120ffd6a6bd5f6cdf90c492536d7530212"
+      },
+      {
+        "file": "_remote_debugging.pyd",
+        "bytes": 191712,
+        "sha256": "299606fd39406dfc5741e774adca9b99ddda8dd7602c5d331e48005a4ab62fd1"
+      },
+      {
+        "file": "_socket.pyd",
+        "bytes": 89312,
+        "sha256": "09d85f9530fa065769ed2b3727a24ce2e1730ffc36edc9c34b5dce992ea5c12e"
+      },
+      {
+        "file": "_sqlite3.pyd",
+        "bytes": 132832,
+        "sha256": "7abd8f7a36dee3d29cb7d1c8ae3cf5afd0523eed7fa7be775bc0ec493c55b73e"
+      },
+      {
+        "file": "_ssl.pyd",
+        "bytes": 200928,
+        "sha256": "3c4a35934438a29b92727e8a5d76fcde0b6c77715bdb7203e6f30727a0dd0e6e"
+      },
+      {
+        "file": "_uuid.pyd",
+        "bytes": 27872,
+        "sha256": "5465c1a14d2e9bbbf678a3684f339cfc68c3748dfa6935e64e1e9c7983d8e1de"
+      },
+      {
+        "file": "_wmi.pyd",
+        "bytes": 40160,
+        "sha256": "8faef6a352e451dc680c4ca7b38897543e6681a058a7af8b1530edb8926165c5"
+      },
+      {
+        "file": "_zoneinfo.pyd",
+        "bytes": 51936,
+        "sha256": "0e75ec768254520242a12c75ef0c19a15f3d2237cf0d8ac1aef28297a0e78f4b"
+      },
+      {
+        "file": "_zstd.pyd",
+        "bytes": 510688,
+        "sha256": "6dd0be3d0b17fe0433207884f5380a8431ce1ca0918b67943d48a65dac7261a1"
+      },
+      {
+        "file": "build-details.json",
+        "bytes": 954,
+        "sha256": "59012fe5076485de134ab17e26639e5dba5e1a975203d5dfa77a9a1d51b05602"
+      },
+      {
+        "file": "libcrypto-3.dll",
+        "bytes": 6060280,
+        "sha256": "2e9c9fc7863e9eeb8bc5a75b6e149425fe89e55bd6215928daeedba495baa01a"
+      },
+      {
+        "file": "libffi-8.dll",
+        "bytes": 39696,
+        "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+      },
+      {
+        "file": "libssl-3.dll",
+        "bytes": 1323768,
+        "sha256": "bb341d208efc9bd568ee39200c7fe590057a4ffc08f1553978e11cd740e0caa9"
+      },
+      {
+        "file": "libtommath.dll",
+        "bytes": 95456,
+        "sha256": "c8174f43ffdc0c91e78b6a8673628868ad0ba0898f4e76e8ac41db0d2509950e"
+      },
+      {
+        "file": "pyexpat.pyd",
+        "bytes": 228064,
+        "sha256": "1ff75f11b2b81c0c4c8df05a14de21d4edc3ce5da25a96fc646f73fd02e43949"
+      },
+      {
+        "file": "python.cat",
+        "bytes": 648161,
+        "sha256": "72ca3e97418912763cb7a78c233818ab6ae26dbeaf0765d82154f1c40bb394d8"
+      },
+      {
+        "file": "python.exe",
+        "bytes": 105696,
+        "sha256": "095bd96a1ed7aa196be8dfd6cee4d72b947e833c3688ae48a263dafd95aac88b"
+      },
+      {
+        "file": "python3.dll",
+        "bytes": 76512,
+        "sha256": "ef21406ae119dc3515d67d59999e068c52bdf3bfc22105466ffd0b80d0cd8cbe"
+      },
+      {
+        "file": "python315._pth",
+        "bytes": 80,
+        "sha256": "c7f3432f90e8f04c78ff2cef76cf51e50a13ed922f0bcc63fa34aa4decc5770c"
+      },
+      {
+        "file": "python315.dll",
+        "bytes": 7839456,
+        "sha256": "5990517d05a764d579667a78f7d140450b924315a2776861f2853e8b618b414d"
+      },
+      {
+        "file": "python315.zip",
+        "bytes": 4750651,
+        "sha256": "e9b5f0a2956b80047bf658b3048b1907f12ccbeb94321a3851c97d0ede80cc73"
+      },
+      {
+        "file": "python3t.dll",
+        "bytes": 76512,
+        "sha256": "62161ff98268788523a2cd5cb94b647d0d0cd2ad867f9320a7972f4318164007"
+      },
+      {
+        "file": "pythonw.exe",
+        "bytes": 104160,
+        "sha256": "dff6170e7140e502d2858d4adb06c07b42458093feae1372514ab2cf397c3697"
+      },
+      {
+        "file": "select.pyd",
+        "bytes": 32992,
+        "sha256": "6aa944f87aef99f4d18f8cb08d500cfd3fea47024154170dcf738aea002e0a74"
+      },
+      {
+        "file": "sqlite3.dll",
+        "bytes": 1724128,
+        "sha256": "2315ad5697237a82f2ff20be34325b09cbbb9b5d6d48c87105c859b8b6a80300"
+      },
+      {
+        "file": "unicodedata.pyd",
+        "bytes": 753888,
+        "sha256": "e1345238a5b416e81a316d823b3c6d464acbdcfc02fcda169278b3996fa6fcbc"
+      },
+      {
+        "file": "vcruntime140.dll",
+        "bytes": 178616,
+        "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+      },
+      {
+        "file": "vcruntime140_1.dll",
+        "bytes": 50112,
+        "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+      },
+      {
+        "file": "winsound.pyd",
+        "bytes": 32480,
+        "sha256": "03ba267202cd39eddcb2c5ac63f8c5b6c0aa0ad392394f43b3d49dc49405d54d"
+      }
+    ]
+  },
+  "ImportPathFiles": {
+    "python315._pth": "python315.zip\n.\n\n# Uncomment to run site.main() automatically\n#import site\n"
+  },
+  "Interpreter": {
+    "version": "3.15.3",
+    "executableIsInFolder": true,
+    "isolated": true,
+    "noUserSite": true,
+    "sysPathEntriesInsideFolder": 2,
+    "sysPathEntries": 2
+  },
+  "Problems": [],
+  "Status": "PASS_PYTHON_RECORDED"
+}

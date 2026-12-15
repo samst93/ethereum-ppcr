@@ -1,0 +1,121 @@
+{
+  "Stage": "C6B7D9 RF4, laptop stage 1 (online): kit 1 (plan R4, section 9, step 1; TR8, TR10)",
+  "EvaluatedUTC": "2026-12-15T21:56:57Z",
+  "Status": "PASS, with one online test outstanding",
+  "Evidence": {
+    "rawManifest": {
+      "file": "run/laptop/stage-1-raw-manifest.json",
+      "sha256": "9b2ecb3bf26dfe9805b0c7cc84a1c9befe7dca1c2b20ffe8210a296949044311"
+    },
+    "ranOnTheLaptopUTC": [
+      "2026-12-15T21:46:31Z",
+      "2026-12-15T21:52:38Z"
+    ],
+    "toolV4Pin": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a",
+    "kit1Manifest": "720232aaa2463829b33dc357d769a4324bdd8ac54c667097fa3ba241858f5a82"
+  },
+  "Checks": [
+    {
+      "what": "the three hashes shown by Windows' Get-FileHash on the laptop",
+      "result": "equal to the kit made here; the owner compared them with the chat and answered yes",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "every other file of kit 1 against its manifest, on the laptop",
+      "result": "PASS, 34 files, 0 problems",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the embedded Python's files (TR11)",
+      "result": "39 files, the same on both computers",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "tool-v4's tests on the laptop (TR8)",
+      "result": "parts 19, kit 9, runner 35, evaluate 7: 70 passed, 0 failed, the same tests as here",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the setup record (TR10)",
+      "result": "PASS, 11 of 11",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the real gate reports the laptop as not contained while it is online (section 9, step 1; TR8)",
+      "result": "kit 1 does not hold this test. It is the first step of stage 2, before the network is turned off",
+      "class": "OUTSTANDING"
+    }
+  ],
+  "Laptop": {
+    "windows": "11 Home 24H2, build 26100.6899",
+    "logicalProcessors": 12,
+    "memoryBytes": 16369414144,
+    "memoryAvailableBytes": 7425470464,
+    "commitLimitBytes": 31938670592,
+    "commitShare": 0.380888,
+    "pageFile": "managed by Windows",
+    "freeBytesC": 329083166720,
+    "encryptionOfC": "on",
+    "antivirus": "two third-party antivirus programs are registered as on",
+    "visualCppRuntime": "14.50.35719.0 (this PC: 14.52.37025.0)",
+    "region": "en-US",
+    "adapters": "two hardware adapters (Ethernet and Wi-Fi); four virtual or Bluetooth ones"
+  },
+  "Observations": [
+    "The power options now keep the laptop awake on mains power, and closing its lid does nothing. Before, sleep and hibernation were already off on mains, and the lid put it to sleep; on battery the settings are unchanged.",
+    "The laptop had joined networks often in the 48 hours before, by the event logs, so it reconnects by itself. Its saved networks must be forgotten before it goes offline, as plan R4 says.",
+    "Two antivirus programs are on at once. That adds background load, which R4 lists as a limit on every RF4 figure, and either could interfere with Nethermind's database files. P1 and P1B ran beside one, on another computer.",
+    "About 7.4 GB of memory was available with no node running. The import stops if less than 1.5 GB stays available for 30 seconds, so background programs could end a session before the node itself reaches its 7 GB limit.",
+    "Windows' Smart App Control does not stand in the way of the client's unsigned files, and no library the client names is missing."
+  ],
+  "FailedAttempts": [
+    "Commands pasted into Python's own window (IndentationError).",
+    "The helper's inner script started directly: blocked by Windows' default script policy. No setting was changed for it.",
+    "The helper's first run, stopped by the owner to restart Windows after an update."
+  ],
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "PublicVersion": "Product and adapter names, and connection times, are left out. The laptop's raw files are listed here by SHA-256",
+  "RawFiles": {
+    "RF4_RESULTS_20261215-160952/laptop_log.txt": {
+      "bytes": 916,
+      "sha256": "e0e89716089cbee654e811734e7ddf7fecfa784f2d12768f699d2c5352ccfad2",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/evaluate_test.json": {
+      "bytes": 552,
+      "sha256": "cac53790e11c7f9da9ac08ac33e9090fc8f8f6eebee26d40a64cb63ef2750e90",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/kit_test.json": {
+      "bytes": 717,
+      "sha256": "98db320ffafa131693ff49667c34eaba01e8a27e213023707cd17b2dda3671d7",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/laptop_log.txt": {
+      "bytes": 7574,
+      "sha256": "0af349832bcf00851db41d9cac4a5fa2a367b7422ec7ab1db770f8f154746422",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/parts_test.json": {
+      "bytes": 1579,
+      "sha256": "4653227955213a91b63a464d3ce497ec929d001faad608eac894d1e387f1e4c8",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/python_record.json": {
+      "bytes": 7371,
+      "sha256": "fe99d86f8ec433d2ce477b18c1d17a9683325819548cf0881c164452c6694fa4",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/runner_test.json": {
+      "bytes": 3295,
+      "sha256": "b9a3ccf13d75408b2e4c4e6dea08c2d5e05354612914bc1281b0ec2a18f820e4",
+      "published": true
+    },
+    "RF4_RESULTS_20261215-164631/setup_record.json": {
+      "bytes": 87970,
+      "sha256": "cfdf086ed071edc8e5498fcffb8ae4e3df15c6d8a54613d080df3509958e0da9",
+      "published": false
+    }
+  },
+  "Withheld": "Withheld: it lists a personal computer's security programs and settings, network adapters and the times it joined networks. Its SHA-256 is above"
+}

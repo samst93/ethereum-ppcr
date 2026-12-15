@@ -1,0 +1,12 @@
+checker              PASS 
+kit1_screen          PASS 
+collector            PASS 
+library_check        PASS 
+client_unpacking     PASS 
+power_options        PASS here: lid 1, sleep 1200, hibernate 1200
+approval_records     PASS 
+approvals_manifest   PASS 
+publishing_screen    PASS 
+archive_pins         PASS 
+tool_pins            PASS 
+kit test: 11 tests, 0 failed

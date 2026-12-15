@@ -1,0 +1,85 @@
+{
+  "Stage": "C6B7D9 RF4, records copied with personal data replaced (T4)",
+  "Files": [
+    {
+      "file": "stage-1/evaluate_test.json",
+      "rawBytes": 552,
+      "rawSha256": "cac53790e11c7f9da9ac08ac33e9090fc8f8f6eebee26d40a64cb63ef2750e90",
+      "copiedBytes": 552,
+      "copiedSha256": "cac53790e11c7f9da9ac08ac33e9090fc8f8f6eebee26d40a64cb63ef2750e90",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/kit_test.json",
+      "rawBytes": 717,
+      "rawSha256": "98db320ffafa131693ff49667c34eaba01e8a27e213023707cd17b2dda3671d7",
+      "copiedBytes": 717,
+      "copiedSha256": "98db320ffafa131693ff49667c34eaba01e8a27e213023707cd17b2dda3671d7",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/laptop_log.txt",
+      "rawBytes": 7574,
+      "rawSha256": "0af349832bcf00851db41d9cac4a5fa2a367b7422ec7ab1db770f8f154746422",
+      "copiedBytes": 7574,
+      "copiedSha256": "0af349832bcf00851db41d9cac4a5fa2a367b7422ec7ab1db770f8f154746422",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/laptop_log_first_run_stopped_for_a_restart.txt",
+      "rawBytes": 916,
+      "rawSha256": "e0e89716089cbee654e811734e7ddf7fecfa784f2d12768f699d2c5352ccfad2",
+      "copiedBytes": 916,
+      "copiedSha256": "e0e89716089cbee654e811734e7ddf7fecfa784f2d12768f699d2c5352ccfad2",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/parts_test.json",
+      "rawBytes": 1579,
+      "rawSha256": "4653227955213a91b63a464d3ce497ec929d001faad608eac894d1e387f1e4c8",
+      "copiedBytes": 1579,
+      "copiedSha256": "4653227955213a91b63a464d3ce497ec929d001faad608eac894d1e387f1e4c8",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/python_record.json",
+      "rawBytes": 7371,
+      "rawSha256": "fe99d86f8ec433d2ce477b18c1d17a9683325819548cf0881c164452c6694fa4",
+      "copiedBytes": 7371,
+      "copiedSha256": "fe99d86f8ec433d2ce477b18c1d17a9683325819548cf0881c164452c6694fa4",
+      "replacements": {}
+    },
+    {
+      "file": "stage-1/runner_test.json",
+      "rawBytes": 3295,
+      "rawSha256": "b9a3ccf13d75408b2e4c4e6dea08c2d5e05354612914bc1281b0ec2a18f820e4",
+      "copiedBytes": 3295,
+      "copiedSha256": "b9a3ccf13d75408b2e4c4e6dea08c2d5e05354612914bc1281b0ec2a18f820e4",
+      "replacements": {}
+    },
+    {
+      "file": "stage-2/laptop_log.txt",
+      "rawBytes": 4629,
+      "rawSha256": "068f9ea68193d41fa1ce2751859d79dd3b18a8a7464f5ae14fd4ad55e0b9a70c",
+      "copiedBytes": 4629,
+      "copiedSha256": "068f9ea68193d41fa1ce2751859d79dd3b18a8a7464f5ae14fd4ad55e0b9a70c",
+      "replacements": {}
+    },
+    {
+      "file": "stage-2/python_record.json",
+      "rawBytes": 7371,
+      "rawSha256": "452cd66f9155f540da19ed9c6d718033d5d53133652636c0005adcc78768d233",
+      "copiedBytes": 7371,
+      "copiedSha256": "452cd66f9155f540da19ed9c6d718033d5d53133652636c0005adcc78768d233",
+      "replacements": {}
+    }
+  ],
+  "Skipped": [],
+  "ReplacementsTotal": {},
+  "KeyMaterial": "IC7: keystore folders, jwt-secret, node.key*, UTC--*: not read, not copied",
+  "Laptop": "its home folder, user name and computer name were replaced; they are not recorded here",
+  "Tool": {
+    "file": "ppcr_c6b7d9_rf4_collect.py",
+    "sha256": "121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51"
+  }
+}

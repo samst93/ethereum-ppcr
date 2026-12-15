@@ -1,0 +1,49 @@
+{
+ "tests": [
+  {
+   "name": "checker",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "kit1_screen",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "collector",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "library_check",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "client_unpacking",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "power_options",
+   "passed": true,
+   "note": "here: lid 0, sleep 0, hibernate 0"
+  },
+  {
+   "name": "approval_records",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "archive_pins",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "tool_pins",
+   "passed": true,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "cases": [
+  {
+   "name": "d1",
+   "passed": true,
+   "seconds": 11.9,
+   "why": ""
+  },
+  {
+   "name": "rule",
+   "passed": true,
+   "seconds": 20.5,
+   "why": ""
+  },
+  {
+   "name": "real parts",
+   "passed": true,
+   "seconds": 13.0,
+   "why": ""
+  },
+  {
+   "name": "time limit",
+   "passed": true,
+   "seconds": 27.4,
+   "why": ""
+  },
+  {
+   "name": "gate fails",
+   "passed": true,
+   "seconds": 10.3,
+   "why": ""
+  },
+  {
+   "name": "adapter transmits",
+   "passed": true,
+   "seconds": 10.2,
+   "why": ""
+  },
+  {
+   "name": "battery comes back",
+   "passed": true,
+   "seconds": 21.0,
+   "why": ""
+  },
+  {
+   "name": "battery brief",
+   "passed": true,
+   "seconds": 18.0,
+   "why": ""
+  },
+  {
+   "name": "battery stays",
+   "passed": true,
+   "seconds": 21.9,
+   "why": ""
+  },
+  {
+   "name": "disk reserve",
+   "passed": true,
+   "seconds": 4.8,
+   "why": ""
+  },
+  {
+   "name": "memory missing",
+   "passed": true,
+   "seconds": 15.3,
+   "why": ""
+  },
+  {
+   "name": "import error",
+   "passed": true,
+   "seconds": 5.3,
+   "why": ""
+  },
+  {
+   "name": "node exits",
+   "passed": true,
+   "seconds": 4.0,
+   "why": ""
+  },
+  {
+   "name": "stall",
+   "passed": true,
+   "seconds": 13.6,
+   "why": ""
+  },
+  {
+   "name": "passes target",
+   "passed": true,
+   "seconds": 12.8,
+   "why": ""
+  },
+  {
+   "name": "forced stop",
+   "passed": true,
+   "seconds": 18.9,
+   "why": ""
+  },
+  {
+   "name": "wrong state root",
+   "passed": true,
+   "seconds": 9.0,
+   "why": ""
+  },
+  {
+   "name": "approvals",
+   "passed": true,
+   "seconds": 2.3,
+   "why": ""
+  },
+  {
+   "name": "reconnected",
+   "passed": true,
+   "seconds": 9.4,
+   "why": ""
+  },
+  {
+   "name": "not offline",
+   "passed": true,
+   "seconds": 31.5,
+   "why": ""
+  },
+  {
+   "name": "owner stops waiting",
+   "passed": true,
+   "seconds": 6.0,
+   "why": ""
+  },
+  {
+   "name": "late start",
+   "passed": true,
+   "seconds": 17.9,
+   "why": ""
+  },
+  {
+   "name": "sleeps",
+   "passed": true,
+   "seconds": 9.7,
+   "why": ""
+  },
+  {
+   "name": "closed window",
+   "passed": true,
+   "seconds": 18.6,
+   "why": ""
+  },
+  {
+   "name": "node refused",
+   "passed": true,
+   "seconds": 12.5,
+   "why": ""
+  },
+  {
+   "name": "stuck window",
+   "passed": true,
+   "seconds": 14.7,
+   "why": ""
+  },
+  {
+   "name": "runner fault",
+   "passed": true,
+   "seconds": 6.8,
+   "why": ""
+  },
+  {
+   "name": "watcher finds",
+   "passed": true,
+   "seconds": 6.1,
+   "why": ""
+  },
+  {
+   "name": "silent watcher",
+   "passed": true,
+   "seconds": 6.3,
+   "why": ""
+  },
+  {
+   "name": "start check finds",
+   "passed": true,
+   "seconds": 6.0,
+   "why": ""
+  },
+  {
+   "name": "start check",
+   "passed": true,
+   "seconds": 3.4,
+   "why": ""
+  },
+  {
+   "name": "start check exit code",
+   "passed": true,
+   "seconds": 3.2,
+   "why": ""
+  },
+  {
+   "name": "start check timeout",
+   "passed": true,
+   "seconds": 10.7,
+   "why": ""
+  },
+  {
+   "name": "start check database",
+   "passed": true,
+   "seconds": 4.2,
+   "why": ""
+  },
+  {
+   "name": "dry run",
+   "passed": true,
+   "seconds": 4.9,
+   "why": ""
+  },
+  {
+   "name": "owner stops",
+   "passed": true,
+   "seconds": 7.8,
+   "why": ""
+  }
+ ]
+}

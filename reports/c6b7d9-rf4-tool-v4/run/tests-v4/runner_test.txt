@@ -1,0 +1,37 @@
+d1                     PASS  11.9 s
+rule                   PASS  20.5 s
+real parts             PASS  13.0 s
+time limit             PASS  27.4 s
+gate fails             PASS  10.3 s
+adapter transmits      PASS  10.2 s
+battery comes back     PASS  21.0 s
+battery brief          PASS  18.0 s
+battery stays          PASS  21.9 s
+disk reserve           PASS   4.8 s
+memory missing         PASS  15.3 s
+import error           PASS   5.3 s
+node exits             PASS   4.0 s
+stall                  PASS  13.6 s
+passes target          PASS  12.8 s
+forced stop            PASS  18.9 s
+wrong state root       PASS   9.0 s
+approvals              PASS   2.3 s
+reconnected            PASS   9.4 s
+not offline            PASS  31.5 s
+owner stops waiting    PASS   6.0 s
+late start             PASS  17.9 s
+sleeps                 PASS   9.7 s
+closed window          PASS  18.6 s
+node refused           PASS  12.5 s
+stuck window           PASS  14.7 s
+runner fault           PASS   6.8 s
+watcher finds          PASS   6.1 s
+silent watcher         PASS   6.3 s
+start check finds      PASS   6.0 s
+start check            PASS   3.4 s
+start check exit code  PASS   3.2 s
+start check timeout    PASS  10.7 s
+start check database   PASS   4.2 s
+dry run                PASS   4.9 s
+owner stops            PASS   7.8 s
+runner test: 36 cases, 0 failed

@@ -1,0 +1,199 @@
+﻿PPCR RF4: the first steps on the laptop
+This copies the kit to the laptop, checks it, runs its tests and saves the results on this stick.
+It starts no Nethermind and uses no research data. It takes about 5 minutes. Leave the stick in.
+Started 2026-12-15 16:46:31; PowerShell 5.1.26100.6899; helper F73B31E3EA0EFE64DC7CA765336556D0CEC7AC05758C8758960F26634AA387AF
+Power source: Online
+
+== A fresh copy of the kit
+The earlier copy was kept, as PPCR_C6B7D9_RF4-old-20261215-164631.
+Copied to C:\PPCR_C6B7D9_RF4.
+
+== Three files, checked by Windows itself
+  KIT1_MANIFEST.json
+    720232AA A2463829 B33DC357 D769A432 4BDD8AC5 4C667097 FA3BA241 858F5A82
+  tool-v4\ppcr_c6b7d9_rf4_check.py
+    BB348C38 F5B54E15 4A031AF5 E83CDAE8 BE379D24 1921A005 6DCB3ED3 A3CF6C1B
+  python-3.15.3-embed-amd64.zip
+    7A81E95E 5D28752C 0A22B3EB 6511738C E22749C7 8D58785B CD416784 77B1BE50
+Compare these three with the ones in Claude's message. Are all three the same? -> y
+
+== Every other file of the kit, checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT1_MANIFEST.json --root . --ignore python results
+PASS: 34 files checked, 0 problems
+   done
+power option STANDBYIDLE before:
+  Current AC Power Setting Index: 0x00000000
+  Current DC Power Setting Index: 0x00001c20
+power option HIBERNATEIDLE before:
+  Current AC Power Setting Index: 0x00000000
+  Current DC Power Setting Index: 0x7fffffff
+power option LIDACTION before:
+  Current AC Power Setting Index: 0x00000001
+  Current DC Power Setting Index: 0x00000001
+
+Set this laptop never to sleep while plugged in, and to do nothing when its lid is closed while plugged in? -> y
+
+== Never sleep while plugged in
+   powercfg.exe /change standby-timeout-ac 0
+   done
+
+== Never hibernate while plugged in
+   powercfg.exe /change hibernate-timeout-ac 0
+   done
+
+== Do nothing when the lid is closed while plugged in
+   powercfg.exe /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+   done
+
+== Use these settings now
+   powercfg.exe /setactive SCHEME_CURRENT
+   done
+
+== Python's own files recorded
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_python_record.py --zip python-3.15.3-embed-amd64.zip --dir python --out results\python_record.json
+{
+ "Zip": {
+  "bytes": 13724207,
+  "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+ },
+ "ImportPathFiles": {
+  "python315._pth": "python315.zip\n.\n\n# Uncomment to run site.main() automatically\n#import site\n"
+ },
+ "Interpreter": {
+  "version": "3.15.3",
+  "executableIsInFolder": true,
+  "isolated": true,
+  "noUserSite": true,
+  "sysPathEntriesInsideFolder": 2,
+  "sysPathEntries": 2
+ },
+ "Problems": [],
+ "Status": "PASS_PYTHON_RECORDED",
+ "files": 39,
+ "manifestSha256": "98d57f8ab44cb37c20e81b34401b8736b957c994960ab8eb3498b7a137530ebe"
+}
+   done
+
+Now the four tests. One of them shows nothing for a minute or more, and small windows may flash.
+
+== Test: parts
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_parts_test.py --out results\parts_test.json
+keccak_vectors                 PASS 
+keccak_differential            PASS skipped: PyCryptodome is not installed here
+target_worked_example          PASS 
+target_few_archives            PASS 
+target_partial_first_archive   PASS 
+target_growth_rules            PASS 
+target_missing_size            PASS 
+target_geth_edge_cases         PASS 
+target_limits                  PASS 
+target_full_session_window     PASS 
+r4_numbers                     PASS 
+admission_rules                PASS 
+stop_rules                     PASS 
+gate_second_reading            PASS 
+mains_steady                   PASS 
+progress_lines                 PASS 
+windows_readings               PASS 
+windows_state_rules            PASS here: off
+network_events                 PASS 
+parts test: 19 tests, 0 failed
+   done
+
+== Test: kit
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_kit_test.py --out results\kit_test.json
+checker              PASS 
+kit1_screen          PASS 
+collector            PASS 
+library_check        PASS 
+client_unpacking     PASS 
+power_options        PASS here: lid 0, sleep 0, hibernate 0
+approval_records     PASS 
+archive_pins         PASS 
+tool_pins            PASS 
+kit test: 9 tests, 0 failed
+   done
+
+== Test: runner
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner_test.py --out results\runner_test.json
+d1                     PASS  10.4 s
+rule                   PASS  18.5 s
+real parts             PASS  11.1 s
+time limit             PASS  26.1 s
+gate fails             PASS   9.4 s
+adapter transmits      PASS   9.4 s
+battery comes back     PASS  18.2 s
+battery brief          PASS  15.6 s
+battery stays          PASS  20.0 s
+disk reserve           PASS   4.0 s
+memory missing         PASS  14.4 s
+import error           PASS   4.7 s
+node exits             PASS   3.4 s
+stall                  PASS  12.7 s
+forced stop            PASS  18.4 s
+wrong state root       PASS   8.0 s
+approvals              PASS   1.8 s
+reconnected            PASS   8.4 s
+not offline            PASS  30.6 s
+owner stops waiting    PASS   5.6 s
+late start             PASS  17.3 s
+sleeps                 PASS   9.0 s
+closed window          PASS  17.2 s
+node refused           PASS  10.9 s
+stuck window           PASS  13.0 s
+runner fault           PASS   6.1 s
+watcher finds          PASS   5.2 s
+silent watcher         PASS   4.7 s
+start check finds      PASS   4.9 s
+start check            PASS   3.0 s
+start check exit code  PASS   2.5 s
+start check timeout    PASS   8.8 s
+start check database   PASS   2.1 s
+dry run                PASS   4.0 s
+owner stops            PASS   9.8 s
+runner test: 35 cases, 0 failed
+   done
+
+== Test: evaluate
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_evaluate_test.py --out results\evaluate_test.json
+least_squares          PASS 
+squared_term           PASS 
+time_model_checks      PASS 
+whole_verdicts         PASS 
+margin_triggers        PASS 
+session_verdicts       PASS 
+bad_endings            PASS 
+evaluate test: 7 tests, 0 failed
+   done
+
+== The laptop's setup record
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py record --needed libs_needed.json --root C:\PPCR_C6B7D9_RF4 --out results\setup_record.json
+PASS
+  sleepNeverOnMains                yes
+  hibernateNeverOnMains            yes
+  lidDoesNothingOnMains            yes
+  noRestartPending                 yes
+  smartAppControlOff               yes
+  reconnectionCheckSeesConnections yes
+  allDirectLibrariesFound          yes
+  directLibraries64bit             yes
+  windows11_64bit                  yes
+  freeBytesAtLeast140GB            yes
+  outsideOneDrive                  yes
+   done
+
+== Summary
+  ok      Every other file of the kit, checked against its list
+  ok      Never sleep while plugged in
+  ok      Never hibernate while plugged in
+  ok      Do nothing when the lid is closed while plugged in
+  ok      Use these settings now
+  ok      Python's own files recorded
+  ok      Test: parts
+  ok      Test: kit
+  ok      Test: runner
+  ok      Test: evaluate
+  ok      The laptop's setup record
+  Every step ran. Claude reads the details from the stick.
+Finished 2026-12-15 16:52:38. Either way, eject the stick and bring it back to the PC where Claude works.
+Leave the laptop on, plugged in and online.

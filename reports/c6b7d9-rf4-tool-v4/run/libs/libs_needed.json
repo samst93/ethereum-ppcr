@@ -1,0 +1,301 @@
+{
+  "nativeFiles": [
+    {
+      "file": "aspnetcorev2_inprocess.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 15
+    },
+    {
+      "file": "blst.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 1
+    },
+    {
+      "file": "ckzg.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 1
+    },
+    {
+      "file": "ClearScriptV8.win-x64.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 3
+    },
+    {
+      "file": "gmp.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 9
+    },
+    {
+      "file": "ic.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 9
+    },
+    {
+      "file": "libsodium.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 7
+    },
+    {
+      "file": "mcl.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 2
+    },
+    {
+      "file": "rocksdb.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 14
+    },
+    {
+      "file": "secp256k1.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 5
+    },
+    {
+      "file": "secp256r1.dll",
+      "machine": "0x8664",
+      "x64": true,
+      "imports": 13
+    }
+  ],
+  "notProgramFiles": 80,
+  "libraries": [
+    {
+      "name": "advapi32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "ClearScriptV8.win-x64.dll",
+        "aspnetcorev2_inprocess.dll",
+        "libsodium.dll",
+        "mcl.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll",
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "ic.dll",
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll",
+        "ic.dll",
+        "libsodium.dll",
+        "rocksdb.dll",
+        "secp256k1.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "ic.dll",
+        "rocksdb.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-private-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "gmp.dll",
+        "ic.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll",
+        "ic.dll",
+        "libsodium.dll",
+        "rocksdb.dll",
+        "secp256k1.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll",
+        "ic.dll",
+        "rocksdb.dll",
+        "secp256k1.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "gmp.dll",
+        "ic.dll",
+        "libsodium.dll",
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll",
+        "ic.dll",
+        "libsodium.dll",
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "apiSet": true,
+      "neededBy": [
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "kernel32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "ClearScriptV8.win-x64.dll",
+        "aspnetcorev2_inprocess.dll",
+        "blst.dll",
+        "ckzg.dll",
+        "gmp.dll",
+        "ic.dll",
+        "libsodium.dll",
+        "mcl.dll",
+        "rocksdb.dll",
+        "secp256k1.dll"
+      ]
+    },
+    {
+      "name": "msvcp140.dll",
+      "apiSet": false,
+      "neededBy": [
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "oleaut32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll"
+      ]
+    },
+    {
+      "name": "rpcrt4.dll",
+      "apiSet": false,
+      "neededBy": [
+        "rocksdb.dll"
+      ]
+    },
+    {
+      "name": "shell32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll"
+      ]
+    },
+    {
+      "name": "shlwapi.dll",
+      "apiSet": false,
+      "neededBy": [
+        "rocksdb.dll"
+      ]
+    },
+    {
+      "name": "user32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll"
+      ]
+    },
+    {
+      "name": "vcruntime140.dll",
+      "apiSet": false,
+      "neededBy": [
+        "libsodium.dll",
+        "rocksdb.dll",
+        "secp256k1.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "vcruntime140_1.dll",
+      "apiSet": false,
+      "neededBy": [
+        "rocksdb.dll",
+        "secp256r1.dll"
+      ]
+    },
+    {
+      "name": "version.dll",
+      "apiSet": false,
+      "neededBy": [
+        "aspnetcorev2_inprocess.dll"
+      ]
+    },
+    {
+      "name": "winmm.dll",
+      "apiSet": false,
+      "neededBy": [
+        "ClearScriptV8.win-x64.dll"
+      ]
+    },
+    {
+      "name": "ws2_32.dll",
+      "apiSet": false,
+      "neededBy": [
+        "secp256r1.dll"
+      ]
+    }
+  ]
+}

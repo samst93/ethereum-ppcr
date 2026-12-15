@@ -1,0 +1,225 @@
+{
+  "Stage": "C6B7D9 RF4: tool-v4, and the laptop's preparation",
+  "Date": "2026-12-15",
+  "Status": "TOOL_V4_FROZEN_FREEZE_7; READY_FOR_CHATGPT_REVIEW; AP4_NOT_ASKED; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Plan": {
+    "r4Sha256": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarificationsSha256": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf"
+  },
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notAsked": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ],
+    "record": "run/approval/ppcr_c6b7d9_rf4_owner_approval_1.md"
+  },
+  "ToolV4": {
+    "freeze": 7,
+    "files": 31,
+    "pin": "60f28dc26bddb5b1710d90b9d13f8cb13bc5ebd3539909ac0fd67babdedcc885",
+    "replacedFreezes": 6,
+    "onTheLaptop": {
+      "freeze": 5,
+      "pin": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a"
+    }
+  },
+  "Tests": {
+    "parts": {
+      "ownersPcFreeze7": {
+        "tests": 19,
+        "failed": 0
+      },
+      "laptopFreeze5": {
+        "tests": 19,
+        "failed": 0
+      }
+    },
+    "kit": {
+      "ownersPcFreeze7": {
+        "tests": 11,
+        "failed": 0
+      },
+      "laptopFreeze5": {
+        "tests": 9,
+        "failed": 0
+      }
+    },
+    "runner": {
+      "ownersPcFreeze7": {
+        "tests": 36,
+        "failed": 0
+      },
+      "laptopFreeze5": {
+        "tests": 35,
+        "failed": 0
+      }
+    },
+    "evaluate": {
+      "ownersPcFreeze7": {
+        "tests": 9,
+        "failed": 0
+      },
+      "laptopFreeze5": {
+        "tests": 7,
+        "failed": 0
+      }
+    },
+    "total": {
+      "ownersPcFreeze7": {
+        "tests": 75,
+        "failed": 0
+      },
+      "laptopFreeze5": {
+        "tests": 70,
+        "failed": 0
+      }
+    }
+  },
+  "Laptop": {
+    "offlineSince": "2026-12-15T22:18:00Z",
+    "stage1": "PASS",
+    "stage2": "PASS, with one point open",
+    "genuineInputsOnIt": false
+  },
+  "Software": {
+    "python": "3.15.3 embeddable, x64 (SHA-256 7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50)",
+    "nethermind": "2.3.0, prepared and not run",
+    "ownersPc": "Windows 11 Home 10.0.26200",
+    "laptop": "Windows 11 Home 10.0.26100"
+  },
+  "Claims": [
+    {
+      "id": "V4-C1",
+      "claim": "Tool-v4 freeze 7 passes its 75 tests from the frozen copy, under the embedded Python, on the owner's PC",
+      "classification": "VERIFIED",
+      "basis": "run/tests-v4, run/freeze-v4"
+    },
+    {
+      "id": "V4-C2",
+      "claim": "Freeze 5 passed its 70 tests on the laptop",
+      "classification": "VERIFIED",
+      "basis": "run/laptop/collected/stage-1"
+    },
+    {
+      "id": "V4-C3",
+      "claim": "Freeze 7 passes its tests on the laptop",
+      "classification": "OUTSTANDING",
+      "basis": "not yet run there"
+    },
+    {
+      "id": "V4-C4",
+      "claim": "Tool-v4's Keccak-256 agrees with published vectors and with PyCryptodome, and is not SHA3-256",
+      "classification": "VERIFIED",
+      "basis": "parts tests; run/tests-v4/parts_test_system_python.txt"
+    },
+    {
+      "id": "V4-C5",
+      "claim": "The evaluator gives section 14's results for a worked example, and reads geth's real C5I record",
+      "classification": "VERIFIED",
+      "basis": "evaluate tests; run/evaluator-real-record/freeze_7.txt"
+    },
+    {
+      "id": "V4-C6",
+      "claim": "Freeze 5's evaluator would have failed on geth's real record",
+      "classification": "VERIFIED",
+      "basis": "run/evaluator-real-record/freeze_5.txt"
+    },
+    {
+      "id": "V4-C7",
+      "claim": "Archives 0 to 234 as prepared equal C6B7D8's pins, and their last headers agree with C6B7D8 and, from archive 16 on, with geth (C5I)",
+      "classification": "VERIFIED",
+      "basis": "run/prepare"
+    },
+    {
+      "id": "V4-C8",
+      "claim": "The laptop was offline at 2026-12-15T22:18:00Z by the gate's full check, and the same check reported its network while it was on",
+      "classification": "VERIFIED",
+      "basis": "run/laptop, stage 2"
+    },
+    {
+      "id": "V4-C9",
+      "claim": "The laptop has stayed offline since",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "its network logs are read again at the next step"
+    },
+    {
+      "id": "V4-C10",
+      "claim": "The laptop's saved Wi-Fi networks are forgotten",
+      "classification": "OUTSTANDING",
+      "basis": "the count afterwards failed"
+    },
+    {
+      "id": "V4-C11",
+      "claim": "Nethermind starts and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check"
+    },
+    {
+      "id": "V4-C12",
+      "claim": "Five minutes are enough for a graceful shutdown in RF4's range",
+      "classification": "ASSUMPTION",
+      "basis": "P1's shutdowns: 2.6, 26.1 and 43.0 seconds"
+    },
+    {
+      "id": "V4-C13",
+      "claim": "The trusted accumulator roots are right",
+      "classification": "ASSUMPTION",
+      "basis": "DEF-07, OUTSTANDING"
+    },
+    {
+      "id": "V4-C14",
+      "claim": "The code and tests named in the rule table cover the rules they stand beside",
+      "classification": "REPORTED",
+      "basis": "Claude's own reading; the script checks only that the names exist"
+    },
+    {
+      "id": "V4-C15",
+      "claim": "Independent human review of the tools",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 7,
+    "OUTSTANDING": 3,
+    "NOT_ESTABLISHED": 2,
+    "ASSUMPTION": 2,
+    "REPORTED": 1
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Independence": {
+    "implementations": "Nethermind beside geth: planned, not run",
+    "computingEnvironments": "two computers of the same owner: not independent (DEF-09)",
+    "humanReviewers": "none",
+    "thirdPartyReproduction": "none"
+  },
+  "Withheld": [
+    "the laptop's raw setup and network checks (a personal computer's security settings and connection times); SHA-256 in the stage records",
+    "the code of freezes 1 to 6; pins and faults published",
+    "the kit 1 screening list, and output with paths of the owner's PC"
+  ],
+  "RemainingRequirements": [
+    "ChatGPT's review and any correction",
+    "the final freeze tested on the laptop",
+    "the saved networks checked",
+    "kit 2 and the dry run",
+    "AP4, the client start check, AP5"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the plan, tools, tests and report. ChatGPT reviews. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-15T22:29:30Z"
+}

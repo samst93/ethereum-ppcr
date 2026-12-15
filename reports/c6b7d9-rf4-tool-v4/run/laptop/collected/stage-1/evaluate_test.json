@@ -1,0 +1,39 @@
+{
+ "tests": [
+  {
+   "name": "least_squares",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "squared_term",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "time_model_checks",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "whole_verdicts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "margin_triggers",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "session_verdicts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "bad_endings",
+   "passed": true,
+   "note": ""
+  }
+ ]
+}

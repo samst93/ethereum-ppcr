@@ -1,0 +1,19 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 2, going offline (plan R4, section 9, step 2)",
+  "RecordedUTC": "2026-12-15T21:59:05Z",
+  "What": "Checks the kit again, makes the setup record once more, tests that the offline check sees the network while it is on (the online gate test that R4 section 9 step 1 and TR8 ask for, missing from kit 1), asks before it forgets the saved Wi-Fi networks, guides the owner through airplane mode, and repeats tool-v4's offline check until it passes.",
+  "Status": "Not part of tool-v4 or kit 1, whose files and pins are unchanged. It runs from the stick. Its log holds its own SHA-256, and counts saved networks without naming them.",
+  "Files": {
+    "START HERE 2 - go offline.cmd": "68d55e1b0dfca3da074a656d96bcc56882d97eb870033fc1d744fdc65c74dc2c",
+    "rf4_helper_2/go_offline.ps1": "a1990ed112d00ed49863414025af57ac96a0c0298e02f29ef235bef134c71ee5"
+  },
+  "TestedOnThisPC": [
+    "online throughout: it reports NOT offline and stops",
+    "as if offline (the gate's answer replaced, the rest real): it passes and records the time",
+    "questions answered by typing, with changes switched off",
+    "a changed kit file: stops",
+    "stage 1 missing: stops",
+    "started on this PC by mistake: does nothing"
+  ],
+  "NotTestedHere": "The real passing check, because this PC stays online. Tool-v3's gate passed offline on this PC in P1B."
+}

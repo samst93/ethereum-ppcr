@@ -1,0 +1,10 @@
+least_squares          PASS 
+squared_term           PASS 
+time_model_checks      PASS 
+geth_figures           PASS 
+worked_example         PASS 
+whole_verdicts         PASS 
+margin_triggers        PASS 
+session_verdicts       PASS 
+bad_endings            PASS 
+evaluate test: 9 tests, 0 failed

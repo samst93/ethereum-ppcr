@@ -1,0 +1,14 @@
+﻿PPCR RF4: the first steps on the laptop
+This copies the kit to the laptop, checks it, runs its tests and saves the results on this stick.
+It starts no Nethermind and uses no research data. It takes about 5 minutes. Leave the stick in.
+Started 2026-12-15 16:09:52; PowerShell 5.1.26100.6899; helper F73B31E3EA0EFE64DC7CA765336556D0CEC7AC05758C8758960F26634AA387AF
+
+Windows on this laptop is waiting to restart after an update.
+Do you want to stop here, restart the laptop, and then start this file again? (If you have just restarted it, answer N.) -> y
+
+Stopped: You chose to restart the laptop first. Start this file again afterwards.
+
+== Summary
+  It stopped before the end: You chose to restart the laptop first. Start this file again afterwards.
+Finished 2026-12-15 16:10:42. Either way, eject the stick and bring it back to the PC where Claude works.
+Leave the laptop on, plugged in and online.

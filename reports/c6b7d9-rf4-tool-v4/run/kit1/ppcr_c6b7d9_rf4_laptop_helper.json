@@ -1,0 +1,19 @@
+{
+  "Stage": "C6B7D9 RF4: a helper for the laptop's first steps",
+  "RecordedUTC": "2026-12-15T20:59:58Z",
+  "What": "One file the owner double-clicks on the laptop. It carries out KIT1_STEPS.txt in order, asks the owner to compare the three hashes with the chat and before changing a power option, and writes a log and the results to the stick.",
+  "Why": "Two attempts at typing the steps by hand stopped early: the first had the commands pasted into Python's window; the second's message is not known.",
+  "Status": "Not part of tool-v4 or of kit 1, whose files and pins are unchanged. It runs from the stick and is not copied to the laptop. Its log holds its own SHA-256.",
+  "Files": {
+    "START HERE - RF4 laptop.cmd": "11fd44c761e3669722cbea0745c69e957e822480843641ea0d75e3560be2219a",
+    "rf4_helper/laptop_steps.ps1": "f73b31e3ea0efe64dc7ca765336556d0cec7ac05758c8758960f26634aa387af"
+  },
+  "TestedOnThisPC": [
+    "the whole sequence, exit 0",
+    "an earlier copy held open by a PowerShell window: asks, then goes on once it is closed",
+    "a damaged kit: stops, with the log on the stick",
+    "started on this PC by mistake: does nothing",
+    "the kit missing from the stick: stops",
+    "real questions answered by typing, power options declined"
+  ]
+}

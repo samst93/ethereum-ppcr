@@ -1,0 +1,95 @@
+﻿PPCR RF4, stage 2: the laptop goes offline
+It must stay offline from here until RF4 is over, probably for days or weeks.
+This takes about 5 minutes. Leave the stick in, and the laptop plugged in.
+Started 2026-12-15 17:16:03; PowerShell 5.1.26100.6899; helper A1990ED112D00ED49863414025AF57AC96A0C0298E02F29EF235BEF134C71EE5
+
+== The kit is still as it was
+   done
+
+== Every other file of the kit, checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT1_MANIFEST.json --root . --ignore python results
+PASS: 34 files checked, 0 problems
+   done
+
+== Python's own files
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_python_record.py --zip python-3.15.3-embed-amd64.zip --dir python --out results\stage2-20261215-171603\python_record.json
+{
+ "Zip": {
+  "bytes": 13724207,
+  "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+ },
+ "ImportPathFiles": {
+  "python315._pth": "python315.zip\n.\n\n# Uncomment to run site.main() automatically\n#import site\n"
+ },
+ "Interpreter": {
+  "version": "3.15.3",
+  "executableIsInFolder": true,
+  "isolated": true,
+  "noUserSite": true,
+  "sysPathEntriesInsideFolder": 2,
+  "sysPathEntries": 2
+ },
+ "Problems": [],
+ "Status": "PASS_PYTHON_RECORDED",
+ "files": 39,
+ "manifestSha256": "98d57f8ab44cb37c20e81b34401b8736b957c994960ab8eb3498b7a137530ebe"
+}
+   done
+
+== The laptop's setup record, once more while it is online
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py record --needed libs_needed.json --root C:\PPCR_C6B7D9_RF4 --out results\stage2-20261215-171603\setup_record.json
+PASS
+  sleepNeverOnMains                yes
+  hibernateNeverOnMains            yes
+  lidDoesNothingOnMains            yes
+  noRestartPending                 yes
+  smartAppControlOff               yes
+  reconnectionCheckSeesConnections yes
+  allDirectLibrariesFound          yes
+  directLibraries64bit             yes
+  windows11_64bit                  yes
+  freeBytesAtLeast140GB            yes
+  outsideOneDrive                  yes
+   done
+
+== A test of the offline check: it must say NOT offline now
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out results\stage2-20261215-171603\online_check_1.json
+The laptop is offline: confirmed at 2026-12-15T22:16:07Z.
+This test needs the laptop online once. Turn Wi-Fi on, and wait until it is connected.
+
+== A test of the offline check: it must say NOT offline now
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out results\stage2-20261215-171603\online_check_2.json
+NOT offline: P1 interface up: Wi-Fi; P2 default route that can carry traffic: IPv4 on interface 12 (up), IPv6 on interface 12 (up); P3 DNS server on an interface that is up: Wi-Fi; P4 Windows would send: outside address IPv4 through interface 12 (up), outside address IPv6 through interface 12 (up)
+   done
+
+== The saved Wi-Fi networks
+Saved on this laptop: 10. Windows joins them again by itself, so RF4's plan asks to forget them.
+To go online again after RF4 you will need your Wi-Fi name and password. Make sure that you have them.
+Forget all the Wi-Fi networks saved on this laptop now? -> y
+Saved on this laptop now: 
+
+== Now take the laptop offline
+  1. Unplug any network cable, and any phone.
+  2. Click the small icons at the right end of the taskbar (network, sound, battery).
+  3. Click "Airplane mode" so that it lights up.
+  4. Make sure that the Wi-Fi and Bluetooth buttons there are both off (not lit).
+  A Bluetooth mouse or keyboard stops working then. Use the touchpad, or one with a cable.
+Do these four things now.
+
+== Is the laptop offline?
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out results\stage2-20261215-171603\offline_check_1.json
+The laptop is offline: confirmed at 2026-12-15T22:18:00Z.
+   done
+Saved Wi-Fi networks: could not be counted
+
+== Summary
+  ok      Three files of the kit, by their hashes
+  ok      Every other file of the kit
+  ok      Python's own files
+  ok      The laptop's setup record
+  ok      The offline check sees the network while it is on
+  ok      The laptop is offline
+  The laptop is offline.
+  Keep it offline until Claude says RF4 is over: no Wi-Fi, no Bluetooth, no cable, no phone, not even for a moment.
+  If it happens by accident, tell Claude before anything else runs on it.
+Finished 2026-12-15 17:18:00. Either way, eject the stick and bring it back to the PC where Claude works.

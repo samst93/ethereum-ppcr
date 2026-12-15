@@ -1,0 +1,47 @@
+PPCR RF4, kit 1: the laptop's first steps, while it is still ONLINE
+====================================================================
+
+Do these on the laptop, one step at a time. If a step shows a FAIL, a difference or an error, stop there and tell Claude.
+
+1. Copy this whole folder from the USB stick to the laptop, so that this file is C:\PPCR_C6B7D9_RF4\KIT1_STEPS.txt.
+   Open PowerShell and run:
+
+   cd C:\PPCR_C6B7D9_RF4
+
+2. Check three files with Windows itself. Compare each hash with the one Claude gave you in chat (not on the stick).
+   Upper or lower case does not matter. If any differs, stop.
+
+   Get-FileHash KIT1_MANIFEST.json, tool-v4\ppcr_c6b7d9_rf4_check.py, python-3.15.3-embed-amd64.zip | Format-List Path, Hash
+
+3. Unpack Python, then check every other file of the kit:
+
+   Expand-Archive python-3.15.3-embed-amd64.zip python
+   .\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT1_MANIFEST.json --root . --ignore python results
+
+   It must say PASS with 0 problems.
+
+4. Set the laptop never to sleep while plugged in, and to do nothing when its lid is closed (your own settings, AP8):
+
+   powercfg /change standby-timeout-ac 0
+   powercfg /change hibernate-timeout-ac 0
+   powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+   powercfg /setactive SCHEME_CURRENT
+
+5. If Windows Update is waiting to restart the laptop, let it restart now (Settings, Windows Update), so that it does not
+   restart by itself later. Then plug the laptop in, open PowerShell in C:\PPCR_C6B7D9_RF4 again, and run the tests and
+   the setup record (about 5 minutes; small windows may flash):
+
+   New-Item -ItemType Directory results | Out-Null
+   $py = ".\python\python.exe"
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_python_record.py --zip python-3.15.3-embed-amd64.zip --dir python --out results\python_record.json
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_parts_test.py --out results\parts_test.json
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_kit_test.py --out results\kit_test.json
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_runner_test.py --out results\runner_test.json
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_evaluate_test.py --out results\evaluate_test.json
+   & $py -I tool-v4\ppcr_c6b7d9_rf4_setup.py record --needed libs_needed.json --root C:\PPCR_C6B7D9_RF4 --out results\setup_record.json
+
+   Each test ends with "0 failed". The setup record says PASS, or lists what needs attention.
+   If it mentions Smart App Control or a missing library, change nothing on the laptop. Tell Claude first.
+
+6. Copy the folder "results" back to the USB stick, and bring the stick to the PC where Claude works.
+   Leave the laptop online and switched on. Do not copy anything else of the research onto it yet.

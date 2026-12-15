@@ -1,0 +1,85 @@
+{
+  "Stage": "C6B7D9 RF4, laptop stage 2: the laptop goes offline (plan R4, section 9, step 2; the online gate test of step 1, TR8)",
+  "EvaluatedUTC": "2026-12-15T22:22:00Z",
+  "Status": "PASS, with one point open",
+  "OfflineSince": "2026-12-15T22:18:00Z",
+  "Evidence": {
+    "rawManifest": {
+      "file": "run/laptop/stage-2-raw-manifest.json",
+      "sha256": "ff91d0c492c244ccf27a7e48cce369f29e96f47dfb53259ef5361032ae3c1940"
+    },
+    "toolV4Pin": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a"
+  },
+  "Checks": [
+    {
+      "what": "kit 1 and the embedded Python, unchanged since stage 1",
+      "result": "34 files, 0 problems; 39 files, the same",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the setup record, made again while online",
+      "result": "PASS, 11 of 11",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the real gate reports the network while it is on (section 9, step 1; TR8)",
+      "result": "NOT_OFFLINE at 22:16:28Z: Wi-Fi up, default routes, a DNS server, and a route to an outside address; the reconnection check found the new connection. Nothing was sent",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the gate's full check with the network off",
+      "result": "PASS at 22:18:00Z: only the loopback interface up, every default route down, both test connections refused locally in 1 ms, no hardware interface transmitted",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the saved Wi-Fi networks are forgotten",
+      "result": "The owner agreed to forget them all, and Windows' command ran, but the count afterwards failed. To be checked at the next laptop step",
+      "class": "OUTSTANDING"
+    }
+  ],
+  "Observations": [
+    "Wi-Fi was already off when the helper started, so its first online check said 'offline', correctly. The owner turned Wi-Fi on, and the next check noticed it. The detector was therefore seen giving both answers on this laptop.",
+    "Both antivirus programs are still on.",
+    "The reconnection check covers the time from OfflineSince on."
+  ],
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "PublicVersion": "Product and adapter names, and connection times, are left out. The laptop's raw files are listed here by SHA-256",
+  "RawFiles": {
+    "RF4_OFFLINE_20261215-171603/laptop_log.txt": {
+      "bytes": 4629,
+      "sha256": "068f9ea68193d41fa1ce2751859d79dd3b18a8a7464f5ae14fd4ad55e0b9a70c",
+      "published": true
+    },
+    "RF4_OFFLINE_20261215-171603/offline_check_1.json": {
+      "bytes": 5127,
+      "sha256": "a8f79100640e5faf9050f82a3416be400cb076cd3f59e3c1e9284b30f549e66e",
+      "published": false
+    },
+    "RF4_OFFLINE_20261215-171603/online_check_1.json": {
+      "bytes": 5131,
+      "sha256": "0052c8910bcac40180f3c73e2b74db321bab867be11e0bfa70f43b28515b45c8",
+      "published": false
+    },
+    "RF4_OFFLINE_20261215-171603/online_check_2.json": {
+      "bytes": 5457,
+      "sha256": "bc2eb337012069e4e99b5a6dc01f230916d320ac6e8761695533bb2d8968ea09",
+      "published": false
+    },
+    "RF4_OFFLINE_20261215-171603/python_record.json": {
+      "bytes": 7371,
+      "sha256": "452cd66f9155f540da19ed9c6d718033d5d53133652636c0005adcc78768d233",
+      "published": true
+    },
+    "RF4_OFFLINE_20261215-171603/saved_networks.txt": {
+      "bytes": 9,
+      "sha256": "ff0a7d8548aef17f9bba7e3dc1b4017b0513f9ce60f8c2908f1d06f249a6e497",
+      "published": false
+    },
+    "RF4_OFFLINE_20261215-171603/setup_record.json": {
+      "bytes": 88117,
+      "sha256": "ff3a4cee0110085c9382440dd06ceaf72b72cca10469365f16e55225e81fb0bb",
+      "published": false
+    }
+  },
+  "Withheld": "Withheld: it lists a personal computer's security programs and settings, network adapters and the times it joined networks. Its SHA-256 is above"
+}
