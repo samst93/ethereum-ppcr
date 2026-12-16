@@ -1,0 +1,147 @@
+{
+  "Stage": "C6B7D9 RF4: the client start check on the offline laptop",
+  "Date": "2026-12-15",
+  "Status": "START_CHECK_PASS; ONE_POINT_OPEN_BEFORE_SESSION_1; READY_FOR_CHATGPT_REVIEW; AP5_NOT_ASKED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": "--version and --help only, on the laptop, offline; no import, no database",
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "ReviewBeforeAP4": {
+    "by": "ChatGPT",
+    "date": "2026-12-15",
+    "commits": [
+      "f381400c344774921523dcc73c2e54902b7a4baf",
+      "18c45ab56f1da3b5df705ec0dcc9cd2bad0059f3"
+    ],
+    "disposition": "Freeze 10 accepted for the proposed AP4 scope. Laptop stage 5 accepted. F9-01 resolved; F9-02 resolved within the current approval workflow. No freeze 11 requested before AP4. Asking the owner for AP4 recommended",
+    "kind": "static technical review; advisory; not an approval and not independent human review"
+  },
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP4",
+      "AP8",
+      "AP9"
+    ],
+    "notGiven": [
+      "AP5",
+      "AP6",
+      "AP7"
+    ],
+    "ap4": {
+      "givenUTC": "2026-12-16T02:05:08Z",
+      "record": "ee60909ff9a9f7be7102d1bfc94e246d3b07b7b3c84d1964414cdd5eadc0f6b2",
+      "used": "once, by this check"
+    }
+  },
+  "Claims": [
+    {
+      "id": "L6-C1",
+      "claim": "nethermind.exe --version on the laptop, offline",
+      "classification": "VERIFIED",
+      "basis": "exit code 0 after 3.0 s; 2.3.0+8b187c8c; output byte for byte as in pilot P1"
+    },
+    {
+      "id": "L6-C2",
+      "claim": "nethermind.exe --help on the laptop, offline",
+      "classification": "VERIFIED",
+      "basis": "exit code 0 after 1.0 s; output byte for byte as in pilot P1"
+    },
+    {
+      "id": "L6-C3",
+      "claim": "containment of the check",
+      "classification": "VERIFIED",
+      "basis": "CONTAINED by the runner, and by the frozen evaluator on the owner's PC; 6 and 6 gate readings passed; watcher: 21 readings, both processes seen, no network entry"
+    },
+    {
+      "id": "L6-C4",
+      "claim": "the start sequence with the real program (F8-01, F8-02)",
+      "classification": "VERIFIED",
+      "basis": "created suspended, checked, then let run; 0.038 and 0.037 s from the gate's reading to the start"
+    },
+    {
+      "id": "L6-C5",
+      "claim": "no database and no new file from the probes",
+      "classification": "VERIFIED",
+      "basis": "none"
+    },
+    {
+      "id": "L6-C6",
+      "claim": "the inputs, the client's 31 files and the expected values",
+      "classification": "VERIFIED",
+      "basis": "unchanged"
+    },
+    {
+      "id": "L6-C7",
+      "claim": "the 596 files .NET unpacked: their number",
+      "classification": "VERIFIED",
+      "basis": "596, as in P1's bundle manifest"
+    },
+    {
+      "id": "L6-C8",
+      "claim": "the 596 files .NET unpacked: their contents",
+      "classification": "OUTSTANDING",
+      "basis": "not checked on the laptop; R4's AC3 and CL-11 name P1's bundle manifest, and tool-v4 checks the zip's 31 files. A check is proposed for session 1"
+    },
+    {
+      "id": "L6-C9",
+      "claim": "the approval AP4",
+      "classification": "VERIFIED",
+      "basis": "given by the owner in chat, its record's SHA-256 typed by the owner, used once"
+    },
+    {
+      "id": "L6-C10",
+      "claim": "no connection since 2026-12-15T22:18:00Z",
+      "classification": "CORROBORATED",
+      "basis": "none in Windows' two network logs up to 2026-12-16T02:41:04Z; the Wi-Fi counters are the same in every reading since"
+    },
+    {
+      "id": "L6-C11",
+      "claim": "Phase E stays within 8 minutes after a long session",
+      "classification": "OUTSTANDING",
+      "basis": "each session records it"
+    },
+    {
+      "id": "L6-C12",
+      "claim": "Nethermind can open a database, import and answer queries on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP5 and session 1"
+    },
+    {
+      "id": "L6-C13",
+      "claim": "Independent human review of the tools and this evidence",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 8,
+    "OUTSTANDING": 3,
+    "CORROBORATED": 1,
+    "NOT_ESTABLISHED": 1
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Software": {
+    "python": "3.15.3 (embeddable)",
+    "toolV4": "freeze 10",
+    "nethermind": "2.3.0+8b187c8c, .NET 11.0.0"
+  },
+  "RemainingRequirements": [
+    "ChatGPT's review of this evidence",
+    "the contents of the 596 unpacked files, checked on the laptop",
+    "AP5, then session 1"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, their tests and this record. It is not an independent human reviewer.",
+  "RecordedUTC": "2026-12-16T02:45:49Z"
+}

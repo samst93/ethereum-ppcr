@@ -1,0 +1,55 @@
+{
+  "name": "probe-version",
+  "exe": "nethermind.exe",
+  "args": [
+    "--version"
+  ],
+  "pid": 14160,
+  "firstBlock": null,
+  "target": null,
+  "startEpoch": 1797388873.686,
+  "startUTC": "2026-12-16T02:41:13Z",
+  "exitEpoch": 1797388876.689,
+  "exitCode": 0,
+  "firstProgress": null,
+  "lastProgress": null,
+  "lastBlock": null,
+  "importDone": null,
+  "importError": null,
+  "archiveEnds": {},
+  "stop": null,
+  "forced": null,
+  "problems": [],
+  "bundleExtractDir": "C:\\PPCR_C6B7D9_RF4\\dotnet-extract",
+  "stdoutBytes": 167,
+  "stderrBytes": 0,
+  "logCounts": {
+    "network": 0,
+    "exception": 0,
+    "invalid": 0,
+    "warn": 0,
+    "era": 0,
+    "shutdown": 0
+  },
+  "logFirst": {
+    "network": [],
+    "exception": [],
+    "invalid": [],
+    "warn": [],
+    "era": [],
+    "shutdown": []
+  },
+  "option": "--version",
+  "seconds": 3.0,
+  "createdFiles": [],
+  "databaseCreated": false,
+  "timedOut": false,
+  "passed": true,
+  "firstLines": [
+    "Version:     2.3.0+8b187c8c",
+    "Commit:      8b187c8ce01590ea60cfae0aa6cc0665bb70c74e",
+    "Source date: 2026-12-01 01:49:21Z",
+    "Runtime:     .NET 11.0.0",
+    "Platform:    Windows x64"
+  ]
+}

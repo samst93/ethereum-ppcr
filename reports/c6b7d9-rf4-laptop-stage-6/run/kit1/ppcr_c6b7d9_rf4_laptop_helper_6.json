@@ -1,0 +1,29 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 6, the client start check (plan R4, section 9, step 5; CL-11; approval AP4)",
+  "RecordedUTC": "2026-12-16T02:34:56Z",
+  "What": "On the offline laptop: the approved tools, configuration and research inputs, unchanged; no database; no saved network; the gate's full check; Windows' network logs; the approval record, whose SHA-256 the owner types from the chat. Only then the runner's start check: nethermind.exe --version, then --help. Files a probe leaves in its own folder stay on the laptop (IC7).",
+  "Files": {
+    "START HERE 6 - start check.cmd": "49114d04513f6da252c9f5b2921fc9178df56a782d33bf4c7f790ef30feec9f0",
+    "rf4_helper_6/start_check.ps1": "7ff9ba577f8e70be463245a2a4ee42ebe0656bb0844a36e91d123895fa0f4e5e"
+  },
+  "ApprovalRecord": {
+    "file": "ap4.json",
+    "sha256": "ee60909ff9a9f7be7102d1bfc94e246d3b07b7b3c84d1964414cdd5eadc0f6b2",
+    "manifest": "6f6e3bac2e5df4d5c1ff6583104682b71715dae01121c70465e1e73012fee3a9"
+  },
+  "TestedOnTheOwnersPC": {
+    "how": "on a practice folder, as if offline, with tool-v4's stand-in in Nethermind's place. A guard ended the rehearsal if anything tried to start a program named nethermind; nothing did. Practice records marked as no approval were used",
+    "cases": [
+      "online: stopped, approval unused",
+      "a wrong code: stopped, approval unused",
+      "a good run with two typing mistakes: passed",
+      "the same approval again: refused",
+      "a probe that fails: reported, approval used",
+      "too little memory: not started, approval unused",
+      "a second try of that with enough memory: passed"
+    ],
+    "foundAndFixed": "the first version mistook the runner's own ledger for a foreign file, which would have blocked a second try",
+    "changedAfterwards": "one comment only"
+  },
+  "Status": "Not part of tool-v4. It runs from the stick, and its log holds its own SHA-256"
+}

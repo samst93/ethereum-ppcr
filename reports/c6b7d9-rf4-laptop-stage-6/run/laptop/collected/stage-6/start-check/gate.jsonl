@@ -1,0 +1,6 @@
+{"epoch": 1797388873.245, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]]}
+{"epoch": 1797388873.648, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]], "note": "the last check before a start"}
+{"epoch": 1797388875.256, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]]}
+{"epoch": 1797388876.915, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]], "note": "the last check before a start"}
+{"epoch": 1797388877.265, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]]}
+{"epoch": 1797388879.257, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 313013, 1181, 159]]}

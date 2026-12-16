@@ -1,0 +1,10 @@
+21:41:02  C6B7D9 RF4, start-check: checking everything before it starts ...
+21:41:04  The checks passed.
+21:41:04  Checking that the laptop is offline ...
+21:41:12  Offline: every check passed 5 times, and the full check passed.
+21:41:16  nethermind.exe --version: passed after 3.0 s
+21:41:17  nethermind.exe --help: passed after 1.0 s
+21:41:17  Final checks ...
+21:41:20  Final checks took 0:02.
+21:41:20  
+21:41:20  FINISHED. Keep the laptop offline, and copy the folder start-check-20261216T024102Z to the USB stick.

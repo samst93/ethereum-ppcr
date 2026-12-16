@@ -1,0 +1,72 @@
+﻿PPCR RF4, stage 6: the client start check (approval AP4)
+Nethermind starts for the first time, twice: once to show its version, once to show its help text. It imports nothing.
+This takes about 5 minutes, and at most 15. Leave the stick in, and do not close this window.
+Started 2026-12-15 21:36:15; PowerShell 5.1.26100.6899; helper 7FF9BA577F8E70BE463245A2A4EE42EBE0656BB0844A36E91D123895FA0F4E5E
+
+Make sure that Wi-Fi and Bluetooth are OFF and that no network cable is plugged in. If the check sees a network, RF4 is over.
+Close the programs you do not need (browsers, games, office programs). Leave the antivirus programs on.
+Memory available now: 7.3 of 16.4 GB. Last started at 2026-12-15T21:42:09Z.
+The tools and the configuration are the approved ones (checked by Windows itself).
+
+== What is on the laptop: unchanged, and no database
+PASS: 282 files checked, 0 problems
+   done
+
+== The saved Wi-Fi networks
+Saved on this laptop: 0 (netsh exit code 1; it says: Profiles on interface Wi-Fi: / Group policy profiles (read only) /     <None> / User profiles /     <None>)
+
+== Is the laptop offline?
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out E:\RF4_STAGE6_20261215-213615\offline_check.json
+The laptop is offline: confirmed at 2026-12-16T02:36:33Z.
+   done
+
+== Windows' network logs since the laptop went offline
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_netevents.py --since 2026-12-15T22:18:00Z --out E:\RF4_STAGE6_20261215-213615\network_events.json
+NO_CONNECTION_FOUND connections: 0
+   done
+
+== Your approval record
+
+== The record, checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest E:\RF4_APPROVAL_AP4\APPROVALS_MANIFEST_ap4.json --root approvals
+PASS: 1 files checked, 0 problems
+   done
+It says: AP4, given at 2026-12-16T02:05:08Z. Your words: "Yes, I approve AP4"
+
+Now type the code from Claude's message: 8 groups of 8 characters. Press Enter after each group.
+Capital or small letters are both fine. 0 is always the number zero. If a group is wrong, you can type it again.
+The code is complete.
+Start the check now? Nethermind will start twice, offline. -> y
+
+If your antivirus shows a message, do not change anything there. Take a picture of it, and let this go on.
+
+== The client start check
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner.py start-check --config config\rf4_config.json --approval approvals\ap4.json --sha256 ee60909ff9a9f7be7102d1bfc94e246d3b07b7b3c84d1964414cdd5eadc0f6b2 --no-message-box
+21:41:02  C6B7D9 RF4, start-check: checking everything before it starts ...
+21:41:04  The checks passed.
+21:41:04  Checking that the laptop is offline ...
+21:41:12  Offline: every check passed 5 times, and the full check passed.
+21:41:16  nethermind.exe --version: passed after 3.0 s
+21:41:17  nethermind.exe --help: passed after 1.0 s
+21:41:17  Final checks ...
+21:41:20  Final checks took 0:02.
+21:41:20  
+21:41:20  FINISHED. Keep the laptop offline, and copy the folder start-check-20261216T024102Z to the USB stick.
+   done
+
+Files the two probes left in their own folders, which stay on the laptop: 0
+The folder dotnet-extract: 596 files
+The folder data: not there
+  nethermind --version  worked, in 3.0 seconds
+  nethermind --help     worked, in 1.0 seconds
+  offline the whole time: yes, with complete records
+
+== Summary
+  ok      What is on the laptop: unchanged, and no database
+  ok      Is the laptop offline?
+  ok      Windows' network logs since the laptop went offline
+  ok      The record, checked against its list
+  ok      The client start check
+  Nethermind started and answered both times. Claude checks the details.
+Finished 2026-12-15 21:41:20. Either way, eject the stick and bring it back to the PC where Claude works.
+Leave the laptop OFFLINE and plugged in.

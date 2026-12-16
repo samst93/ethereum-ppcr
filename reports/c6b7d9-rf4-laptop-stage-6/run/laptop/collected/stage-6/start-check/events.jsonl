@@ -1,0 +1,14 @@
+{"epoch": 1797388873.244, "utc": "2026-12-16T02:41:13Z", "event": "phase", "phase": "B"}
+{"epoch": 1797388873.245, "utc": "2026-12-16T02:41:13Z", "event": "containmentEstablished"}
+{"epoch": 1797388873.245, "utc": "2026-12-16T02:41:13Z", "event": "watcherStart", "pid": 6392}
+{"epoch": 1797388873.446, "utc": "2026-12-16T02:41:13Z", "event": "phase", "phase": "C"}
+{"epoch": 1797388873.447, "utc": "2026-12-16T02:41:13Z", "event": "admission", "run": "The client start check", "admitted": true, "problems": []}
+{"epoch": 1797388873.652, "utc": "2026-12-16T02:41:13Z", "event": "lastCheck", "run": "probe-version", "gatePassed": true, "power": {"mains": true, "batteryPercent": 100}, "memory": {"available": 7406276608, "physicalTotal": 16369414144, "commit": 12954652672, "commitLimit": 31938670592, "commitShare": 0.40561}, "dataFolder": 0, "free": 330246811648, "reserve": 0, "refused": null}
+{"epoch": 1797388873.686, "utc": "2026-12-16T02:41:13Z", "event": "processStart", "run": "probe-version", "pid": 14160, "at": 1797388873.686, "created": 1797388873.449}
+{"epoch": 1797388876.69, "utc": "2026-12-16T02:41:16Z", "event": "exit", "run": "probe-version", "exitCode": 0}
+{"epoch": 1797388876.692, "utc": "2026-12-16T02:41:16Z", "event": "admission", "run": "The client start check", "admitted": true, "problems": []}
+{"epoch": 1797388876.919, "utc": "2026-12-16T02:41:16Z", "event": "lastCheck", "run": "probe-help", "gatePassed": true, "power": {"mains": true, "batteryPercent": 100}, "memory": {"available": 7264620544, "physicalTotal": 16369414144, "commit": 12963155968, "commitLimit": 31938670592, "commitShare": 0.405877}, "dataFolder": 0, "free": 329989914624, "reserve": 0, "refused": null}
+{"epoch": 1797388876.952, "utc": "2026-12-16T02:41:16Z", "event": "processStart", "run": "probe-help", "pid": 24560, "at": 1797388876.952, "created": 1797388876.693}
+{"epoch": 1797388877.957, "utc": "2026-12-16T02:41:17Z", "event": "exit", "run": "probe-help", "exitCode": 0}
+{"epoch": 1797388877.989, "utc": "2026-12-16T02:41:17Z", "event": "phase", "phase": "E"}
+{"epoch": 1797388880.041, "utc": "2026-12-16T02:41:20Z", "event": "finalChecksDone"}

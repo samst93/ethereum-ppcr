@@ -1,0 +1,96 @@
+{
+  "name": "probe-help",
+  "exe": "nethermind.exe",
+  "args": [
+    "--help"
+  ],
+  "pid": 24560,
+  "firstBlock": null,
+  "target": null,
+  "startEpoch": 1797388876.952,
+  "startUTC": "2026-12-16T02:41:16Z",
+  "exitEpoch": 1797388877.954,
+  "exitCode": 0,
+  "firstProgress": null,
+  "lastProgress": null,
+  "lastBlock": null,
+  "importDone": null,
+  "importError": null,
+  "archiveEnds": {},
+  "stop": null,
+  "forced": null,
+  "problems": [],
+  "bundleExtractDir": "C:\\PPCR_C6B7D9_RF4\\dotnet-extract",
+  "stdoutBytes": 188952,
+  "stderrBytes": 0,
+  "logCounts": {
+    "network": 12,
+    "exception": 0,
+    "invalid": 10,
+    "warn": 5,
+    "era": 3,
+    "shutdown": 5
+  },
+  "logFirst": {
+    "network": [
+      "--ethstats-contact, --EthStats.Contact <value>                                                                                    The node owner contact details displayed on Ethstats. Defaults to `hello@nethermind.io`.",
+      "--ethstats-enabled, --EthStats.Enabled <value>                                                                                    Whether to use Ethstats publishing. Defaults to `false`.",
+      "--ethstats-name, --EthStats.Name <value>                                                                                          The node name displayed on Ethstats. Defaults to `Nethermind`.",
+      "--ethstats-secret, --EthStats.Secret <value>                                                                                      The Ethstats secret. Defaults to `secret`.",
+      "--ethstats-sendinterval, --EthStats.SendInterval <value>                                                                          The stats update interval, in seconds. Defaults to `15`.",
+      "--ethstats-server, --EthStats.Server <value>                                                                                      The Ethstats server URL. Defaults to `ws://localhost:3000/api`.",
+      "--flatdb-trienodelogenabled, --FlatDb.TrieNodeLogEnabled <value>                                                                  Write trie nodes (StateTopNodes, StateNodes and StorageNodes; FallbackNodes stays direct) through an append-only trie node log (with an in-memory index) that is merged in",
+      "--network-enableexternalipresolution, --Network.EnableExternalIpResolution <value>                                                Whether to resolve missing external IPv4 and IPv6 addresses available on active local interfaces through public HTTPS services. Disable this for restricted networks; expl",
+      "--network-enableupnp, --Network.EnableUPnP <value>                                                                                Whether to enable automatic port forwarding via UPnP. Defaults to `false`.",
+      "--network-externalip, --Network.ExternalIp <value>                                                                                The primary external IP address used for the legacy enode string, discovery, and peer filtering. Missing IPv4 or IPv6 addresses are resolved independently when `EnableExt"
+    ],
+    "exception": [],
+    "invalid": [
+      "--blocks-blockprocessingtimeoutms, --Blocks.BlockProcessingTimeoutMs <value>                                                      The longest a single block may take to process, in milliseconds. It is checked between transactions and as the next block starts, so a single long transaction or the fina",
+      "--flatdb-archiveproofcheckpointintervallog2, --FlatDb.ArchiveProofCheckpointIntervalLog2 <value>                                  Checkpoint interval for the archive proof commitments, as a power of two blocks, the same at every trie depth. Smaller means faster cold proofs and more disk. Accepted ra",
+      "--flatdb-archiveproofdiscardmismatchedlayout, --FlatDb.ArchiveProofDiscardMismatchedLayout <value>                                Delete the archive proof commitment columns and rebuild them when they were written under a different layout than this node is configured for (another checkpoint interval",
+      "--flatdb-archiveproofepochlog2, --FlatDb.ArchiveProofEpochLog2 <value>                                                            Epoch of the archive proof commitment rows, as a power of two blocks. Rows are keyed by epoch so a whole epoch can be dropped in one range delete; every epoch starts with",
+      "Invalid entries are logged and ignored. Defaults to `[]`.",
+      "Invalid entries are logged and ignored. Defaults to `[]`.",
+      "--mcp-tlscertificatepath, --Mcp.TlsCertificatePath <value>                                                                        Path to the PEM-encoded TLS certificate served by the MCP listener; further certificates in the file are sent as the chain. Required in remote mode; on a loopback `Host` ",
+      "\"invalid params\" (-32602) error. Set to 0 to disable the limit. Defaults to `10000`.",
+      "--sync-reconstructfinalizedstatefromblockaccesslists, --Sync.ReconstructFinalizedStateFromBlockAccessLists <value>                Whether to catch up consensus-finalized blocks by applying their EIP-7928 block access lists instead of executing them. State and receipts roots are verified; unfinalized",
+      "--tracestore-addressindexreset, --TraceStore.AddressIndexReset <value>                                                            Whether to reset only the trace-address index on startup. Use once after checkpoint invalidation, then disable it. Defaults to `false`."
+    ],
+    "warn": [
+      "-l, --log <level>                                                                                                                 Log level (severity). Allowed values: off, trace, debug, info, warn, error.",
+      "--healthchecks-lowstoragespacewarningthreshold, --HealthChecks.LowStorageSpaceWarningThreshold <value>                            The percentage of available disk space below which a warning is displayed. `0` to disable. Defaults to `5`.",
+      "\"pretext\": \"Health Check Status :warning:\",",
+      "--mcp-tlscertificatepath, --Mcp.TlsCertificatePath <value>                                                                        Path to the PEM-encoded TLS certificate served by the MCP listener; further certificates in the file are sent as the chain. Required in remote mode; on a loopback `Host` ",
+      "--sendpolicy-warnonly, --SendPolicy.WarnOnly <value>                                                                              Whether to log a transaction that breaks a rule and submit it anyway. Defaults to `false`."
+    ],
+    "era": [
+      "--era-from, --Era.From <value>                                                                                                    Block number to import/export from. Defaults to `0`.",
+      "--era-importdirectory, --Era.ImportDirectory <value>                                                                              Directory of era1 archives to be imported. Defaults to `null`.",
+      "--era-to, --Era.To <value>                                                                                                        Block number to import/export to. Defaults to `0`."
+    ],
+    "shutdown": [
+      "--flatdb-trienodelogdrainonshutdown, --FlatDb.TrieNodeLogDrainOnShutdown <value>                                                  Merge the whole trie node log into RocksDB at shutdown. The log otherwise persists across restarts, keeping its deduplication window; mainly for debugging. Defaults to `f",
+      "--healthchecks-lowstoragespaceshutdownthreshold, --HealthChecks.LowStorageSpaceShutdownThreshold <value>                          The percentage of available disk space below which Nethermind shuts down. `0` to disable. Defaults to `1`.",
+      "--init-keepdevwalletinmemory, --Init.KeepDevWalletInMemory <value>                                                                Whether to create session-only accounts and delete them on shutdown. Defaults to `false`.",
+      "--receipt-deferredpersistence, --Receipt.DeferredPersistence <value>                                                              Whether receipt, canonical transaction-index, block-body, and block-access-list writes are persisted by a background writer instead of synchronously on the block-processi",
+      "--sync-exitonsynced, --Sync.ExitOnSynced <value>                                                                                  Whether to shut down Nethermind once sync is finished. Defaults to `false`."
+    ]
+  },
+  "option": "--help",
+  "seconds": 1.0,
+  "createdFiles": [],
+  "databaseCreated": false,
+  "timedOut": false,
+  "passed": true,
+  "firstLines": [
+    "Description:",
+    "Nethermind Ethereum execution client",
+    "",
+    "Usage:",
+    "nethermind [<command>] [options]",
+    "",
+    "Arguments:",
+    "<command>  A standalone command to run instead of the node. Runs only that command and exits; an unknown name lists what is available."
+  ]
+}

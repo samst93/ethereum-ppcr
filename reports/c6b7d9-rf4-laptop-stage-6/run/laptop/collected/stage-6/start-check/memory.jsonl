@@ -1,0 +1,6 @@
+{"epoch": 1797388873.245, "memory": {"available": 7408934912, "physicalTotal": 16369414144, "commit": 12948672512, "commitLimit": 31938670592, "commitShare": 0.405423}}
+{"epoch": 1797388873.647, "memory": {"available": 7406276608, "physicalTotal": 16369414144, "commit": 12954652672, "commitLimit": 31938670592, "commitShare": 0.40561}, "reason": "the last check before a start"}
+{"epoch": 1797388875.24, "memory": {"available": 7207288832, "physicalTotal": 16369414144, "commit": 13022625792, "commitLimit": 31938670592, "commitShare": 0.407739}, "node": {"workingSet": 49967104, "peakWorkingSet": 264667136, "private": 38064128, "commit": 38064128, "pageFaults": 75672}}
+{"epoch": 1797388876.915, "memory": {"available": 7264620544, "physicalTotal": 16369414144, "commit": 12963155968, "commitLimit": 31938670592, "commitShare": 0.405877}, "reason": "the last check before a start"}
+{"epoch": 1797388877.249, "memory": {"available": 7233445888, "physicalTotal": 16369414144, "commit": 13014609920, "commitLimit": 31938670592, "commitShare": 0.407488}, "node": {"workingSet": 45432832, "peakWorkingSet": 45432832, "private": 38064128, "commit": 38064128, "pageFaults": 11801}}
+{"epoch": 1797388879.257, "memory": {"available": 7257038848, "physicalTotal": 16369414144, "commit": 12934230016, "commitLimit": 31938670592, "commitShare": 0.404971}}

@@ -1,0 +1,6 @@
+{"epoch": 1797388873.245, "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 330246811648, "power": {"mains": true, "batteryPercent": 100}, "disk": {"secPerRead": 0.0, "secPerWrite": 0.0, "queueLength": 0.0, "readBytesPerSec": 0.0, "writeBytesPerSec": 0.0}, "cpu": {"share": null}}
+{"epoch": 1797388873.446, "reason": "admission check", "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 330246811648}
+{"epoch": 1797388873.647, "reason": "the last check before a start", "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 330246811648}
+{"epoch": 1797388876.692, "reason": "admission check", "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 329989914624}
+{"epoch": 1797388876.914, "reason": "the last check before a start", "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 329989914624}
+{"epoch": 1797388880.041, "reason": "admission check", "folder": {"allocated": 0, "bytes": 0, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, "free": 329754730496}
