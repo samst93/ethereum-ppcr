@@ -1,0 +1,19 @@
+{
+ "tests": [
+  {
+   "name": "finding_sessions",
+   "passed": false,
+   "note": "nothing of them enters an ordinary estimate: got {'import error': ('IMPORT_REJECTED', 'used', {1: 2.0, 2: 1.0}), 'wrong state root': ('VALIDITY_FAILED', 'used', {1: 2.0, 2: 2.0, 3: 1.0, 4: 2.0})}, want {'import error': True, 'wrong state root': True}\nTraceback (most recent call last):\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 493, in main\n    note = t() or \"\"\n           ~^^\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 224, in finding_sessions\n    eq(\"nothing of them enters an ordinary estimate\", got, {\"import error\": True, \"wrong state root\": True})\n    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: nothing of them enters an ordinary estimate: got {'import error': ('IMPORT_REJECTED', 'used', {1: 2.0, 2: 1.0}), 'wrong state root': ('VALIDITY_FAILED', 'used', {1: 2.0, 2: 2.0, 3: 1.0, 4: 2.0})}, want {'import error': True, 'wrong state root': True}\n"
+  },
+  {
+   "name": "import_time_accounts",
+   "passed": false,
+   "note": "got and want, for an archive that spans a gap and for a session that is not used: (19142.791666666664, 19141.694444444445), (17719.40253164557, 19151.427848101266)\nTraceback (most recent call last):\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 493, in main\n    note = t() or \"\"\n           ~^^\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 249, in import_time_accounts\n    assert abs(gap[0] - gap[1]) < 1e-3 and abs(hole[0] - hole[1]) < 1e-3, \"got and want, for an archive that spans a gap and for a session that is not used: %s, %s\" % (gap, hole)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: got and want, for an archive that spans a gap and for a session that is not used: (19142.791666666664, 19141.694444444445), (17719.40253164557, 19151.427848101266)\n"
+  },
+  {
+   "name": "launch_checks",
+   "passed": false,
+   "note": "the import's last check could not be made: got 'CONTAINED', want 'NOT_ESTABLISHED'\nTraceback (most recent call last):\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 493, in main\n    note = t() or \"\"\n           ~^^\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 283, in launch_checks\n    eq(\"the import's last check could not be made\", again([dict(x, passed=None) if i == last[0] else x for i, x in enumerate(lines)]), \"NOT_ESTABLISHED\")\n    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the import's last check could not be made: got 'CONTAINED', want 'NOT_ESTABLISHED'\n"
+  }
+ ]
+}

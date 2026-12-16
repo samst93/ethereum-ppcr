@@ -1,0 +1,65 @@
+d1                     PASS  15.0 s
+rule                   PASS  38.4 s
+real parts             PASS  16.6 s
+time limit             PASS  30.6 s
+gate fails             PASS  12.9 s
+adapter transmits      PASS  13.3 s
+battery comes back     PASS  23.7 s
+battery brief          PASS  21.3 s
+battery stays          PASS  24.9 s
+disk reserve           PASS   7.5 s
+memory missing         PASS  17.9 s
+import error           PASS   8.0 s
+node exits             PASS   6.8 s
+stall                  PASS  15.7 s
+passes target          PASS  15.0 s
+forced stop            PASS  22.1 s
+wrong state root       PASS  11.8 s
+approvals              PASS   5.6 s
+reconnected            PASS  12.9 s
+not offline            PASS  33.9 s
+owner stops waiting    PASS   8.3 s
+late start             PASS  20.4 s
+sleeps                 PASS  13.0 s
+closed window          PASS  22.8 s
+TV4-01 start check first PASS  16.3 s
+TV4-02 gate            PASS   6.5 s
+TV4-02 watcher         PASS   6.1 s
+TV4-02 owner           PASS   6.1 s
+TV4-02 power           PASS  19.3 s
+TV4-02 deadline        PASS  31.3 s
+TV4-02 query           PASS  10.5 s
+TV4-02 probe           PASS   2.4 s
+TV4-03 final gate      PASS  12.2 s
+TV4-03 final counters  PASS  12.5 s
+TV4-03 final unmade    PASS  12.4 s
+TV4-05 query overshoot PASS  27.7 s
+TV4-06 crash           PASS   9.2 s
+TV4-08 node unreadable PASS  12.9 s
+TV4-10 first block     PASS  32.9 s
+TV4-11 job object      PASS   6.2 s
+fault deadline         PASS  15.2 s
+F8-01 import           PASS  10.0 s
+F8-01 query            PASS  12.6 s
+F8-01 probe            PASS   2.4 s
+F8-01 comes back       PASS  12.8 s
+F8-02 memory           PASS  16.5 s
+F8-02 mains            PASS  13.6 s
+F8-02 disk             PASS   5.2 s
+F8-03 review pause     PASS  32.7 s
+F8-03 start check      PASS   9.2 s
+F8-06 unknown failure  PASS   9.9 s
+F8-Q4 changed tools    PASS  33.2 s
+node refused           PASS  15.7 s
+stuck window           PASS  16.4 s
+runner fault           PASS   9.9 s
+watcher finds          PASS   9.7 s
+silent watcher         PASS   9.4 s
+start check finds      PASS   5.8 s
+start check            PASS   3.4 s
+start check exit code  PASS   4.0 s
+start check timeout    PASS  10.3 s
+start check database   PASS   3.5 s
+dry run                PASS   4.4 s
+owner stops            PASS   9.9 s
+runner test: 64 cases, 0 failed

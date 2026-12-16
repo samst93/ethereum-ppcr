@@ -1,0 +1,1143 @@
+--- freeze-8/SHA256SUMS.txt
++++ freeze-9/SHA256SUMS.txt
+@@ -2,31 +2,31 @@
+ e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06  ppcr_c6b7d9_p1b_gate.py
+ a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be  ppcr_c6b7d9_pilot_ctrlc.py
+ 24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8  ppcr_c6b7d9_pilot_netwatch.py
+-af9845fecae53a003cef676359d7ce8e5a0c131f5ea8ca08e2066b85e6798197  ppcr_c6b7d9_rf4_approval.py
++7ff008cd13957dec14c214e3333ac1f0e2991dcf0aafd2456f3902c349f92b9e  ppcr_c6b7d9_rf4_approval.py
+ bb348c38f5b54e154a031af5e83cdae8be379d241921a0056dcb3ed3a3cf6c1b  ppcr_c6b7d9_rf4_check.py
+ 121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51  ppcr_c6b7d9_rf4_collect.py
+-87170ba7a4c1f833a331e0bb7427d2463dc61ea27998f76a1aca12bb0962ab03  ppcr_c6b7d9_rf4_common.py
++2da326e4d69db9921621b014765c84c93e503a795ec8a9d080c8e802b98d4cc4  ppcr_c6b7d9_rf4_common.py
+ c652e2162466f9e83336ae8e63ad1efccb6017c171cde5241849beddc04ff90d  ppcr_c6b7d9_rf4_dummy_node.py
+-81828147a0cc9a898f09af88de2f0265869280172b36c93abd2d2b83f68be655  ppcr_c6b7d9_rf4_evaluate.py
+-78f14cf699304a4063607b17d3c965cc9f269d108cd79e4e976a443df0ea556d  ppcr_c6b7d9_rf4_evaluate_test.py
++b444608f14547d49aeb6f477ad97dfd81f7f3560592f12f298305679dc0fccfa  ppcr_c6b7d9_rf4_evaluate.py
++5fb62a4fd9e858b5fad68f7b130e719ba427f970d055ebd91289652a3575b2d8  ppcr_c6b7d9_rf4_evaluate_test.py
+ a70bc187ed1ed840e75d84f6139e2b4f2921692fcb8cfd46838697515fcf561c  ppcr_c6b7d9_rf4_keccak.py
+ 6b1a08859d913956b0b797e92d078d21c8ac42b862b6533508fea82e2fceb4cb  ppcr_c6b7d9_rf4_kit.py
+ 75f42a9b5233ef0341706fb1c0717adf6abac72ae3201cdf52dc9d329f66e9c6  ppcr_c6b7d9_rf4_kit_test.py
+ fd1eed10cb4743f6f26024b2090d4cb29129a389555d60ceba4d266cba14001a  ppcr_c6b7d9_rf4_lib.py
+-8753a55fa331745c06797ba95985b25625c574d229c267f03e3cc633702b15e8  ppcr_c6b7d9_rf4_monitor.py
++8376599ea04dcdfd8b55fe30639675e7360e6cd3602208a33f6d7f4a0c9835fb  ppcr_c6b7d9_rf4_monitor.py
+ 016e6550925281bc9de7a7d8c4d0be03f815aafc62e9484d28cf8f4dbd3eb729  ppcr_c6b7d9_rf4_netevents.py
+ e151345325985c9ccf3e62238dc37076560fc7303a4506803a9cd6a07236c7a7  ppcr_c6b7d9_rf4_node.py
+-5cde1858040fc58a04dee7549a296895b87eb9b16aac19d1e45b8994426f59d4  ppcr_c6b7d9_rf4_parts_test.py
+-c2cf76ba0a9d742ac46dca5216ab8b4af389ead92e39e6c18803febc0b57c853  ppcr_c6b7d9_rf4_patched_runner.py
++3a2d05e1c407b97996207d62dbe61c4a96496575e221cafb81d824dbf239610b  ppcr_c6b7d9_rf4_parts_test.py
++0fb086b43633916d6402d5fa3762ceb755fcc1ec0ee64ff715f0a27ed5dc0f9d  ppcr_c6b7d9_rf4_patched_runner.py
+ 1fec1709b1254a0e5ca01dd3245982cfd64640bf38c2a16ed3d70755bdb788ea  ppcr_c6b7d9_rf4_pe.py
+ de063c82beb6aa99ab3c63f486079b3085e24c4cb475b09c03bb4512ce79b112  ppcr_c6b7d9_rf4_prepare.py
+ 4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56  ppcr_c6b7d9_rf4_python_record.py
+ f35b33213d48d0bb21b4d6c5f6b0e41ed97d3a26f6721117d0e98a0d6b7f90d6  ppcr_c6b7d9_rf4_query.py
+-24acc4ea79a9746dce711c5992ce97c895899f0354abff9676d9cc2cd46bc0c2  ppcr_c6b7d9_rf4_runner.py
+-d3ce026d9353c177245d91837ebc9f0824fbd2b42a68b758f665e87d73634173  ppcr_c6b7d9_rf4_runner_test.py
++d4519cf2865331102ce0ca4caf3750000aaf6fc8fa5396ff372567d18f68e5ff  ppcr_c6b7d9_rf4_runner.py
++927c1ee2270ddbc23e206e8d1567adec2bdf0cdc51238364bae4a5e63e891245  ppcr_c6b7d9_rf4_runner_test.py
+ 31d10de1e0bbf7cf0be095013584ceaba461678c54709f35e014a601bdad239c  ppcr_c6b7d9_rf4_setup.py
+ db9679deef19ab1e04e07ae1360764149aa1a37d84ee79f7acb029d6c84d94f4  ppcr_c6b7d9_rf4_stage.py
+ 396db3c68a22f4c3796cddf40331acb4d95c0483d02e09ebb978c95f35d5a88c  ppcr_c6b7d9_rf4_sysread.py
+ e83ff47b37e4afe03e6570c982cebbb6f07476d96d408f5731fe66bc8f42bdc5  ppcr_c6b7d9_rf4_target.py
+ c562839e03f22d9555e7e54787d2b0627baffeeb8f4ac5ccaa92aa186439de7f  ppcr_c6b7d9_rf4_testkit.py
+-ee0228ce8cfdeb244cdb623d5e4395b9918df3026e78fa1a271b51b97729465f  ppcr_c6b7d9_rf4_tool_v4_notes.md
++aab9f921b17dcd3c19087d4a7c6873ab0998b5f653fd973dfa6cc74c585c60b3  ppcr_c6b7d9_rf4_tool_v4_notes.md
+--- freeze-8/ppcr_c6b7d9_rf4_approval.py
++++ freeze-9/ppcr_c6b7d9_rf4_approval.py
+@@ -6,10 +6,13 @@
+ 
+ Usage: python -I ppcr_c6b7d9_rf4_approval.py --kind AP4|AP5|AP6 --tool-sums HASH --config rf4_config.json
+            --words "THE OWNER'S WORDS" --given UTC --out NEW.json [--session N --target D1|rule] [--ap6 HASH]
+-           [--first-block N [--session-evaluation FILE]] [--events-evaluated-until UTC --evaluation FILE]
++           [--first-block N] [--session-evaluation FILE] [--compatibility-assessment FILE]
++           [--events-evaluated-until UTC --evaluation FILE]
+ 
+---first-block: if the head is known, only its next block is accepted. After a session that did not read the head, it needs
+---session-evaluation, Claude's written evaluation of that session. --events-evaluated-until and --evaluation, after a suspension
++--session-evaluation: Claude's written evaluation of what came before. It is needed after a session or a start check whose
++containment evidence is not whole, and for --first-block after a session that did not read the head. If the head is known,
++only its next block is accepted. --compatibility-assessment: Claude's written assessment, once a node has run, of whether the
++client start check still holds for tools or a configuration that changed since. --events-evaluated-until and --evaluation, after a suspension
+ for a reconnection (plan section 8): both only once Claude has evaluated the case in writing.
+ """
+ import argparse
+@@ -31,6 +34,7 @@
+     ap.add_argument("--ap6")
+     ap.add_argument("--first-block", type=int)
+     ap.add_argument("--session-evaluation")
++    ap.add_argument("--compatibility-assessment")
+     ap.add_argument("--events-evaluated-until")
+     ap.add_argument("--evaluation")
+     a = ap.parse_args()
+@@ -38,8 +42,6 @@
+         ap.error("AP5 is for one session: --session and --target")
+     if a.target == "rule" and not a.ap6:
+         ap.error("a session past D1 needs the AP6 record's SHA-256: --ap6")
+-    if a.session_evaluation and a.first_block is None:
+-        ap.error("--session-evaluation goes with --first-block")
+     if bool(a.events_evaluated_until) != bool(a.evaluation):
+         ap.error("an evaluation of the network logs needs both its time and its written record")
+     if not a.words.strip():
+@@ -48,6 +50,7 @@
+            "PlanSha256": C.PLAN_SHA256, "ClarificationsSha256": C.CLARIFICATIONS_SHA256, "ToolSumsSha256": C.clean_hash(a.tool_sums),
+            "ConfigSha256": C.sha256_file(a.config), "Ap6Sha256": C.clean_hash(a.ap6) if a.ap6 else None, "FirstBlock": a.first_block,
+            "SessionEvaluationSha256": C.sha256_file(a.session_evaluation) if a.session_evaluation else None,
++           "CompatibilityAssessmentSha256": C.sha256_file(a.compatibility_assessment) if a.compatibility_assessment else None,
+            "EventsEvaluated": {"untilUTC": a.events_evaluated_until, "recordSha256": C.sha256_file(a.evaluation)} if a.evaluation else None,
+            "OwnerWords": a.words.strip(), "GivenUTC": a.given, "RecordedUTC": C.utc(),
+            "Covers": {"AP4": "tool-v4's pin, the configuration and the client start check", "AP6": "going past decision point D1",
+--- freeze-8/ppcr_c6b7d9_rf4_common.py
++++ freeze-9/ppcr_c6b7d9_rf4_common.py
+@@ -164,13 +164,20 @@
+     return res
+ 
+ 
+-# The gate's failures that say a check could not be made, not that it saw something (CL-1).
++LAST_CHECK = "the last check before a start"           # how gate.jsonl marks the reading that a start depends on (F8-01)
++
++# What the gate's failures say: that a check could not be made (CL-1), or that it saw a violation (IC5).
+ UNMADE = ("a check could not be made", "A1 the transmit counters around the attempts could not be compared", "the transmit counters could not be read")
+-
+-
+-def saw_violation(failures):
+-    """Whether a gate reading's failures hold an observed violation. A failure this list does not know counts as one."""
+-    return any(not f.startswith(UNMADE) for f in failures)
++VIOLATIONS = ("P1 interface up", "P2 default route that can carry traffic", "P3 DNS server on an interface that is up", "P4 Windows would send",
++              "A1 documentation address", "A1 a hardware network interface transmitted", "transmit counters changed")
++
++
++def gate_says(failures):
++    """"violation": one was observed. "unmade": the check could not be made. "unknown": a text neither list knows, or none at
++    all. An unknown failure stops everything, as a violation does, but proves none: NOT_ESTABLISHED until it is explained."""
++    if any(f.startswith(VIOLATIONS) for f in failures):
++        return "violation"
++    return "unmade" if failures and all(f.startswith(UNMADE) for f in failures) else "unknown"
+ 
+ 
+ class JsonLines:
+--- freeze-8/ppcr_c6b7d9_rf4_evaluate.py
++++ freeze-9/ppcr_c6b7d9_rf4_evaluate.py
+@@ -38,6 +38,7 @@
+ SLEEP_EVENTS = {42: "sleep", 107: "resume", 506: "standby", 507: "end of standby", 1: "resume"}     # Windows' System log
+ SESSION_ORDER = ["INVALID", "IMPORT_REJECTED", "VALIDITY_FAILED", "INCOMPLETE", "MEASURED_TO_CAP", "MEASURED"]
+ GOOD = ("MEASURED", "MEASURED_TO_CAP")
++FINDINGS = ("IMPORT_REJECTED", "VALIDITY_FAILED")
+ P2_WINDOW_SECONDS = 23.25 * 3600      # used only to show a number of sessions: a 24-hour session's import window
+ P2_ARCHIVES = 550               # archives 0 to 549
+ C5I_SHA256 = "4066e483ea842e668cb032dc595170596b3f584dc2b3dc5bfd638dae3a1fddb6"       # the record plan R4 names (section 3)
+@@ -97,7 +98,8 @@
+                 failed.append("transmit counters changed by %s" % C.utc(g["epoch"]))
+                 break
+         final = phase_e.get("gate") or {}
+-        if final and not final.get("passed") and C.saw_violation(final.get("failures") or ["?"]):
++        says = C.gate_says(final.get("failures") or []) if final and not final.get("passed") else None
++        if says == "violation":
+             failed.append("the final gate check failed")
+         if phase_e.get("countersChanged"):
+             failed.append("transmit counters changed by the end")
+@@ -119,6 +121,10 @@
+             why.append("%d pauses of more than %d s between gate readings, the longest %.0f s" % (len(long), GATE_GAP, max(x[0] for x in long)))
+         if any(g.get("passed") is None and not g.get("note") for g in self.gate):
+             why.append("gate readings that could not be made")
++        odd = [g for g in self.gate if g.get("unexplained")]
++        if odd or says == "unknown":
++            why.append("a gate failure that is not explained: %s" % ("; ".join(odd[0]["failures"] if odd else final.get("failures") or ["no reason was given"]))[:200])
++        why += self.unchecked_starts()
+         once = sum(1 for g in self.gate if g.get("note"))
+         if once:
+             self.notes.append("%d gate readings were made outside the 2-second rhythm: the last check before a start, or again after one that could not be made" % once)
+@@ -127,6 +133,18 @@
+         if (w or not self.allow_test) and (w.get("status") not in ("NO_FINDINGS", "FINDINGS") or w.get("errors") or (w.get("maxGap") or 99) > GATE_GAP):
+             why.append("the watcher's record is missing or has gaps")
+         return ("NOT_ESTABLISHED", why) if why else ("CONTAINED", [])
++
++    def unchecked_starts(self):
++        """F8-01: every program that ran needs a gate reading of its own, made for its last check just before, that passed."""
++        out, before = [], 0.0
++        for e in self.events:
++            if e["event"] == "processStart":
++                at = e.get("at") or e["epoch"]
++                last = [g for g in self.gate if str(g.get("note")).startswith(C.LAST_CHECK) and before < g["epoch"] <= at + 0.01]
++                if not last or last[-1].get("passed") is not True or at - last[-1]["epoch"] > GATE_GAP:
++                    out.append("%s started without a last gate check that passed" % e.get("run"))
++                before = at                              # one start's check does not stand for the next
++        return out
+ 
+     def ends_wrong(self):
+         """AC5 again, from what the node returned: the archive ends whose hash or state root is not the archive's, or geth's."""
+@@ -144,7 +162,8 @@
+     def evaluate(self):
+         e = self.judge()
+         why = "it ended without its record" if self.rec.get("Status") == "ENDED_ABRUPTLY" else "the runner's own fault ended it" if self.rec.get("Status") == "ERROR" else \
+-            "it is %s" % e["verdict"] if e["verdict"] in ("INVALID", "NOT_RUN") else None
++            "it is %s" % e["verdict"] if e["verdict"] in ("INVALID", "NOT_RUN") else \
++            "it is %s, a finding: its figures need a methodological evaluation first" % e["verdict"] if e["verdict"] in FINDINGS else None
+         return dict(e, eligible=why is None, notEligible=why, findings=e.get("findings", []))
+ 
+     def judge(self):
+@@ -472,9 +491,10 @@
+     return full_geth({e: (r["importMetrics"] or {}).get("seconds") for e, r in rows.items()}, {e: r["databaseBytesAfter"] for e, r in rows.items()})
+ 
+ 
+-def time_model(times, geth, last, measured=None):
++def time_model(times, geth, last, measured=None, estimated=()):
+     """Section 14's time fit on usable archives {archive: seconds}, its checks with CL-12's definitions, and the simpler
+-    ratio model beside it. geth: its seconds for archives 0 to 549; last: K; measured: the import seconds up to K."""
++    ratio model beside it. geth: its seconds for archives 0 to 549; last: K; measured: the import seconds up to K that count
++    as measured; estimated: the archives up to K that those leave out. They take the ratio, like the archives beyond K."""
+     es = sorted(e for e in times if e >= 16)
+     tg, tn = [geth[e] for e in es], [times[e] for e in es]
+     m = {"usable": len(es), "archives": [es[0], es[-1]] if es else None, "flags": [], "notMade": []}
+@@ -484,7 +504,9 @@
+         return m
+     ratio = sum(tn) / sum(tg)
+     done = ratio * sum(geth[:last + 1]) if measured is None else measured
+-    m["ratioModel"] = {"ratio": ratio, "measuredSeconds": done, "import": done + ratio * sum(rest)}
++    below = ratio * sum(geth[e] for e in estimated)
++    m["ratioModel"] = {"ratio": ratio, "numeratorSeconds": sum(tn), "denominatorSeconds": sum(tg), "archives": len(es), "measuredSeconds": done,
++                       "estimatedSecondsUpToK": below, "estimatedSecondsBeyondK": ratio * sum(rest), "import": done + below + ratio * sum(rest)}
+     fit = ols(tg, tn)
+     if fit is None:
+         m["flags"].append("no fit to compare with (too few archives or all the same)")
+@@ -542,16 +564,99 @@
+     return m
+ 
+ 
++def in_spans(ks):
++    """[[first, last], ...] of a set of numbers."""
++    out = []
++    for k in sorted(ks):
++        if out and k == out[-1][1] + 1:
++            out[-1][1] = k
++        else:
++            out.append([k, k])
++    return out
++
++
++def used(e):
++    """Whether a session's measurements may be used in the ordinary estimates."""
++    return e.get("eligible", e["verdict"] in GOOD or e["verdict"] == "INCOMPLETE")
++
++
++def import_time(sessions, evals, last, times):
++    """F8-05: where every second of import time goes. Returns (the account, the archives up to K whose time is not measured whole).
++
++    Each run's import time, from its first progress line to its last, is cut at the archive ends. The measured part of the
++    ratio model holds the pieces up to K (last) that count as measured. The first archive of each run stays in it (R4, section
++    14). A piece that spans a gap (R4, section 7), a session that is not used, and the time after the last whole archive do
++    not count. When several archives end on one progress line, the first one's piece holds the time of all of them."""
++    lim, rows, ranges, short = C.LIMITS, [], [], set()
++    runs = [(i, s, e, s.runs["import"]) for i, (s, e) in enumerate(zip(sessions, evals)) if s.runs.get("import")]
++    first_block = {i: run.get("firstBlock") for i, _, _, run in runs}
++    for i, s, e, run in runs:
++        fp, lp, fb = run.get("firstProgress"), run.get("lastProgress"), run["firstBlock"]
++        end = e.get("head")                                       # the last block this run imported
++        if end is None:
++            end = first_block[i + 1] - 1 if first_block.get(i + 1) else run.get("lastBlock") or e.get("lastBlock") or fb - 1
++        if used(e):
++            ranges.append((fb, end))
++        if not fp or not lp:
++            continue
++        cuts, at, k0 = [(int(k), v["t"]) for k, v in run["archiveEnds"].items()], fp["t"], C.archive_of(fb, lim)
++        for k, t in sorted(cuts) + [(None, lp["t"])]:
++            rows.append({"session": e["session"], "archives": [k0, k0 if k is None else k], "seconds": t - at, "first": not rows or rows[-1]["session"] != e["session"],
++                         "unfinished": k is None, "why": None if used(e) else "nothing of this session is used: %s" % (e.get("notEligible") or e["verdict"])})
++            if used(e) and any(g["from"] < t and g["to"] > at for g in s.gaps):
++                rows[-1]["why"] = "it spans a gap in the records"
++                short |= set(range(k0, rows[-1]["archives"][1] + 1))
++            at, k0 = t, k0 if k is None else k + 1
++    for k in range(last + 1):                                     # whether the sessions that are used imported every block of it
++        a, b = max(1, k * lim["blocksPerArchive"]), C.archive_end(k, lim)
++        if sum(max(0, min(b, y) - max(a, x) + 1) for x, y in ranges) < b - a + 1:
++            short.add(k)
++    short = {k for k in short if k <= last}
++    for r in rows:
++        if r["why"] is None and r["archives"][1] > last:
++            r["why"] = "its archive was not finished"
++        elif r["why"] is None and short & set(range(r["archives"][0], r["archives"][1] + 1)):
++            r["why"] = "another part of its archive does not count as measured"
++
++    def total(rs):
++        return sum(r["seconds"] for r in rs)
++
++    def listed(rs, why):
++        return [{"session": r["session"], "archives": r["archives"], "seconds": r["seconds"], "why": why(r)} for r in rs if r["seconds"]]
++    part = [r for r in rows if r["why"] is None]
++    fitted = [r for r in part if r["archives"][0] == r["archives"][1] >= 16 and r["archives"][0] in times and not r["first"] and not r["unfinished"]]
++    other = [r for r in part if not any(r is x for x in fitted)]
++    return {"definition": "each import run from its first progress line to its last (R4, section 14)", "observedSeconds": total(rows),
++            "observedInSessionsThatAreUsed": total([r for r in rows if not str(r["why"]).startswith("nothing of")]), "measuredPartSeconds": total(part),
++            "leftOutOfTheMeasuredPart": listed([r for r in rows if r["why"]], lambda r: r["why"]),
++            "notInTheRatio": listed(other, lambda r: "archives 0 to 15 are not in the fit" if r["archives"][1] < 16 else "the first of its import run, which may include warm-up"
++                                    if r["first"] else "not one whole archive's own time"),
++            "estimatedUpToK": {"archives": in_spans(short), "how": "the ratio times geth's seconds, because their time was not measured whole"}}, sorted(short)
++
++
++def set_aside(sessions, evals):
++    """F8-04: what the sessions with a finding measured, as it was observed. It enters no estimate."""
++    out = []
++    for s, e in zip(sessions, evals):
++        if e["verdict"] in FINDINGS:
++            run = s.runs["import"]
++            samples = [(d["epoch"], d["folder"]["allocated"]) for d in s.disk if d.get("folder")]
++            out.append({"session": e["session"], "verdict": e["verdict"], "kind": "Measurement, kept apart and used in no estimate",
++                        "archiveSeconds": {str(k): v for k, v in T.archive_times(run, C.LIMITS).items()},
++                        "folderBytes": {str(k): v for k, v in T.archive_sizes(run, samples, C.LIMITS).items()}, "peaks": e["peaks"], "overheads": e["overheads"]})
++    return out
++
++
+ def walk(sessions, evals):
+     """The measurements section 14 starts from, session by session: usable times, sizes net of the arena files restarts
+     added, every restart's growth, and what was left out. Two things are kept apart: which sessions' measurements may be used
+     (eligible), and what is physically on the disk. The arena files that a session's restarts added are counted whatever its
+     verdict, because they are part of every later size."""
+-    out = {"times": {}, "sizes": {}, "raw": {}, "restarts": [], "leftOut": [], "added": 0, "importSeconds": 0.0, "tail": 0.0, "last": None, "folder": None}
++    out = {"times": {}, "sizes": {}, "raw": {}, "restarts": [], "leftOut": [], "added": 0, "last": None, "folder": None}
+     starts, lim = 0, C.LIMITS
+     for s, e in zip(sessions, evals):
+         run = s.runs.get("import")
+-        usable = e.get("eligible", e["verdict"] in GOOD or e["verdict"] == "INCOMPLETE")
++        usable = used(e)
+         if not usable and (run or s.run_times("import")[0]):
+             out["leftOut"].append({"session": e["session"], "archive": None, "why": "nothing of this session is used: %s" % (e.get("notEligible") or e["verdict"])})
+ 
+@@ -576,8 +681,6 @@
+                 samples = [(d["epoch"], d["folder"]["allocated"]) for d in s.disk if d.get("folder")]
+                 for k, b in T.archive_sizes(run, samples, lim).items():
+                     out["raw"][k], out["sizes"][k] = b, b - out["added"]
+-                out["importSeconds"] += e["overheads"].get("importSeconds") or 0.0
+-                out["tail"] = (run["lastProgress"]["t"] - run["archiveEnds"][str(ends[-1])]["t"]) if ends and run.get("lastProgress") else 0.0
+         if s.run_times("query")[0] is not None:
+             restart("query")
+             starts += 1
+@@ -598,7 +701,7 @@
+     res = {"kind": "Extrapolation", "class": KINDS["Extrapolation"], "made": bool(w["times"]), "measuredArchives": len(w["times"]), "lastArchive": w["last"],
+            "environment": "Measured on E1, the owner's laptop, with its database on the internal NVMe SSD. Anywhere else, the estimates also assume that they transfer "
+                           "(R4 section 9). Geth's figures come from another computer, and serve as an index of each archive's work",
+-           "leftOut": w["leftOut"], "incompleteSessionsUsed": [e["session"] for e in good if e["verdict"] == "INCOMPLETE"]}
++           "leftOut": w["leftOut"], "setAside": set_aside(sessions, evals), "incompleteSessionsUsed": [e["session"] for e in good if e["verdict"] == "INCOMPLETE"]}
+     later = [r for r in w["restarts"] if r["restart"] > 1 and r["usable"] and r["folderGrowth"] is not None]
+     g = max((r["folderGrowth"] for r in later), default=None)
+     res["restarts"] = {"kind": "Measurement", "all": w["restarts"], "g": g, "gUnavailable": g is None, "p1bLargestLaterGrowthForContext": later_growth_p1b,
+@@ -607,11 +710,15 @@
+         res["why"] = "no usable archive times"
+         return res
+     sec, db, total = geth["seconds"], geth["database"], sum(geth["seconds"])
+-    model = time_model(w["times"], sec, w["last"], w["importSeconds"] - w["tail"])
++    spent, short = import_time(sessions, evals, w["last"], w["times"])
++    model = time_model(w["times"], sec, w["last"], spent["measuredPartSeconds"], short)
++    ratio = model.get("ratioModel") or {}
++    spent.update(ratioNumeratorSeconds=ratio.get("numeratorSeconds"), ratioDenominatorSeconds=ratio.get("denominatorSeconds"),
++                 ratioModelFormula="the measured part + the ratio x geth's seconds for the archives estimated up to K + the ratio x geth's seconds beyond K")
+     over = [e["overheads"]["overheadSeconds"] for e in good if e["overheads"].get("overheadSeconds")]
+     s_c = s_h = None
+     res["time"] = {"kind": "Extrapolation", "model": model, "flags": model["flags"], "gethShareBeyondK": sum(sec[w["last"] + 1:]) / total,
+-                   "ratioModelImport": (model.get("ratioModel") or {}).get("import"), "measuredImportSeconds": round(w["importSeconds"], 1),
++                   "ratioModelImport": ratio.get("import"), "importTime": spent,
+                    "cannotCapture": "costs that do not follow geth's in archives RF4 did not reach, such as the 2016 attack blocks"}
+     if model.get("fit"):
+         a, b = model["fit"]["a"], model["fit"]["b"]
+@@ -751,8 +858,9 @@
+ def ledger_agrees(ledger, evals):
+     """Whether the runner's ledger on the laptop and this evaluation judge containment alike (one rule, used twice)."""
+     said = {e["session"]: e for e in ledger if e["type"] == "sessionEnd"}
+-    out = [{"session": e["session"], "ledger": said[e["session"]].get("containmentFailed"), "here": e["AC"].get("AC1")} for e in evals if e["session"] in said and "AC1" in e["AC"]]
+-    return {"agrees": all(x["ledger"] == (x["here"] == "FAILED") for x in out), "sessions": out}
++    out = [{"session": e["session"], "ledger": said[e["session"]].get("containmentFailed"), "ledgerEvidenceComplete": said[e["session"]].get("containmentEvidenceComplete"),
++            "here": e["AC"].get("AC1")} for e in evals if e["session"] in said and "AC1" in e["AC"]]
++    return {"agrees": all(x["ledger"] == (x["here"] == "FAILED") and x["ledgerEvidenceComplete"] == (x["here"] == "CONTAINED") for x in out), "sessions": out}
+ 
+ 
+ def main():
+--- freeze-8/ppcr_c6b7d9_rf4_evaluate_test.py
++++ freeze-9/ppcr_c6b7d9_rf4_evaluate_test.py
+@@ -201,7 +201,88 @@
+         finally:
+             V.C.LIMITS = old
+         assert s.runs["import"]["archiveEnds"], "the surviving record holds archive ends"
+-        eq("%s: what is used of it" % name, (e["verdict"], w["times"], w["sizes"], w["importSeconds"]), ("INCOMPLETE", {}, {}, 0.0))
++        eq("%s: what is used of it" % name, (e["verdict"], w["times"], w["sizes"], w["last"]), ("INCOMPLETE", {}, {}, None))
++
++
++def finding_sessions():
++    """F8-04: a session with a finding stays a finding. What it measured is kept apart, and enters no ordinary estimate."""
++    geth = V.full_geth({e: 5.0 + e % 7 for e in range(16, 550)}, {e: 3 * 10 ** 9 + e * 600_000_000 for e in range(16, 550)})
++    got, all_kept = {}, {}
++    for name, dummy, verdict in (("import error", {"failAt": 70, "rate": 12}, "IMPORT_REJECTED"), ("wrong state root", {"wrongHashAt": 59, "rate": 12}, "VALIDITY_FAILED")):
++        r = RT.Run(ROOT, "f-" + name.replace(" ", "-"), dummy=dummy)
++        r.go("session", Target="D1")
++        s = V.Session(r.c.folder("session-1"), allow_test=True)
++        e = s.evaluate()
++        old, V.C.LIMITS = V.C.LIMITS, dict(V.C.LIMITS, blocksPerArchive=K.BPA)
++        try:
++            assert V.T.archive_times(s.runs["import"], V.C.LIMITS), "the record holds usable times"
++            w, est = V.walk([s], [e]), V.estimates([s], [e], geth, 1)
++        finally:
++            V.C.LIMITS = old
++        got[name] = (e["verdict"], w["times"], w["sizes"], est["made"]) == (verdict, {}, {}, False) or (e["verdict"], "used", w["times"])
++        all_kept[name] = (e, est.get("setAside"))
++    eq("nothing of them enters an ordinary estimate", got, {"import error": True, "wrong state root": True})
++    for (name, (e, kept)), verdict in zip(all_kept.items(), ("IMPORT_REJECTED", "VALIDITY_FAILED")):
++        eq("%s: kept apart" % name, [(x["session"], x["verdict"], bool(x["archiveSeconds"]), x["peaks"] == e["peaks"]) for x in kept], [(1, verdict, True, True)])
++
++
++def import_time_accounts():
++    """F8-05: the ratio model's measured part, and where every other second of import time went."""
++    geth = V.full_geth({e: 5.0 + (e % 7) * 2 for e in range(16, 550)}, {e: 3 * 10 ** 9 + e * 600_000_000 for e in range(16, 550)})
++    g, empty = geth["seconds"], {"allocated": 0, "arenaFiles": 0, "arenaAllocated": 0, "drift": 0}
++    tn = lambda es: sum(2.0 + 3.0 * g[e] for e in es)  # noqa: E731
++    s1, e1, t, folder = made_up(1, 0, 127, geth, GEN_T, empty, 0, (0, 1_000))
++    s2, e2, t, folder = made_up(2, 128, 167, geth, t, folder, 25 * C.GIB, (776_089, 500_000))
++    s3, e3, _, _ = made_up(3, 168, 200, geth, t, folder, 25 * C.GIB, (1_000, 1_000))
++    ends = s2.runs["import"]["archiveEnds"]
++    s2.gaps = [{"series": "progress lines", "from": ends["139"]["t"] + 1, "to": ends["139"]["t"] + 2}]
++    e2["verdict"] = "INCOMPLETE"
++    r = V.estimates([s1, s2, s3], [e1, e2, e3], geth, 1)
++    fit = [e for e in range(16, 201) if e not in (128, 140, 168)]
++    ratio = tn(fit) / sum(g[e] for e in fit)
++    gap = (r["time"]["ratioModelImport"], tn(e for e in range(201) if e != 140) + ratio * (g[140] + sum(g[201:])))
++    unused = dict(e2, verdict="INCOMPLETE", eligible=False, notEligible="the runner's own fault ended it")
++    r2 = V.estimates([s1, s2, s3], [e1, unused, e3], geth, 1)
++    fit2 = [e for e in range(16, 201) if not 128 <= e <= 168]
++    ratio2 = tn(fit2) / sum(g[e] for e in fit2)
++    hole = (r2["time"]["ratioModelImport"], tn([*range(128), *range(168, 201)]) + ratio2 * (sum(g[128:168]) + sum(g[201:])))
++    assert abs(gap[0] - gap[1]) < 1e-3 and abs(hole[0] - hole[1]) < 1e-3, "got and want, for an archive that spans a gap and for a session that is not used: %s, %s" % (gap, hole)
++    a = r["time"]["importTime"]
++    near("observed", a["observedSeconds"], tn(range(201)), 1e-3)
++    near("used as measured", a["measuredPartSeconds"], tn(e for e in range(201) if e != 140), 1e-3)
++    eq("what was left out of it", [(x["session"], x["archives"], x["why"][:12]) for x in a["leftOutOfTheMeasuredPart"]], [(2, [140, 140], "it spans a g")])
++    near("the two add up", a["measuredPartSeconds"] + sum(x["seconds"] for x in a["leftOutOfTheMeasuredPart"]), a["observedSeconds"], 1e-6)
++    near("the ratio's numerator", a["ratioNumeratorSeconds"], tn(fit), 1e-3)
++    near("what is in the measured part, but not in the ratio", sum(x["seconds"] for x in a["notInTheRatio"]), tn([*range(16), 128, 168]), 1e-3)
++    e2, r = unused, r2
++    eq("the archives of a session that is not used are named", r["time"]["importTime"]["estimatedUpToK"]["archives"], [[128, 167]])
++    ends = s3.runs["import"]["archiveEnds"]
++    last = s3.runs["import"]["lastProgress"]
++    s3.runs["import"]["lastProgress"] = dict(last, t=last["t"] + 33.0, block=last["block"] + 4000)
++    e3["overheads"]["importSeconds"] += 33.0
++    e3["lastBlock"] = e3["head"] = last["block"] + 4000
++    again = V.estimates([s1, s2, s3], [e1, e2, e3], geth, 1)["time"]
++    near("time after the last whole archive is beyond K", again["ratioModelImport"], r["time"]["ratioModelImport"], 1e-6)
++
++
++def launch_checks():
++    """F8-01, seen by the evaluator: a program that ran without a last gate check that passed has no whole containment evidence."""
++    r = RT.Run(ROOT, "launch")
++    r.go("session", Target="D1")
++    d = r.c.folder("session-1")
++    f = os.path.join(d, "gate.jsonl")
++    lines = C.read_jsonl(f)
++    eq("as recorded", V.Session(d, allow_test=True).ac1()[0], "CONTAINED")
++    last = [i for i, x in enumerate(lines) if str(x.get("note")).startswith("the last check before a start")]
++    assert len(last) == 2, len(last)
++
++    def again(new):
++        with open(f, "w", encoding="utf-8") as h:
++            h.writelines(json.dumps(x) + "\n" for x in new)
++        return V.Session(d, allow_test=True).ac1()[0]
++    eq("the import's last check could not be made", again([dict(x, passed=None) if i == last[0] else x for i, x in enumerate(lines)]), "NOT_ESTABLISHED")
++    eq("the query-only run's is missing", again([x for i, x in enumerate(lines) if i != last[1]]), "NOT_ESTABLISHED")
++    eq("as it was", again(lines), "CONTAINED")
+ 
+ 
+ def no_time_fit():
+@@ -252,7 +333,8 @@
+         with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+             f.writelines(json.dumps(x) + "\n" for x in it)
+     node = {"workingSet": 10 ** 9, "private": 10 ** 9, "commit": 2 * 10 ** 9, "pageFaults": 5, "peakWorkingSet": 10 ** 9}
+-    lines("gate.jsonl", ({"epoch": t0 + 2 * i, "passed": True, "failures": [], "counters": hw} for i in range(42_700)))
++    starts = {10, 41_885}                                                 # the last checks before the import and the query-only run
++    lines("gate.jsonl", (dict({"epoch": t0 + 2 * i, "passed": True, "failures": [], "counters": hw}, **({"note": C.LAST_CHECK} if i in starts else {})) for i in range(42_700)))
+     lines("memory.jsonl", ({"epoch": t0 + 2 * i, "memory": {"available": 5 * 10 ** 9, "commit": 10 ** 10, "commitShare": 0.4}, "node": node} for i in range(42_700)))
+     lines("disk.jsonl", ({"epoch": t0 + 15 * i, "folder": {"allocated": 10 ** 6 * i, "arenaFiles": 0, "arenaAllocated": 0}, "free": 10 ** 11, "power": {"mains": True}} for i in range(5_700)))
+     lines(os.path.join("import", "progress.jsonl"), ({"t": t0 + 100 + i, "seen": t0 + 100 + i, "n": 12 * i, "of": 1_048_575, "block": 12 * i} for i in range(83_601)))
+@@ -397,7 +479,7 @@
+ 
+ 
+ TESTS = [least_squares, squared_term, time_model_checks, geth_figures, worked_example, no_time_fit, odd_durations_and_partial_imports, full_day,
+-         overshoot_after_a_stop, interrupted_sessions, whole_verdicts, margin_triggers, session_verdicts, bad_endings]
++         overshoot_after_a_stop, interrupted_sessions, finding_sessions, import_time_accounts, launch_checks, whole_verdicts, margin_triggers, session_verdicts, bad_endings]
+ 
+ 
+ def main():
+--- freeze-8/ppcr_c6b7d9_rf4_monitor.py
++++ freeze-9/ppcr_c6b7d9_rf4_monitor.py
+@@ -5,7 +5,8 @@
+                   transmit counters of the hardware network interfaces compared with those read when containment was
+                   established. A violation that was seen is a containment failure at once, and nothing clears it (SC1,
+                   IC5). A reading that could not be made is tried again 0.25 s later; if that fails too, the evidence is
+-                  missing (CL-1). This loop also notices a long pause between two passes (SC9);
++                  missing (CL-1). A failure of a kind nobody has described stops the node and every later start, but
++                  proves no violation (F8-06). This loop also notices a long pause between two passes (SC9);
+ - memory.jsonl    available memory, commit charge and limit, and, while a node runs, its working set, private bytes,
+                   commit and page faults, every 2 s;
+ - disk.jsonl      the data folder in allocated bytes with its arena files, the free space, the power source, the
+@@ -23,6 +24,7 @@
+ import ppcr_c6b7d9_rf4_sysread as S
+ 
+ BUDGETS = ("folderBudget", "freeFloor", "workingSetBudget", "availableKeep")
++LAST_CHECK = C.LAST_CHECK
+ 
+ 
+ class Monitor:
+@@ -37,6 +39,7 @@
+         self.stopped = threading.Event()
+         self.node = None                # (process handle, name) while a node runs
+         self.breach, self.on_breach = None, None
++        self.unexplained = None          # the first gate failure of an unknown kind
+         self.ok = {}                    # series -> (epoch of the last successful reading, reading)
+         self.since = {}                 # condition -> epoch since which it has held without a break
+         self.critical = {"available": 0, "commit": 0}
+@@ -101,7 +104,10 @@
+         if hw is None and self.base is not None:
+             rec["failures"].append("the transmit counters could not be read")
+         rec["counters"] = None if hw is None else [[x["ifIndex"], x["outOctets"], x["outUcastPkts"], x["outNUcastPkts"]] for x in hw]
+-        rec["passed"] = None if rec["failures"] and not C.saw_violation(rec["failures"]) else not rec["failures"]
++        says = C.gate_says(rec["failures"]) if rec["failures"] else None
++        rec["passed"] = {None: True, "violation": False}.get(says)
++        if says == "unknown":
++            rec["unexplained"] = True
+         return rec["passed"], rec
+ 
+     def _gate_reading(self):
+@@ -133,20 +139,41 @@
+             elif ok is False and self.breach is None:
+                 self.breach = {"epoch": rec["epoch"], "utc": C.utc(rec["epoch"]), "failures": rec["failures"]}
+                 callback = self.on_breach or (lambda: None)
++            elif rec.get("unexplained") and self.unexplained is None:
++                self.unexplained = {"epoch": rec["epoch"], "utc": C.utc(rec["epoch"]), "failures": rec["failures"]}
++                self.event("gateFailureUnexplained", failures=rec["failures"])
+         if callback is not None:
+             self.event("containmentBreach", failures=rec["failures"])
+             callback()
+         return ok
+ 
+     def gate_now(self):
+-        """One gate reading for the last check before a start (CL-8), in the same record."""
+-        return self._gate_judged("the last check before a start")
++        """The gate for the last check before a start (F8-01), in the same record. Only True lets a program run. A reading that
++        could not be made is tried once more; None then means that there is no such reading."""
++        ok = self._gate_judged(LAST_CHECK)
++        if ok is None and self.unexplained is None:
++            time.sleep(0.25)
++            ok = self._gate_judged(LAST_CHECK + ", again after one that could not be made")
++        return ok if self.unexplained is None else None
+ 
+     def power_now(self):
+         """The power source at this moment, for the same check."""
+         p, err = self._read("power", S.power)
+         self._note_power(p, time.time())
+         return p
++
++    def memory_now(self):
++        """The computer's memory and commit charge at this moment, for the same check, also recorded. None: not read."""
++        t = time.time()
++        mem, err = self._read("memory", S.memory)
++        rec = {"epoch": round(t, 3), "memory": mem, "reason": LAST_CHECK}
++        if err:
++            rec["memoryError"] = err
++        with self.lock:
++            if mem is not None:
++                self.ok["memory"] = (t, mem)
++        self.files["memory"].write(rec)
++        return mem
+ 
+     def _gate_loop(self):
+         while not self.stopped.is_set():
+@@ -222,10 +249,15 @@
+             self.files["memory"].write(rec)
+             self._wait(m, lim["memoryEvery"])
+ 
+-    def read_disk_now(self):
++    def forget(self, series):
++        """A reading that failed at a start's last check: an earlier good one no longer counts for the next admission."""
++        with self.lock:
++            self.ok.pop(series, None)
++
++    def read_disk_now(self, reason="admission check"):
+         """One fresh disk reading for an admission check, also recorded."""
+         t = time.time()
+-        rec = {"epoch": round(t, 3), "reason": "admission check"}
++        rec = {"epoch": round(t, 3), "reason": reason}
+         for key, fn in (("folder", lambda: S.folder(self.data_dir)), ("free", lambda: S.free_bytes(self.data_dir))):
+             rec[key], err = self._read(key, fn)
+             if err:
+@@ -358,6 +390,8 @@
+ 
+         if self.breach:
+             add("SC1", "containment: %s" % "; ".join(self.breach["failures"])[:300], lim["containmentForceSeconds"])
++        if self.unexplained:                             # it may be a violation, so a violation's shorter limit applies (F8-06)
++            add("CL-1", "a gate failure that is not explained: %s" % "; ".join(self.unexplained["failures"])[:300], lim["containmentForceSeconds"])
+         if self.missing("gate", now) > lim["missingSeconds"]:
+             add("CL-1", "no gate reading for %d s: containment is not established for that time" % lim["missingSeconds"],
+                 lim["gracefulForceSeconds"])
+--- freeze-8/ppcr_c6b7d9_rf4_parts_test.py
++++ freeze-9/ppcr_c6b7d9_rf4_parts_test.py
+@@ -296,6 +296,43 @@
+         eq("%s: a containment failure?" % name, run(*script)[:2], (want, int(want)))
+ 
+ 
++def known_gate_texts():
++    """F8-06: every failure text the gate's own code can write is known: each violation as one, each check not made as that."""
++    def face(**k):
++        return dict({"name": "Wi-Fi", "loopback": False, "status": "down", "ifIndex": 5, "ipv6IfIndex": 5, "dnsServers": {"total": 0}}, **k)
++    up, down = [face(status="up", dnsServers={"total": 1})], [face()]
++    route, best = [{"ifIndex": 5, "family": "IPv4"}], [{"code": 0, "ifIndex": 5, "family": "IPv4", "destination": "outside address IPv4"}]
++    reply = [{"pass": False, "destination": "documentation address %s" % x, "outcome": o, "code": c, "seconds": 0.1}
++             for x, o, c in (("IPv4 (RFC 5737)", "connected", None), ("IPv6 (RFC 3849)", "error", 10061))]
++    moved = [{"name": "Wi-Fi", "change": "outOctets +60"}]
++    seen = G.decide(up, route, best, reply, moved)
++    eq("the texts", [x.split(" ")[0] for x in seen], ["P1", "P2", "P3", "P4", "A1", "A1", "A1"])
++    eq("each is a violation by itself", [C.gate_says([x]) for x in seen], ["violation"] * 7)
++    eq("counters that could not be compared", [C.gate_says([x]) for x in G.decide(down, [], [], [], None)], ["unmade"])
++    eq("a pass has no failures", G.decide(down, [], [], [], []), [])
++    with open(G.__file__, encoding="utf-8") as f:
++        src = f.read()
++    eq("and no other text is written", (src.count("fails.append("), src.count("failures=[")), (7, 1))
++    eq("the one for a check that could not be made", C.gate_says(["a check could not be made: x"]), "unmade")
++
++
++def unknown_failures():
++    """F8-06: a failure the gate's known texts do not cover stops the node and every later start, but proves no violation."""
++    ok = {"passed": True, "failures": [], "hardwareCounters": []}
++    odd, mute = dict(ok, passed=False, failures=["P9 a failure nobody has described"]), dict(ok, passed=False)
++    up = dict(ok, passed=False, failures=["P1 interface up: Wi-Fi"])
++    both = dict(ok, passed=False, failures=["P9 a failure nobody has described", "P1 interface up: Wi-Fi"])
++
++    def run(*script):
++        left = list(script)
++        m, lines, ev, stops = watched(lambda: dict(left.pop(0) if left else ok, epoch=round(time.time(), 3)), 0, during=lambda m: (time.sleep(1.0), m.conditions(time.time()))[1])
++        return m.breach is not None, sorted({c["id"] for c in stops if c["id"] in ("SC1", "CL-1")}), [c["force"] for c in stops if c["id"] in ("SC1", "CL-1")]
++    for name, script, want in (("an unknown text, then passes", (ok, odd, ok), (False, ["CL-1"], [30])), ("a failure without any text", (ok, mute, ok), (False, ["CL-1"], [30])),
++                               ("an unknown text beside a known violation", (ok, both, ok), (True, ["SC1"], [30])),
++                               ("an unknown text, then a known violation", (ok, odd, up), (True, ["CL-1", "SC1"], [30, 30])), ("nothing but passes", (ok, ok), (False, [], []))):
++        eq("%s: a containment failure, and which stop" % name, run(*script), want)
++
++
+ def missing_disk():
+     """TV4-07, CL-8: 30 seconds of failed disk readings, from the first scheduled one that failed. Here 1.5 s stand for 30."""
+     good, t0 = {"allocated": 1, "bytes": 1, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, time.time()
+@@ -462,7 +499,7 @@
+ 
+ TESTS = [keccak_vectors, keccak_differential, target_worked_example, target_few_archives, target_partial_first_archive,
+          target_growth_rules, target_missing_size, target_geth_edge_cases, target_limits, target_full_session_window,
+-         r4_numbers, admission_rules, stop_rules, gate_failures, missing_disk, node_memory_missing, day_of_readings, mains_steady, progress_lines, windows_readings, windows_state_rules,
++         r4_numbers, admission_rules, stop_rules, gate_failures, known_gate_texts, unknown_failures, missing_disk, node_memory_missing, day_of_readings, mains_steady, progress_lines, windows_readings, windows_state_rules,
+          network_events]
+ 
+ 
+--- freeze-8/ppcr_c6b7d9_rf4_patched_runner.py
++++ freeze-9/ppcr_c6b7d9_rf4_patched_runner.py
+@@ -1,4 +1,4 @@
+-"""C6B7D9 RF4, tool-v4: the runner with one fault put into it, for the tests only (TR8, ChatGPT's review TV4-01 to TV4-11).
++"""C6B7D9 RF4, tool-v4: the runner with one fault put into it, for the tests only (TR8, ChatGPT's reviews, TV4-01 to F8-06).
+ 
+ It works in test mode only, and changes nothing in the runner's files: it replaces one function in memory, then runs the
+ runner. The same faults can therefore be put into an earlier freeze, to see what it did with them.
+@@ -7,6 +7,7 @@
+ """
+ import os
+ import sys
++import threading
+ import time
+ 
+ sys.dont_write_bytecode = True
+@@ -60,10 +61,43 @@
+             elif kind == "power":
+                 back = time.time() + 3
+                 self.mon.test["power"] = lambda t: {"mains": time.time() >= back}
++            elif kind == "memory":
++                until, good = time.time() + 3, self.mon.test["memory"]
++                self.mon.test["memory"] = lambda t: good(t) if time.time() >= until else None
+             elif kind == "deadline":
+                 time.sleep(max(0.0, k["not_after"] - time.time()) + 0.3)
+         return ok, det
+     S.admit = admit
++
++
++def at_the_last_check(run, kind):
++    """Something changes, or cannot be read, only while the last check before a start is made (F8-01, F8-02)."""
++    run_node, last_check, gate = S.run_node, S.last_check, S.gate
++
++    def which(self, what, *a, **k):
++        self.starting = what
++        return run_node(self, what, *a, **k)
++
++    def check(self, *a, **k):
++        if (self.starting if self.a.mode == "session" else "probe") != run:
++            return last_check(self, *a, **k)
++        self.tries = getattr(self, "tries", 0) + 1
++        if kind == "free space gone":
++            self.mon.test["free"] = lambda t: 1
++        elif kind == "battery a moment ago" and self.tries == 1:
++            self.mon._note_power({"mains": False}, time.time())
++        self.blind = kind == "gate unavailable" or kind == "gate unavailable once" and self.tries == 1
++        try:
++            return last_check(self, *a, **k)
++        finally:
++            self.blind = False
++
++    def blind_gate(self, active=False):
++        if getattr(self, "blind", False) and threading.current_thread() is threading.main_thread():
++            return {"utc": R.C.utc(), "epoch": round(time.time(), 3), "passed": False, "simulated": True,
++                    "failures": ["a check could not be made: GetIfTable2 failed with code 1 (test)"]}
++        return gate(self, active)
++    S.run_node, S.last_check, S.gate = which, check, blind_gate
+ 
+ 
+ def crash_after_import():
+@@ -76,6 +110,11 @@
+             os._exit(9)
+         return out
+     S.run_node = run_node
++
++
++def crash_in_a_probe():
++    """The start check's window is closed while its first probe is being looked after."""
++    S.watcher_conditions = lambda self, now: os._exit(9) if any(e.get("sha256") == self.rec["Approval"]["sha256"] for e in self.ledger_entries()) else []
+ 
+ 
+ def job_fails():
+@@ -103,9 +142,12 @@
+ 
+ FAULTS = {"calm": calm, "windows refuses the import": windows_refuses, "final gate": lambda: final(["P1 interface up: test adapter"], 0), "final counters": lambda: final([], 1000),
+           "final unmade": lambda: final(["a check could not be made: GetIfTable2 failed with code 1 (test)"], None),
+-          "crash after import": crash_after_import, "job fails": job_fails, "node unreadable": node_unreadable}
+-for _run, _kind in (("import", "gate"), ("import", "watcher"), ("import", "owner"), ("import", "power"), ("query", "deadline"), ("query", "gate"), ("probe", "gate")):
++          "crash after import": crash_after_import, "crash in a probe": crash_in_a_probe, "job fails": job_fails, "node unreadable": node_unreadable}
++for _run, _kind in (("import", "gate"), ("import", "watcher"), ("import", "owner"), ("import", "power"), ("import", "memory"), ("query", "deadline"), ("query", "gate"), ("probe", "gate")):
+     FAULTS["%s: %s after admission" % (_run, _kind)] = lambda r=_run, k=_kind: after_admission(r, k)
++for _run, _kind in (("import", "gate unavailable"), ("query", "gate unavailable"), ("probe", "gate unavailable"), ("import", "gate unavailable once"),
++                    ("import", "free space gone"), ("import", "battery a moment ago")):
++    FAULTS["%s: %s" % (_run, _kind)] = lambda r=_run, k=_kind: at_the_last_check(r, k)
+ 
+ 
+ if __name__ == "__main__":
+--- freeze-8/ppcr_c6b7d9_rf4_runner.py
++++ freeze-9/ppcr_c6b7d9_rf4_runner.py
+@@ -119,16 +119,19 @@
+     return {"manifest": os.path.basename(path), "sha256": C.sha256_file(path), "files": len(m["files"]), "problems": bad}
+ 
+ 
+-def containment_state(folder, rec, test_mode, finding):
++def containment_state(folder, rec, test_mode, finding, used):
+     """What a run's own records show, by the evaluator's rule for AC1, so that the ledger, the runner and the evaluator agree.
+-    Four separate things (ChatGPT's review of freeze 7): a connection that was made is a containment failure; an attempt that
+-    did not succeed is a finding about the client; missing evidence is neither; and the first two end RF4 (SC1, IC5)."""
++    Separate things (ChatGPT's reviews): a violation or a connection that was made is a containment failure; an attempt that
++    did not succeed is a finding about the client; both end RF4 (SC1, IC5). Missing evidence is neither, but nothing goes on
++    until Claude has evaluated it in writing and the owner has approved going on (F8-03). used: whether the run had used up
++    its approval. Before that no program could start, and there is nothing to evaluate."""
+     try:
+         ac1, why = V.Session(folder, allow_test=test_mode, rec=rec).ac1()
+     except Exception as e:
+         ac1, why = "NOT_ESTABLISHED", ["the records could not be judged: %r" % e]
++    ended, review = ac1 == "FAILED" or bool(finding), ac1 != "CONTAINED" and used
+     return {"containmentFailed": ac1 == "FAILED", "containmentEvidenceComplete": ac1 == "CONTAINED", "watcherFinding": bool(finding),
+-            "executionSuspended": ac1 == "FAILED" or bool(finding), "containmentWhy": why[:5]}
++            "executionSuspended": ended or review, "suspendedFor": "RF4 has ended" if ended else "review" if review else None, "containmentWhy": why[:5]}
+ 
+ 
+ def stand_in(schedule):
+@@ -153,6 +156,7 @@
+         self.mon = self.watcher = None
+         self.watch_found = self.watch_seen = None
+         self.owner_stops, self.end_reason = 0, None
++        self.approval_used, self.gate_needed = False, 0.0
+         self.t_established = None
+         self.t_b = self.L = None
+         self.conditions_seen = {}
+@@ -251,10 +255,45 @@
+         for r, _, fs in os.walk(d):
+             for f in fs:
+                 last = max(last, os.path.getmtime(os.path.join(r, f)))
+-        state = containment_state(d, None, self.a.test_mode, os.path.exists(os.path.join(d, "netwatch", "stop.json")))
++        state = containment_state(d, None, self.a.test_mode, os.path.exists(os.path.join(d, "netwatch", "stop.json")), True)
+         return dict({"type": "sessionEnd", "session": began["session"], "folder": began["folder"], "seconds": round(last - began["epoch"], 1), "finishedUTC": C.utc(last),
+                      "secondsAre": "an observed estimate, from phase B to the last file written; the session may have gone on for a little longer",
+                      "status": "ENDED_ABRUPTLY"}, **state)
++
++    def start_checks(self):
++        """The client start checks before this run. One that used up its approval and wrote no end ended abruptly."""
++        led, out = self.ledger_entries(), []
++        ended = {e["folder"] for e in led if e["type"] == "startCheckEnd"}
++        for e in led:
++            if e["type"] == "startCheckEnd":
++                out.append(e)
++            elif e["type"] == "approvalUsed" and e["session"] is None and e["folder"] not in ended:
++                d = os.path.join(self.cfg["sessionsDir"], e["folder"])
++                out.append(dict({"type": "startCheckEnd", "folder": e["folder"], "status": "ENDED_ABRUPTLY"},
++                                **containment_state(d, None, self.a.test_mode, os.path.exists(os.path.join(d, "netwatch", "stop.json")), True)))
++        return out
++
++    def suspensions(self):
++        """Why what came before this run does not let it start. A containment failure or a finding ends RF4. Missing evidence
++        waits for Claude's written evaluation, which this approval, or one used since, must name (F8-03)."""
++        bad, used = [], [e for e in self.ledger_entries() if e["type"] == "approvalUsed"]
++        for e in self.start_checks() + self.previous_sessions():
++            if not e["executionSuspended"]:
++                continue
++            if e["containmentFailed"] or e["watcherFinding"]:
++                bad.append("%s in %s: RF4 has ended (SC1, IC5)" % ("containment failed" if e["containmentFailed"] else "the network watcher had a finding", e["folder"]))
++                continue
++            since = [x for x in used if x["epoch"] > next(y["epoch"] for y in used if y["folder"] == e["folder"])]
++            if not self.approved.get("SessionEvaluationSha256") and not any(x["evaluation"] for x in since):
++                bad.append("%s left containment evidence missing (%s). That is not a containment failure, but the approval must name Claude's "
++                           "written evaluation of it (CL-1)" % (e["folder"], "; ".join(e["containmentWhy"])[:200]))
++        return bad
++
++    def use_approval(self, session):
++        """Write down that the approval is used up, and any evaluation it names."""
++        self.approval_used = True
++        self.note_ledger(type="approvalUsed", session=session, folder=self.rec["Folder"], sha256=self.rec["Approval"]["sha256"],
++                         evaluation=self.approved.get("SessionEvaluationSha256"))
+ 
+     def events_since(self, res, bad):
+         """From when the network logs are read: the last session's end, or when the laptop went offline. After a suspension
+@@ -326,9 +365,8 @@
+             res["memoryBaseline"] = {"error": str(e)}
+         self.rec["Identity"] = {"plan": C.PLAN_SHA256, "clarifications": C.CLARIFICATIONS_SHA256, "tools": res["approval"]["toolSums"],
+                                 "configuration": self.rec["Config"]["sha256"], "client": C.sha256_file(cfg["client"]) if os.path.isfile(cfg["client"]) else None}
+-        for e in [x for x in self.ledger_entries() if x["type"] == "startCheckEnd"] + self.previous_sessions():
+-            if e.get("executionSuspended") and a.mode != "dry-run":
+-                bad.append("%s in %s: RF4 has ended (SC1, IC5)" % ("containment failed" if e["containmentFailed"] else "the network watcher had a finding", e["folder"]))
++        if a.mode != "dry-run":
++            bad += self.suspensions()
+         if a.mode == "session":
+             bad += self.session_checks(res)
+         else:
+@@ -344,7 +382,8 @@
+ 
+     def start_check_problem(self):
+         """CL-11: why the client start check does not allow a session yet, or None. The last one that ran its probes counts.
+-        Once a node has run, the check has done its work, and only the client itself must still be the one it was made with."""
++        Once a node has run, the check is never repeated against RF4's database, and the client must still be the same. If anything
++        else changed since, the approval must name Claude's written assessment of whether the check still holds."""
+         done = [e for e in self.ledger_entries() if e["type"] == "startCheckEnd" and e["status"] in ("PASS", "FAIL")]
+         if not done:
+             return "no client start check has been made"
+@@ -360,9 +399,13 @@
+             return "the client start check did not pass both probes"
+         if not (r.get("ContainmentState") or {}).get("containmentEvidenceComplete"):
+             return "the client start check's containment evidence is not complete"
+-        keys = ("client",) if self.node_starts() else tuple(self.rec["Identity"])
+-        other = [k for k in keys if self.rec["Identity"][k] is None or (r.get("Identity") or {}).get(k) != self.rec["Identity"][k]]
+-        return "the client start check was made with another %s" % ", ".join(other) if other else None
++        other = [k for k, v in self.rec["Identity"].items() if v is None or (r.get("Identity") or {}).get(k) != v]
++        if not other:
++            return None
++        if "client" in other or not self.node_starts():
++            return "the client start check was made with another %s" % ", ".join(other)
++        return None if self.approved.get("CompatibilityAssessmentSha256") else \
++            "not the same since the client start check: %s. The approval must name a written assessment of their compatibility" % ", ".join(other)
+ 
+     def session_checks(self, res):
+         lim, cfg, bad = self.lim, self.cfg, []
+@@ -435,14 +478,14 @@
+         fail = tg.get("failAfter") == 0 or (tg.get("failAfter") is not None and self.t_established and since >= tg["failAfter"])
+         tx = 1000 if tg.get("transmitAfter") is not None and self.t_established and since >= tg["transmitAfter"] else 0
+         return {"utc": C.utc(), "epoch": round(time.time(), 3), "passed": not fail, "simulated": True,
+-                "failures": ["simulated failure (test)"] if fail else [],
++                "failures": [tg.get("failText", "P1 interface up: test adapter (simulated)")] if fail else [],
+                 "hardwareCounters": [{"ifIndex": 1, "name": "test adapter", "outOctets": tx, "outUcastPkts": 0, "outNUcastPkts": 0}]}
+ 
+     def phase_b(self):
+         self.phase("B")
+         self.t_b = time.time()
+         if self.a.mode == "session":
+-            self.note_ledger(type="approvalUsed", session=self.n, sha256=self.rec["Approval"]["sha256"])
++            self.use_approval(self.n)
+             self.note_ledger(type="phaseB", mode="session", session=self.n, folder=self.rec["Folder"])
+         self.rec["LimitSeconds"] = self.L
+         self.rec["SessionClockStartUTC"] = C.utc(self.t_b)
+@@ -549,6 +592,7 @@
+         if self.mon.missing("gate", now) > self.lim["missingSeconds"]:
+             silent.append("the gate is silent: containment is not established for that time")
+         return ("containment failed" if self.mon.breach else
++                "the gate reported a failure that is not explained" if self.mon.unexplained else
+                 "the network watcher found a connection, or an attempt at one" if self.watcher_found() else
+                 "the readings paused: the computer slept, or was held up" if self.mon.paused else silent[0] if silent else "ended by the owner" if self.owner_stops >= 2 else
+                 "the session's time limit" if self.a.mode == "session" and now >= self.t_b + self.L else None)
+@@ -571,6 +615,9 @@
+             if self.mon.last_on_battery is not None and not self.mon.mains_steady(now):      # after any battery use (CL-10)
+                 ok = False
+                 det["problems"].append("mains power has not been back for %d s" % self.lim["mainsBackSeconds"])
++            if (self.mon.latest("gate")[0] or 0) <= self.gate_needed:
++                ok = False
++                det["problems"].append("no gate reading has passed since the one that could not be made")
+             det["reserve"] = reserve
+             self.mon.event("admission", run=what, admitted=ok, problems=det["problems"])
+             if ok:
+@@ -592,26 +639,40 @@
+                 first_mem = None
+             time.sleep(min(5.0, self.lim["diskEvery"]))
+ 
+-    def last_check(self, reserve, disk, not_after, stops):
++    def last_check(self, what, reserve, not_after, stops):
+         """Every condition of a start once more, with the program created but not yet running (CL-8, CL-10). Returns None, or
+-        why it must not run. The gate and the power source are read again; the monitor's lock is held meanwhile."""
+-        self.retry = False
+-        self.mon.gate_now()
+-        power = self.mon.power_now()
++        why it must not run. Everything a start depends on is read now, the gate last: no earlier reading stands in for one that
++        cannot be made (F8-01, F8-02). The monitor's lock is held meanwhile."""
++        mon, self.retry = self.mon, False
++        disk, mem, power = mon.read_disk_now(C.LAST_CHECK), mon.memory_now(), mon.power_now()
++        gate = mon.gate_now()
+         now = time.time()
+         why = self.over() or ("stopped by the owner" if self.owner_stops >= stops else None)
+-        if why is None and self.mon.latest("gate")[0] is not None and now - self.mon.latest("gate")[0] > 5 * self.lim["gateEvery"]:
+-            why = "there is no current gate reading"
+         if why is None and not_after is not None and now > not_after:
+             why = "its time to start has passed"
+         if why is None:
+-            ok, det = self.mon.admission(reserve, disk, now)
+-            self.retry = not ok and not det["diskProblems"]        # power or memory may come back: wait again (CL-10)
+-            why = None if ok else "; ".join(det["problems"])
+-        return why if power is not None else why or "the power source could not be read"
++            ok, det = mon.admission(reserve, disk, now)
++            problems = list(det["problems"])
++            if gate is not True:
++                problems.append("the last gate check could not be made")
++                self.gate_needed = now                              # the next admission waits for a scheduled reading that passed
++            if mem is None:
++                problems.append("memory and commit could not be read")
++                mon.forget("memory")
++            if power is None:
++                problems.append("the power source could not be read")
++                mon.forget("power")
++            elif mon.last_on_battery is not None and not mon.mains_steady(now):
++                problems.append("mains power has not been back for %d s" % self.lim["mainsBackSeconds"])
++            self.retry = bool(problems) and not det["diskProblems"]        # the rest may come back: wait, then check all of it again
++            why = "; ".join(problems) or None
++        mon.event("lastCheck", run=what, gatePassed=gate, power=power, memory=mem, dataFolder=(disk.get("folder") or {}).get("allocated"), free=disk.get("free"),
++                  reserve=reserve, refused=why)
++        return why
+ 
+     def start_run(self, kind, args, first, target, reserve, reserve_next, not_after=None, stops=1):
+-        """Admission, then the run. A start called off because power or memory changed in between goes back to waiting."""
++        """Admission, then the run. A start called off because the gate, power or memory was not good, or could not be read, goes
++        back to waiting, and then through every check again."""
+         what = "The import" if kind == "import" else "The query-only run"
+         for _ in range(5):
+             ok, det = self.admit(reserve, what, not_after=not_after, stops=stops)
+@@ -657,7 +718,7 @@
+                          arenaFiles=((arenas.get("folder") or {}).get("arenaFiles")))
+         self.retry = False
+         try:
+-            node.start(lambda: self.last_check(reserve, arenas, not_after, stops))
++            node.start(lambda: self.last_check(kind, reserve, not_after, stops))
+         except N.StartRefused as e:
+             self.mon.on_breach = None
+             self.note_ledger(type="nodeStartRefused", session=self.n, run=kind, calledOff=e.called_off)
+@@ -837,10 +898,9 @@
+                              self.lim, self.mon, cwd=work)
+             before = os.path.isdir(self.cfg["dataDir"])
+             if opt == "--version":                         # from here on, repeating the check needs a new approval (CL-11)
+-                self.note_ledger(type="approvalUsed", session=None, sha256=self.rec["Approval"]["sha256"])
+-            disk = self.mon.read_disk_now()
++                self.use_approval(None)
+             try:
+-                node.start(lambda: self.last_check(0, disk, None, 1))
++                node.start(lambda: self.last_check(kind, 0, None, 1))
+             except N.StartRefused as e:
+                 res["probes"].append({"option": opt, "passed": False, "why": "it did not start: %s" % e})
+                 self.log("%s %s: it did not start. %s" % (os.path.basename(self.cfg["client"]), opt, e))
+@@ -885,7 +945,7 @@
+         self.log("Final checks ...")
+         t = time.time()
+         res = {"gate": self.gate(active=True)}
+-        if not res["gate"].get("passed") and not C.saw_violation(res["gate"].get("failures") or ["?"]):
++        if not res["gate"].get("passed") and C.gate_says(res["gate"].get("failures") or []) == "unmade":
+             res["gateFirst"] = res["gate"]                         # it could not be made: once more, as in the monitor (I-3)
+             time.sleep(0.25)
+             res["gate"] = self.gate(active=True)
+@@ -997,6 +1057,7 @@
+                 self.mon.stop()
+             self.rec["BudgetBreaches"] = self.mon.breaches
+             self.rec["Breach"] = self.mon.breach
++            self.rec["GateFailureUnexplained"] = self.mon.unexplained
+             self.mon.events.close()
+         self.rec["WatcherFinding"] = self.watch_found
+         self.rec["Conditions"] = self.conditions_seen
+@@ -1011,7 +1072,7 @@
+                                 "rf4Seconds": round(before + secs, 1),
+                                 "rf4OverrunSeconds": round(max(0.0, before + secs - self.lim["totalSeconds"]), 1)}
+         if hasattr(self, "out"):
+-            state = containment_state(self.out, self.rec, self.a.test_mode, found)
++            state = containment_state(self.out, self.rec, self.a.test_mode, found, self.approval_used)
+             self.rec["ContainmentState"] = state
+             f = os.path.join(self.out, "session_record.json")
+             C.write_json(f, self.rec)
+--- freeze-8/ppcr_c6b7d9_rf4_runner_test.py
++++ freeze-9/ppcr_c6b7d9_rf4_runner_test.py
+@@ -390,7 +390,7 @@
+     check("CL-1", "CL-1" in s["Conditions"] and "silent" in s["EndReason"], (s["Conditions"], s["EndReason"]))
+     check("no phase D", "Query" not in s and r.starts() == ["import"])
+     end = r.c.ledger()[-1]
+-    check("missing evidence, not a containment failure", not end["containmentFailed"] and not end["containmentEvidenceComplete"] and not end["executionSuspended"], end)
++    check("missing evidence, not a containment failure", not end["containmentFailed"] and not end["containmentEvidenceComplete"] and end["suspendedFor"] == "review", end)
+ 
+ 
+ def runner_fault(r):
+@@ -461,7 +461,7 @@
+     """The last full check cannot be made, twice: missing evidence (CL-1), not a containment failure."""
+     check("exit", r.go("session", Target="D1", fault="final unmade") == 0, r.last)
+     end = r.c.ledger()[-1]
+-    check("neither failed nor complete", not end["containmentFailed"] and not end["containmentEvidenceComplete"] and not end["executionSuspended"], end)
++    check("neither failed nor complete", not end["containmentFailed"] and not end["containmentEvidenceComplete"], end)
+     check("it was tried twice", "gateFirst" in r.rec()["PhaseE"], list(r.rec()["PhaseE"]))
+ 
+ 
+@@ -509,6 +509,69 @@
+     run = C.read_json(r.c.folder("session-1", "import", "run_record.json"))
+     took = run["exitEpoch"] - run["startEpoch"]
+     check("ended by the critical-memory limit, not the long one", took < 13, (took, run["stop"], run["forced"]))
++
++
++# ------------------------------------------------------------- ChatGPT's review of freeze 8: F8-01 to F8-06
++
++def f8_back(r):
++    """The gate cannot be read at the first last check. The program waits for one that was read and passed."""
++    check("exit", r.go("session", Target="D1", fault="import: gate unavailable once") == 0, r.last)
++    lines = [x for x in C.read_jsonl(r.c.folder("session-1", "gate.jsonl")) if str(x.get("note")).startswith("the last check before a start")]
++    began = r.ran()[0]["at"]
++    check("the first one could not be made", lines[0]["passed"] is None and lines[0]["epoch"] < began, lines[:3])
++    check("the last one before the start passed", [x for x in lines if x["epoch"] <= began][-1]["passed"] is True, (began, lines))
++    check("and the session is whole", r.rec()["Query"]["status"] == "PASS" and r.rec()["ContainmentState"]["containmentEvidenceComplete"], r.rec().get("Query"))
++
++
++def f8_later(r, fault, least):
++    """A reading that a start needs is missing, or no longer good, at its last check: the start waits until it is good again."""
++    check("exit", r.go("session", Target="D1", fault=fault) == 0, r.last)
++    ev = C.read_jsonl(r.c.folder("session-1", "events.jsonl"))
++    admitted = next(e["epoch"] for e in ev if e["event"] == "admission" and e["admitted"])
++    waited = r.ran()[0]["at"] - admitted
++    check("it waited", waited >= least - 0.2, waited)
++    check("and the session is whole", r.rec()["Query"]["status"] == "PASS", r.rec().get("Query"))
++
++
++def f8_review(r):
++    """Missing containment evidence is not a containment failure, but nothing goes on before it has been evaluated in writing."""
++    check("exit", r.go("session", Target="D1", fault="final unmade") == 0, r.last)
++    end = r.c.ledger()[-1]
++    check("no failure, and no whole evidence", not end["containmentFailed"] and not end["containmentEvidenceComplete"], end)
++    p6, h6 = r.c.approval("AP6")
++    check("no later session without an evaluation", r.go("session", session=2, Target="rule", Ap6Sha256=h6) == 2 and "evaluation" in r.last, r.last)
++    check("which is not called a containment failure", "IC5" not in r.last and end["executionSuspended"] and end["suspendedFor"] == "review", (end, r.last))
++    check("with it, the next one runs", r.go("session", session=2, Target="rule", Ap6Sha256=h6, SessionEvaluationSha256="ab" * 32) == 0, r.last)
++    check("and it is needed only once", r.go("session", session=3, Target="D1", Ap6Sha256=h6) == 2 and "evaluation" not in r.last, r.last)
++
++
++def f8_start_check_review(r):
++    """The same for the client start check, and for one whose window was closed."""
++    check("the check's last gate reading cannot be made", r.go("start-check", fault="final unmade") == 0, r.last)
++    check("no second check without an evaluation", r.go("start-check") == 2 and "evaluation" in r.last, r.last)
++    check("with it, the check can be made again", r.go("start-check", SessionEvaluationSha256="ab" * 32) == 0, r.last)
++    r.go("start-check", fault="crash in a probe")
++    check("one that left no record needs an evaluation too", r.go("start-check") == 2 and "evaluation" in r.last, r.last)
++
++
++def f8_unknown(r):
++    """The gate reports something nobody has described: the node is stopped, but nothing says that containment failed."""
++    check("exit", r.go("session", Target="D1") == 0, r.last)
++    s, end = r.rec(), r.c.ledger()[-1]
++    check("no containment failure is claimed", s["Breach"] is None and not end["containmentFailed"], (s["Breach"], end))
++    check("the node was stopped for it at once", s["Import"]["stop"]["ids"] == ["CL-1"] and s["Import"]["stop"]["forceAt"] - s["Import"]["stop"]["requested"] <= 4.1, s["Import"]["stop"])
++    check("no other node started", r.starts() == ["import"] and "Query" not in s, r.starts())
++    check("the evidence is not whole", not end["containmentEvidenceComplete"], end)
++    check("nothing goes on without an evaluation", r.go("session", session=2, Target="D1", FirstBlock=90) == 2 and "evaluat" in r.last, r.last)
++
++
++def f8_changed_tools(r):
++    """Question 4: once a node has run, the start check stays good for the same client. Other tools need a written assessment."""
++    check("session 1", r.go("session", Target="D1") == 0, r.last)
++    p6, h6 = r.c.approval("AP6")
++    new = dict(session=2, Target="rule", Ap6Sha256=h6, ToolSumsSha256="1" * 64)
++    check("other tools are refused without it", r.go("session", **new) == 2 and "compatib" in r.last, r.last)
++    check("and accepted with it", r.go("session", CompatibilityAssessmentSha256="cd" * 32, **new) == 0, r.last)
+ 
+ 
+ def stuck_window(r):
+@@ -630,6 +693,13 @@
+     "TV4-08 node unreadable": (tv08, {"dummy": SLOW}), "TV4-10 first block": (tv10, {"dummy": {"rate": 12}}), "TV4-11 job object": (tv11, {}),
+     "fault deadline": (fault_deadline, {"dummy": dict(SLOW, ignoreCtrlC=True), "clock": "import", "limits": {"gracefulForceSeconds": 25, "criticalForceSeconds": 3, "availableCritical": 10},
+                        "readings": {"memory": [[0, K.PLENTY], [4, dict(K.PLENTY, available=5)]]}}),
++    "F8-01 import": (lambda r: tv02(r, "import: gate unavailable", "import"), {}), "F8-01 query": (lambda r: tv02(r, "query: gate unavailable", "query"), {}),
++    "F8-01 probe": (lambda r: tv02(r, "probe: gate unavailable", "probe"), {}), "F8-01 comes back": (f8_back, {}),
++    "F8-02 memory": (lambda r: f8_later(r, "import: memory after admission", 3), {}), "F8-02 mains": (lambda r: f8_later(r, "import: battery a moment ago", 2), {}),
++    "F8-02 disk": (lambda r: tv02(r, "import: free space gone", "import"), {}),
++    "F8-03 review pause": (f8_review, {"dummy": {"rate": 12}}), "F8-03 start check": (f8_start_check_review, {}),
++    "F8-06 unknown failure": (f8_unknown, {"dummy": SLOW, "gate": {"failAfter": 3, "failText": "P9 a failure nobody has described (test)"}, "clock": "import"}),
++    "F8-Q4 changed tools": (f8_changed_tools, {"dummy": {"rate": 12}}),
+     "node refused": (node_refused, {}), "stuck window": (stuck_window, {}), "runner fault": (runner_fault, {"dummy": SLOW}),
+     "watcher finds": (watcher_finds, {"dummy": SLOW}), "silent watcher": (silent_watcher, {"dummy": SLOW}),
+     "start check finds": (start_check_finds, {"dummy": {"probeSeconds": 5}}),
+--- freeze-8/ppcr_c6b7d9_rf4_tool_v4_notes.md
++++ freeze-9/ppcr_c6b7d9_rf4_tool_v4_notes.md
+@@ -31,8 +31,11 @@
+ - **I-2. Progress (SC5).** Only a higher block count is progress. A repeated line is not.
+ - **I-3. Gate readings (IC5, CL-1).** A violation the gate saw is a containment failure at once: an interface up, a route or a
+   DNS server on it, a changed transmit counter, a reply. Nothing clears it. This is stricter than P1B, where a passing second
+-  reading did. A reading that could not be made is tried again 0.25 seconds later; if that fails too, it is missing
+-  evidence, not a failure. The same holds for phase E's final check. While a node runs, 30 seconds without a gate reading stop
++  reading did. A reading that could not be made is missing evidence, not a failure. It is tried again 0.25 seconds later, so
++  that a session can go on, but AC1 still counts the first one as missing (CL-1). Phase E's final check is also tried twice, and
++  counts if the second one passes. A failure whose text is neither a known violation nor a known "could not be made" proves
++  nothing: the node is stopped at once with containment's 30-second limit, because it may be a violation, no other node
++  starts, and the evidence is NOT_ESTABLISHED until it is explained. While a node runs, 30 seconds without a gate reading stop
+   it gracefully. In AC1, a pause of more than 10 seconds between readings is missing evidence. The same goes for the
+   network watcher: if it is silent for 30 seconds or ends, the node is stopped gracefully, and no other node starts.
+ - **I-4. After the import's last block,** the node gets up to 5 minutes to answer JSON-RPC once, so that its head is read,
+@@ -62,7 +65,10 @@
+ - **I-15. A watcher finding ends RF4** (SC1), whether the connection succeeded or not: the runner refuses every later
+   session. Four things are recorded apart: containmentFailed (a violation or a connection that was made), watcherFinding (an
+   attempt is a finding about the client, and leaves the session INCOMPLETE), containmentEvidenceComplete, and
+-  executionSuspended (no later session may start). The runner takes them from the evaluator's own rule for AC1, so the two
++  executionSuspended, with its reason. "RF4 has ended" follows a failure or a finding. "Review" follows missing evidence: the
++  next session or start check needs an approval that names Claude's written evaluation of it, by its SHA-256. It holds once a run
++  has used up its approval, even if no program started, and also after a run that left no record. A start check refused before
++  that needs none. The runner takes them from the evaluator's own rule for AC1, so the two
+   cannot disagree. Going on after a finding would need a new decision by the owner.
+ - **I-16. A fault in the runner itself** stops the node gracefully, and the final checks are still made. Shorter limits for a
+   forced stop, such as containment's 30 seconds, still apply meanwhile. The session is
+@@ -70,22 +76,32 @@
+ - **I-17. The client start check's approval** is used up when the first probe is about to start (CL-11). A start check that is
+   refused before that can be repeated with the same record. Until a node has run, every session needs a start check that
+   passed both probes, with the same plan, tools, client and configuration, whole containment evidence and an unchanged
+-  record. After that, only the client must still be the same.
++  record. After that, the probes are not repeated against RF4's database. The client must still be the same. If the tools or the
++  configuration changed, the approval must name Claude's written assessment of whether the check still holds.
+ - **I-18. More in the setup record than TR10 lists:** whether Windows waits to restart, the state of Smart App Control, the
+   antivirus programs, the encryption of C: and the regional format. Phase A records the first two again. No rule of R4
+   uses any of them.
+ - **I-19. The estimates (R4, section 14).** A restart's growth is measured over an import run's start-up, and over the whole of
+   a query-only run. "The same is done", for private bytes, commit and the computer's commit charge, means the same formula.
+-  The figure for continuing RF4's database uses the same number of sessions as a new one. The ratio model takes the measured
+-  import time up to archive K, then geth's remaining time at the measured ratio.
++  The figure for continuing RF4's database uses the same number of sessions as a new one. The ratio model adds three parts: the
++  import time up to archive K that counts as measured; the ratio times geth's seconds for the archives up to K that it leaves
++  out; and the ratio times geth's seconds beyond K. Each import run's first archive stays in the measured part, as R4 says. A
++  stretch that spans a gap, and a session that is not used, do not. The evaluation lists every second of import time: observed,
++  counted as measured, left out and why, and the exact sums behind the ratio.
+ - **I-20. A last check before every start.** The program is created suspended and put in the job object that ends it with the
+-  runner. Then the gate, the watcher, the power source, memory, Ctrl+C and the deadline are checked once more, and only then
+-  may it run. Otherwise it is ended without having run. The disk is measured just before. What is left is the moment between
+-  that check and the program's first instruction.
++  runner. Only then are the disk, memory, the power source and, last, the gate read again. Every one of them must be read now and
++  be good: an earlier reading never stands in for one that fails. The gate must have passed; one that could not be made is tried
++  once more after 0.25 seconds. After any battery use, mains power must have been back for 60 seconds. The watcher, Ctrl+C and
++  the deadline are checked as well. Otherwise the program is ended without having run. A disk limit, or a disk that cannot be
++  read, refuses the start. For the gate, memory and power, the runner goes back to waiting, needs new good readings, and makes
++  every check again, at most five times; a probe of the client start check fails instead. Each last check is recorded as an
++  event. In AC1, a program that ran without a passing gate check of its own, at most 10 seconds before, makes the evidence
++  incomplete. What is left is the moment between the gate's reading and the program's first instruction.
+ - **I-21. A head past the target (SC8),** whether the progress lines, JSON-RPC or the query-only run shows it, is a finding, and
+   makes the session INCOMPLETE unless a verdict that comes first applies.
+ - **I-22. Which measurements are used.** None from a session that is INVALID, that ended without its record, or that the runner's
+-  own fault ended; none from an archive that spans a gap, or whose two ends give no time above zero. The arena files such a
++  own fault ended. None, either, from one that is IMPORT_REJECTED or VALIDITY_FAILED: what those measured is listed apart, and
++  using it would need a methodological evaluation first. None from an archive that spans a gap, or whose two ends give no time above zero. The arena files such a
+   session's restarts added still count as part of every later size. Without a time fit, totals that need a number of sessions
+   are not given.
+ 

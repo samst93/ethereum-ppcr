@@ -1,0 +1,227 @@
+{
+  "Stage": "C6B7D9 RF4: ChatGPT's joint review of freeze 8 and laptop stage 3, and freeze 9",
+  "Date": "2026-12-15",
+  "Status": "TOOL_V4_FROZEN_FREEZE_9; READY_FOR_CHATGPT_REVIEW; AP4_DEFERRED; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Review": {
+    "by": "ChatGPT",
+    "date": "2026-12-15",
+    "commits": [
+      "3f865a8ec44c0c9cb05fa720115ae673eb655ae6",
+      "c3ca7f5e88c2cc76b6f0108f7c9072054f2017b1"
+    ],
+    "disposition": "Laptop stage 3 dry run accepted within its no-node scope. Freeze 8 substantially accepted, with targeted corrections requested as freeze 9 before AP4",
+    "kind": "static source and documentary review; advisory; not an approval and not independent human review"
+  },
+  "Findings": [
+    {
+      "id": "F8-01",
+      "onFreeze8": "CONFIRMED for the probe, the import and the query-only run",
+      "inFreeze9": "corrected",
+      "tests": [
+        "F8-01 import",
+        "F8-01 query",
+        "F8-01 probe",
+        "F8-01 comes back",
+        "launch_checks"
+      ]
+    },
+    {
+      "id": "F8-02",
+      "onFreeze8": "CONFIRMED for memory, free space and restored mains power",
+      "inFreeze9": "corrected",
+      "tests": [
+        "F8-02 memory",
+        "F8-02 disk",
+        "F8-02 mains"
+      ]
+    },
+    {
+      "id": "F8-03",
+      "onFreeze8": "CONFIRMED for sessions and start checks",
+      "inFreeze9": "corrected",
+      "tests": [
+        "F8-03 review pause",
+        "F8-03 start check"
+      ]
+    },
+    {
+      "id": "F8-04",
+      "onFreeze8": "CONFIRMED for IMPORT_REJECTED and VALIDITY_FAILED",
+      "inFreeze9": "corrected",
+      "tests": [
+        "finding_sessions"
+      ]
+    },
+    {
+      "id": "F8-05",
+      "onFreeze8": "CONFIRMED, and wider: archives of a session that is not used were missing from the total",
+      "inFreeze9": "corrected",
+      "tests": [
+        "import_time_accounts"
+      ]
+    },
+    {
+      "id": "F8-06",
+      "onFreeze8": "CONFIRMED",
+      "inFreeze9": "corrected",
+      "tests": [
+        "unknown_failures",
+        "known_gate_texts",
+        "F8-06 unknown failure"
+      ]
+    },
+    {
+      "id": "Question 4's condition",
+      "onFreeze8": "freeze 8 accepted other tools without an assessment",
+      "inFreeze9": "corrected",
+      "tests": [
+        "F8-Q4 changed tools"
+      ]
+    }
+  ],
+  "NewTestsOnFreeze8": {
+    "run": 15,
+    "failed": 15
+  },
+  "ToolV4": {
+    "freeze": 9,
+    "files": 32,
+    "pin": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+    "changedSinceFreeze8": [
+      "ppcr_c6b7d9_rf4_approval.py",
+      "ppcr_c6b7d9_rf4_common.py",
+      "ppcr_c6b7d9_rf4_evaluate.py",
+      "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "ppcr_c6b7d9_rf4_monitor.py",
+      "ppcr_c6b7d9_rf4_parts_test.py",
+      "ppcr_c6b7d9_rf4_patched_runner.py",
+      "ppcr_c6b7d9_rf4_runner.py",
+      "ppcr_c6b7d9_rf4_runner_test.py",
+      "ppcr_c6b7d9_rf4_tool_v4_notes.md"
+    ],
+    "freeze8Pin": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad"
+  },
+  "Tests": {
+    "parts": {
+      "tests": 24,
+      "failed": 0
+    },
+    "kit": {
+      "tests": 11,
+      "failed": 0
+    },
+    "runner": {
+      "tests": 64,
+      "failed": 0
+    },
+    "evaluate": {
+      "tests": 17,
+      "failed": 0
+    },
+    "total": 116,
+    "failed": 0
+  },
+  "Kit1ManifestSha256": "7120e4f1b56722c7a6d03a841dda4d18bde288fdd69d4912b7f97d878f92dbe6",
+  "Kit2Unchanged": {
+    "manifestSha256": "f7a02a06907ac81c4d5610b7a4569fcd41a6240b0f1a0c9844c732ac6c36f4e5",
+    "configurationSha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a"
+  },
+  "Withdrawn": [
+    {
+      "claim": "By chance, an agreement this close would come up about once in 300 times",
+      "where": "reports/c6b7d9-rf4-laptop-stage-3/ppcr_c6b7d9_rf4_laptop_stage_3_report.md, section 3, item 5",
+      "why": "no null distribution, and the 900 seconds were inferred after the observation"
+    }
+  ],
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notGiven": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "F9-C1",
+      "claim": "Freeze 9 passes its 116 tests from the frozen copy, under the embedded Python, on the owner's PC",
+      "classification": "VERIFIED",
+      "basis": "run/tests-v4"
+    },
+    {
+      "id": "F9-C2",
+      "claim": "Freeze 8 showed the faults of F8-01 to F8-06 in the tests",
+      "classification": "VERIFIED",
+      "basis": "run/review-freeze-8"
+    },
+    {
+      "id": "F9-C3",
+      "claim": "The laptop update works on a practice folder, and changes nothing when a check before it fails",
+      "classification": "VERIFIED",
+      "basis": "on the owner's PC only"
+    },
+    {
+      "id": "F9-C4",
+      "claim": "Freeze 9 passes its tests and a dry run on the laptop",
+      "classification": "OUTSTANDING",
+      "basis": "follows with the laptop update"
+    },
+    {
+      "id": "F9-C5",
+      "claim": "The laptop had no connection from 2026-12-15T22:18:00Z to 23:22:34Z",
+      "classification": "CORROBORATED",
+      "basis": "stage 3; accepted as such by ChatGPT's review"
+    },
+    {
+      "id": "F9-C6",
+      "claim": "Why the offline IPv6 route's lifetime looked renewed",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "a prediction is fixed for the next laptop step; the 'once in 300 times' claim is withdrawn"
+    },
+    {
+      "id": "F9-C7",
+      "claim": "Nethermind starts, suspended and then resumed, and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check"
+    },
+    {
+      "id": "F9-C8",
+      "claim": "No other fault of these kinds remains",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "the same author wrote the code and the tests"
+    },
+    {
+      "id": "F9-C9",
+      "claim": "Independent human review of the tools",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 3,
+    "OUTSTANDING": 2,
+    "CORROBORATED": 1,
+    "NOT_ESTABLISHED": 3
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "RemainingRequirements": [
+    "the offline update, freeze 9's tests and the dry run on the laptop",
+    "ChatGPT's review of freeze 9 and that evidence",
+    "AP4, the client start check, AP5"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, tests and record. ChatGPT reviewed. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-16T00:37:36Z"
+}

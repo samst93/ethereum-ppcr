@@ -1,0 +1,4 @@
+evaluator: tool-v4
+geth: 42.67 hours in all, database 377.03 GB after archive 549, 95.6% of its time beyond archive 234
+fit on 218 archives: a = 2.0000, b = 3.0000 (made up as 2 and 3); far extrapolation 39.3; flags ["far extrapolation: geth's slowest archive beyond the measured range is 39.3 times its slowest within"]
+every part computed: ['archives', 'disk', 'memory', 'restarts', 'time'] | archives in the table: 234

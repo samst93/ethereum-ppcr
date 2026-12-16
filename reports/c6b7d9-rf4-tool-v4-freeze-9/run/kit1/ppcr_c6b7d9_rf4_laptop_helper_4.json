@@ -1,0 +1,15 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 4, the offline update to freeze 9 (ChatGPT's review of 2026-12-15; plan R4, TR8)",
+  "RecordedUTC": "2026-12-16T00:37:36Z",
+  "What": "On the offline laptop: one reading for the route test; the new kit's hashes; the tools and the research data already there, unchanged; no saved network, the gate's full check, Windows' network logs. Only then do freeze 9's files take the place of freeze 8's, which are kept. Then every file is checked again, and the tests and a dry run follow. Nethermind is not started.",
+  "Files": {
+    "START HERE 4 - update the tools.cmd": "062bb71173e7bd76f0e7c6ebd841d26f67ebf225b42d1cd8a88e200229f45ece",
+    "rf4_helper_4/update_tools.ps1": "fac71a2ad30253723f2a4e4c6160c70c92b19434518c5c69d9e45838c4398c76"
+  },
+  "TestedOnTheOwnersPC": [
+    "online: it stops at the offline check, and changes nothing",
+    "with one research file damaged: it stops before the update, and changes nothing",
+    "as if offline, on a practice folder in the state stage 3 left: every step passed, the dry run included"
+  ],
+  "Status": "Not part of tool-v4. It runs from the stick, and its log holds its own SHA-256"
+}

@@ -1,0 +1,25 @@
+keccak_vectors                 PASS 
+keccak_differential            PASS skipped: PyCryptodome is not installed here
+target_worked_example          PASS 
+target_few_archives            PASS 
+target_partial_first_archive   PASS 
+target_growth_rules            PASS 
+target_missing_size            PASS 
+target_geth_edge_cases         PASS 
+target_limits                  PASS 
+target_full_session_window     PASS 
+r4_numbers                     PASS 
+admission_rules                PASS 
+stop_rules                     PASS 
+gate_failures                  PASS 
+known_gate_texts               PASS 
+unknown_failures               PASS 
+missing_disk                   PASS 
+node_memory_missing            PASS 
+day_of_readings                PASS 7 s; memory -1 MB; slowest rule check 0 ms
+mains_steady                   PASS 
+progress_lines                 PASS 
+windows_readings               PASS 
+windows_state_rules            PASS here: off
+network_events                 PASS 
+parts test: 24 tests, 0 failed

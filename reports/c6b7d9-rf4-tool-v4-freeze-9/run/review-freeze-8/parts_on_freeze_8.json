@@ -1,0 +1,9 @@
+{
+ "tests": [
+  {
+   "name": "unknown_failures",
+   "passed": false,
+   "note": "an unknown text, then passes: a containment failure, and which stop: got (True, ['SC1'], [30]), want (False, ['CL-1'], [30])\nTraceback (most recent call last):\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_parts_test.py\", line 514, in main\n    note = t() or \"\"\n           ~^^\n  File \"C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on8\\ppcr_c6b7d9_rf4_parts_test.py\", line 333, in unknown_failures\n    eq(\"%s: a containment failure, and which stop\" % name, run(*script), want)\n    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: an unknown text, then passes: a containment failure, and which stop: got (True, ['SC1'], [30]), want (False, ['CL-1'], [30])\n"
+  }
+ ]
+}
