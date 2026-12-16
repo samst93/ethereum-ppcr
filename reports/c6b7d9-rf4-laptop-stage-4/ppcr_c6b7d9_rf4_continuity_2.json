@@ -1,0 +1,268 @@
+{
+  "Stage": "C6B7D9 RF4, laptop stage 4: the Wi-Fi adapter in stages 2 to 4",
+  "Readings": [
+    {
+      "what": "stage 2, Wi-Fi on for the online test",
+      "utc": "2026-12-15T22:16:28Z",
+      "gatePassed": false,
+      "wifi": "up",
+      "media": "connected",
+      "counters": {
+        "outOctets": 61689,
+        "outUcastPkts": 374,
+        "outNUcastPkts": 68,
+        "inOctets": 204754
+      },
+      "addresses": {
+        "total": 4,
+        "global": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "ipv6RouteSecondsLeft": 896,
+      "routeEndModulo900": 84.4,
+      "routeEndModulo3600": 1884.4,
+      "expectedIfItStartsAgainAt900": null,
+      "expectedIfItCyclesEvery3600": null
+    },
+    {
+      "what": "stage 2, offline",
+      "utc": "2026-12-15T22:18:00Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 4,
+        "global": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 2,
+        "private": 1,
+        "global": 1
+      },
+      "ipv6RouteSecondsLeft": 804,
+      "routeEndModulo900": 84.7,
+      "routeEndModulo3600": 1884.7,
+      "expectedIfItStartsAgainAt900": 804,
+      "expectedIfItCyclesEvery3600": 804
+    },
+    {
+      "what": "stage 3, before the tests",
+      "utc": "2026-12-15T23:17:31Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 4,
+        "global": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 832,
+      "routeEndModulo900": 83.9,
+      "routeEndModulo3600": 1883.9,
+      "expectedIfItStartsAgainAt900": 833,
+      "expectedIfItCyclesEvery3600": 833
+    },
+    {
+      "what": "stage 3, the dry run's start",
+      "utc": "2026-12-15T23:22:42Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 4,
+        "global": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 522,
+      "routeEndModulo900": 84.4,
+      "routeEndModulo3600": 1884.4,
+      "expectedIfItStartsAgainAt900": 522,
+      "expectedIfItCyclesEvery3600": 522
+    },
+    {
+      "what": "stage 3, the dry run's end",
+      "utc": "2026-12-15T23:23:43Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 4,
+        "global": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 461,
+      "routeEndModulo900": 84.1,
+      "routeEndModulo3600": 1884.1,
+      "expectedIfItStartsAgainAt900": 462,
+      "expectedIfItCyclesEvery3600": 462
+    },
+    {
+      "what": "stage 4, the first reading (the prediction's test)",
+      "utc": "2026-12-16T00:41:27Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 2996,
+      "routeEndModulo900": 83.9,
+      "routeEndModulo3600": 1883.9,
+      "expectedIfItStartsAgainAt900": 297,
+      "expectedIfItCyclesEvery3600": 2997
+    },
+    {
+      "what": "stage 4, before the update",
+      "utc": "2026-12-16T00:42:52Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 2912,
+      "routeEndModulo900": 84.1,
+      "routeEndModulo3600": 1884.1,
+      "expectedIfItStartsAgainAt900": 213,
+      "expectedIfItCyclesEvery3600": 2913
+    },
+    {
+      "what": "stage 4, the dry run's start",
+      "utc": "2026-12-16T00:47:53Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 2611,
+      "routeEndModulo900": 84.2,
+      "routeEndModulo3600": 1884.2,
+      "expectedIfItStartsAgainAt900": 812,
+      "expectedIfItCyclesEvery3600": 2612
+    },
+    {
+      "what": "stage 4, the dry run's end",
+      "utc": "2026-12-16T00:48:53Z",
+      "gatePassed": true,
+      "wifi": "down",
+      "media": "disconnected",
+      "counters": {
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "inOctets": 924037
+      },
+      "addresses": {
+        "total": 2,
+        "link-local": 1,
+        "private": 1
+      },
+      "dnsServers": {
+        "total": 1,
+        "private": 1
+      },
+      "ipv6RouteSecondsLeft": 2550,
+      "routeEndModulo900": 83.9,
+      "routeEndModulo3600": 1883.9,
+      "expectedIfItStartsAgainAt900": 751,
+      "expectedIfItCyclesEvery3600": 2551
+    }
+  ],
+  "CountersSameInAllOfflineReadings": true,
+  "Prediction": {
+    "fixedIn": "the stage 3 report, section 3",
+    "was": "routeEndModulo900 between 82 and 86",
+    "got": 83.9,
+    "held": true
+  },
+  "Explanations": {
+    "it starts again at 900 seconds": "REFUTED",
+    "it runs in a cycle of 3600 seconds": "fits every reading to within 2 s; found after the readings, so a description only",
+    "why Windows shows it so": "NOT_ESTABLISHED"
+  },
+  "NextPrediction": "If the adapter is not reset and the laptop is not restarted, a later offline reading gives routeEndModulo3600 between 1882 and 1886. A failure alone does not show a reconnection"
+}

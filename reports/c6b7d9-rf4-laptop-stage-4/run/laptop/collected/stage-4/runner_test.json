@@ -1,0 +1,388 @@
+{
+ "cases": [
+  {
+   "name": "d1",
+   "passed": true,
+   "seconds": 13.2,
+   "why": ""
+  },
+  {
+   "name": "rule",
+   "passed": true,
+   "seconds": 35.8,
+   "why": ""
+  },
+  {
+   "name": "real parts",
+   "passed": true,
+   "seconds": 14.1,
+   "why": ""
+  },
+  {
+   "name": "time limit",
+   "passed": true,
+   "seconds": 28.8,
+   "why": ""
+  },
+  {
+   "name": "gate fails",
+   "passed": true,
+   "seconds": 11.3,
+   "why": ""
+  },
+  {
+   "name": "adapter transmits",
+   "passed": true,
+   "seconds": 11.1,
+   "why": ""
+  },
+  {
+   "name": "battery comes back",
+   "passed": true,
+   "seconds": 21.9,
+   "why": ""
+  },
+  {
+   "name": "battery brief",
+   "passed": true,
+   "seconds": 19.3,
+   "why": ""
+  },
+  {
+   "name": "battery stays",
+   "passed": true,
+   "seconds": 23.6,
+   "why": ""
+  },
+  {
+   "name": "disk reserve",
+   "passed": true,
+   "seconds": 6.2,
+   "why": ""
+  },
+  {
+   "name": "memory missing",
+   "passed": true,
+   "seconds": 17.1,
+   "why": ""
+  },
+  {
+   "name": "import error",
+   "passed": true,
+   "seconds": 7.2,
+   "why": ""
+  },
+  {
+   "name": "node exits",
+   "passed": true,
+   "seconds": 5.8,
+   "why": ""
+  },
+  {
+   "name": "stall",
+   "passed": true,
+   "seconds": 15.1,
+   "why": ""
+  },
+  {
+   "name": "passes target",
+   "passed": true,
+   "seconds": 13.8,
+   "why": ""
+  },
+  {
+   "name": "forced stop",
+   "passed": true,
+   "seconds": 20.9,
+   "why": ""
+  },
+  {
+   "name": "wrong state root",
+   "passed": true,
+   "seconds": 10.4,
+   "why": ""
+  },
+  {
+   "name": "approvals",
+   "passed": true,
+   "seconds": 4.1,
+   "why": ""
+  },
+  {
+   "name": "reconnected",
+   "passed": true,
+   "seconds": 11.2,
+   "why": ""
+  },
+  {
+   "name": "not offline",
+   "passed": true,
+   "seconds": 33.0,
+   "why": ""
+  },
+  {
+   "name": "owner stops waiting",
+   "passed": true,
+   "seconds": 7.9,
+   "why": ""
+  },
+  {
+   "name": "late start",
+   "passed": true,
+   "seconds": 19.9,
+   "why": ""
+  },
+  {
+   "name": "sleeps",
+   "passed": true,
+   "seconds": 11.9,
+   "why": ""
+  },
+  {
+   "name": "closed window",
+   "passed": true,
+   "seconds": 20.3,
+   "why": ""
+  },
+  {
+   "name": "TV4-01 start check first",
+   "passed": true,
+   "seconds": 13.3,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 gate",
+   "passed": true,
+   "seconds": 4.6,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 watcher",
+   "passed": true,
+   "seconds": 4.3,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 owner",
+   "passed": true,
+   "seconds": 4.2,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 power",
+   "passed": true,
+   "seconds": 17.3,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 deadline",
+   "passed": true,
+   "seconds": 30.0,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 query",
+   "passed": true,
+   "seconds": 8.3,
+   "why": ""
+  },
+  {
+   "name": "TV4-02 probe",
+   "passed": true,
+   "seconds": 1.8,
+   "why": ""
+  },
+  {
+   "name": "TV4-03 final gate",
+   "passed": true,
+   "seconds": 10.7,
+   "why": ""
+  },
+  {
+   "name": "TV4-03 final counters",
+   "passed": true,
+   "seconds": 10.9,
+   "why": ""
+  },
+  {
+   "name": "TV4-03 final unmade",
+   "passed": true,
+   "seconds": 10.7,
+   "why": ""
+  },
+  {
+   "name": "TV4-05 query overshoot",
+   "passed": true,
+   "seconds": 26.7,
+   "why": ""
+  },
+  {
+   "name": "TV4-06 crash",
+   "passed": true,
+   "seconds": 8.1,
+   "why": ""
+  },
+  {
+   "name": "TV4-08 node unreadable",
+   "passed": true,
+   "seconds": 12.1,
+   "why": ""
+  },
+  {
+   "name": "TV4-10 first block",
+   "passed": true,
+   "seconds": 30.8,
+   "why": ""
+  },
+  {
+   "name": "TV4-11 job object",
+   "passed": true,
+   "seconds": 4.5,
+   "why": ""
+  },
+  {
+   "name": "fault deadline",
+   "passed": true,
+   "seconds": 12.9,
+   "why": ""
+  },
+  {
+   "name": "F8-01 import",
+   "passed": true,
+   "seconds": 7.5,
+   "why": ""
+  },
+  {
+   "name": "F8-01 query",
+   "passed": true,
+   "seconds": 11.5,
+   "why": ""
+  },
+  {
+   "name": "F8-01 probe",
+   "passed": true,
+   "seconds": 2.0,
+   "why": ""
+  },
+  {
+   "name": "F8-01 comes back",
+   "passed": true,
+   "seconds": 12.0,
+   "why": ""
+  },
+  {
+   "name": "F8-02 memory",
+   "passed": true,
+   "seconds": 14.5,
+   "why": ""
+  },
+  {
+   "name": "F8-02 mains",
+   "passed": true,
+   "seconds": 12.7,
+   "why": ""
+  },
+  {
+   "name": "F8-02 disk",
+   "passed": true,
+   "seconds": 4.2,
+   "why": ""
+  },
+  {
+   "name": "F8-03 review pause",
+   "passed": true,
+   "seconds": 30.6,
+   "why": ""
+  },
+  {
+   "name": "F8-03 start check",
+   "passed": true,
+   "seconds": 7.5,
+   "why": ""
+  },
+  {
+   "name": "F8-06 unknown failure",
+   "passed": true,
+   "seconds": 9.1,
+   "why": ""
+  },
+  {
+   "name": "F8-Q4 changed tools",
+   "passed": true,
+   "seconds": 30.6,
+   "why": ""
+  },
+  {
+   "name": "node refused",
+   "passed": true,
+   "seconds": 13.9,
+   "why": ""
+  },
+  {
+   "name": "stuck window",
+   "passed": true,
+   "seconds": 15.9,
+   "why": ""
+  },
+  {
+   "name": "runner fault",
+   "passed": true,
+   "seconds": 8.7,
+   "why": ""
+  },
+  {
+   "name": "watcher finds",
+   "passed": true,
+   "seconds": 8.4,
+   "why": ""
+  },
+  {
+   "name": "silent watcher",
+   "passed": true,
+   "seconds": 8.0,
+   "why": ""
+  },
+  {
+   "name": "start check finds",
+   "passed": true,
+   "seconds": 4.7,
+   "why": ""
+  },
+  {
+   "name": "start check",
+   "passed": true,
+   "seconds": 2.7,
+   "why": ""
+  },
+  {
+   "name": "start check exit code",
+   "passed": true,
+   "seconds": 2.6,
+   "why": ""
+  },
+  {
+   "name": "start check timeout",
+   "passed": true,
+   "seconds": 9.3,
+   "why": ""
+  },
+  {
+   "name": "start check database",
+   "passed": true,
+   "seconds": 2.3,
+   "why": ""
+  },
+  {
+   "name": "dry run",
+   "passed": true,
+   "seconds": 3.8,
+   "why": ""
+  },
+  {
+   "name": "owner stops",
+   "passed": true,
+   "seconds": 9.0,
+   "why": ""
+  }
+ ]
+}

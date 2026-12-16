@@ -1,0 +1,136 @@
+{
+  "Stage": "C6B7D9 RF4: freeze 9 and its dry run on the offline laptop",
+  "Date": "2026-12-15",
+  "Status": "PASS; READY_FOR_CHATGPT_REVIEW; AP4_NOT_GIVEN; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "Freeze9Commit": "7a07ceda4f9595fea4fc1210ac0deade91d56738",
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notGiven": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "L4-C1",
+      "claim": "freeze 8's tools and the research inputs on the laptop before the update",
+      "classification": "VERIFIED",
+      "basis": "282 files, 0 problems"
+    },
+    {
+      "id": "L4-C2",
+      "claim": "the saved Wi-Fi networks",
+      "classification": "VERIFIED",
+      "basis": "0 saved"
+    },
+    {
+      "id": "L4-C3",
+      "claim": "the laptop is offline at 2026-12-16T00:41:27Z and 00:42:52Z",
+      "classification": "VERIFIED",
+      "basis": "the gate's full check passed both times"
+    },
+    {
+      "id": "L4-C4",
+      "claim": "no connection since 2026-12-15T22:18:00Z",
+      "classification": "CORROBORATED",
+      "basis": "none in Windows' two network logs up to 2026-12-16T00:47:44Z; the Wi-Fi counters are the same; its public addresses expired and were not renewed"
+    },
+    {
+      "id": "L4-C5",
+      "claim": "the offline update to freeze 9",
+      "classification": "VERIFIED",
+      "basis": "freeze 8's files kept in a folder of their own; then 282 files, 0 problems"
+    },
+    {
+      "id": "L4-C6",
+      "claim": "freeze 9's tests",
+      "classification": "VERIFIED",
+      "basis": "116 tests, 0 failed (parts 24, kit 11, runner 64, evaluate 17). The comparison with PyCryptodome inside one of them was skipped: the library is not there"
+    },
+    {
+      "id": "L4-C7",
+      "claim": "the dry run in real mode, no node, freeze 9's pin",
+      "classification": "VERIFIED",
+      "basis": "FINISHED; CONTAINED by the runner, and by the frozen evaluator on the owner's PC"
+    },
+    {
+      "id": "L4-C8",
+      "claim": "the route prediction fixed in stage 3 (82 to 86, modulo 900)",
+      "classification": "VERIFIED",
+      "basis": "83.9: it held"
+    },
+    {
+      "id": "L4-C9",
+      "claim": "the route's value starts again at 900 seconds (stage 3's explanation)",
+      "classification": "FAILED",
+      "basis": "REFUTED: 2,996 seconds were left"
+    },
+    {
+      "id": "L4-C10",
+      "claim": "why the route's value runs in a cycle of one hour",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "the cycle fits every reading, and was found after them"
+    },
+    {
+      "id": "L4-C11",
+      "claim": "Phase E stays within 8 minutes after a long session",
+      "classification": "OUTSTANDING",
+      "basis": "each session records it"
+    },
+    {
+      "id": "L4-C12",
+      "claim": "Nethermind starts and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check, then session 1"
+    },
+    {
+      "id": "L4-C13",
+      "claim": "Independent human review of the tools and this evidence",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 7,
+    "CORROBORATED": 1,
+    "FAILED": 1,
+    "NOT_ESTABLISHED": 2,
+    "OUTSTANDING": 2
+  },
+  "NextPrediction": "If the adapter is not reset and the laptop is not restarted, a later offline reading gives routeEndModulo3600 between 1882 and 1886. A failure alone does not show a reconnection",
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Software": {
+    "python": "3.15.3 (embeddable)",
+    "toolV4": "freeze 9",
+    "nethermind": "2.3.0, unpacked, not run"
+  },
+  "RemainingRequirements": [
+    "ChatGPT's review of freeze 9 and this evidence",
+    "AP4",
+    "the client start check, with the next route reading first",
+    "AP5, then session 1"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, their tests and this record. It is not an independent human reviewer.",
+  "RecordedUTC": "2026-12-16T00:52:23Z"
+}

@@ -1,0 +1,16 @@
+{
+  "since": "2026-12-15T22:18:00Z",
+  "until": "2026-12-16T00:42:52Z",
+  "logs": {
+    "Microsoft-Windows-WLAN-AutoConfig/Operational": {
+      "events": []
+    },
+    "Microsoft-Windows-NetworkProfile/Operational": {
+      "events": []
+    }
+  },
+  "namesKept": false,
+  "connections": 0,
+  "connected": false,
+  "status": "NO_CONNECTION_FOUND"
+}

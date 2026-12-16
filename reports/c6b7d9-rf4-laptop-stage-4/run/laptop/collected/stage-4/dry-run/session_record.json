@@ -1,0 +1,707 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Mode": "dry-run",
+  "TestMode": false,
+  "StartedUTC": "2026-12-16T00:47:42Z",
+  "Python": {
+    "version": "3.15.3",
+    "isolated": true,
+    "executable": "C:\\PPCR_C6B7D9_RF4\\python\\python.exe"
+  },
+  "Config": {
+    "file": "rf4_config.json",
+    "sha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a"
+  },
+  "Limits": {
+    "folderBudget": 120000000000,
+    "folderStop": 110000000000,
+    "freeFloor": 50000000000,
+    "freeStop": 60000000000,
+    "firstRestartReserve": 26843545600,
+    "laterRestartReserve": 1073741824,
+    "shutdownAllowance": 4294967296,
+    "workingSetBudget": 8000000000,
+    "workingSetStop": 7000000000,
+    "availableKeep": 1000000000,
+    "availableStop": 1500000000,
+    "availableCritical": 500000000,
+    "commitStart": 0.8,
+    "commitStop": 0.9,
+    "commitCritical": 0.95,
+    "sustainedSeconds": 30,
+    "batterySeconds": 60,
+    "mainsBackSeconds": 60,
+    "mainsWaitSeconds": 1800,
+    "memoryWaitSeconds": 300,
+    "missingSeconds": 30,
+    "missingPowerSeconds": 60,
+    "sessionSeconds": 86400,
+    "totalSeconds": 216000,
+    "minSessionSeconds": 7200,
+    "reserveSeconds": 2700,
+    "phaseDBeforeLimitSeconds": 2400,
+    "queryStopSeconds": 1500,
+    "queryForceSeconds": 1800,
+    "startupSeconds": 1800,
+    "stallSeconds": 1800,
+    "gracefulForceSeconds": 300,
+    "criticalForceSeconds": 60,
+    "containmentForceSeconds": 30,
+    "maxSessions": 4,
+    "targetShare": 0.85,
+    "recentArchives": 8,
+    "minProjectedGrowth": 1073741824,
+    "archiveEndSampleSeconds": 60,
+    "memoryEvery": 2.0,
+    "gateEvery": 2.0,
+    "diskEvery": 15.0,
+    "cpuEvery": 60.0,
+    "tickEvery": 1.0,
+    "sleepGapSeconds": 90.0,
+    "probeSeconds": 300,
+    "probeForceSeconds": 30,
+    "blocksPerArchive": 8192,
+    "firstArchive": 0,
+    "lastArchive": 234,
+    "d1Block": 1048575
+  },
+  "Phases": {
+    "A": {
+      "startEpoch": 1797382062.901,
+      "startUTC": "2026-12-16T00:47:42Z"
+    },
+    "B": {
+      "startEpoch": 1797382065.116,
+      "startUTC": "2026-12-16T00:47:45Z"
+    },
+    "E": {
+      "startEpoch": 1797382133.854,
+      "startUTC": "2026-12-16T00:48:53Z"
+    }
+  },
+  "Folder": "dry-run-20261216T004742Z",
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "PhaseA": {
+    "approval": {
+      "toolSums": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf"
+    },
+    "tools": {
+      "file": "SHA256SUMS.txt",
+      "sha256": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+      "files": 32
+    },
+    "inputs": {
+      "manifest": "inputs.json",
+      "sha256": "47a49c21450f59f95442d2d08eb57351338846e0543ad2ce65faf9561aa0a168",
+      "files": 238,
+      "problems": []
+    },
+    "client": {
+      "manifest": "client.json",
+      "sha256": "76a0afac555f969aada08cbc876f3cb3cccce18ef4f83d254d634ac807343c6b",
+      "files": 31,
+      "problems": []
+    },
+    "expected": {
+      "manifest": "expected.json",
+      "sha256": "005fa2c879df76fc620e6be79640a10645de34066af2185af6d163f17e565f2a",
+      "files": 2,
+      "problems": []
+    },
+    "python": {
+      "manifest": "python.json",
+      "sha256": "e6d239b295808aefaea8afe8d035625b41a40c663345e6df5dc75597123a593b",
+      "files": 39,
+      "problems": []
+    },
+    "networkEvents": {
+      "since": "2026-12-15T22:18:00Z",
+      "until": "2026-12-16T00:47:44Z",
+      "logs": {
+        "Microsoft-Windows-WLAN-AutoConfig/Operational": {
+          "events": []
+        },
+        "Microsoft-Windows-NetworkProfile/Operational": {
+          "events": []
+        }
+      },
+      "namesKept": false,
+      "connections": 0,
+      "connected": false,
+      "status": "NO_CONNECTION_FOUND"
+    },
+    "windowsState": {
+      "pendingRestart": {
+        "windowsUpdate": false,
+        "servicing": false
+      },
+      "restartPending": false,
+      "smartAppControl": {
+        "value": 0,
+        "state": "off"
+      }
+    },
+    "power": {
+      "mains": true,
+      "batteryPercent": 100
+    },
+    "freeBytes": 326025895936,
+    "dataFolder": {
+      "allocated": 0,
+      "bytes": 0,
+      "files": 0,
+      "arenaFiles": 0,
+      "arenaAllocated": 0,
+      "arenaBytes": 0
+    },
+    "memoryBaseline": {
+      "available": 7904669696,
+      "physicalTotal": 16369414144,
+      "commit": 12907905024,
+      "commitLimit": 31938670592,
+      "commitShare": 0.404147
+    }
+  },
+  "LimitSeconds": 86400,
+  "SessionClockStartUTC": "2026-12-16T00:47:45Z",
+  "Containment": {
+    "established": true,
+    "readings": 5,
+    "waitedSeconds": 8.0,
+    "full": {
+      "utc": "2026-12-16T00:47:53Z",
+      "epoch": 1797382073.153,
+      "activeRequested": true,
+      "passed": true,
+      "failures": [],
+      "interfaces": [
+        {
+          "name": "Ethernet",
+          "ifIndex": 6,
+          "ipv6IfIndex": 6,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 1,
+            "global": 1
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "<adapter name withheld>",
+          "ifIndex": 9,
+          "ipv6IfIndex": 9,
+          "ifType": 53,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 1,
+            "private": 1
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 1",
+          "ifIndex": 14,
+          "ipv6IfIndex": 14,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 2",
+          "ifIndex": 10,
+          "ipv6IfIndex": 10,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Wi-Fi",
+          "ifIndex": 12,
+          "ipv6IfIndex": 12,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          },
+          "dnsServers": {
+            "total": 1,
+            "private": 1
+          },
+          "gateways": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          }
+        },
+        {
+          "name": "Loopback Pseudo-Interface 1",
+          "ifIndex": 1,
+          "ipv6IfIndex": 1,
+          "ifType": 24,
+          "loopback": true,
+          "status": "up",
+          "unicast": {
+            "total": 2,
+            "loopback": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        }
+      ],
+      "routesInTable": 39,
+      "defaultRoutes": [
+        {
+          "family": "IPv4",
+          "ifIndex": 12,
+          "metric": 0,
+          "protocol": 3,
+          "immortal": true,
+          "origin": "manual",
+          "validLifetime": 86400,
+          "ifStatus": "down"
+        },
+        {
+          "family": "IPv6",
+          "ifIndex": 12,
+          "metric": 256,
+          "protocol": 3,
+          "immortal": false,
+          "origin": "router advertisement",
+          "validLifetime": 2611,
+          "ifStatus": "down"
+        }
+      ],
+      "routing": [
+        {
+          "destination": "outside address IPv4",
+          "family": "IPv4",
+          "code": 0,
+          "ifIndex": 12,
+          "ifStatus": "down"
+        },
+        {
+          "destination": "outside address IPv6",
+          "family": "IPv6",
+          "code": 0,
+          "ifIndex": 12,
+          "ifStatus": "down"
+        }
+      ],
+      "hardwareCounters": [
+        {
+          "ifIndex": 6,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 12,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 313013,
+          "outUcastPkts": 1181,
+          "outNUcastPkts": 159,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 924037
+        }
+      ],
+      "canary": [
+        {
+          "destination": "documentation address IPv4 (RFC 5737)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.001,
+          "pass": true
+        },
+        {
+          "destination": "documentation address IPv6 (RFC 3849)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.0,
+          "pass": true
+        }
+      ],
+      "canaryTransmitted": [],
+      "canaryCounterError": null,
+      "canaryNote": null,
+      "seconds": 0.007
+    },
+    "base": [
+      {
+        "ifIndex": 6,
+        "name": "Ethernet",
+        "ifType": 6,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 0,
+        "outUcastPkts": 0,
+        "outNUcastPkts": 0,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 0
+      },
+      {
+        "ifIndex": 12,
+        "name": "Wi-Fi",
+        "ifType": 71,
+        "status": "down",
+        "media": "disconnected",
+        "outOctets": 313013,
+        "outUcastPkts": 1181,
+        "outNUcastPkts": 159,
+        "outDiscards": 0,
+        "outErrors": 0,
+        "inOctets": 924037
+      }
+    ]
+  },
+  "Watcher": {
+    "pid": 25444,
+    "started": true,
+    "exitCode": 0,
+    "status": "NO_FINDINGS",
+    "readings": 242,
+    "errors": 0,
+    "maxGap": 0.2517
+  },
+  "PhaseE": {
+    "gate": {
+      "utc": "2026-12-16T00:48:53Z",
+      "epoch": 1797382133.855,
+      "activeRequested": true,
+      "passed": true,
+      "failures": [],
+      "interfaces": [
+        {
+          "name": "Ethernet",
+          "ifIndex": 6,
+          "ipv6IfIndex": 6,
+          "ifType": 6,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 1,
+            "global": 1
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "<adapter name withheld>",
+          "ifIndex": 9,
+          "ipv6IfIndex": 9,
+          "ifType": 53,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 1,
+            "private": 1
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 1",
+          "ifIndex": 14,
+          "ipv6IfIndex": 14,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Local Area Connection* 2",
+          "ifIndex": 10,
+          "ipv6IfIndex": 10,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        },
+        {
+          "name": "Wi-Fi",
+          "ifIndex": 12,
+          "ipv6IfIndex": 12,
+          "ifType": 71,
+          "loopback": false,
+          "status": "down",
+          "unicast": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          },
+          "dnsServers": {
+            "total": 1,
+            "private": 1
+          },
+          "gateways": {
+            "total": 2,
+            "link-local": 1,
+            "private": 1
+          }
+        },
+        {
+          "name": "Loopback Pseudo-Interface 1",
+          "ifIndex": 1,
+          "ipv6IfIndex": 1,
+          "ifType": 24,
+          "loopback": true,
+          "status": "up",
+          "unicast": {
+            "total": 2,
+            "loopback": 2
+          },
+          "dnsServers": {
+            "total": 3,
+            "fec0-placeholder": 3
+          },
+          "gateways": {
+            "total": 0
+          }
+        }
+      ],
+      "routesInTable": 39,
+      "defaultRoutes": [
+        {
+          "family": "IPv4",
+          "ifIndex": 12,
+          "metric": 0,
+          "protocol": 3,
+          "immortal": true,
+          "origin": "manual",
+          "validLifetime": 86400,
+          "ifStatus": "down"
+        },
+        {
+          "family": "IPv6",
+          "ifIndex": 12,
+          "metric": 256,
+          "protocol": 3,
+          "immortal": false,
+          "origin": "router advertisement",
+          "validLifetime": 2550,
+          "ifStatus": "down"
+        }
+      ],
+      "routing": [
+        {
+          "destination": "outside address IPv4",
+          "family": "IPv4",
+          "code": 0,
+          "ifIndex": 12,
+          "ifStatus": "down"
+        },
+        {
+          "destination": "outside address IPv6",
+          "family": "IPv6",
+          "code": 0,
+          "ifIndex": 12,
+          "ifStatus": "down"
+        }
+      ],
+      "hardwareCounters": [
+        {
+          "ifIndex": 6,
+          "name": "Ethernet",
+          "ifType": 6,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 0,
+          "outUcastPkts": 0,
+          "outNUcastPkts": 0,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 0
+        },
+        {
+          "ifIndex": 12,
+          "name": "Wi-Fi",
+          "ifType": 71,
+          "status": "down",
+          "media": "disconnected",
+          "outOctets": 313013,
+          "outUcastPkts": 1181,
+          "outNUcastPkts": 159,
+          "outDiscards": 0,
+          "outErrors": 0,
+          "inOctets": 924037
+        }
+      ],
+      "canary": [
+        {
+          "destination": "documentation address IPv4 (RFC 5737)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.0,
+          "pass": true
+        },
+        {
+          "destination": "documentation address IPv6 (RFC 3849)",
+          "outcome": "error",
+          "code": 10065,
+          "meaning": "host unreachable",
+          "seconds": 0.016,
+          "pass": true
+        }
+      ],
+      "canaryTransmitted": [],
+      "canaryCounterError": null,
+      "canaryNote": null,
+      "seconds": 0.024
+    },
+    "countersChanged": [],
+    "inputs": {
+      "files": 238,
+      "problems": [],
+      "unchanged": true
+    },
+    "client": {
+      "files": 31,
+      "problems": [],
+      "unchanged": true
+    },
+    "expected": {
+      "files": 2,
+      "problems": [],
+      "unchanged": true
+    },
+    "finalDisk": {
+      "epoch": 1797382135.825,
+      "reason": "admission check",
+      "folder": {
+        "allocated": 0,
+        "bytes": 0,
+        "files": 0,
+        "arenaFiles": 0,
+        "arenaAllocated": 0,
+        "arenaBytes": 0
+      },
+      "free": 326025703424
+    },
+    "powerEvents": {
+      "events": [],
+      "found": 0
+    },
+    "budgetBreaches": 0,
+    "seconds": 2.0
+  },
+  "BudgetBreaches": [],
+  "Breach": null,
+  "GateFailureUnexplained": null,
+  "WatcherFinding": null,
+  "Conditions": {},
+  "Paused": null,
+  "OwnerStops": 0,
+  "EndReason": null,
+  "Status": "FINISHED",
+  "FinishedUTC": "2026-12-16T00:48:55Z",
+  "Time": {
+    "sessionSeconds": 70.8,
+    "limitSeconds": 86400,
+    "overrunSeconds": 0.0,
+    "rf4Seconds": 70.8,
+    "rf4OverrunSeconds": 0.0
+  },
+  "ContainmentState": {
+    "containmentFailed": false,
+    "containmentEvidenceComplete": true,
+    "watcherFinding": false,
+    "executionSuspended": false,
+    "suspendedFor": null,
+    "containmentWhy": []
+  }
+}
