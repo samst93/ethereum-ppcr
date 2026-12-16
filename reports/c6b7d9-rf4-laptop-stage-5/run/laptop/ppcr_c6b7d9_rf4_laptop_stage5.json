@@ -1,0 +1,450 @@
+{
+  "Stage": "C6B7D9 RF4, laptop stage 5: the offline update to freeze 10, its tests and a dry run (ChatGPT's review of freeze 9; plan R4, TR8)",
+  "EvaluatedUTC": "2026-12-16T01:56:45Z",
+  "Status": "PASS",
+  "OfflineSince": "2026-12-15T22:18:00Z",
+  "Evidence": {
+    "rawManifest": {
+      "file": "run/laptop/stage-5-raw-manifest.json",
+      "sha256": "ecf7b60eea284b1678877d646bb43162515c711381425c3e29a5023623f74d17"
+    },
+    "toolV4Pin": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "helper": "062298460c93d2f53cda5bc5c40992080fb53dfbb54514966f24281235dfa087"
+  },
+  "Checks": [
+    {
+      "what": "freeze 9's tools and the research inputs on the laptop before the update",
+      "result": "282 files, 0 problems",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the saved Wi-Fi networks",
+      "result": "0 saved",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the laptop is offline at 2026-12-16T01:47:19Z and 01:47:53Z",
+      "result": "the gate's full check passed both times",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "no connection since 2026-12-15T22:18:00Z",
+      "result": "none in Windows' two network logs up to 2026-12-16T01:53:07Z; the Wi-Fi counters are the same in every reading since",
+      "class": "CORROBORATED"
+    },
+    {
+      "what": "the offline update to freeze 10",
+      "result": "freeze 9's files kept in a folder of their own; then 282 files, 0 problems",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "freeze 10's tests",
+      "result": "129 tests, 0 failed (parts 24, kit 11, runner 76, evaluate 18). The comparison with PyCryptodome inside one of them was skipped: the library is not there",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the dry run in real mode, no node, freeze 10's pin",
+      "result": "FINISHED; CONTAINED by the runner, and by the frozen evaluator on the owner's PC",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "phase B's wait before it (F9-01)",
+      "result": "6 readings, all passed; none not made; counters as at the first reading; 0.50 s to the next check",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "the route prediction fixed in stage 4 (1882 to 1886, modulo 3600)",
+      "result": "1884.0: it held",
+      "class": "VERIFIED"
+    },
+    {
+      "what": "why the route's value runs in a cycle of one hour",
+      "result": "the test does not single out a cause",
+      "class": "NOT_ESTABLISHED"
+    }
+  ],
+  "DryRun": {
+    "started": "2026-12-16T01:53:05Z",
+    "finished": "2026-12-16T01:54:18Z",
+    "gateReadings": 32,
+    "watcher": {
+      "pid": 19304,
+      "started": true,
+      "exitCode": 0,
+      "status": "NO_FINDINGS",
+      "readings": 242,
+      "errors": 0,
+      "maxGap": 0.2517
+    },
+    "memoryBaseline": {
+      "available": 7182368768,
+      "physicalTotal": 16369414144,
+      "commit": 12907642880,
+      "commitLimit": 31938670592,
+      "commitShare": 0.404138
+    },
+    "freeBytes": 330247823360,
+    "phaseESeconds": 2.1,
+    "ContainmentState": {
+      "containmentFailed": false,
+      "containmentEvidenceComplete": true,
+      "watcherFinding": false,
+      "executionSuspended": false,
+      "suspendedFor": null,
+      "containmentWhy": []
+    }
+  },
+  "NethermindRun": false,
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "PublicVersion": "One adapter's product name is replaced in the published copies. The laptop's raw files are listed here by SHA-256",
+  "RawFiles": {
+    "RF4_STAGE5_20261215-204718/first_reading.json": {
+      "bytes": 5081,
+      "sha256": "7717992d46c8d48de372ec4640be66e0141b6fe2eea6546086de181c5b0e0b3c",
+      "published": {
+        "as": "collected/stage-5/first_reading.json",
+        "namesReplaced": 1,
+        "sha256": "f310ab901e55bd25aea37a6b011cac5e149352c84580861697d34c67cd42f4f1"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/laptop_log.txt": {
+      "bytes": 10628,
+      "sha256": "452672efa32c52a2ae248d2c0bf5b5d0195ce06744887b946a9c643d2119320e",
+      "published": {
+        "as": "collected/stage-5/laptop_log.txt",
+        "namesReplaced": 0,
+        "sha256": "452672efa32c52a2ae248d2c0bf5b5d0195ce06744887b946a9c643d2119320e"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/network_events.json": {
+      "bytes": 349,
+      "sha256": "23bc4103dc4bea73fa1f801b1559e19c853eda6ac93f489437a3e9cac42d43ba",
+      "published": {
+        "as": "collected/stage-5/network_events.json",
+        "namesReplaced": 0,
+        "sha256": "23bc4103dc4bea73fa1f801b1559e19c853eda6ac93f489437a3e9cac42d43ba"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/offline_check.json": {
+      "bytes": 5082,
+      "sha256": "3841416de12629c652f03032a66af4f79b8d794c89198bff1552d7b00709adfd",
+      "published": {
+        "as": "collected/stage-5/offline_check.json",
+        "namesReplaced": 1,
+        "sha256": "edb24621f0cb511905a7870367cf6ef46bcfaf70d83e5952fd91f36987be8e4e"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/results/evaluate_test.json": {
+      "bytes": 1437,
+      "sha256": "1c1dc6a5828e49db2a98105d812766d9df75b53c3a1ed684c2f5ecc9c5ab15ac",
+      "published": {
+        "as": "collected/stage-5/evaluate_test.json",
+        "namesReplaced": 0,
+        "sha256": "1c1dc6a5828e49db2a98105d812766d9df75b53c3a1ed684c2f5ecc9c5ab15ac"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/results/kit_test.json": {
+      "bytes": 876,
+      "sha256": "d6d185cd2a56a341a06bbbe76faf93075d262727882c77585838962ac8687607",
+      "published": {
+        "as": "collected/stage-5/kit_test.json",
+        "namesReplaced": 0,
+        "sha256": "d6d185cd2a56a341a06bbbe76faf93075d262727882c77585838962ac8687607"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/results/parts_test.json": {
+      "bytes": 2003,
+      "sha256": "ad9a28b43826b164c57341987d1dd90f9db86ec1de4b2397c1d9c2f5bef0e76e",
+      "published": {
+        "as": "collected/stage-5/parts_test.json",
+        "namesReplaced": 0,
+        "sha256": "ad9a28b43826b164c57341987d1dd90f9db86ec1de4b2397c1d9c2f5bef0e76e"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/results/python_record.json": {
+      "bytes": 7371,
+      "sha256": "0608ef29ba15c0eed1ebafce4e984cd3f18e8cb4cfe98ae38ec7bb694a688583",
+      "published": {
+        "as": "collected/stage-5/python_record.json",
+        "namesReplaced": 0,
+        "sha256": "0608ef29ba15c0eed1ebafce4e984cd3f18e8cb4cfe98ae38ec7bb694a688583"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/results/runner_test.json": {
+      "bytes": 7289,
+      "sha256": "4a085dff4d1cde3aec2fe6662c5959f422381bb1b1485075cb3fa8412e9cc6a0",
+      "published": {
+        "as": "collected/stage-5/runner_test.json",
+        "namesReplaced": 0,
+        "sha256": "4a085dff4d1cde3aec2fe6662c5959f422381bb1b1485075cb3fa8412e9cc6a0"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/RECORDS_MANIFEST.json": {
+      "bytes": 1929,
+      "sha256": "72c112f8c57f364bd87cf556ece2e57c1c6d1da33a52c5ffe854d7d122975e26",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/disk.jsonl": {
+      "bytes": 2012,
+      "sha256": "1169d9d52b246243eb0c56171c606a409f70eee2eaac96f73c434ee43b0f3b45",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/events.jsonl": {
+      "bytes": 451,
+      "sha256": "d67b01fc714240b59c16049e1650c81e066876ce2703a222056a3cc3e2924043",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/gate-wait.jsonl": {
+      "bytes": 16439,
+      "sha256": "00b9a4ddabfd0ae4b4e6c2cfa7cf31ea97fb5bdb3b9f0e0334974334e8fd1f00",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/gate.jsonl": {
+      "bytes": 3550,
+      "sha256": "b8c5a17fb04b979cc53b8653e9d573551163d86a828b3c350b0acedf1c316cd7",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/memory.jsonl": {
+      "bytes": 5236,
+      "sha256": "af177653f94593c2c8880dab375ecc97a7c6d068ae750310d69683ca43414ec7",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/runner_log.txt": {
+      "bytes": 405,
+      "sha256": "574df752d3b246ca30fcd36e77fa1d6817a753ff00b7e0d152623838bd69e2fa",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/session_record.json": {
+      "bytes": 17311,
+      "sha256": "781e82697c87176819e6ea36e9747066be5fce3ba050291e8d5d3eeb4866e6a5",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/heartbeat.txt": {
+      "bytes": 34,
+      "sha256": "3db42fc1a63a2f10b5a21824fd818e6c6881a86e7f339f6ba175290d5ab8c9d9",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/stdout.txt": {
+      "bytes": 61,
+      "sha256": "36eca0a8fcd4013d2f3d8f77769ccf1689634cf8fe00c889871f33c02d43b480",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 341,
+      "sha256": "c83bd6d2a8867235d10ba687a4619539aad499d1476f98d693a451bf9ece9e18",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261215T232231Z/netwatch/watch/netwatch_summary.json": {
+      "bytes": 1335,
+      "sha256": "c3036641efabc9daf19ccd35e25ddbec3b3326bc6793442961aeabfb9db0efd2",
+      "published": "stage 3's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-3/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/RECORDS_MANIFEST.json": {
+      "bytes": 1929,
+      "sha256": "51515cc81bffa017d52e5fcb3befa6e2bda9594a7d6dab2bb0fa32b0c145df09",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/disk.jsonl": {
+      "bytes": 2017,
+      "sha256": "f00dd01b25ab843f998ce94b267ed4a484f8dac2519e75df518d7d76c48fb8c3",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/events.jsonl": {
+      "bytes": 451,
+      "sha256": "21596285c16df600f8cb594ba8546516516e62467944ae91fba18a3244c9846f",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/gate-wait.jsonl": {
+      "bytes": 16367,
+      "sha256": "369f7e6a7dfed99f48ebf917fee87a3ab24291cc0eabae2647f626e1ab35e53c",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/gate.jsonl": {
+      "bytes": 3548,
+      "sha256": "f5491a05cb5b4d09c35f3244d105a432104c9b140dfdf4986311e0a59c4f7a23",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/memory.jsonl": {
+      "bytes": 5235,
+      "sha256": "1064ddd6d6b8a1f0f60ac700a5ec71335b63a8118215c5851291d062ae94c048",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/runner_log.txt": {
+      "bytes": 405,
+      "sha256": "bd0ea93219aab6e28b5dac7396178f40b1a7e339ae97bde63b870857edece30e",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/session_record.json": {
+      "bytes": 17326,
+      "sha256": "a0d398be770eef98db1a5cd6f3d8f9d88f6de2e634d82255f3c43aee22562b73",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/heartbeat.txt": {
+      "bytes": 34,
+      "sha256": "28c61a8000c9a3bbdfb994050f9bc4c6f9b8b006829ca7e77cac002ea6bb8f34",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/stdout.txt": {
+      "bytes": 61,
+      "sha256": "7f3c616b2db3fd67c9bc12b5c98a28e887207a4544971b2de52b603326e3c01b",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 340,
+      "sha256": "a646d21f11f06b69d93c7d0217667d72351104e10e16ffe21e160b8180344c5a",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T004742Z/netwatch/watch/netwatch_summary.json": {
+      "bytes": 1334,
+      "sha256": "4e7fb3b7fd82445c5fe07192b102c0ea6dba2d5b71eaeab7236f2d82e9fc9870",
+      "published": "stage 4's dry run, unchanged: see reports/c6b7d9-rf4-laptop-stage-4/"
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/RECORDS_MANIFEST.json": {
+      "bytes": 1929,
+      "sha256": "6b574d0f7a3321645908c8785c859a18b657b2a8b0dd4c6019ff1a7fffb7d427",
+      "published": {
+        "as": "collected/stage-5/dry-run/RECORDS_MANIFEST.json",
+        "namesReplaced": 0,
+        "sha256": "6b574d0f7a3321645908c8785c859a18b657b2a8b0dd4c6019ff1a7fffb7d427"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/disk.jsonl": {
+      "bytes": 2029,
+      "sha256": "df41512dc66d3cc0e134e96dea5d630579b9bb774f5bd87e8d40f801bc5ab356",
+      "published": {
+        "as": "collected/stage-5/dry-run/disk.jsonl",
+        "namesReplaced": 0,
+        "sha256": "df41512dc66d3cc0e134e96dea5d630579b9bb774f5bd87e8d40f801bc5ab356"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/events.jsonl": {
+      "bytes": 451,
+      "sha256": "af103f911d32108132e30d720f35d087dc8d69b1fabc28945b847516b3c82361",
+      "published": {
+        "as": "collected/stage-5/dry-run/events.jsonl",
+        "namesReplaced": 0,
+        "sha256": "af103f911d32108132e30d720f35d087dc8d69b1fabc28945b847516b3c82361"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/gate-wait.jsonl": {
+      "bytes": 16344,
+      "sha256": "1ffc4e5be299def18f4b3b2e3badaec573bd7069cb2497861ba35dd9769d6ace",
+      "published": {
+        "as": "collected/stage-5/dry-run/gate-wait.jsonl",
+        "namesReplaced": 6,
+        "sha256": "7632db024868cf1cb8be74f499d9340ca3d509a8ab37769393421f92d362a7a4"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/gate.jsonl": {
+      "bytes": 3549,
+      "sha256": "31841192d702860d7c3d125d62a47389b1d38957d51fba0af10949b5e6e9649f",
+      "published": {
+        "as": "collected/stage-5/dry-run/gate.jsonl",
+        "namesReplaced": 0,
+        "sha256": "31841192d702860d7c3d125d62a47389b1d38957d51fba0af10949b5e6e9649f"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/memory.jsonl": {
+      "bytes": 5231,
+      "sha256": "68f46be188937c296b012c5c1fd2810d6589dff47faf578ab2126594390eb66d",
+      "published": {
+        "as": "collected/stage-5/dry-run/memory.jsonl",
+        "namesReplaced": 0,
+        "sha256": "68f46be188937c296b012c5c1fd2810d6589dff47faf578ab2126594390eb66d"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/runner_log.txt": {
+      "bytes": 405,
+      "sha256": "deac415eb77e70c38670568e133d38b33318d3e7720d0d37cb54e4457748da9e",
+      "published": {
+        "as": "collected/stage-5/dry-run/runner_log.txt",
+        "namesReplaced": 0,
+        "sha256": "deac415eb77e70c38670568e133d38b33318d3e7720d0d37cb54e4457748da9e"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/session_record.json": {
+      "bytes": 17350,
+      "sha256": "a7ed61d7f155d8fb7dd5ffbebd318ccff85506a19f0cea1ee9af1aa470d39aff",
+      "published": {
+        "as": "collected/stage-5/dry-run/session_record.json",
+        "namesReplaced": 2,
+        "sha256": "7d442568e214661533749a0f2f057825f3a636c91c8f1462859cfc003c650711"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/heartbeat.txt": {
+      "bytes": 34,
+      "sha256": "b706d096b378ecf6bbabe80db8d93599d523a8ef1847af6dcbbf9ddb70a121fa",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/heartbeat.txt",
+        "namesReplaced": 0,
+        "sha256": "b706d096b378ecf6bbabe80db8d93599d523a8ef1847af6dcbbf9ddb70a121fa"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/stderr.txt",
+        "namesReplaced": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/stdout.txt": {
+      "bytes": 61,
+      "sha256": "7f3c616b2db3fd67c9bc12b5c98a28e887207a4544971b2de52b603326e3c01b",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/stdout.txt",
+        "namesReplaced": 0,
+        "sha256": "7f3c616b2db3fd67c9bc12b5c98a28e887207a4544971b2de52b603326e3c01b"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/until",
+        "namesReplaced": 0,
+        "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 340,
+      "sha256": "6911bd631fd802cdb61b6c510c28cdf461e8687aaaf4f02f5fed22b52e38a276",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/watch/netwatch_events.jsonl",
+        "namesReplaced": 0,
+        "sha256": "6911bd631fd802cdb61b6c510c28cdf461e8687aaaf4f02f5fed22b52e38a276"
+      }
+    },
+    "RF4_STAGE5_20261215-204718/sessions/dry-run-20261216T015305Z/netwatch/watch/netwatch_summary.json": {
+      "bytes": 1335,
+      "sha256": "869898dbc7fcc7918312a0488895767ddc805c6eb2ba4c0c79c03cb3405b1664",
+      "published": {
+        "as": "collected/stage-5/dry-run/netwatch/watch/netwatch_summary.json",
+        "namesReplaced": 0,
+        "sha256": "869898dbc7fcc7918312a0488895767ddc805c6eb2ba4c0c79c03cb3405b1664"
+      }
+    }
+  }
+}

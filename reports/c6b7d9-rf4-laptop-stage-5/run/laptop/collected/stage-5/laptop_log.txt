@@ -1,0 +1,250 @@
+﻿PPCR RF4, stage 5: the corrected tools (freeze 10), their tests and the dry run
+Keep the laptop offline and plugged in. This takes about 12 minutes. Leave the stick in.
+Nethermind is not started, and the research data stays as it is.
+Started 2026-12-15 20:47:18; PowerShell 5.1.26100.6899; helper 062298460C93D2F53CDA5BC5C40992080FB53DFBB54514966F24281235DFA087
+
+== First, one reading of the network adapters, before anything else is done
+This laptop was last started at 2026-12-15T21:42:09Z.
+The laptop is offline: confirmed at 2026-12-16T01:47:19Z.
+Route test: 2645 seconds left; runs out at 1884.0 modulo 3600. Predicted: 1882 to 1886. As predicted.
+Close the programs you do not need (browsers, games, office programs). Leave the antivirus programs on.
+Memory available now: 7.0 of 16.4 GB
+
+== Three files on the stick, checked by Windows itself
+  KIT1_MANIFEST.json
+    5D52AE9D AA4D00DF 23843D2D CDBF1439 ECD14DC8 701083B5 C84D0436 13738185
+  tool-v4\ppcr_c6b7d9_rf4_check.py
+    BB348C38 F5B54E15 4A031AF5 E83CDAE8 BE379D24 1921A005 6DCB3ED3 A3CF6C1B
+  python-3.15.3-embed-amd64.zip
+    7A81E95E 5D28752C 0A22B3EB 6511738C E22749C7 8D58785B CD416784 77B1BE50
+Compare these three with the ones in Claude's message. Are all three the same? -> 
+Compare these three with the ones in Claude's message. Are all three the same? -> y
+
+== What is on the laptop now: the tools and the research data, unchanged
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT2_MANIFEST.json --root . --known KIT1_MANIFEST.json --ignore python results sessions client replaced-20261215-194127
+PASS: 282 files checked, 0 problems
+   done
+
+== The saved Wi-Fi networks
+Saved on this laptop: 0 (netsh exit code 1; it says: Profiles on interface Wi-Fi: / Group policy profiles (read only) /     <None> / User profiles /     <None>)
+
+== Is the laptop still offline?
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_setup.py offline --out E:\RF4_STAGE5_20261215-204718\offline_check.json
+The laptop is offline: confirmed at 2026-12-16T01:47:53Z.
+   done
+
+== Windows' network logs since the laptop went offline
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_netevents.py --since 2026-12-15T22:18:00Z --out E:\RF4_STAGE5_20261215-204718\network_events.json
+NO_CONNECTION_FOUND connections: 0
+   done
+
+== The new tools take the place of the old ones, which are kept
+The old ones are in replaced-20261215-204718.
+
+== The new tools and the research data, every file checked against its list
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_check.py --manifest KIT1_MANIFEST.json --root . --known KIT2_MANIFEST.json --ignore python results sessions client replaced-20261215-204718 replaced-20261215-194127
+PASS: 282 files checked, 0 problems
+   done
+
+== Python's own files
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_python_record.py --zip python-3.15.3-embed-amd64.zip --dir python --out results\python_record.json
+{
+ "Zip": {
+  "bytes": 13724207,
+  "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+ },
+ "ImportPathFiles": {
+  "python315._pth": "python315.zip\n.\n\n# Uncomment to run site.main() automatically\n#import site\n"
+ },
+ "Interpreter": {
+  "version": "3.15.3",
+  "executableIsInFolder": true,
+  "isolated": true,
+  "noUserSite": true,
+  "sysPathEntriesInsideFolder": 2,
+  "sysPathEntries": 2
+ },
+ "Problems": [],
+ "Status": "PASS_PYTHON_RECORDED",
+ "files": 39,
+ "manifestSha256": "98d57f8ab44cb37c20e81b34401b8736b957c994960ab8eb3498b7a137530ebe"
+}
+   done
+
+Now the four tests, about 6 minutes. Two of them show nothing for a minute or two, and small windows may flash.
+
+== Test: parts
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_parts_test.py --out results\parts_test.json
+keccak_vectors                 PASS 
+keccak_differential            PASS skipped: PyCryptodome is not installed here
+target_worked_example          PASS 
+target_few_archives            PASS 
+target_partial_first_archive   PASS 
+target_growth_rules            PASS 
+target_missing_size            PASS 
+target_geth_edge_cases         PASS 
+target_limits                  PASS 
+target_full_session_window     PASS 
+r4_numbers                     PASS 
+admission_rules                PASS 
+stop_rules                     PASS 
+gate_failures                  PASS 
+known_gate_texts               PASS 
+unknown_failures               PASS 
+missing_disk                   PASS 
+node_memory_missing            PASS 
+day_of_readings                PASS 5 s; memory -1 MB; slowest rule check 0 ms
+mains_steady                   PASS 
+progress_lines                 PASS 
+windows_readings               PASS 
+windows_state_rules            PASS here: off
+network_events                 PASS 
+parts test: 24 tests, 0 failed
+   done
+
+== Test: kit
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_kit_test.py --out results\kit_test.json
+checker              PASS 
+kit1_screen          PASS 
+collector            PASS 
+library_check        PASS 
+client_unpacking     PASS 
+power_options        PASS here: lid 0, sleep 0, hibernate 0
+approval_records     PASS 
+approvals_manifest   PASS 
+publishing_screen    PASS 
+archive_pins         PASS 
+tool_pins            PASS 
+kit test: 11 tests, 0 failed
+   done
+
+== Test: runner
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner_test.py --out results\runner_test.json
+d1                     PASS  13.3 s
+rule                   PASS  35.9 s
+real parts             PASS  13.9 s
+time limit             PASS  28.9 s
+gate fails             PASS  11.5 s
+adapter transmits      PASS  11.3 s
+battery comes back     PASS  22.0 s
+battery brief          PASS  19.3 s
+battery stays          PASS  23.5 s
+disk reserve           PASS   6.3 s
+memory missing         PASS  17.1 s
+import error           PASS   7.1 s
+node exits             PASS   5.9 s
+stall                  PASS  15.1 s
+passes target          PASS  14.1 s
+forced stop            PASS  20.8 s
+wrong state root       PASS  10.5 s
+approvals              PASS   4.1 s
+reconnected            PASS  11.2 s
+not offline            PASS   3.2 s
+cannot check           PASS  33.4 s
+owner stops waiting    PASS   7.8 s
+late start             PASS  19.8 s
+sleeps                 PASS  11.6 s
+closed window          PASS  20.4 s
+TV4-01 start check first PASS  13.7 s
+TV4-02 gate            PASS   4.2 s
+TV4-02 watcher         PASS   4.2 s
+TV4-02 owner           PASS   4.3 s
+TV4-02 power           PASS  16.4 s
+TV4-02 deadline        PASS  29.4 s
+TV4-02 query           PASS   8.5 s
+TV4-02 probe           PASS   1.9 s
+TV4-03 final gate      PASS  10.7 s
+TV4-03 final counters  PASS  10.7 s
+TV4-03 final unmade    PASS  10.8 s
+TV4-05 query overshoot PASS  26.7 s
+TV4-06 crash           PASS   8.1 s
+TV4-08 node unreadable PASS  12.2 s
+TV4-10 first block     PASS  30.7 s
+TV4-11 job object      PASS   4.2 s
+fault deadline         PASS  12.8 s
+F8-01 import           PASS   8.5 s
+F8-01 query            PASS  11.4 s
+F8-01 probe            PASS   2.0 s
+F8-01 comes back       PASS  11.7 s
+F8-02 memory           PASS  14.8 s
+F8-02 mains            PASS  12.5 s
+F8-02 disk             PASS   4.2 s
+F8-03 review pause     PASS  30.7 s
+F8-03 start check      PASS   7.3 s
+F8-06 unknown failure  PASS   9.1 s
+F8-Q4 changed tools    PASS  30.2 s
+F9-01 clean            PASS  10.5 s
+F9-01 interface        PASS   3.8 s
+F9-01 interface, probe PASS   1.7 s
+F9-01 counters         PASS   4.0 s
+F9-01 counters, probe  PASS   1.8 s
+F9-01 full check       PASS   4.6 s
+F9-01 unknown          PASS   5.0 s
+F9-01 unmade           PASS  12.1 s
+F9-01 closed window    PASS   3.7 s
+F9-01 closed window, probe PASS   1.4 s
+F9-02 named evaluation PASS  31.2 s
+node refused           PASS  13.9 s
+stuck window           PASS  15.5 s
+runner fault           PASS   8.9 s
+watcher finds          PASS   7.8 s
+silent watcher         PASS   8.3 s
+start check finds      PASS   5.0 s
+start check            PASS   2.7 s
+start check exit code  PASS   2.6 s
+start check timeout    PASS   8.9 s
+start check database   PASS   2.2 s
+dry run                PASS   4.1 s
+owner stops            PASS   9.0 s
+runner test: 76 cases, 0 failed
+   done
+
+== Test: evaluate
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_evaluate_test.py --out results\evaluate_test.json
+least_squares          PASS 
+squared_term           PASS 
+time_model_checks      PASS 
+geth_figures           PASS 
+worked_example         PASS 
+no_time_fit            PASS 
+odd_durations_and_partial_imports PASS 
+full_day               PASS 0.6 s for 177701 lines
+overshoot_after_a_stop PASS 
+interrupted_sessions   PASS 
+finding_sessions       PASS 
+import_time_accounts   PASS 
+launch_checks          PASS 
+wait_records           PASS 
+whole_verdicts         PASS 
+margin_triggers        PASS 
+session_verdicts       PASS 
+bad_endings            PASS 
+evaluate test: 18 tests, 0 failed
+   done
+
+== The dry run: every check of a session, with no node started (about 2 minutes)
+   C:\PPCR_C6B7D9_RF4\python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_runner.py dry-run --config config\rf4_config.json --tool-sums 9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be --no-message-box
+20:53:05  C6B7D9 RF4, dry-run: checking everything before it starts ...
+20:53:07  The checks passed.
+20:53:07  Checking that the laptop is offline ...
+20:53:15  Offline: every check passed 5 times, and the full check passed.
+20:54:16  Final checks ...
+20:54:18  Final checks took 0:02.
+20:54:18  
+20:54:18  FINISHED. Keep the laptop offline, and copy the folder dry-run-20261216T015305Z to the USB stick.
+   done
+
+== Summary
+  ok      What is on the laptop now: the tools and the research data, unchanged
+  ok      Is the laptop still offline?
+  ok      Windows' network logs since the laptop went offline
+  ok      The new tools and the research data, every file checked against its list
+  ok      Python's own files
+  ok      Test: parts
+  ok      Test: kit
+  ok      Test: runner
+  ok      Test: evaluate
+  ok      The dry run: every check of a session, with no node started (about 2 minutes)
+  Every step ran. Claude reads the details from the stick.
+Finished 2026-12-15 20:54:24. Either way, eject the stick and bring it back to the PC where Claude works.
+Leave the laptop OFFLINE and plugged in.
