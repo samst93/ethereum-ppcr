@@ -1,0 +1,326 @@
+{
+  "Stage": "C6B7D9 RF4: tool-v4 frozen (T1), freeze 10",
+  "FrozenUTC": "2026-12-16T01:27:10Z",
+  "Pin": {
+    "file": "tool-v4/SHA256SUMS.txt",
+    "sha256": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be"
+  },
+  "Approvals": "AP1, AP2 and AP3 (run/approval/ppcr_c6b7d9_rf4_owner_approval_1.md), given 2026-12-15. AP4 has not been asked for.",
+  "Files": [
+    {
+      "file": "ppcr_c6b7d9_p1b_collect.py",
+      "bytes": 10951,
+      "sha256": "4e8c2bc242466ccf539c6a95aa6fc59d5c54673814987770481d0d243d40e37d",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_p1b_gate.py",
+      "bytes": 20358,
+      "sha256": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_pilot_ctrlc.py",
+      "bytes": 1246,
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_pilot_netwatch.py",
+      "bytes": 17487,
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_approval.py",
+      "bytes": 4834,
+      "sha256": "cb93994e53127d6566acba40da70c882db1279c9172ca4055f2dd0609c59f14c",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_check.py",
+      "bytes": 3067,
+      "sha256": "bb348c38f5b54e154a031af5e83cdae8be379d241921a0056dcb3ed3a3cf6c1b",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_collect.py",
+      "bytes": 3872,
+      "sha256": "121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_common.py",
+      "bytes": 9477,
+      "sha256": "b6e14da760a6e8ab321354f2e0d1c6350ceacbad4443efbdbe9bf5e6c1f37ac0",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_dummy_node.py",
+      "bytes": 7417,
+      "sha256": "c652e2162466f9e83336ae8e63ad1efccb6017c171cde5241849beddc04ff90d",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_evaluate.py",
+      "bytes": 61570,
+      "sha256": "cc03a1663b5da102063b7b71307e4ff26008bb866e98646e200be648da766fe4",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "bytes": 36077,
+      "sha256": "ca17fb41d066cb0903c2fd3a118d7e25c91532ef37f27f525e9675d6853dc7ee",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_keccak.py",
+      "bytes": 2193,
+      "sha256": "a70bc187ed1ed840e75d84f6139e2b4f2921692fcb8cfd46838697515fcf561c",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_kit.py",
+      "bytes": 12009,
+      "sha256": "6b1a08859d913956b0b797e92d078d21c8ac42b862b6533508fea82e2fceb4cb",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_kit_test.py",
+      "bytes": 14277,
+      "sha256": "450e431ed19a359e38358c891de4ba80a6c6c454cf02145fd8fa345d1630ec2e",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_lib.py",
+      "bytes": 15200,
+      "sha256": "fd1eed10cb4743f6f26024b2090d4cb29129a389555d60ceba4d266cba14001a",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_monitor.py",
+      "bytes": 22935,
+      "sha256": "cb5b2f714449bab11c469fcfa1faabd51f4add4b5227b7aef3036afd11d2831a",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_netevents.py",
+      "bytes": 3710,
+      "sha256": "016e6550925281bc9de7a7d8c4d0be03f815aafc62e9484d28cf8f4dbd3eb729",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_node.py",
+      "bytes": 18375,
+      "sha256": "e151345325985c9ccf3e62238dc37076560fc7303a4506803a9cd6a07236c7a7",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_parts_test.py",
+      "bytes": 29736,
+      "sha256": "3a2d05e1c407b97996207d62dbe61c4a96496575e221cafb81d824dbf239610b",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_patched_runner.py",
+      "bytes": 9084,
+      "sha256": "fa92e38968309a1733b49dd97cd6511b4ca73578050425c14d4e8de13cf36399",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_pe.py",
+      "bytes": 6620,
+      "sha256": "1fec1709b1254a0e5ca01dd3245982cfd64640bf38c2a16ed3d70755bdb788ea",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_prepare.py",
+      "bytes": 9851,
+      "sha256": "de063c82beb6aa99ab3c63f486079b3085e24c4cb475b09c03bb4512ce79b112",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_python_record.py",
+      "bytes": 4521,
+      "sha256": "4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_query.py",
+      "bytes": 6550,
+      "sha256": "f35b33213d48d0bb21b4d6c5f6b0e41ed97d3a26f6721117d0e98a0d6b7f90d6",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_runner.py",
+      "bytes": 70075,
+      "sha256": "ee3747504102ddeeba4eee331822e188ccd299efd58a4e2af74347ad67885377",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_runner_test.py",
+      "bytes": 51246,
+      "sha256": "d81eb3fe1b14f1209ca438b115cf010266aa3f24285ad5c14bcf1ec61d15628a",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_setup.py",
+      "bytes": 10851,
+      "sha256": "31d10de1e0bbf7cf0be095013584ceaba461678c54709f35e014a601bdad239c",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_stage.py",
+      "bytes": 5069,
+      "sha256": "db9679deef19ab1e04e07ae1360764149aa1a37d84ee79f7acb029d6c84d94f4",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_sysread.py",
+      "bytes": 11839,
+      "sha256": "396db3c68a22f4c3796cddf40331acb4d95c0483d02e09ebb978c95f35d5a88c",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_target.py",
+      "bytes": 6754,
+      "sha256": "e83ff47b37e4afe03e6570c982cebbb6f07476d96d408f5731fe66bc8f42bdc5",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_testkit.py",
+      "bytes": 9498,
+      "sha256": "c562839e03f22d9555e7e54787d2b0627baffeeb8f4ac5ccaa92aa186439de7f",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": false
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_tool_v4_notes.md",
+      "bytes": 14310,
+      "sha256": "0100aae4039442b28b3b2713daf6d8ebb611023c9f9f4d67b1d3322ada8f5fc1",
+      "origin": "new for RF4",
+      "changedSinceFreeze9": true
+    }
+  ],
+  "Freeze1": {
+    "pin": "9b39f32964264288eb823ca64aa8cfe200eef399375debc4e1d6a8fe43e02781",
+    "keptAs": "tool-v4-freeze-1",
+    "why": "kit 1's screen refused it: a test file held made-up e-mail addresses. It never left this computer. Freeze 2 also adds the approval-record writer and the pending-restart check."
+  },
+  "Freeze2": {
+    "pin": "227ee6df035c2e46ed5c2d38a453ec48a4aa8449af5cbbb39a47dd347b0aaa31",
+    "keptAs": "tool-v4-freeze-2",
+    "leftThisComputer": false,
+    "why": [
+      "The runner took more than 90 seconds of start checks or waiting for a sleeping computer, and ended the session at its start. Reproduced with the frozen runner: a 95-second wait ended the session at block 0.",
+      "A session that ended without its record (closed window, power cut) was not counted, and the next one would have started again at block 1.",
+      "Text selected in the runner's window could have held up the loop that applies the stop rules.",
+      "A node that Windows refuses to start ended the runner with an error and without the final checks.",
+      "Nothing checked Smart App Control, which may block Nethermind's unsigned files on the laptop.",
+      "Going on after a suspension for a reconnection (plan section 8) had no way to name Claude's written evaluation.",
+      "Ctrl+C did nothing before the first node start, if the program that started the runner ignored it."
+    ]
+  },
+  "Freeze3": {
+    "pin": "1afad150797017c6b91a9d6d946e721c64b4b869b7d872130f80aaf603fdf58f",
+    "keptAs": "tool-v4-freeze-3",
+    "leftThisComputer": false,
+    "why": [
+      "After a finding by the network watcher, the runner stopped the node but then went on to phase D. Plan R4 ends RF4 there (SC1). The client start check did not look at the watcher's findings at all.",
+      "After an import error, or a node that exits by itself, the runner went on to phase D. Plan R4 ends the session there (SC6).",
+      "Nothing noticed a watcher that stopped working during a session.",
+      "A fault in the runner itself would have cut the node off instead of stopping it gracefully, and skipped the final checks.",
+      "The start check's approval record could have been used again after a failed check (CL-11).",
+      "Four measurements that plan R4 section 6 lists were not recorded: the data folder's logical size, the RPC-up event, the hash and state root read at each archive end, and gaps in the power and node-memory readings were not judged."
+    ]
+  },
+  "Freeze4": {
+    "pin": "a9771dee1a2e0fcc45c98a9bcf25f529d5fbe525bda3ad63ea801db2458bcd2d",
+    "keptAs": "tool-v4-freeze-4",
+    "leftThisComputer": false,
+    "why": [
+      "The setup record could not read the lid option where Windows hides it, and would have reported it as not set."
+    ]
+  },
+  "Freeze5": {
+    "pin": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a",
+    "keptAs": "tool-v4-freeze-5",
+    "leftThisComputer": true,
+    "used": "kit 1; its 70 tests passed on this PC and on the laptop, which still holds it",
+    "why": [
+      "The evaluator would have failed on real data: section 14 needs geth's figures for archives 16 to 549, and it was given the index of archives 16 to 234. Reproduced: run/evaluator-real-record/freeze_5.txt.",
+      "It added up geth's growth figures for the database size. C5I's record has a break at epoch 299, so the total was 1,774,836,744 bytes short. It now reads the size after each archive.",
+      "It left out results that plan R4 promises: the fit's residuals, flags beside each estimate, the growth at restarts that begin an import run, the disk totals with the restart allowance and for a continued database (CL-12), memory scenarios beyond the working set, overshoots and start-up rises (section 10), what each overhead added, the records at each stop and resume (section 4.6), a table of archives, and each number's kind (section 2).",
+      "It took the runner's word for AC5. It now compares the recorded hashes and state roots with the expected values itself.",
+      "One gap made it drop a whole session's times, where R4 section 7 leaves out only the archives that span the gap, and lists them.",
+      "Phase A did not record the data folder's allocated bytes (section 10). Approval records had no manifest (CL-6), and the publishing screen did not know the laptop's names (TR7).",
+      "Some tests timed their events from the session's start, so a busy computer could make them fail."
+    ]
+  },
+  "Freeze6": {
+    "pin": "de48e31784bdde80337fbb3b7a1594cf69c333ac64dfb64194a3688c726c8f9e",
+    "keptAs": "tool-v4-freeze-6",
+    "leftThisComputer": false,
+    "why": [
+      "No test covered SC8, an import that passes its target. Only the stand-in node and the tests changed."
+    ]
+  },
+  "Freeze7": {
+    "pin": "60f28dc26bddb5b1710d90b9d13f8cb13bc5ebd3539909ac0fd67babdedcc885",
+    "keptAs": "tool-v4-freeze-7",
+    "leftThisComputer": true,
+    "used": "published for review in commit b1bb458; never on the laptop",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (TV4-01 to TV4-11) asked for a corrected freeze. Each finding was tested on freeze 7 first (run/review-freeze-7), and the resolution record says what was found."
+    ]
+  },
+  "Freeze8": {
+    "pin": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad",
+    "keptAs": "tool-v4-freeze-8",
+    "leftThisComputer": true,
+    "used": "published in commit 3f865a8; its tests and a dry run without a node on the laptop on 2026-12-15 (commit c3ca7f5). That evidence stays valid for freeze 8",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (F8-01 to F8-06) asked for targeted corrections before AP4. Each finding was tested on freeze 8 first (run/review-freeze-8)."
+    ]
+  },
+  "Freeze9": {
+    "pin": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+    "keptAs": "tool-v4-freeze-9",
+    "leftThisComputer": true,
+    "used": "published in commit 7a07ced; its tests and a dry run without a node on the laptop on 2026-12-15 (commit 4dfdf7e). That evidence stays valid for freeze 9",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (F9-01): a violation seen during phase B's wait could be cleared by later readings. Tested on freeze 9 first (run/review-freeze-9). F9-02 and the reports it recommended are included."
+    ]
+  },
+  "Rule": "T1: never overwritten. A change makes a new freeze beside it."
+}

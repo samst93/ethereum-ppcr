@@ -1,0 +1,210 @@
+{
+  "Stage": "C6B7D9 RF4: ChatGPT's joint review of freeze 9 and laptop stage 4, and freeze 10",
+  "Date": "2026-12-15",
+  "Status": "TOOL_V4_FROZEN_FREEZE_10; READY_FOR_CHATGPT_REVIEW; AP4_DEFERRED; RF4_NOT_STARTED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Review": {
+    "by": "ChatGPT",
+    "date": "2026-12-15",
+    "commits": [
+      "7a07ceda4f9595fea4fc1210ac0deade91d56738",
+      "4dfdf7ec09f895ff9fc2b2e90294a2730860fa23"
+    ],
+    "disposition": "Freeze 9 resolves the six prior findings within the tested scenarios. Laptop stage 4 and its dry run accepted within their documented scope. One material phase B issue (F9-01) before AP4",
+    "kind": "static source and documentary review; advisory; not an approval and not independent human review"
+  },
+  "Findings": [
+    {
+      "id": "F9-01",
+      "onFreeze9": "CONFIRMED, for sessions and probes",
+      "inFreeze10": "corrected",
+      "tests": [
+        "F9-01 clean",
+        "F9-01 interface",
+        "F9-01 interface, probe",
+        "F9-01 counters",
+        "F9-01 counters, probe",
+        "F9-01 full check",
+        "F9-01 unknown",
+        "F9-01 unmade",
+        "wait_records"
+      ]
+    },
+    {
+      "id": "F9-02",
+      "onFreeze9": "CONFIRMED: an evaluation was not tied to a run",
+      "inFreeze10": "corrected",
+      "tests": [
+        "F9-02 named evaluation",
+        "approval_records"
+      ]
+    },
+    {
+      "id": "Found by Claude: the time between the wait and the main checks",
+      "onFreeze9": "not measured",
+      "inFreeze10": "corrected",
+      "tests": [
+        "wait_records"
+      ]
+    },
+    {
+      "id": "Found by Claude: a start check closed during the wait",
+      "onFreeze9": "left nothing in the ledger",
+      "inFreeze10": "corrected",
+      "tests": [
+        "F9-01 closed window",
+        "F9-01 closed window, probe"
+      ]
+    }
+  ],
+  "NewTestsOnFreeze9": {
+    "run": 10,
+    "failed": 9,
+    "passed": [
+      "F9-01 clean (the positive control)"
+    ]
+  },
+  "NotDone": [
+    "an identifier for each launch attempt: a future improvement, by the review's own words"
+  ],
+  "ToolV4": {
+    "freeze": 10,
+    "files": 32,
+    "pin": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be",
+    "changedSinceFreeze9": [
+      "ppcr_c6b7d9_rf4_approval.py",
+      "ppcr_c6b7d9_rf4_common.py",
+      "ppcr_c6b7d9_rf4_evaluate.py",
+      "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "ppcr_c6b7d9_rf4_kit_test.py",
+      "ppcr_c6b7d9_rf4_monitor.py",
+      "ppcr_c6b7d9_rf4_patched_runner.py",
+      "ppcr_c6b7d9_rf4_runner.py",
+      "ppcr_c6b7d9_rf4_runner_test.py",
+      "ppcr_c6b7d9_rf4_tool_v4_notes.md"
+    ],
+    "freeze9Pin": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf"
+  },
+  "Tests": {
+    "parts": {
+      "tests": 24,
+      "failed": 0
+    },
+    "kit": {
+      "tests": 11,
+      "failed": 0
+    },
+    "runner": {
+      "tests": 76,
+      "failed": 0
+    },
+    "evaluate": {
+      "tests": 18,
+      "failed": 0
+    },
+    "total": 129,
+    "failed": 0
+  },
+  "Kit1ManifestSha256": "5d52ae9daa4d00df23843d2dcdbf1439ecd14dc8701083b5c84d043613738185",
+  "Kit2Unchanged": {
+    "manifestSha256": "f7a02a06907ac81c4d5610b7a4569fcd41a6240b0f1a0c9844c732ac6c36f4e5",
+    "configurationSha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a"
+  },
+  "Corrected": [
+    {
+      "statement": "the two public IPv6 addresses expired and nothing renewed them",
+      "where": "reports/c6b7d9-rf4-laptop-stage-4/ppcr_c6b7d9_rf4_laptop_stage_4_report.md, section 3",
+      "to": "they disappeared between two readings, which is consistent with expiry without renewal; the cause was not observed"
+    }
+  ],
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "notGiven": [
+      "AP4",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "F10-C1",
+      "claim": "Freeze 10 passes its 129 tests from the frozen copy, under the embedded Python, on the owner's PC",
+      "classification": "VERIFIED",
+      "basis": "run/tests-v4"
+    },
+    {
+      "id": "F10-C2",
+      "claim": "Freeze 9 lost a violation seen during phase B's wait, and let the probes and the import run",
+      "classification": "VERIFIED",
+      "basis": "run/review-freeze-9"
+    },
+    {
+      "id": "F10-C3",
+      "claim": "The laptop's dry runs of stages 3 and 4 are CONTAINED under freeze 10's rules",
+      "classification": "VERIFIED",
+      "basis": "judged again on the owner's PC; no reading of either wait failed"
+    },
+    {
+      "id": "F10-C4",
+      "claim": "The laptop update works on a practice folder, and changes nothing when a check before it fails",
+      "classification": "VERIFIED",
+      "basis": "on the owner's PC only"
+    },
+    {
+      "id": "F10-C5",
+      "claim": "Freeze 10 passes its tests and a dry run on the laptop",
+      "classification": "OUTSTANDING",
+      "basis": "follows with the laptop update"
+    },
+    {
+      "id": "F10-C6",
+      "claim": "No connection on the laptop from 2026-12-15T22:18:00Z to 2026-12-16T00:47:44Z",
+      "classification": "CORROBORATED",
+      "basis": "stage 4; accepted as such by ChatGPT's review"
+    },
+    {
+      "id": "F10-C7",
+      "claim": "Nethermind starts, suspended and then resumed, and works on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP4 and the client start check"
+    },
+    {
+      "id": "F10-C8",
+      "claim": "No other fault of these kinds remains",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "the same author wrote the code and the tests"
+    },
+    {
+      "id": "F10-C9",
+      "claim": "Independent human review of the tools",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 4,
+    "OUTSTANDING": 2,
+    "CORROBORATED": 1,
+    "NOT_ESTABLISHED": 2
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "RemainingRequirements": [
+    "the offline update, freeze 10's tests and the dry run on the laptop",
+    "ChatGPT's review of freeze 10 and that evidence",
+    "AP4, the client start check, AP5"
+  ],
+  "AIAssistance": "Claude (Anthropic) wrote the tools, tests and record. ChatGPT reviewed. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-16T01:44:11Z"
+}
