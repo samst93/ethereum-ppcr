@@ -1,0 +1,25 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 8, the client start check with freeze 12 (R4, section 9, step 5; CL-11; the second AP4)",
+  "RecordedUTC": "2026-12-18T17:09:00Z",
+  "What": "Stage 6's helper with freeze 12's pin, a folder of its own for the new approval record, and stage 7's check of the saved networks",
+  "Files": {
+    "START HERE 8 - start check.cmd": "bdd03afdfe4d70685a57e367b3ec9022a069d9619aa8f06459ce173344addd63",
+    "start_check.ps1": "761de2052c55dd893425d927f35d615f91b0b4132e5f36d72e2307be19135211"
+  },
+  "ApprovalRecord": {
+    "sha256": "32e0587e69d859ce6f393302f559bec7446eca90fe8efd110ec559a38b4ff7a2",
+    "manifest": "604bc11b1b5a4dbb378143f155f915c0f74024216d403f9bf77867db49356180"
+  },
+  "TestedOnTheOwnersPC": {
+    "how": "on a practice folder with freeze 12, the used first approval and stage 6's ledger, as if offline, with tool-v4's stand-in in Nethermind's place and a guard against starting the real one. Memory readings were made up. Practice records marked as no approval were used",
+    "cases": [
+      "online: stopped, approval unused",
+      "a wrong code: stopped, approval unused",
+      "one of the 596 files changed: refused, approval unused",
+      "a good run with two typing mistakes: passed, CONTAINED when judged again",
+      "the same approval again: refused",
+      "a probe that fails: reported, approval used"
+    ]
+  },
+  "Status": "Not part of tool-v4. It runs from the stick, and its log holds its own SHA-256"
+}

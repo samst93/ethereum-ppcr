@@ -1,0 +1,11 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Kit": "approval records (CL-6)",
+  "MadeUTC": "2026-12-18T17:03:46Z",
+  "files": {
+    "ap4.json": {
+      "bytes": 890,
+      "sha256": "32e0587e69d859ce6f393302f559bec7446eca90fe8efd110ec559a38b4ff7a2"
+    }
+  }
+}

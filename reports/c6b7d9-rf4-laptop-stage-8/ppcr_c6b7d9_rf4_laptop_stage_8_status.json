@@ -1,0 +1,146 @@
+{
+  "Stage": "C6B7D9 RF4: the client start check with freeze 12 on the offline laptop",
+  "Date": "2026-12-18",
+  "Status": "START_CHECK_PASS; REVIEW_OF_FREEZE_12_OUTSTANDING; AP5_NOT_ASKED",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": "--version and --help only, on the laptop, offline; no import, no database",
+  "Identity": {
+    "plan": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+    "clarifications": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+    "tools": "a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25",
+    "configuration": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+    "client": "e0ebb5a53dde43bc0de6742ade48fdae2ff33444efacd722f8aedb0e82ea323a"
+  },
+  "StartCheck": {
+    "probes": [
+      {
+        "option": "--version",
+        "passed": true,
+        "exitCode": 0,
+        "seconds": 1.5,
+        "timedOut": false,
+        "databaseCreated": false,
+        "createdFiles": []
+      },
+      {
+        "option": "--help",
+        "passed": true,
+        "exitCode": 0,
+        "seconds": 1.0,
+        "timedOut": false,
+        "databaseCreated": false,
+        "createdFiles": []
+      }
+    ],
+    "status": "PASS"
+  },
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "usedUp": [
+      "AP4, for freeze 10",
+      "AP4, for freeze 12"
+    ],
+    "notGiven": [
+      "AP5",
+      "AP6",
+      "AP7"
+    ],
+    "ap4": {
+      "givenUTC": "2026-12-18T17:03:09Z",
+      "record": "32e0587e69d859ce6f393302f559bec7446eca90fe8efd110ec559a38b4ff7a2",
+      "used": "once, by this check"
+    }
+  },
+  "Claims": [
+    {
+      "id": "L8-C1",
+      "claim": "The client starts under freeze 12 on the laptop, for --version and --help",
+      "classification": "VERIFIED",
+      "basis": "stage 8"
+    },
+    {
+      "id": "L8-C2",
+      "claim": "The check is CONTAINED",
+      "classification": "VERIFIED",
+      "basis": "stage 8, judged again on the owner's PC"
+    },
+    {
+      "id": "L8-C3",
+      "claim": "The 596 unpacked files are right before and after the probes (F10-01)",
+      "classification": "VERIFIED",
+      "basis": "program_files_A.json and program_files_E.json"
+    },
+    {
+      "id": "L8-C4",
+      "claim": "The inputs, the client's files and the expected values are unchanged",
+      "classification": "VERIFIED",
+      "basis": "phase E"
+    },
+    {
+      "id": "L8-C5",
+      "claim": "No database and no file left by a probe",
+      "classification": "VERIFIED",
+      "basis": "the check's record"
+    },
+    {
+      "id": "L8-C6",
+      "claim": "The approval AP4 for freeze 12 was used once",
+      "classification": "VERIFIED",
+      "basis": "the ledger"
+    },
+    {
+      "id": "L8-C7",
+      "claim": "No connection since 2026-12-15T22:18:00Z",
+      "classification": "CORROBORATED",
+      "basis": "Windows' logs; counters at zero since the restart of 2026-12-17T14:11:56Z"
+    },
+    {
+      "id": "L8-C8",
+      "claim": "Nethermind can open a database, import and answer queries on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP5 and session 1"
+    },
+    {
+      "id": "L8-C9",
+      "claim": "Review of freeze 12 by ChatGPT",
+      "classification": "OUTSTANDING",
+      "basis": "the owner goes on without it for the time being"
+    },
+    {
+      "id": "L8-C10",
+      "claim": "Independent human review of the tools and this evidence",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 6,
+    "CORROBORATED": 1,
+    "NOT_ESTABLISHED": 1,
+    "OUTSTANDING": 2
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Software": {
+    "python": "3.15.3 (embeddable)",
+    "toolV4": "freeze 12",
+    "nethermind": "2.3.0+8b187c8c"
+  },
+  "RemainingRequirements": [
+    "review of freeze 12 and this evidence",
+    "the helper for session 1, rehearsed",
+    "AP5, then session 1",
+    "independent human review"
+  ],
+  "AIAssistance": "Claude (Anthropic) and ChatGPT (OpenAI) wrote the tools. Claude wrote this record. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-18T17:52:51Z"
+}

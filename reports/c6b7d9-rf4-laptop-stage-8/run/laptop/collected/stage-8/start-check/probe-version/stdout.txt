@@ -1,0 +1,5 @@
+Version:     2.3.0+8b187c8c
+Commit:      8b187c8ce01590ea60cfae0aa6cc0665bb70c74e
+Source date: 2026-12-01 01:49:21Z
+Runtime:     .NET 11.0.0
+Platform:    Windows x64

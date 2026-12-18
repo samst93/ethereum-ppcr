@@ -1,0 +1,5 @@
+{"epoch": 1797614242.144, "memory": {"available": 8520851456, "physicalTotal": 16369414144, "commit": 10332225536, "commitLimit": 31938670592, "commitShare": 0.323502}}
+{"epoch": 1797614242.39, "memory": {"available": 8520454144, "physicalTotal": 16369414144, "commit": 10333691904, "commitLimit": 31938670592, "commitShare": 0.323548}, "reason": "the last check before a start"}
+{"epoch": 1797614244.137, "memory": {"available": 8498462720, "physicalTotal": 16369414144, "commit": 10345488384, "commitLimit": 31938670592, "commitShare": 0.323917}}
+{"epoch": 1797614244.147, "memory": {"available": 8502878208, "physicalTotal": 16369414144, "commit": 10340769792, "commitLimit": 31938670592, "commitShare": 0.32377}, "reason": "the last check before a start"}
+{"epoch": 1797614246.149, "memory": {"available": 8468770816, "physicalTotal": 16369414144, "commit": 10322960384, "commitLimit": 31938670592, "commitShare": 0.323212}}

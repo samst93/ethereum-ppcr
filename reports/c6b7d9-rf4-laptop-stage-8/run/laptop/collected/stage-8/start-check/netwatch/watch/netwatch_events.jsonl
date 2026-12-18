@@ -1,0 +1,4 @@
+{"kind": "start", "mode": "exe", "target": "nethermind.exe", "known": ["5.9.17.229", "2a01:4f8:160:91c1::10", "2607:f2d8:1:3c::4"], "intervalSeconds": 0.25, "utc": "2026-12-18T17:17:21Z", "epoch": 1797614241.74, "s": 0.0}
+{"kind": "process", "event": "seen", "pid": 15848, "utc": "2026-12-18T17:17:22Z", "epoch": 1797614242.497, "s": 0.758}
+{"kind": "process", "event": "seen", "pid": 3428, "utc": "2026-12-18T17:17:23Z", "epoch": 1797614244.0, "s": 2.261}
+{"kind": "end", "reason": "until-file present", "utc": "2026-12-18T17:17:25Z", "epoch": 1797614245.245, "s": 3.506}

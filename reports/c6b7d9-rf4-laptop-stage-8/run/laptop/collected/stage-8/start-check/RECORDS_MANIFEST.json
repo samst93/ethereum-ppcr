@@ -1,0 +1,94 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Folder": "start-check-20261218T171710Z",
+  "files": {
+    "disk.jsonl": {
+      "bytes": 1294,
+      "sha256": "07c536cd5ec0ed8cc4371449fa88e61121df58265190469f1e3e3c0b88b9d6e8"
+    },
+    "events.jsonl": {
+      "bytes": 2153,
+      "sha256": "8c31791cf8a3540a9a825305cde5a45c94bb97cee97bc4c08b1f462aa2e2d0ec"
+    },
+    "gate-wait.jsonl": {
+      "bytes": 13985,
+      "sha256": "66a4e91b540aaa8434af5345516b5196f230ebfdc062b14dcb9a8e09b2782204"
+    },
+    "gate.jsonl": {
+      "bytes": 586,
+      "sha256": "cfe421cb4bb29f328dde616c4286b9ba5ac1a56947df0cac4159d98410d6a50e"
+    },
+    "ledger.jsonl": {
+      "bytes": 1664,
+      "sha256": "ac197fdeb10f35b649a867299d9ffaee5541063acb3c12499a375bcb55967189"
+    },
+    "memory.jsonl": {
+      "bytes": 929,
+      "sha256": "a77b8e295353338c2102d7edf64383127661ed78b8b2f08a2660b4b076dc75a7"
+    },
+    "program_files_A.json": {
+      "bytes": 113493,
+      "sha256": "512c47ccf74033684524c12c4749293f72f30df862f1cc723e0ec9f6c8f5f741"
+    },
+    "program_files_E.json": {
+      "bytes": 113493,
+      "sha256": "512c47ccf74033684524c12c4749293f72f30df862f1cc723e0ec9f6c8f5f741"
+    },
+    "runner_log.txt": {
+      "bytes": 520,
+      "sha256": "3132fc8c5033d31729374ba250cb654471c9a53ad708fe1f7fff1651db9e7b53"
+    },
+    "session_record.json": {
+      "bytes": 17951,
+      "sha256": "558c5266f10147594cfc73f19b4e929bdc16ea42240f482be5516be9b70e1f27"
+    },
+    "netwatch/heartbeat.txt": {
+      "bytes": 33,
+      "sha256": "eb120fe266521e00497353d7e3e25f8847186e897b6b9eb6b0feb1847c9fca70"
+    },
+    "netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "netwatch/stdout.txt": {
+      "bytes": 60,
+      "sha256": "aa0fb5273c469d12505f26e631209cdea7c933e0a472eee3bff1c65443b3ea44"
+    },
+    "netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f"
+    },
+    "netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 573,
+      "sha256": "8894183cb2221834b25ff552d790a8a6899d314edae29ffa584e2c2d8bf75184"
+    },
+    "netwatch/watch/netwatch_summary.json": {
+      "bytes": 1476,
+      "sha256": "b810d43d625c11ec0817991c13cd16f37898bbe5ee0d67f175dc3c8e43e5a2b0"
+    },
+    "probe-help/run_record.json": {
+      "bytes": 8942,
+      "sha256": "36db9caad3e0a5732f72979cf0b1aff88fc90770e1d08243692a24b64e57b6a1"
+    },
+    "probe-help/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe-help/stdout.txt": {
+      "bytes": 188952,
+      "sha256": "3e214e7a1201406f99a944b5997eae8e2da4164f4f605fc5cb2ba9247e4116d9"
+    },
+    "probe-version/run_record.json": {
+      "bytes": 1165,
+      "sha256": "c6dbc4a4cd1daa9e34ddb61bc441978b658bb3bb0c0da592c99b572b90cbf271"
+    },
+    "probe-version/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe-version/stdout.txt": {
+      "bytes": 167,
+      "sha256": "bf4b4e8cf39fa04a798591c273f2122dd58d97a066c36adfcfd3bca97e1fa4d3"
+    }
+  }
+}

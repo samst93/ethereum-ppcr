@@ -1,0 +1,21 @@
+{
+  "Type": "C6B7D9 RF4 approval record",
+  "Approval": "AP4",
+  "Session": null,
+  "Target": null,
+  "PlanSha256": "7b6298a60bceaea14e61bc41c8560f81222fec3df612eebb4daf38f073ae40c7",
+  "ClarificationsSha256": "d17b623f3eeefa8fedde60142bdf31f038fb0f59ece9d231f642cc308bed0ebf",
+  "ToolSumsSha256": "a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25",
+  "ConfigSha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a",
+  "Ap6Sha256": null,
+  "FirstBlock": null,
+  "SessionEvaluationSha256": null,
+  "EvaluatedRuns": null,
+  "CompatibilityAssessmentSha256": null,
+  "EventsEvaluated": null,
+  "OwnerWords": "Yes, I approve AP4",
+  "GivenUTC": "2026-12-18T17:03:09Z",
+  "RecordedUTC": "2026-12-18T17:03:46Z",
+  "Covers": "tool-v4's pin, the configuration and the client start check",
+  "WrittenBy": "Claude, from the repository owner's own message in chat"
+}

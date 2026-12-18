@@ -1,0 +1,5 @@
+{"epoch": 1797614242.144, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 0, 0, 0]]}
+{"epoch": 1797614242.39, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 0, 0, 0]], "note": "the last check before a start"}
+{"epoch": 1797614244.153, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 0, 0, 0]], "note": "the last check before a start"}
+{"epoch": 1797614244.186, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 0, 0, 0]]}
+{"epoch": 1797614246.165, "passed": true, "failures": [], "counters": [[6, 0, 0, 0], [12, 0, 0, 0]]}
