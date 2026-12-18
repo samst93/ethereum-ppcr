@@ -1,0 +1,427 @@
+{
+  "Stage": "C6B7D9 RF4: tool-v4 frozen (T1), freeze 12",
+  "FrozenUTC": "2026-12-18T15:54:16Z",
+  "Pin": {
+    "file": "tool-v4/SHA256SUMS.txt",
+    "sha256": "a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25"
+  },
+  "Approvals": "AP1, AP2 and AP3, given 2026-12-15. AP4 was given for freeze 10 and used up by the client start check. Freeze 12 needs a new AP4, which has not been given. On 2026-12-18 the owner approved this freeze ('Freeze it').",
+  "Authorship": "Built on freeze 11 and Claude's unfinished work after it. ChatGPT wrote the freeze 12 candidate without running it; Claude tested and corrected it. Neither is an independent reviewer of it.",
+  "Files": [
+    {
+      "file": "ppcr_c6b7d9_p1b_collect.py",
+      "bytes": 10951,
+      "sha256": "4e8c2bc242466ccf539c6a95aa6fc59d5c54673814987770481d0d243d40e37d",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_p1b_gate.py",
+      "bytes": 20358,
+      "sha256": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_pilot_ctrlc.py",
+      "bytes": 1246,
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_pilot_netwatch.py",
+      "bytes": 17487,
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8",
+      "origin": "tool-v3, unchanged",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_approval.py",
+      "bytes": 4834,
+      "sha256": "cb93994e53127d6566acba40da70c882db1279c9172ca4055f2dd0609c59f14c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_bundle.py",
+      "bytes": 8893,
+      "sha256": "4573b4fe439e709ab79dc751163dad017bcadebbecb411ee5c6d5f4a6a64cfdb",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "as ChatGPT delivered it"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_bundle_files.json",
+      "bytes": 85943,
+      "sha256": "6154e1dd577ef34ad60fb2d70bbaff04b2bd7b4f66b2efe2fe4d5a98c3788e7c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_check.py",
+      "bytes": 3221,
+      "sha256": "6bf2559e1050916400f5228b8a72a7456bf1b0b92786c05693b11075563c5f7a",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_collect.py",
+      "bytes": 3872,
+      "sha256": "121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_common.py",
+      "bytes": 9477,
+      "sha256": "b6e14da760a6e8ab321354f2e0d1c6350ceacbad4443efbdbe9bf5e6c1f37ac0",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_dummy_node.py",
+      "bytes": 8905,
+      "sha256": "fd41f6d1cb419a5f2f23547c066ad508b14b8aeec069d5319997ce1892033a2a",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_evaluate.py",
+      "bytes": 88957,
+      "sha256": "ac85973ffdd97246fe6cbbd5deaa9ee239ea3f06a2ebe08dc48d274a8fbf6c86",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "ChatGPT's, corrected by Claude"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "bytes": 58609,
+      "sha256": "1062812b6e006cd740847911e5670c6850b16b04200f217c3d3c56abf170c63c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "ChatGPT's, corrected by Claude"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_keccak.py",
+      "bytes": 2193,
+      "sha256": "a70bc187ed1ed840e75d84f6139e2b4f2921692fcb8cfd46838697515fcf561c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_kit.py",
+      "bytes": 12009,
+      "sha256": "6b1a08859d913956b0b797e92d078d21c8ac42b862b6533508fea82e2fceb4cb",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_kit_test.py",
+      "bytes": 14277,
+      "sha256": "450e431ed19a359e38358c891de4ba80a6c6c454cf02145fd8fa345d1630ec2e",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_lib.py",
+      "bytes": 15200,
+      "sha256": "fd1eed10cb4743f6f26024b2090d4cb29129a389555d60ceba4d266cba14001a",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_monitor.py",
+      "bytes": 22935,
+      "sha256": "cb5b2f714449bab11c469fcfa1faabd51f4add4b5227b7aef3036afd11d2831a",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_netevents.py",
+      "bytes": 3710,
+      "sha256": "016e6550925281bc9de7a7d8c4d0be03f815aafc62e9484d28cf8f4dbd3eb729",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_node.py",
+      "bytes": 18375,
+      "sha256": "e151345325985c9ccf3e62238dc37076560fc7303a4506803a9cd6a07236c7a7",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_parts_test.py",
+      "bytes": 35034,
+      "sha256": "bcf825d64f86f5e1e96abeaba2ca623a5fb95b9fb84aab52540fa4923ed76c1c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "as ChatGPT delivered it"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_patched_runner.py",
+      "bytes": 10174,
+      "sha256": "4aab0cf2a5aecccd2cad4a9b97d961aa34f8ee5d6c21b810bfbc42593fdfd954",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_pe.py",
+      "bytes": 6620,
+      "sha256": "1fec1709b1254a0e5ca01dd3245982cfd64640bf38c2a16ed3d70755bdb788ea",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_prepare.py",
+      "bytes": 9851,
+      "sha256": "de063c82beb6aa99ab3c63f486079b3085e24c4cb475b09c03bb4512ce79b112",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_python_record.py",
+      "bytes": 4521,
+      "sha256": "4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_query.py",
+      "bytes": 6550,
+      "sha256": "f35b33213d48d0bb21b4d6c5f6b0e41ed97d3a26f6721117d0e98a0d6b7f90d6",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_runner.py",
+      "bytes": 73434,
+      "sha256": "cea0ac4fbc12fb9c61e3811873f252d28babd34aa96c4c7ac5abb3546133852b",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "as ChatGPT delivered it"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_runner_test.py",
+      "bytes": 59930,
+      "sha256": "7f792de129689dbe00f00e90cec5140d5016017447408fc8e3d2d7705fb9aa34",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "as ChatGPT delivered it"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_setup.py",
+      "bytes": 10851,
+      "sha256": "31d10de1e0bbf7cf0be095013584ceaba461678c54709f35e014a601bdad239c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_stage.py",
+      "bytes": 5069,
+      "sha256": "db9679deef19ab1e04e07ae1360764149aa1a37d84ee79f7acb029d6c84d94f4",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_sysread.py",
+      "bytes": 11839,
+      "sha256": "396db3c68a22f4c3796cddf40331acb4d95c0483d02e09ebb978c95f35d5a88c",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_target.py",
+      "bytes": 6754,
+      "sha256": "e83ff47b37e4afe03e6570c982cebbb6f07476d96d408f5731fe66bc8f42bdc5",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": false,
+      "changedSinceFreeze11": false,
+      "candidate": null
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_testkit.py",
+      "bytes": 10676,
+      "sha256": "f758b321b167773f899c6f4971a9c93e342433977b7d11d2e30ae7ce868786e5",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "as ChatGPT delivered it"
+    },
+    {
+      "file": "ppcr_c6b7d9_rf4_tool_v4_notes.md",
+      "bytes": 21305,
+      "sha256": "6789a0d4b4139cbbaa3db64c65764dce5d0dd4a7dda4fb2484244f0f8932d88b",
+      "origin": "new for RF4",
+      "changedSinceFreeze10": true,
+      "changedSinceFreeze11": true,
+      "candidate": "ChatGPT's, corrected by Claude"
+    }
+  ],
+  "Freeze1": {
+    "pin": "9b39f32964264288eb823ca64aa8cfe200eef399375debc4e1d6a8fe43e02781",
+    "keptAs": "tool-v4-freeze-1",
+    "why": "kit 1's screen refused it: a test file held made-up e-mail addresses. It never left this computer. Freeze 2 also adds the approval-record writer and the pending-restart check."
+  },
+  "Freeze2": {
+    "pin": "227ee6df035c2e46ed5c2d38a453ec48a4aa8449af5cbbb39a47dd347b0aaa31",
+    "keptAs": "tool-v4-freeze-2",
+    "leftThisComputer": false,
+    "why": [
+      "The runner took more than 90 seconds of start checks or waiting for a sleeping computer, and ended the session at its start. Reproduced with the frozen runner: a 95-second wait ended the session at block 0.",
+      "A session that ended without its record (closed window, power cut) was not counted, and the next one would have started again at block 1.",
+      "Text selected in the runner's window could have held up the loop that applies the stop rules.",
+      "A node that Windows refuses to start ended the runner with an error and without the final checks.",
+      "Nothing checked Smart App Control, which may block Nethermind's unsigned files on the laptop.",
+      "Going on after a suspension for a reconnection (plan section 8) had no way to name Claude's written evaluation.",
+      "Ctrl+C did nothing before the first node start, if the program that started the runner ignored it."
+    ]
+  },
+  "Freeze3": {
+    "pin": "1afad150797017c6b91a9d6d946e721c64b4b869b7d872130f80aaf603fdf58f",
+    "keptAs": "tool-v4-freeze-3",
+    "leftThisComputer": false,
+    "why": [
+      "After a finding by the network watcher, the runner stopped the node but then went on to phase D. Plan R4 ends RF4 there (SC1). The client start check did not look at the watcher's findings at all.",
+      "After an import error, or a node that exits by itself, the runner went on to phase D. Plan R4 ends the session there (SC6).",
+      "Nothing noticed a watcher that stopped working during a session.",
+      "A fault in the runner itself would have cut the node off instead of stopping it gracefully, and skipped the final checks.",
+      "The start check's approval record could have been used again after a failed check (CL-11).",
+      "Four measurements that plan R4 section 6 lists were not recorded: the data folder's logical size, the RPC-up event, the hash and state root read at each archive end, and gaps in the power and node-memory readings were not judged."
+    ]
+  },
+  "Freeze4": {
+    "pin": "a9771dee1a2e0fcc45c98a9bcf25f529d5fbe525bda3ad63ea801db2458bcd2d",
+    "keptAs": "tool-v4-freeze-4",
+    "leftThisComputer": false,
+    "why": [
+      "The setup record could not read the lid option where Windows hides it, and would have reported it as not set."
+    ]
+  },
+  "Freeze5": {
+    "pin": "7b63fd51ba514eab9cff1dd153fb9aaf87eb16caca0dc775c09cf506f1f1f26a",
+    "keptAs": "tool-v4-freeze-5",
+    "leftThisComputer": true,
+    "used": "kit 1; its 70 tests passed on this PC and on the laptop, which still holds it",
+    "why": [
+      "The evaluator would have failed on real data: section 14 needs geth's figures for archives 16 to 549, and it was given the index of archives 16 to 234. Reproduced: run/evaluator-real-record/freeze_5.txt.",
+      "It added up geth's growth figures for the database size. C5I's record has a break at epoch 299, so the total was 1,774,836,744 bytes short. It now reads the size after each archive.",
+      "It left out results that plan R4 promises: the fit's residuals, flags beside each estimate, the growth at restarts that begin an import run, the disk totals with the restart allowance and for a continued database (CL-12), memory scenarios beyond the working set, overshoots and start-up rises (section 10), what each overhead added, the records at each stop and resume (section 4.6), a table of archives, and each number's kind (section 2).",
+      "It took the runner's word for AC5. It now compares the recorded hashes and state roots with the expected values itself.",
+      "One gap made it drop a whole session's times, where R4 section 7 leaves out only the archives that span the gap, and lists them.",
+      "Phase A did not record the data folder's allocated bytes (section 10). Approval records had no manifest (CL-6), and the publishing screen did not know the laptop's names (TR7).",
+      "Some tests timed their events from the session's start, so a busy computer could make them fail."
+    ]
+  },
+  "Freeze6": {
+    "pin": "de48e31784bdde80337fbb3b7a1594cf69c333ac64dfb64194a3688c726c8f9e",
+    "keptAs": "tool-v4-freeze-6",
+    "leftThisComputer": false,
+    "why": [
+      "No test covered SC8, an import that passes its target. Only the stand-in node and the tests changed."
+    ]
+  },
+  "Freeze7": {
+    "pin": "60f28dc26bddb5b1710d90b9d13f8cb13bc5ebd3539909ac0fd67babdedcc885",
+    "keptAs": "tool-v4-freeze-7",
+    "leftThisComputer": true,
+    "used": "published for review in commit b1bb458; never on the laptop",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (TV4-01 to TV4-11) asked for a corrected freeze. Each finding was tested on freeze 7 first (run/review-freeze-7), and the resolution record says what was found."
+    ]
+  },
+  "Freeze8": {
+    "pin": "6fecbf3f80a809d09a995cc1312960b241b9b074212dd526207bfe83bc403cad",
+    "keptAs": "tool-v4-freeze-8",
+    "leftThisComputer": true,
+    "used": "published in commit 3f865a8; its tests and a dry run without a node on the laptop on 2026-12-15 (commit c3ca7f5). That evidence stays valid for freeze 8",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (F8-01 to F8-06) asked for targeted corrections before AP4. Each finding was tested on freeze 8 first (run/review-freeze-8)."
+    ]
+  },
+  "Freeze9": {
+    "pin": "aeb4341fc428e7e23371055bcf994b280fb3491530e4b0d39b8bcbb81375eebf",
+    "keptAs": "tool-v4-freeze-9",
+    "leftThisComputer": true,
+    "used": "published in commit 7a07ced; its tests and a dry run without a node on the laptop on 2026-12-15 (commit 4dfdf7e). That evidence stays valid for freeze 9",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (F9-01): a violation seen during phase B's wait could be cleared by later readings. Tested on freeze 9 first (run/review-freeze-9). F9-02 and the reports it recommended are included."
+    ]
+  },
+  "Freeze10": {
+    "pin": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be",
+    "keptAs": "tool-v4-freeze-10",
+    "leftThisComputer": true,
+    "used": "published in commit f381400; its tests, a dry run and the client start check on the laptop on 2026-12-15 (commits 18c45ab and 9a5bbb9). That evidence stays valid for freeze 10, within its scope",
+    "why": [
+      "ChatGPT's review of 2026-12-15 (F10-01), after Claude had named the gap: the 596 files .NET unpacks from nethermind.exe were not checked, and the evaluator could accept a session without evidence for them. Tested on freeze 10 first (run/review-freeze-10)."
+    ]
+  },
+  "Freeze11": {
+    "pin": "9642c51b9f149ca3d069fcd7772518cf6b22fc89662702901c430c4f146a7ef9",
+    "keptAs": "tool-v4-freeze-11",
+    "leftThisComputer": false,
+    "used": "never, outside rehearsals on this computer",
+    "why": [
+      "It refused the empty client/keystore folder that the zip itself holds, and its evaluator accepted sessions with other evidence missing."
+    ]
+  },
+  "Rule": "T1: never overwritten. A change makes a new freeze beside it."
+}

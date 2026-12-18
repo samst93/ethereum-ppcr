@@ -1,0 +1,4 @@
+PASS: 38 files, 0 problems
+a6b8939e 587e0d5b cede04cd 1b24d1ec f6ceabc7 b59d3470 40c8f649 a2b5c5b3  KIT1_MANIFEST.json
+6bf2559e 10509164 00f5228b 8a72a745 6bf1b0b9 2786c056 93b11075 563c5f7a  tool-v4\ppcr_c6b7d9_rf4_check.py
+7a81e95e 5d28752c 0a22b3eb 6511738c e22749c7 8d58785b cd416784 77b1be50  python-3.15.3-embed-amd64.zip

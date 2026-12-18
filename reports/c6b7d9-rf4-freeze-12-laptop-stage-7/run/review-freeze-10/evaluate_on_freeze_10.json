@@ -1,0 +1,9 @@
+{
+ "tests": [
+  {
+   "name": "no_evidence_for_the_files",
+   "passed": false,
+   "note": "verdict, AC3, used in the estimates: got ('MEASURED_TO_CAP', True, True), want ('INCOMPLETE', None, False)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 611, in main\n    note = t() or \"\"\n           ~^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_evaluate_test.py\", line 429, in no_evidence_for_the_files\n    eq(\"verdict, AC3, used in the estimates\", (e[\"verdict\"], e[\"AC\"][\"AC3\"], e[\"eligible\"]), (\"INCOMPLETE\", None, False))\n    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: verdict, AC3, used in the estimates: got ('MEASURED_TO_CAP', True, True), want ('INCOMPLETE', None, False)\n"
+  }
+ ]
+}

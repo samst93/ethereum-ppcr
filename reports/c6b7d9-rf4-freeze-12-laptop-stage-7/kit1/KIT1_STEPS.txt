@@ -1,0 +1,19 @@
+PPCR RF4, kit 1 again: the corrected tools (freeze 12), for the laptop while it is OFFLINE
+========================================================================================
+
+This folder holds the tools that take the place of freeze 10 on the laptop. The research data and Nethermind's files that are
+already there stay as they are. Keep the laptop offline: nothing here needs a network.
+
+The helper on the USB stick, "START HERE 7 - update the tools", does everything below. Use it. This list only says what it does.
+
+1. It checks three files of this kit with Windows' own Get-FileHash. You compare them with the hashes Claude gave you in
+   chat (not on the stick).
+2. It checks that the tools and the research data on the laptop are unchanged, that the laptop is still offline, that it has not
+   been online since 2026-12-15 22:18 UTC, and that no Wi-Fi network is saved. If not, it stops, and changes nothing.
+3. It moves freeze 10's tools, their list and their results into a folder of their own beside the new ones. Nothing is deleted.
+4. It copies the new tools, and checks every file again.
+5. It compares the 596 files that Nethermind unpacked on the laptop with the list of them. It only looks.
+6. It runs the new tools' tests, and then the dry run.
+7. It writes everything to the stick.
+
+Nethermind is not started.

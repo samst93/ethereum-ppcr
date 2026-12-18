@@ -1,0 +1,64 @@
+{
+ "cases": [
+  {
+   "name": "F10-01 whole",
+   "passed": false,
+   "seconds": 15.1,
+   "why": "looked at in both phases of both runs: (None, None, None, None)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 676, in f10_whole\n    check(\"looked at in both phases of both runs\", got == (\"ABSENT\", \"MATCH\", \"MATCH\", \"MATCH\") and first[\"StartCheck\"][\"status\"] == \"PASS\", got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 131, in check\n    raise AssertionError(\"%s%s\" % (name, \": %s\" % (why,) if why != \"\" else \"\"))\nAssertionError: looked at in both phases of both runs: (None, None, None, None)\n"
+  },
+  {
+   "name": "F10-01 before",
+   "passed": false,
+   "seconds": 15.5,
+   "why": "each is refused: {'a changed file': (0, False)}\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 719, in f10_before\n    check(\"each is refused\", got == {w: (2, True) for w, _, _ in spoiled}, got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 131, in check\n    raise AssertionError(\"%s%s\" % (name, \": %s\" % (why,) if why != \"\" else \"\"))\nAssertionError: each is refused: {'a changed file': (0, False)}\n"
+  },
+  {
+   "name": "F10-01 dry run",
+   "passed": false,
+   "seconds": 7.4,
+   "why": "nothing unpacked yet: None\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 744, in f10_dry_run\n    check(\"nothing unpacked yet\", r.go(\"dry-run\") == 0 and looked(r.rec(\"dry-run\"), \"A\") == \"ABSENT\", looked(r.rec(\"dry-run\"), \"A\"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 131, in check\n    raise AssertionError(\"%s%s\" % (name, \": %s\" % (why,) if why != \"\" else \"\"))\nAssertionError: nothing unpacked yet: None\n"
+  },
+  {
+   "name": "F10-01 start check, changed",
+   "passed": false,
+   "seconds": 6.6,
+   "why": "both probes ran, and the check still failed: {'probes': [{'option': '--version', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}, {'option': '--help', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}], 'status': 'PASS'}\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 885, in <lambda>\n    \"F10-01 start check, changed\": (lambda r: f10_start_check(r, \"change\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"probe\", \"kind\": \"change\"}}}),\n                                              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 688, in f10_start_check\n    check(\"both probes ran, and the check still failed\", all(p[\"passed\"] for p in s[\"StartCheck\"][\"probes\"]) and s[\"StartCheck\"][\"status\"] == \"FAIL\" == end[\"status\"], s[\"StartCheck\"])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: both probes ran, and the check still failed: {'probes': [{'option': '--version', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}, {'option': '--help', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}], 'status': 'PASS'}\n"
+  },
+  {
+   "name": "F10-01 start check, extra",
+   "passed": false,
+   "seconds": 6.7,
+   "why": "both probes ran, and the check still failed: {'probes': [{'option': '--version', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}, {'option': '--help', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}], 'status': 'PASS'}\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 886, in <lambda>\n    \"F10-01 start check, extra\": (lambda r: f10_start_check(r, \"extra\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"probe\", \"kind\": \"extra\"}}}),\n                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 688, in f10_start_check\n    check(\"both probes ran, and the check still failed\", all(p[\"passed\"] for p in s[\"StartCheck\"][\"probes\"]) and s[\"StartCheck\"][\"status\"] == \"FAIL\" == end[\"status\"], s[\"StartCheck\"])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: both probes ran, and the check still failed: {'probes': [{'option': '--version', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}, {'option': '--help', 'passed': True, 'exitCode': 0, 'seconds': 0.6, 'timedOut': False, 'databaseCreated': False, 'createdFiles': []}], 'status': 'PASS'}\n"
+  },
+  {
+   "name": "F10-01 changed after",
+   "passed": false,
+   "seconds": 14.7,
+   "why": "the ledger and the record: ('not in the ledger', False, None, None)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 887, in <lambda>\n    \"F10-01 changed after\": (lambda r: f10_after(r, None, False, \"DIFFERENT\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"query\", \"kind\": \"change\"}}}),\n                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 729, in f10_after\n    check(\"the ledger and the record\", got == (intact, False, \"review\", status), got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the ledger and the record: ('not in the ledger', False, None, None)\n"
+  },
+  {
+   "name": "F10-01 missing after",
+   "passed": false,
+   "seconds": 15.2,
+   "why": "the ledger and the record: ('not in the ledger', False, None, None)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 888, in <lambda>\n    \"F10-01 missing after\": (lambda r: f10_after(r, None, False, \"DIFFERENT\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"import\", \"kind\": \"delete\"}}}),\n                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 729, in f10_after\n    check(\"the ledger and the record\", got == (intact, False, \"review\", status), got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the ledger and the record: ('not in the ledger', False, None, None)\n"
+  },
+  {
+   "name": "F10-01 extra after",
+   "passed": false,
+   "seconds": 14.7,
+   "why": "the ledger and the record: ('not in the ledger', False, None, None)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 889, in <lambda>\n    \"F10-01 extra after\": (lambda r: f10_after(r, None, None, \"NOT_ESTABLISHED\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"query\", \"kind\": \"extra\"}}}),\n                                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 729, in f10_after\n    check(\"the ledger and the record\", got == (intact, False, \"review\", status), got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the ledger and the record: ('not in the ledger', False, None, None)\n"
+  },
+  {
+   "name": "F10-01 folder after",
+   "passed": false,
+   "seconds": 12.3,
+   "why": "the ledger and the record: ('not in the ledger', False, None, None)\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 890, in <lambda>\n    \"F10-01 folder after\": (lambda r: f10_after(r, None, None, \"NOT_ESTABLISHED\"), {\"bundle\": True, \"dummy\": {\"bundleFault\": {\"run\": \"query\", \"kind\": \"folder\"}}}),\n                                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 729, in f10_after\n    check(\"the ledger and the record\", got == (intact, False, \"review\", status), got)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: the ledger and the record: ('not in the ledger', False, None, None)\n"
+  },
+  {
+   "name": "F10-01 forced stop",
+   "passed": false,
+   "seconds": 22.5,
+   "why": "and looked at all the same: None\nTraceback (most recent call last):\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 913, in one\n    fn(r)\n    ~~^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 739, in f10_forced\n    check(\"and looked at all the same\", looked(s, \"E\") == \"MATCH\" and r.c.ledger()[-1][\"programFilesIntact\"] is True, looked(s, \"E\"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Temp\\claude\\s\\766075950018\\scratchpad\\on10\\ppcr_c6b7d9_rf4_runner_test.py\", line 131, in check\n    raise AssertionError(\"%s%s\" % (name, \": %s\" % (why,) if why != \"\" else \"\"))\nAssertionError: and looked at all the same: None\n"
+  }
+ ]
+}

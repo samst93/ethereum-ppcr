@@ -1,0 +1,10 @@
+{
+  "manifest": "KIT1_MANIFEST.json",
+  "manifestSha256": "a6b8939e587e0d5bcede04cd1b24d1ecf6ceabc7b59d347040c8f649a2b5c5b3",
+  "files": 284,
+  "checkedUTC": "2026-12-18T16:22:19Z",
+  "problems": [
+    "not in the manifest: rf4_ledger.jsonl"
+  ],
+  "status": "FAIL"
+}

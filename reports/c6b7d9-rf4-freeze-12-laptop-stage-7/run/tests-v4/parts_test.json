@@ -1,0 +1,134 @@
+{
+ "tests": [
+  {
+   "name": "private_keystore",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "keccak_vectors",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "keccak_differential",
+   "passed": true,
+   "note": "skipped: PyCryptodome is not installed here"
+  },
+  {
+   "name": "target_worked_example",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_few_archives",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_partial_first_archive",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_growth_rules",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_missing_size",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_geth_edge_cases",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_limits",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "target_full_session_window",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "r4_numbers",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "admission_rules",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "stop_rules",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "gate_failures",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "known_gate_texts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "unknown_failures",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "program_files",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "missing_disk",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "node_memory_missing",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "day_of_readings",
+   "passed": true,
+   "note": "6 s; memory +0 MB; slowest rule check 0 ms"
+  },
+  {
+   "name": "mains_steady",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "progress_lines",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "windows_readings",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "windows_state_rules",
+   "passed": true,
+   "note": "here: off"
+  },
+  {
+   "name": "network_events",
+   "passed": true,
+   "note": ""
+  }
+ ]
+}

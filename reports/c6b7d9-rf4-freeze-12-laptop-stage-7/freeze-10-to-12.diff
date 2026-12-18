@@ -1,0 +1,1944 @@
+diff --git a/rf4/tool-v4/ppcr_c6b7d9_rf4_bundle.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_bundle.py
+new file mode 100644
+index 0000000..711d4bb
+--- /dev/null
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_bundle.py
+@@ -0,0 +1,151 @@
++"""C6B7D9 RF4, tool-v4: the client's own files, as they are on the disk (plan R4, AC3; CL-11; ChatGPT's finding F10-01).
++
++nethermind.exe is a single file. At its first start .NET unpacks 596 files from it into RF4's own folder, and the program runs
++from those, then and at every later start. AC3 asks that they equal P1's bundle manifest. The list of them stands beside this file
++(ppcr_c6b7d9_rf4_bundle_files.json); its SHA-256 is fixed below, and it names the executable and the folder it belongs to.
++
++The rules, fixed before session 1 (note I-24):
++- MATCH: every expected file is there with its size and SHA-256, and nothing else is, except Nethermind's own startup log;
++- DIFFERENT: an expected file, or the executable, is another one, or is missing although everything could be read;
++- NOT_ESTABLISHED: a folder could not be listed, a file could not be read, the list is not the fixed one, or something is there
++  that nobody expected: a file, a folder or a link. That proves no change of an expected file, but it is never accepted;
++- ABSENT: nothing has been unpacked yet. Only before the first start, in the client start check or a dry run;
++- the one addition allowed is LOG, a plain file directly in the program's folder. Nethermind wrote it in every run of P1 and P1B,
++  and nothing else ever. It is recorded with its size and SHA-256, and never read further;
++- the client's own folder, from the zip, may also contain an empty top-level keystore/ (IC7).
++
++Nothing here writes to, repairs or deletes a file it looks at.
++
++Usage, to look only: python -I ppcr_c6b7d9_rf4_bundle.py --extract-dir DIR --client nethermind.exe --out NEW.json
++"""
++import argparse
++import json
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.dont_write_bytecode = True
++sys.path.insert(0, HERE)
++import ppcr_c6b7d9_rf4_common as C  # noqa: E402
++
++MANIFEST = os.path.join(HERE, "ppcr_c6b7d9_rf4_bundle_files.json")
++MANIFEST_SHA256 = "6154e1dd577ef34ad60fb2d70bbaff04b2bd7b4f66b2efe2fe4d5a98c3788e7c"
++LOG = "log.txt"
++REPARSE_POINT = 0x400
++
++
++def load(path=MANIFEST, sha256=MANIFEST_SHA256):
++    """The list of expected files. Any other file than the fixed one is refused."""
++    if C.sha256_file(path) != sha256:
++        raise ValueError("the list of the program's files is not the approved one")
++    return C.read_json(path)
++
++
++def listing(base, hashes=True, client_root=False):
++    """Everything under a folder: {"files": {path: {"bytes", "sha256"}}, "dirs", "others", "errors"}. Links and junctions are
++    listed under "others" and never followed. A folder that cannot be listed, or a file that cannot be read, is an error: it
++    never looks like a folder with nothing more in it."""
++    out = {"files": {}, "dirs": [], "others": [], "errors": []}
++
++    def scan(folder, rel):
++        try:
++            with os.scandir(folder) as it:
++                entries = sorted(it, key=lambda e: e.name)
++        except OSError as e:
++            if rel or not isinstance(e, FileNotFoundError):              # a base folder that is not there is simply absent
++                out["errors"].append("%s: could not be listed (%s)" % (rel or ".", type(e).__name__))
++            return
++        for e in entries:
++            r = "%s/%s" % (rel, e.name) if rel else e.name
++            try:
++                st = e.stat(follow_symlinks=False)
++                if getattr(st, "st_file_attributes", 0) & REPARSE_POINT or e.is_symlink():
++                    out["others"].append(r)
++                elif e.is_dir(follow_symlinks=False):
++                    out["dirs"].append(r)
++                    if client_root and not rel and r.casefold() == "keystore":
++                        # Count direct entries only. Never record their names or touch their data.
++                        with os.scandir(e.path) as children:
++                            out["keystoreEntries"] = sum(1 for _ in children)
++                    else:
++                        scan(e.path, r)
++                elif e.is_file(follow_symlinks=False):
++                    out["files"][r] = {"bytes": st.st_size, "sha256": C.sha256_file(e.path) if hashes else None}
++                else:
++                    out["others"].append(r)
++            except OSError as x:
++                out["errors"].append("%s: could not be read (%s)" % (r, type(x).__name__))
++    scan(base, "")
++    return out
++
++
++def compare(found, manifest, executable, client=None):
++    """Judge a listing of the extraction folder by the rules above. executable: the SHA-256 of nethermind.exe as it is now;
++    client: {"names", "expected", "errors"} of the folder the zip was unpacked to, or None in tests without one."""
++    top = "/".join(manifest["Folder"].split("/")[1:])                    # the configuration names the first folder itself
++    want = {("%s/%s" % (top, k)).lower(): (k, v) for k, v in manifest["files"].items()}
++    folders = {"/".join(k.split("/")[:i]) for k in want for i in range(1, k.count("/") + 1)}
++    have = {k.lower(): v for k, v in found["files"].items()}
++    log = ("%s/%s" % (top, LOG)).lower()
++    errors = list(found["errors"]) + list((client or {}).get("errors") or [])
++    different = [k for p, (k, v) in sorted(want.items()) if p in have and have[p] != {"bytes": v["bytes"], "sha256": v["sha256"]}]
++    missing = [k for p, (k, v) in sorted(want.items()) if p not in have]
++    unexpected = sorted([k for k in found["files"] if k.lower() not in want and k.lower() != log] + [k + "/" for k in found["dirs"] if k.lower() not in folders]
++                        + ["%s (a link)" % k for k in found["others"]])
++    if client is not None:
++        known = {x.lower() for x in client["expected"]}
++        for x in client["names"]:
++            if x.lower() == "keystore/":
++                count = client.get("keystoreEntries")
++                if type(count) is not int or count != 0:
++                    unexpected.append("client/keystore/ (not shown empty)")
++            elif x.lower() not in known:
++                unexpected.append("client/" + x)
++        if "keystoreEntries" in client and sum(x.lower() == "keystore/" for x in client["names"]) != 1:
++            errors.append("inconsistent keystore count")
++    exe = executable == manifest["Executable"]
++    absent = not (found["files"] or found["dirs"] or found["others"] or errors)
++    why = (["nethermind.exe is another file than the one the list belongs to"] if not exe else []) + ["changed: %s" % k for k in different] \
++        + ([] if absent else ["missing: %s" % k for k in missing]) + errors + ["unexpected: %s" % k for k in unexpected]
++    status = "DIFFERENT" if not exe or different or (missing and not errors and not absent) else "ABSENT" if absent and not unexpected else \
++        "NOT_ESTABLISHED" if errors or unexpected or missing else "MATCH"
++    return {"status": status, "expected": len(want), "found": len(found["files"]), "different": different, "missing": [] if absent else missing, "unexpected": unexpected, "errors": errors,
++            "log": have.get(log), "executable": executable, "why": why[:20]}
++
++
++def look(extract_dir, client, manifest, client_files=None):
++    """Look at the disk once. Returns (the judgement, what was found)."""
++    side = None
++    if client_files is not None:
++        x = listing(os.path.dirname(client), hashes=False, client_root=True)
++        side = {"names": sorted(x["files"]) + [p + " (link or special file)" for p in sorted(x["others"])], "expected": sorted(k.replace("\\", "/") for k in client_files), "errors": ["client/" + e for e in x["errors"]]}
++        known = {"/".join(k.split("/")[:i]) for k in side["expected"] for i in range(1, k.count("/") + 1)}
++        if "keystoreEntries" in x:
++            side["keystoreEntries"] = x["keystoreEntries"]
++        side["names"] += [d + "/" for d in x["dirs"] if d not in known]
++    found = listing(extract_dir)
++    return compare(found, manifest, C.sha256_file(client), side), {"extractDir": found, "client": side}
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    for x in ("--extract-dir", "--client", "--out"):
++        ap.add_argument(x, required=True)
++    ap.add_argument("--config")
++    a = ap.parse_args()
++    files = None
++    if a.config:
++        item = C.read_json(a.config)["manifests"]["client"]
++        if C.sha256_file(item["path"]) != item["sha256"]:
++            ap.error("client inventory pin mismatch")
++        files = list(C.read_json(item["path"])["files"])
++    res, found = look(a.extract_dir, a.client, load(), files)
++    C.write_json(a.out, {"Stage": C.STAGE + ", the client's unpacked files", "RecordedUTC": C.utc(), "Manifest": MANIFEST_SHA256, "Result": res, "Found": found})
++    print("%s: %d files expected, %d found%s" % (res["status"], res["expected"], res["found"], ", Nethermind's log among them" if res["log"] else ""))
++    for w in res["why"]:
++        print("  " + w)
++    return 0 if res["status"] == "MATCH" else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_check.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_check.py
+index 550d5f3..94093b1 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_check.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_check.py
+@@ -24,6 +24,10 @@ def sha(path):
+     return h.hexdigest()
+ 
+ 
++def stop(error):
++    raise error                          # a folder that cannot be listed must not look like one with nothing more in it
++
++
+ def check(manifest, root, ignore=(), known=()):
+     want = {}
+     for m in [manifest] + list(known):
+@@ -40,7 +44,7 @@ def check(manifest, root, ignore=(), known=()):
+             problems.append("missing: " + rel)
+         elif os.path.getsize(p) != w["bytes"] or sha(p) != w["sha256"]:
+             problems.append("differs: " + rel)
+-    for d, dirs, files in os.walk(root):
++    for d, dirs, files in os.walk(root, onerror=stop):
+         dirs[:] = [x for x in dirs if os.path.normcase(os.path.join(d, x)) not in skip]
+         for f in files:
+             p = os.path.join(d, f)
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_dummy_node.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_dummy_node.py
+index f3f6dd3..82e28bc 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_dummy_node.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_dummy_node.py
+@@ -12,11 +12,13 @@ Faults and speeds come from the JSON file named in the environment variable RF4_
+ the real one. Keys: headers (a file with the synthetic blocks), rate (blocks a second), rpcDelay, stopSeconds,
+ arenaBytes, restartArenas, growPerBlock, memoryMB, ignoreCtrlC, stallAt, exitAt, failAt, wrongHashAt, newDbOnVersion,
+ passTarget (blocks imported beyond --Era.To, as if the client did not honour it), headExtra (blocks a query-only run reports
+-beyond those the import counted).
++beyond those the import counted), unpack (a folder with the stand-in's "bundled" files, unpacked at its first start as .NET does),
++bundleFault ({"run": probe, import or query, "kind": change, delete, extra or folder}: what happens to those files then).
+ """
+ import argparse
+ import json
+ import os
++import shutil
+ import signal
+ import sys
+ import threading
+@@ -32,9 +34,35 @@ def say(text):
+     print("\x1b[97m\x1b[37m%s\x1b[97m\x1b[37m | \x1b[97m%s\x1b[0m" % (stamp(), text), flush=True)
+ 
+ 
++def unpack(conf, kind):
++    """As .NET does with nethermind.exe: unpack the bundled files at the first start, and use them again later. Nethermind itself
++    keeps a startup log beside them when it runs."""
++    if not conf.get("unpack"):
++        return
++    base = os.path.join(os.environ["DOTNET_BUNDLE_EXTRACT_BASE_DIR"], "nethermind", "test0bundle0")
++    if not os.path.isdir(base):
++        shutil.copytree(conf["unpack"], base)
++    if kind != "probe":
++        with open(os.path.join(base, "log.txt"), "a") as f:
++            f.write("the stand-in is starting up\n")
++    fault = conf.get("bundleFault") or {}
++    if fault.get("run") == kind:
++        program = os.path.join(base, "Program.dll")
++        if fault["kind"] == "change":
++            with open(program, "r+b") as f:
++                f.write(b"X")                                  # the same size, other contents
++        elif fault["kind"] == "delete":
++            os.remove(program)
++        elif fault["kind"] == "extra":
++            shutil.copyfile(program, os.path.join(base, "Another.dll"))
++        elif fault["kind"] == "folder":
++            os.makedirs(os.path.join(base, "plugins"), exist_ok=True)
++
++
+ def main():
+     if "--version" in sys.argv or "--help" in sys.argv:
+         conf = json.load(open(os.environ["RF4_DUMMY"], encoding="utf-8"))
++        unpack(conf, "probe")
+         if conf.get("newDbOnVersion"):
+             os.makedirs(conf["newDbOnVersion"], exist_ok=True)
+         time.sleep(conf.get("probeSeconds", 0.2))
+@@ -47,6 +75,7 @@ def main():
+     ap.add_argument("--Era.To", dest="last", type=int)
+     a, _ = ap.parse_known_args()
+     conf = json.load(open(os.environ["RF4_DUMMY"], encoding="utf-8"))
++    unpack(conf, "query" if a.first is None else "import")
+     blocks = {int(k): v for k, v in json.load(open(conf["headers"], encoding="utf-8")).items()}
+     db = os.path.join(a.data_dir, "nethermind_db")
+     arena = os.path.join(db, "arena")
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_evaluate.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate.py
+index b5d7fe5..d80cbc7 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_evaluate.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate.py
+@@ -30,6 +30,7 @@ import time
+ sys.dont_write_bytecode = True
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import ppcr_c6b7d9_p1b_gate as G  # noqa: E402
++import ppcr_c6b7d9_rf4_bundle as B  # noqa: E402
+ import ppcr_c6b7d9_rf4_common as C  # noqa: E402
+ import ppcr_c6b7d9_rf4_target as T  # noqa: E402
+ 
+@@ -49,6 +50,37 @@ KINDS = {"Measurement": "VERIFIED within the sampling. A peak is the highest sam
+          "Operational limit": "a control the owner approved or a threshold below it, neither a prediction nor a guarantee"}
+ 
+ 
++# F10-01 in general: an accepted session rests on nothing that is not on record. Every field below must be there, "!" also with a value.
++# A field that says "nothing went wrong" (Breach, problems, errors) counts as well: without it, that is not known.
++NEEDED = """Status! Mode! TestMode Folder! LimitSeconds! Limits! Identity.plan! Identity.clarifications! Identity.tools! Identity.configuration! Identity.client! Approval.approval!
++    Approval.sha256! Approval.session! Phases.A.startEpoch! Phases.B.startEpoch! Phases.C.startEpoch! Phases.D.startEpoch! Phases.E.startEpoch! PhaseA.networkEvents.status! PhaseA.power.mains!
++    Containment.established! Containment.base! Containment.readingsNotMade! Breach GateFailureUnexplained WatcherFinding Paused Conditions! BudgetBreaches! OwnerStops! Time.sessionSeconds!
++    PhaseE.gate.passed! PhaseE.gate.failures! PhaseE.gate.hardwareCounters! PhaseE.countersChanged! PhaseE.powerEvents.events! PhaseE.seconds!
++    Import.stop.ids! Import.stop.also! Import.stop.requested! Import.firstBlock! Import.target! Import.lastBlock! Import.importDone Import.importError Import.exitCode! Import.stop Import.forced Import.problems! Import.headAfterImport
++    Query.head! Query.archiveEnds! Query.status! Query.complete! Query.failures! Query.exitCode! Query.stop Query.stop.ids! Query.stop.requested! Query.forced""".split()
++NEEDED_REAL = ["PhaseA.tools.sha256!", "Watcher.started!", "Watcher.status!", "Watcher.readings!", "Watcher.errors!", "Watcher.maxGap!"] \
++    + ["PhaseA.%s.%s!" % (k, x) for k in ("inputs", "client", "expected", "python") for x in ("files", "problems", "sha256")] \
++    + ["PhaseE.%s.%s!" % (k, x) for k in ("inputs", "client", "expected") for x in ("files", "problems", "unchanged")] \
++    + ["Phase%s.programFiles.%s!" % (p, x) for p in "AE" for x in ("status", "executable", "manifestSha256", "listing.file", "listing.sha256")]
++NEEDED_RUN = {"import": """firstBlock! target! startEpoch! exitEpoch! exitCode! firstProgress! lastProgress! lastBlock! importDone importError archiveEnds! stop forced problems! bundleExtractDir!""".split(),
++              "query": "startEpoch! exitEpoch! exitCode! stop forced problems! bundleExtractDir! rpcUpSeconds!".split()}
++NEEDED_QUERY = "head! status! complete! failures! archiveEnds!".split()
++
++
++def lacking(o, needed):
++    """Which of the needed fields are not in a record."""
++    out = []
++    for p in needed:
++        x, keys = o, p.rstrip("!").split(".")
++        for k in keys:
++            x = x[k] if isinstance(x, dict) and k in x else lacking
++            if x is lacking:
++                break
++        if x is lacking or p.endswith("!") and x is None:
++            out.append(p.rstrip("!"))
++    return out
++
++
+ def jsonl(path):
+     return C.read_jsonl(path) if os.path.isfile(path) else []
+ 
+@@ -62,18 +94,30 @@ def gaps(times, start, end):
+ # ----------------------------------------------------------------------------------------------- one session
+ 
+ class Session:
+-    def __init__(self, folder, allow_test=False, expected=None, rec=None):
+-        """rec: the session's record while the runner is still writing it."""
++    def __init__(self, folder, allow_test=False, expected=None, rec=None, strict=False):
++        """rec: the session's record while the runner is still writing it. A test's session is excused from what only a real one
++        has (file checks, the watcher), unless strict."""
+         self.dir, self.expected, self.gaps, given = folder, expected, [], rec
++        self.notes, self.load_errors, self.broken = [], [], False
++
++        def read(path, lines=False):
++            try:
++                value = C.read_jsonl(path) if lines else C.read_json(path)
++                if lines and all(isinstance(v, dict) for v in value) or not lines and isinstance(value, dict):
++                    return value
++                raise ValueError("unexpected record type")
++            except (OSError, ValueError, TypeError, RecursionError) as exc:
++                self.load_errors.append("%s (%s)" % (os.path.relpath(path, folder), type(exc).__name__))
++                return [] if lines else {}
+         rec = os.path.join(folder, "session_record.json")
+-        self.rec = given if given is not None else C.read_json(rec) if os.path.isfile(rec) else {"Status": "ENDED_ABRUPTLY"}
+-        self.gate, self.mem, self.disk, self.events = (jsonl(os.path.join(folder, n + ".jsonl")) for n in ("gate", "memory", "disk", "events"))
+-        self.waited = jsonl(os.path.join(folder, "gate-wait.jsonl"))
+-        self.runs = {k: C.read_json(os.path.join(folder, k, "run_record.json")) for k in ("import", "query")
++        self.rec = given if given is not None else read(rec) if os.path.isfile(rec) else {"Status": "ENDED_ABRUPTLY"}
++        self.gate, self.mem, self.disk, self.events = (read(os.path.join(folder, n + ".jsonl"), True) for n in ("gate", "memory", "disk", "events"))
++        self.waited = read(os.path.join(folder, "gate-wait.jsonl"), True)
++        self.runs = {k: read(os.path.join(folder, k, "run_record.json")) for k in ("import", "query")
+                      if os.path.isfile(os.path.join(folder, k, "run_record.json"))}
+         q = os.path.join(folder, "query", "query_results.json")
+-        self.query = C.read_json(q) if os.path.isfile(q) else None
+-        self.allow_test = allow_test
++        self.query = read(q) if os.path.isfile(q) else None
++        self.allow_test, self.lenient = allow_test, bool(allow_test and self.rec.get("TestMode") and not strict)
+         self.notes = []
+ 
+     def window(self):
+@@ -101,6 +145,8 @@ class Session:
+         base = {x["ifIndex"]: [x["outOctets"], x["outUcastPkts"], x["outNUcastPkts"]] for x in cont.get("base") or []}
+         seen, unexplained, unmade = self.wait()
+         failed = ["phase B's wait saw a violation: %s" % x for x in seen[:1]]
++        if any(x.startswith(("session_record.json", "gate.jsonl", "gate-wait.jsonl", "events.jsonl")) for x in self.load_errors):
++            why.append("unreadable containment records")
+         if r.get("Breach"):
+             failed.append("a gate check failed: %s" % "; ".join(r["Breach"]["failures"])[:200])
+         for g in self.gate:
+@@ -129,8 +175,20 @@ class Session:
+             why.append("%d gate readings of phase B's wait could not be made" % len(unmade))
+         if not self.waited:
+             why.append("phase B's gate readings are missing")
++        elif not self.lenient and (self.waited[0].get("reading") != 1 or not self.waited[-1].get("full")
++                                   or not self.waited[-1].get("passed") or cont.get("readingsNotMade") != 0):
++            why.append("phase B has no complete wait")
++        if not self.lenient and cont.get("base") is not None:
++            for hw in (self.waited[0].get("hardwareCounters") if self.waited else None, final.get("hardwareCounters")):
++                if hw is not None and G.transmitted(cont["base"], hw):
++                    return "FAILED", ["transmit counters changed between recorded checks"]
+         if not cont.get("established"):
+             return "NOT_ESTABLISHED", ["containment was never established"] + why
++        lacks = lacking(r, ["Breach", "GateFailureUnexplained", "WatcherFinding", "Containment.base!", "PhaseE.gate.hardwareCounters!"])
++        if lacks:
++            why.append("not on record: %s" % ", ".join(lacks))
++        if any(g.get("passed") is True and g.get("counters") is None for g in self.gate):
++            why.append("gate readings without the transmit counters")
+         start, end, _ = self.window()
+         if start is None or end is None:
+             return "NOT_ESTABLISHED", ["no record of the checks at the end"]
+@@ -150,8 +208,10 @@ class Session:
+             self.notes.append("%d gate readings were made outside the 2-second rhythm: the last check before a start, or again after one that could not be made" % once)
+         if not final.get("passed") or phase_e.get("countersChanged") is None:
+             why.append("no final gate check, or one that could not be made")
+-        if (w or not self.allow_test) and (w.get("status") not in ("NO_FINDINGS", "FINDINGS") or w.get("errors") or (w.get("maxGap") or 99) > GATE_GAP):
+-            why.append("the watcher's record is missing or has gaps")
++        if w or not self.lenient:
++            kinds = {x.get("kind") for x in jsonl(os.path.join(self.dir, "netwatch", "watch", "netwatch_events.jsonl"))}
++            if w.get("status") not in ("NO_FINDINGS", "FINDINGS") or w.get("errors") != 0 or not w.get("readings") or (w.get("maxGap") or 99) > GATE_GAP or not {"start", "end"} <= kinds:
++                why.append("the watcher's record is missing or has gaps")
+         return ("NOT_ESTABLISHED", why) if why else ("CONTAINED", [])
+ 
+     def launches(self):
+@@ -170,6 +230,11 @@ class Session:
+         """F8-01: every program that ran needs a gate reading of its own, made for its last check just before, that passed."""
+         return ["%s started without a last gate check that passed" % x["run"] for x in self.launches() if not x["gatePassed"] or x["gateToStartSeconds"] > GATE_GAP]
+ 
++    def ends_absent(self):
++        """The archives whose end the node should have been asked about, by its own head, and for which no answer is on record."""
++        lim, got = self.rec.get("Limits") or C.LIMITS, {x["archive"] for x in self.query.get("archiveEnds", [])}
++        return [k for k in range(lim["firstArchive"], lim["lastArchive"] + 1) if C.archive_end(k, lim) <= (self.query.get("head") or -1) and k not in got]
++
+     def ends_wrong(self):
+         """AC5 again, from what the node returned: the archive ends whose hash or state root is not the archive's, or geth's."""
+         bad, head = [], self.query.get("head")
+@@ -177,20 +242,224 @@ class Session:
+         for e in self.expected["ArchiveEnds"]:
+             if head is None or e["block"] > head:
+                 break
++            if e["archive"] not in got:                              # missing, not wrong: see ends_absent
++                continue
+             want = [(e["hash"], e["header"]["stateRoot"])] + ([(e["geth"]["hash"], e["geth"]["stateRoot"])] if e.get("geth") else [])
+-            x = got.get(e["archive"])
+-            if x is None or any((x.get("hash"), x.get("stateRoot")) != w for w in want):
++            x = got[e["archive"]]
++            if any((x.get("hash"), x.get("stateRoot")) != w for w in want):
+                 bad.append(e["archive"])
+         return bad
+ 
++    def program_files(self):
++        """AC3, F10-01: whether the client ran from the files P1's bundle manifest lists. Judged again from what the runner found in
++        phase A and in phase E, not from its word. Returns (True, []); (False, why) if a file was changed or is missing; (None, why)
++        if that was not shown: no look, a folder or file that could not be read, something nobody expected, or records that
++        contradict each other."""
++        r, why, answers = self.rec, [], []
++        if self.lenient and (r.get("PhaseA") or {}).get("programFiles") is None:
++            return True, []                                          # a test without made-up files
++        for phase in "AE":
++            said = (r.get("Phase" + phase) or {}).get("programFiles")
++            if not said or not said.get("listing"):
++                answers.append(None)
++                why.append("phase %s: %s" % (phase, "; ".join((said or {}).get("why") or ["the client's unpacked files were not looked at"])))
++                continue
++            try:
++                test = said.get("testManifest") if self.allow_test and r.get("TestMode") else None
++                if test:
++                    if test != "synthetic_bundle_%s.json" % phase:
++                        raise ValueError("wrong synthetic reference name")
++                    test = os.path.join(self.dir, test)
++                m = B.load(test, said["manifestSha256"]) if test else B.load()
++                f = os.path.join(self.dir, os.path.basename(said["listing"]["file"]))
++                if said["manifestSha256"] != (C.sha256_file(test) if test else B.MANIFEST_SHA256) or C.sha256_file(f) != said["listing"]["sha256"]:
++                    raise ValueError("what was found, or the list it was compared with, is not what the record names")
++                found = C.read_json(f)
++                if said["listing"]["file"] != "program_files_%s.json" % phase:
++                    raise ValueError("wrong phase listing")
++                if not self.lenient and not isinstance(found.get("client"), dict):
++                    raise ValueError("no zip inventory observation")
++                here = B.compare(found["extractDir"], m, said["executable"], found.get("client"))
++            except (OSError, ValueError, LookupError, TypeError, AttributeError) as e:
++                answers.append(None)
++                why.append("phase %s: the records could not be judged again: %s" % (phase, e))
++                continue
++            fresh = phase == "A" and r.get("Mode") in ("start-check", "dry-run") and here["status"] == "ABSENT"      # nothing unpacked before the first start
++            if here["status"] == "DIFFERENT":
++                answers.append(False)
++                why.append("phase %s: %s" % (phase, "; ".join(here["why"])))
++            elif any(k not in said or said[k] != v for k, v in here.items()):
++                answers.append(None)
++                why.append("phase %s: the runner said %s, and what it found shows %s" % (phase, said["status"], here["status"]))
++            else:
++                answers.append(True if here["status"] == "MATCH" or fresh else None)
++                if answers[-1] is None:
++                    why.append("phase %s: %s" % (phase, "; ".join(here["why"]) or here["status"]))
++        return False if False in answers else None if None in answers else True, why
++
++    def never_collected(self, lacks):
++        """Plan R4, section 7: evidence that was never collected makes a session INCOMPLETE, and its measurements are still used. Which
++        of the lacks are that, by the session's own record? Phase D, if the record gives the reason it did not run and nothing of a
++        query run exists; the answers of a phase D that ran and did not finish, if every record says so; the stop of a node that exited
++        by itself; the counters of a final gate check that could not be made. A lack that another record contradicts is never excused."""
++        r, out = self.rec, []
++        if self.load_errors:
++            return out
++        ev = {k: {e.get("event") for e in self.events if str(e.get("run")).endswith("-" + k)} for k in ("import", "query")}
++        blank = lambda o, k: k in o and o[k] is None  # noqa: E731     (on record as null, not missing)
++        if r.get("EndReason") and not r.get("Query") and self.query is None and "query" not in self.runs and not os.path.isdir(os.path.join(self.dir, "query")) \
++                and not ev["query"] & {"processStart", "rpcUp", "stopRequested", "exit"}:
++            told = [x.get("phase") for x in self.events if x.get("event") == "phase"]
++            out += [x for x in lacks if x.startswith(("Query.", "query/", "missing query event", "query answers", "query count")) or x == "incomplete run evidence: Query"
++                    or x == "Phases.D.startEpoch" and "D" not in told
++                    or x == "missing or disordered phase events" and told == list("BCE") and "D" not in (r.get("Phases") or {})]
++        said, q, run = r.get("Query") or {}, self.query or {}, self.runs.get("query") or {}
++        if said.get("complete") is False and q.get("complete") is False and run and said.get("status") == q.get("status") != "PASS":
++            out += [x for x in lacks if x == "query answers incomplete"
++                    or x in ("Query.head", "query/query_results.json: head") and blank(said, "head") and q.get("head") is None
++                    or x == "query/query_results.json: archiveEnds" and "archiveEnds" not in q and said.get("archiveEnds") == 0
++                    or x in ("query/run_record.json: rpcUpSeconds", "missing query event: rpcUp") and blank(run, "rpcUpSeconds") and blank(said, "rpcUpSeconds") and "rpcUp" not in ev["query"]]
++        for part, kind in (("Import", "import"), ("Query", "query")):
++            if blank(r.get(part) or {}, "stop") and blank(self.runs.get(kind) or {}, "stop") and "stopRequested" not in ev[kind]:
++                out += [x for x in lacks if x.startswith(part + ".stop.") or x == "missing %s event: stopRequested" % kind]
++        gate = (r.get("PhaseE") or {}).get("gate") or {}
++        if gate.get("failures") and gate.get("passed") is not True and gate.get("hardwareCounters") is None:
++            out += [x for x in lacks if x in ("PhaseE.gate.hardwareCounters", "PhaseE.countersChanged")]
++        return out
++
++    def not_on_record(self):
++        """F10-01 in general: what an accepted session needs and this one's records lack, or where they contradict each other."""
++        r, out = self.rec, list(self.load_errors)
++        out += lacking(r, NEEDED + ([] if self.lenient else NEEDED_REAL))
++        for k, needed in NEEDED_RUN.items():
++            run = self.runs.get(k)
++            out += ["%s/run_record.json" % k] if run is None else ["%s/run_record.json: %s" % (k, x) for x in lacking(run, needed)]
++        out += ["query/query_results.json"] if self.query is None else ["query/query_results.json: %s" % x for x in lacking(self.query, NEEDED_QUERY)]
++        imp, lim = self.runs.get("import") or {}, r.get("Limits") or C.LIMITS
++        for part, of, keys in (("Import", imp, list(r.get("Import") or {})), ("Query", self.query or {}, ("head", "status", "complete")), ("Query", self.runs.get("query") or {}, ("exitCode", "stop", "forced"))):
++            differ = [k for k in keys if k in (r.get(part) or {}) and k in of and r[part][k] != of[k]]
++            if differ:
++                out.append("the session's record and the %s run's differ in %s" % (part.lower(), ", ".join(differ)))
++        if r.get("Folder") not in (None, os.path.basename(os.path.normpath(self.dir))):
++            out.append("the record is another session's")
++        prog, ends = jsonl(os.path.join(self.dir, "import", "progress.jsonl")), {}
++        if imp.get("firstProgress") and not prog:
++            out.append("import/progress.jsonl")
++        elif prog and not lacking(imp, NEEDED_RUN["import"]):
++            k = C.archive_of(imp["firstBlock"], lim)
++            for p in prog:                                           # the archive ends again, from the progress lines themselves
++                while k <= lim["lastArchive"] and p["block"] >= C.archive_end(k, lim):
++                    ends[str(k)], k = (p["t"], p["block"]), k + 1
++            if ends != {k: (v.get("t"), v.get("block")) for k, v in imp["archiveEnds"].items()}:
++                out.append("the archive ends do not follow from the progress lines")
++            if imp["lastBlock"] != max(p["block"] for p in prog):
++                out.append("highest progress block differs from lastBlock")
++            if any(prog[i]["t"] != imp[x].get("t") or prog[i]["block"] != imp[x].get("block") for i, x in ((0, "firstProgress"), (-1, "lastProgress"))):
++                out.append("the first or last progress line is not the record's")
++        q, summary = self.query or {}, r.get("Query") or {}
++        if summary.get("archiveEnds") != len(q.get("archiveEnds", [])) or summary.get("failures") != q.get("failures", [])[:20]:
++            out.append("query count or failures disagree")
++        if q.get("complete") is not True:
++            out.append("query answers incomplete")
++        elif self.ends_absent():
++            out.append("archive answers missing")
++        if q.get("complete"):
++            answers = q.get("archiveEnds", [])
++            if len({x["archive"] for x in answers}) != len(answers) or any(
++                    x.get("block") != C.archive_end(x["archive"], lim) or x["block"] > q["head"] or
++                    x["archive"] < lim["firstArchive"] or x["archive"] > lim["lastArchive"] or
++                    lacking(x, ["hash!", "stateRoot!", "pass!"]) for x in answers):
++                out.append("inconsistent archive answers")
++        for kind, required in (("import", ("processStart", "firstProgress", "stopRequested", "exit")),
++                               ("query", ("processStart", "rpcUp", "stopRequested", "exit"))):
++            seen = {event.get("event") for event in self.events if str(event.get("run")).endswith("-" + kind)}
++            out += ["missing %s event: %s" % (kind, name) for name in required if name not in seen]
++        if [x.get("phase") for x in self.events if x.get("event") == "phase"] != list("BCDE"):
++            out.append("missing or disordered phase events")
++        if None in self.window()[:2]:
++            out.append("missing containment or final event")
++        if not self.lenient:
++            kinds = {x.get("kind") for x in jsonl(os.path.join(self.dir, "netwatch", "watch", "netwatch_events.jsonl"))}
++            if not {"start", "end"} <= kinds:
++                out.append("the watcher's start or end line")
++            if r.get("Mode") != "session" or type(r.get("TestMode")) is not bool:
++                out.append("wrong session mode")
++            ident = r.get("Identity") or {}
++            if ident.get("plan") != C.PLAN_SHA256 or ident.get("clarifications") != C.CLARIFICATIONS_SHA256:
++                out.append("plan or clarifications do not match")
++            if any(not isinstance(h, str) or len(h) != 64 or set(h.lower()) - set("0123456789abcdef")
++                   for h in [ident.get(k) for k in ("tools", "configuration", "client")] + [(r.get("Approval") or {}).get("sha256")]):
++                out.append("invalid identity or approval digest")
++            if (r.get("Identity") or {}).get("client") != ((r.get("PhaseA") or {}).get("programFiles") or {}).get("executable"):
++                out.append("executable identity differs")
++            if not r.get("TestMode") and lim != C.LIMITS:
++                out.append("limits differ from R4")
++            pa = r.get("PhaseA") or {}
++            if (pa.get("power") or {}).get("mains") is not True or (pa.get("networkEvents") or {}).get("status") != "NO_CONNECTION_FOUND":
++                out.append("admission not established")
++            if (r.get("Watcher") or {}).get("started") is not True:
++                out.append("watcher start not established")
++            if not any(x.get("memory") for x in self.mem) or not any(x.get("power") for x in self.disk) or not any(
++                    x.get("folder") and x.get("free") is not None for x in self.disk):
++                out.append("resource measurements absent")
++            if not all((self.disk, self.mem, self.waited, self.gate, self.events)):
++                out.append("required reading series absent")
++            for part in ("Import", "Query"):
++                entry = self.runs.get(part.lower()) or {}
++                if not entry.get("bundleExtractDir") or not isinstance(entry.get("problems"), list):
++                    out.append("incomplete run evidence: " + part)
++            if (self.runs.get("query") or {}).get("query", q) != q:
++                out.append("query run disagrees with answers")
++            out += self.records_manifest()
++        return out
++
++    def records_manifest(self):
++        """IC6: the list the runner wrote of its own records at the very end. Every file must be there and the same, and no other."""
++        p = os.path.join(self.dir, "RECORDS_MANIFEST.json")
++        if not os.path.isfile(p):
++            return ["RECORDS_MANIFEST.json"]
++        manifest, found = C.read_json(p), B.listing(self.dir)
++        if manifest.get("Folder") != os.path.basename(os.path.normpath(self.dir)) or found["others"]:
++            return ["wrong records folder or special files"]
++        want = manifest["files"]
++        have = {k: v for k, v in found["files"].items() if k != "RECORDS_MANIFEST.json"}
++        bad = sorted(k for k in set(want) | set(have) if want.get(k) != have.get(k))
++        return (["records that are not as the runner listed them: %s" % ", ".join(bad[:8])] if bad else []) + found["errors"]
++
+     def evaluate(self):
+-        e = self.judge()
++        """The verdict, and whether this session's measurements may be used. Records that cannot be judged are never accepted."""
++        self.broken = False
++        self.gaps, never = [], []
++        try:
++            lacks = self.not_on_record() if "Import" in self.rec else ["no import record"]
++            if self.load_errors:
++                self.broken = True
++            e = self.judge(lacks)
++            never = self.never_collected(lacks)
++            lacks = [x for x in lacks if x not in never]
++            if not isinstance(e["session"], (int, type(None))):
++                raise ValueError("wrong session number type")
++        except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError, RecursionError, OSError) as x:
++            self.broken = True
++            try:
++                ac1, w1 = self.ac1()
++            except Exception as y:
++                ac1, w1 = "NOT_ESTABLISHED", ["the records could not be judged: %r" % y]
++            folder = os.path.basename(self.dir)
++            number = folder.split("-")[1:2]
++            e = {"session": int(number[0]) if number and number[0].isascii() and number[0].isdigit() and len(number[0]) < 10 else None, "folder": os.path.basename(self.dir), "status": self.rec.get("Status"),
++                 "verdict": "INVALID" if ac1 == "FAILED" else "INCOMPLETE", "why": ["the records cannot be judged: %r" % x] + w1, "AC": {"AC1": ac1}, "overheads": {}, "peaks": None, "notes": self.notes}
++            lacks = ["something the evaluation needs: %r" % x]
+         why = "it ended without its record" if self.rec.get("Status") == "ENDED_ABRUPTLY" else "the runner's own fault ended it" if self.rec.get("Status") == "ERROR" else \
+             "it is %s" % e["verdict"] if e["verdict"] in ("INVALID", "NOT_RUN") else \
+-            "it is %s, a finding: its figures need a methodological evaluation first" % e["verdict"] if e["verdict"] in FINDINGS else None
+-        return dict(e, eligible=why is None, notEligible=why, findings=e.get("findings", []))
+-
+-    def judge(self):
++            "it is %s, a finding: its figures need a methodological evaluation first" % e["verdict"] if e["verdict"] in FINDINGS else \
++            "%s is not established, so it is not shown what ran, or on what" % " and ".join(k for k in ("AC2", "AC3") if k in e["AC"] and e["AC"][k] is None) \
++            if any(k in e["AC"] and e["AC"][k] is None for k in ("AC2", "AC3")) else "its records are not whole: %s" % "; ".join(lacks)[:300] if lacks else None
++        if never:
++            never = ["phase D or the end of a run: %s" % x for x in never]
++        return dict(e, notOnRecord=lacks, notCollected=never, eligible=why is None, notEligible=why, findings=e.get("findings", []))
++
++    def judge(self, lacks=()):
+         r = self.rec
+         out = {"session": (r.get("Approval") or {}).get("session"), "folder": os.path.basename(self.dir), "status": r.get("Status")}
+         if r.get("TestMode") and not self.allow_test:
+@@ -206,13 +475,26 @@ class Session:
+                         why=why + (w1 if ac["AC1"] == "FAILED" else []) + (["nothing it measured is used"] if ran else []), AC={"AC1": ac["AC1"]})
+         pa, pe = r.get("PhaseA") or {}, r.get("PhaseE") or {}
+ 
+-        def unchanged(k):
+-            return not (pa.get(k) or {}).get("problems") and (pe.get(k) or {"unchanged": True}).get("unchanged") is True
+-        ac["AC2"] = all(unchanged(k) for k in ("inputs", "expected")) and bool(pa.get("inputs")) or self.allow_test
+-        bundle = {x.get("bundleExtractDir") for x in self.runs.values()}
+-        ac["AC3"] = (unchanged("client") and bool(pa.get("client")) and bool(pa.get("python")) and not (pa.get("tools") or {}).get("problems")
+-                     and len(bundle) == 1) or self.allow_test
+-        ac["AC4"] = bool(r.get("Approval")) and r["Approval"].get("approval") == "AP5"
++        def held(k, phases="AE"):
++            """Whether a set of files was checked and right in each phase: True, False, or None if a check is not on record."""
++            looks = [(r.get("Phase" + p) or {}).get(k) for p in phases]
++            if any(x and (x.get("problems") or x.get("unchanged") is False) for x in looks):
++                return False
++            return True if all(x and x.get("files") and (p == "A" or x.get("unchanged") is True) for p, x in zip(phases, looks)) else None
++
++        def both(*parts):
++            return False if False in parts else None if None in parts else True
++        ac["AC2"] = both(held("inputs"), held("expected"))
++        folders = {x.get("bundleExtractDir") for x in self.runs.values()}
++        intact, about = self.program_files()
++        pins, named = pa.get("tools") or {}, (r.get("Identity") or {}).get("tools")
++        tools = False if pins.get("problems") else None if not pins.get("sha256") or not named else pins["sha256"] == named
++        ac["AC3"] = both(held("client"), held("python", "A"), tools, len(folders) == 1 or None)
++        if self.lenient:                                             # a test's session checks no real files
++            ac["AC2"], ac["AC3"] = ac["AC2"] is not False, ac["AC3"] is not False
++        ac["AC3"] = both(ac["AC3"], intact)
++        ap, number = r.get("Approval") or {}, int(out["folder"].split("-")[1])
++        ac["AC4"] = False if ap.get("approval") not in (None, "AP5") or ap.get("session") not in (None, number) else None if lacking(ap, ["approval!", "session!", "sha256!"]) else True
+         q = self.query
+         peers = [f for f in (q or {}).get("failures", []) if "peers" in f]
+         self.notes += peers                                              # a report of peers is kept; AC5 is about the chain
+@@ -221,13 +503,18 @@ class Session:
+             self.notes.append("the head is below the first archive end: AC5 had no archive end to check")
+         ac["AC5"] = None if q is None or not (q.get("archiveEnds") or none_due) else \
+             all(x["pass"] for x in q["archiveEnds"]) and not [f for f in q.get("failures", []) if f not in peers]
++        if ac["AC5"] and q.get("complete") and self.ends_absent():
++            ac["AC5"] = None
++            why.append("AC5 is not established: no answer on record for archives %s" % self.ends_absent()[:20])
+         if ac["AC5"] is not None and self.expected is not None and q.get("complete"):
+             wrong = self.ends_wrong()
+             if wrong:
+                 ac["AC5"] = False
+                 q.setdefault("failures", []).append("checked again here: archives %s differ from the expected values" % wrong[:20])
+         start, end, _ = self.window()
+-        why6 = []
++        why6 = ["not on record, or contradictory: %s" % "; ".join(lacks)[:600]] if lacks else []
++        if r.get("Status") != "FINISHED":
++            why6.append("by its record, the session did not finish")
+         imp = self.runs.get("import") or {}
+         if start is not None and end is not None:
+             series = [("gate", [g["epoch"] for g in self.gate], start, end), ("memory", [m["epoch"] for m in self.mem if m.get("memory")], start, end),
+@@ -272,7 +559,7 @@ class Session:
+             self.notes.append("Windows logged during the session: %s. The gate's readings show whether the runner paused" % ", ".join(logged))
+         if not (r.get("Query") or {}).get("complete"):
+             why6.append("phase D's queries were not completed%s" % (": %s" % r["EndReason"] if r.get("EndReason") else ""))
+-        if not pe.get("gate") or (not self.allow_test and not pe.get("inputs")):
++        if not pe.get("gate") or (not self.lenient and not pe.get("inputs")):
+             why6.append("phase E's checks are missing")
+         if r.get("Paused"):
+             p = r["Paused"]
+@@ -290,18 +577,18 @@ class Session:
+         reached = bool(r["Import"].get("importDone")) and r["Import"].get("lastBlock") == r["Import"].get("target") \
+             and (r.get("Query") or {}).get("head") == r["Import"].get("target")
+         verdicts = []
+-        if ac["AC1"] == "FAILED" or not ac["AC2"] or not ac["AC3"] or not ac["AC4"]:
++        if ac["AC1"] == "FAILED" or False in (ac["AC2"], ac["AC3"], ac["AC4"]):
+             verdicts.append("INVALID")
+-            why += w1 + [k for k in ("AC2", "AC3", "AC4") if not ac[k]]
++            why += (w1 if ac["AC1"] == "FAILED" else []) + [k for k in ("AC2", "AC3", "AC4") if ac[k] is False] + (about if intact is False else [])
+         if r["Import"].get("importError"):
+             verdicts.append("IMPORT_REJECTED")
+             why.append("the node rejected a genuine archive: %s" % r["Import"]["importError"]["message"][:200])
+         if ac["AC5"] is False:
+             verdicts.append("VALIDITY_FAILED")
+             why += (q.get("failures") or [])[:10]
+-        if why6 or ac["AC1"] == "NOT_ESTABLISHED" or ac["AC5"] is None:
++        if why6 or ac["AC1"] == "NOT_ESTABLISHED" or None in (ac["AC2"], ac["AC3"], ac["AC4"], ac["AC5"]):
+             verdicts.append("INCOMPLETE")
+-            why += why6 + (w1 if ac["AC1"] == "NOT_ESTABLISHED" else [])
++            why += why6 + (w1 if ac["AC1"] == "NOT_ESTABLISHED" else []) + ["%s is not established: the evidence is missing" % k for k in ("AC2", "AC3", "AC4") if ac[k] is None] + (about if intact is None else [])
+         if reached:
+             verdicts.append("MEASURED")
+         elif ids and ids <= CAP_STOPS:
+@@ -612,7 +899,7 @@ def import_time(sessions, evals, last, times):
+     14). A piece that spans a gap (R4, section 7), a session that is not used, and the time after the last whole archive do
+     not count. When several archives end on one progress line, the first one's piece holds the time of all of them."""
+     lim, rows, ranges, short = C.LIMITS, [], [], set()
+-    runs = [(i, s, e, s.runs["import"]) for i, (s, e) in enumerate(zip(sessions, evals)) if s.runs.get("import")]
++    runs = [(i, s, e, s.runs["import"]) for i, (s, e) in enumerate(zip(sessions, evals)) if s.runs.get("import") and not lacking(s.runs["import"], ["firstBlock!", "archiveEnds!"])]
+     first_block = {i: run.get("firstBlock") for i, _, _, run in runs}
+     for i, s, e, run in runs:
+         fp, lp, fb = run.get("firstProgress"), run.get("lastProgress"), run["firstBlock"]
+@@ -718,6 +1005,43 @@ def allowance(sessions, g, fresh):
+     return (26 if fresh else 1) * C.GIB + ((2 * sessions - 2) if fresh else 2 * sessions) * (g or 0)
+ 
+ 
++def readable(sessions, evals):
++    """Every session goes into the estimates, also one whose figures are not used: what its restarts added is part of every later size
++    (I-22). Only one whose records cannot be worked with at all is left out, and then it is named: ([(session, its evaluation)], the others).
++    Each is tried after the ones before it, because only then does its own start count as a restart."""
++    good, lost = [], []
++    for s, e in zip(sessions, evals):
++        try:
++            ss, es = map(list, zip(*good, (s, e)))
++            walk(ss, es)
++            set_aside(ss, es)
++            import_time(ss, es, -1, {})
++            good.append((s, e))
++        except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError) as x:
++            lost.append({"session": e["session"], "why": "its records could not be read for the estimates: %r" % x})
++    return good, lost
++
++
++def all_estimates(sessions, evals, geth, later_growth_p1b):
++    good, lost = readable(sessions, evals)
++    res = dict(estimates([s for s, _ in good], [e for _, e in good], geth, later_growth_p1b), notRead=lost)
++    if lost and res.get("disk"):
++        res["disk"]["flags"] = res["disk"]["flags"] + ["sessions %s could not be read: the arena files they added are not taken off later sizes" % [x["session"] for x in lost]]
++    return res
++
++
++def all_margins(sessions):
++    """Every session whose records can be read: a budget reached or a rise counts, whatever the verdict (CL-4)."""
++    good, lost = [], []
++    for s in sessions:
++        try:
++            margins(good + [s])
++            good.append(s)
++        except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError):
++            lost.append(os.path.basename(s.dir))
++    return dict(margins(good), notRead=lost)
++
++
+ def estimates(sessions, evals, geth, later_growth_p1b):
+     """Section 14: time, disk and memory for P2 (archives 0 to 549). geth: full_geth()'s two lists."""
+     w = walk(sessions, evals)
+@@ -730,6 +1054,7 @@ def estimates(sessions, evals, geth, later_growth_p1b):
+     g = max((r["folderGrowth"] for r in later), default=None)
+     res["restarts"] = {"kind": "Measurement", "all": w["restarts"], "g": g, "gUnavailable": g is None, "p1bLargestLaterGrowthForContext": later_growth_p1b,
+                        "note": None if g is not None else "growth at a later restart was not measured: its term is left out of the estimates, not set to zero"}
++    unseen = sorted({r["session"] for r in w["restarts"] if r["folderGrowth"] is None})
+     if not w["times"]:
+         res["why"] = "no usable archive times"
+         return res
+@@ -766,7 +1091,8 @@ def estimates(sessions, evals, geth, later_growth_p1b):
+         disk = {"kind": "Extrapolation", "r": {"archive": k, "value": r[k], "largest": top}, "gethDatabaseAfter549": db[549], "restartArenasSoFar": w["added"], "g": g,
+                 "flags": (["r(e) has a slope over the last archives measured"] if flag else []) + (["untested for: the slope of r(e)"] if flag is None else []) +
+                          (["there is no time fit, so no number of sessions: the totals that need one are not given"] if s_c is None else
+-                          ["the number of sessions comes from the time estimate, with its flags"] if model["flags"] else []) + ([res["restarts"]["note"]] if g is None else []),
++                          ["the number of sessions comes from the time estimate, with its flags"] if model["flags"] else []) + ([res["restarts"]["note"]] if g is None else []) +
++                         (["not measured: what the restarts in sessions %s added. Any arena files are still in the later sizes, so r(e) may be too high" % unseen] if unseen else []),
+                 "cannotCapture": "a ratio to geth's database that changes beyond the measured archives"}
+         for n, ratio, ss in (("central", r[k], s_c), ("high", 1.25 * top, s_h)):
+             base = ratio * db[549]
+@@ -808,6 +1134,22 @@ def continuity(sessions, evals):
+     return out
+ 
+ 
++def chain(sessions, evals, sound, ledger):
++    """Section 4.6 for every session that may have touched the database, each with the one before it. One in which no program ran, by the
++    ledger and by its own events, left the database as it was, and is passed over. Nothing is concluded from records that are not whole:
++    that pair is listed as not established."""
++    def untouched(s, e):
++        t = [x["type"] for x in ledger if x.get("session") == e["session"]]
++        return e["verdict"] == "NOT_RUN" and not s.broken and t.count("nodeStart") <= t.count("nodeStartRefused") and not any(x.get("event") == "processStart" for x in s.events)
++    links, out = [(s, e) for s, e in zip(sessions, evals) if not untouched(s, e)], []
++    for (p, pe), (s, e) in zip(links, links[1:]):
++        bad = [x["session"] for o, x in ((p, pe), (s, e)) if o not in sound]
++        out += continuity([p, s], [pe, e]) if not bad else [
++            {"from": pe["session"], "to": e["session"], "resumedAtHeadPlusOne": "NOT_ESTABLISHED", "stateAfterResumingEqualsGeth": "NOT_ESTABLISHED",
++             "everyBlockExecutedOnceInOrder": "NOT_ESTABLISHED", "why": "the records of sessions %s are not whole" % bad}]
++    return out
++
++
+ # ------------------------------------------------------------------------------------------------- RF4 as a whole
+ 
+ def rf4_verdict(evals, start_check_failed_containment=False):
+@@ -859,6 +1201,19 @@ def margins(sessions):
+     return out
+ 
+ 
++def all_targets(sessions, evals, sound, geth):
++    """Every target the rule gave, computed again from the session just before, as the runner did; or that this could not be done."""
++    out = []
++    for p, s, e in zip([None] + sessions, sessions, evals):
++        d = s.rec.get("Target")
++        if not isinstance(d, dict) or d.get("by") != "targeting rule":
++            continue
++        out += recompute_targets([p, s], geth) if p in sound and s in sound else [
++            {"session": e["session"], "recorded": d.get("target"), "recomputed": None, "same": None,
++             "why": "not made: the records of this session or the one before it are not whole"}]
++    return out
++
++
+ def recompute_targets(sessions, geth):
+     out, prev = [], None
+     for s in sessions:
+@@ -901,23 +1256,30 @@ def main():
+     full = geth_record(a.c5i_record, a.test_c5i_sha256 or C5I_SHA256)
+     sessions = [Session(os.path.join(a.sessions, f), expected=expected) for f in session_folders(ledger)]
+     evals = [s.evaluate() for s in sessions]
++    sound = [s for s, e in zip(sessions, evals) if not s.broken and not e.get("notOnRecord")]
+     geth = C.read_json(a.geth_index)["archives"]
+     checks = [os.path.join(a.sessions, f) for f in sorted(os.listdir(a.sessions)) if f.startswith("start-check")]
+     start_checks = []
+     for f in checks:
+         s = Session(f)
+-        ac1, why = s.ac1()
+-        start_checks.append({"folder": os.path.basename(f), "status": (s.rec.get("StartCheck") or {}).get("status") or s.rec.get("Status"),
+-                             "AC1": ac1, "why": why, "launches": s.launches(), "notes": s.notes, "testMode": s.rec.get("TestMode")})
++        try:
++            ac1, why = s.ac1()
++            intact, launches = s.program_files()[0], s.launches()
++        except (OSError, LookupError, ValueError, TypeError, AttributeError, ArithmeticError, RecursionError) as exc:
++            start_checks.append({"folder": os.path.basename(f), "status": "UNREADABLE", "AC1": "FAILED" if s.rec.get("Breach") else "NOT_ESTABLISHED",
++                                 "why": [type(exc).__name__], "programFilesIntact": None, "launches": []})
++            continue
++        start_checks.append({"folder": os.path.basename(f), "status": (s.rec.get("StartCheck") if isinstance(s.rec.get("StartCheck"), dict) else {}).get("status") or s.rec.get("Status"),
++                             "AC1": ac1, "why": why, "programFilesIntact": intact, "launches": launches, "notes": s.notes, "testMode": s.rec.get("TestMode")})
+     res = {"Stage": C.STAGE + ", evaluation", "RecordedUTC": C.utc(), "Tool": {"file": os.path.basename(__file__), "sha256": C.sha256_file(os.path.abspath(__file__))},
+            "Inputs": {"c5iRecord": C.sha256_file(a.c5i_record), "expected": C.sha256_file(a.expected), "gethIndex": C.sha256_file(a.geth_index), "ledger": C.sha256_file(a.ledger)},
+            "Kinds": KINDS, "KindOfEachPart": {"Sessions": "Measurement", "Continuity": "Measurement, each statement with its own class", "Limits": "Operational limit",
+                                               "Margins": "Measurement, against Operational limits", "Estimates": "Extrapolation, with the Measurements it starts from"},
+            "Limits": C.LIMITS, "Findings": [dict(session=e["session"], finding=x) for e in evals for x in e.get("findings", [])],
+-           "LedgerAgrees": ledger_agrees(ledger, evals), "Sessions": evals, "StartChecks": start_checks, "Continuity": continuity(sessions, evals),
++           "LedgerAgrees": ledger_agrees(ledger, evals), "Sessions": evals, "StartChecks": start_checks, "Continuity": chain(sessions, evals, sound, ledger),
+            "RF4Verdict": rf4_verdict(evals, any(x["AC1"] == "FAILED" for x in start_checks)),
+-           "Targets": recompute_targets(sessions, geth), "Margins": margins(sessions),
+-           "Estimates": estimates(sessions, evals, full, a.p1b_later_growth),
++           "Targets": all_targets(sessions, evals, sound, geth), "Margins": all_margins(sessions),
++           "Estimates": all_estimates(sessions, evals, full, a.p1b_later_growth),
+            "ConsensusReadiness": "NOT_ESTABLISHED", "IndependentThirdPartyReproduction": "NOT_ESTABLISHED"}
+     C.write_json(a.out, res)
+     print("RF4: %s" % res["RF4Verdict"])
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_evaluate_test.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py
+index 032a995..9a06ff1 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_evaluate_test.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py
+@@ -4,6 +4,7 @@ verdicts against whole test sessions of the runner with the stand-in node, evalu
+ Usage: python ppcr_c6b7d9_rf4_evaluate_test.py [--out NEW_FILE.json]
+ """
+ import argparse
++import copy
+ import json
+ import math
+ import os
+@@ -349,44 +350,108 @@ def odd_durations_and_partial_imports():
+     assert V.estimates([s1, s2, s3], [e1, e2, e3], geth, 1)["made"]
+ 
+ 
+-def full_day():
+-    """The records of a 24-hour session at their real number of lines, read and judged by the evaluator."""
+-    d, t0 = os.path.join(ROOT, "day", "session-1-20260101T000000Z"), 1_800_000_000.0
++def rewrite_manifest(d):
++    import ppcr_c6b7d9_rf4_bundle as B
++    path = os.path.join(d, "RECORDS_MANIFEST.json")
++    found = B.listing(d)
++    assert not found["errors"] and not found["others"]
++    found["files"].pop("RECORDS_MANIFEST.json", None)
++    K.write(path, {"Stage": C.STAGE, "Folder": os.path.basename(d), "files": found["files"]})
++
++
++def real_records(d, length=83_700, program_files=True):
++    """The records of a real session of that length, up to its time limit, made up. program_files: with the evidence for the client's
++    unpacked files (F10-01)."""
++    t0 = 1_800_000_000.0
+     for x in ("import", "query", os.path.join("netwatch", "watch")):
+         os.makedirs(os.path.join(d, x))
+-    end, lim = t0 + 83_700, C.LIMITS
++    end, lim, n_gate, n_disk, n_prog = t0 + length, C.LIMITS, (length + 1_700) // 2, (length + 1_800) // 15, length - 99
++    head = 12 * (length - 100)
++    ends = range((head + 1) // 8192)
+     hw = [[7, 5, 5, 5], [9, 0, 0, 0]]
+ 
+     def lines(name, it):
+         with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+             f.writelines(json.dumps(x) + "\n" for x in it)
+     node = {"workingSet": 10 ** 9, "private": 10 ** 9, "commit": 2 * 10 ** 9, "pageFaults": 5, "peakWorkingSet": 10 ** 9}
+-    starts = {10, 41_885}                                                 # the last checks before the import and the query-only run
+-    lines("gate.jsonl", (dict({"epoch": t0 + 2 * i, "passed": True, "failures": [], "counters": hw}, **({"note": C.LAST_CHECK} if i in starts else {})) for i in range(42_700)))
+-    lines("gate-wait.jsonl", ({"epoch": t0 - 10 + 2 * i, "passed": True, "failures": [], "reading": i + 1, "hardwareCounters": [
+-        {"ifIndex": k, "name": "x", "outOctets": a, "outUcastPkts": b, "outNUcastPkts": c} for k, a, b, c in hw]} for i in range(5)))
+-    lines("memory.jsonl", ({"epoch": t0 + 2 * i, "memory": {"available": 5 * 10 ** 9, "commit": 10 ** 10, "commitShare": 0.4}, "node": node} for i in range(42_700)))
+-    lines("disk.jsonl", ({"epoch": t0 + 15 * i, "folder": {"allocated": 10 ** 6 * i, "arenaFiles": 0, "arenaAllocated": 0}, "free": 10 ** 11, "power": {"mains": True}} for i in range(5_700)))
+-    lines(os.path.join("import", "progress.jsonl"), ({"t": t0 + 100 + i, "seen": t0 + 100 + i, "n": 12 * i, "of": 1_048_575, "block": 12 * i} for i in range(83_601)))
+-    first, last = {"t": t0 + 100, "seen": t0 + 100, "block": 0}, {"t": end, "seen": end, "block": 1_003_200}
++    starts = {10, (length + 70) // 2}                                                 # the last checks before the import and the query-only run
++    lines("gate.jsonl", (dict({"epoch": t0 + 2 * i, "passed": True, "failures": [], "counters": hw}, **({"note": C.LAST_CHECK} if i in starts else {})) for i in range(n_gate)))
++    lines("gate-wait.jsonl", ({"epoch": t0 - 10 + 2 * i, "passed": True, "failures": [], "reading": min(5, i + 1), "full": i == 5, "hardwareCounters": [
++        {"ifIndex": k, "name": "x", "outOctets": a, "outUcastPkts": b, "outNUcastPkts": c} for k, a, b, c in hw]} for i in range(6)))
++    lines("memory.jsonl", ({"epoch": t0 + 2 * i, "memory": {"available": 5 * 10 ** 9, "commit": 10 ** 10, "commitShare": 0.4}, "node": node} for i in range(n_gate)))
++    lines("disk.jsonl", ({"epoch": t0 + 15 * i, "folder": {"allocated": 10 ** 6 * i, "arenaFiles": 0, "arenaAllocated": 0}, "free": 10 ** 11, "power": {"mains": True}} for i in range(n_disk)))
++    lines(os.path.join("import", "progress.jsonl"), ({"t": t0 + 100 + i, "seen": t0 + 100 + i, "n": 12 * i, "of": 1_048_575, "block": 12 * i} for i in range(n_prog)))
++    first, last = {"t": t0 + 100, "seen": t0 + 100, "block": 0}, {"t": end, "seen": end, "block": head}
+     stop = {"ids": ["SC4"], "also": [], "requested": end}
+-    run = {"startEpoch": t0 + 20, "exitEpoch": end + 60, "exitCode": 0, "firstBlock": 1, "target": 1_048_575, "firstProgress": first, "lastProgress": last, "stop": stop,
+-           "forced": None, "problems": [], "bundleExtractDir": "x", "archiveEnds": {str(k): {"t": t0 + 100 + (k + 1) * 8192 / 12, "seen": 0, "block": (k + 1) * 8192 - 1} for k in range(122)}}
++    points = {}
++    for k in ends:
++        i = (C.archive_end(k, lim) + 11) // 12
++        points[str(k)] = {"t": t0 + 100 + i, "seen": t0 + 100 + i, "block": 12 * i}
++    run = {"startEpoch": t0 + 20, "exitEpoch": end + 60, "exitCode": 0, "firstBlock": 1, "target": 1_048_575,
++           "firstProgress": first, "lastProgress": last, "stop": stop, "lastBlock": head, "importDone": None,
++           "importError": None, "forced": None, "problems": [], "bundleExtractDir": "x", "archiveEnds": points}
++    qr = {"startEpoch": end + 70, "exitEpoch": end + 600, "rpcUpSeconds": 30, "bundleExtractDir": "x",
++          "exitCode": 0, "stop": {"ids": ["query complete"], "requested": end + 590}, "forced": None, "problems": []}
++    answers = {"head": head, "complete": True, "status": "PASS", "failures": [], "archiveEnds": [
++        {"archive": k, "block": C.archive_end(k, lim), "hash": "0x" + "ab" * 32,
++         "stateRoot": "0x" + "cd" * 32, "pass": True} for k in ends]}
+     K.write(os.path.join(d, "import", "run_record.json"), run)
+-    K.write(os.path.join(d, "query", "run_record.json"), {"startEpoch": end + 70, "exitEpoch": end + 600, "rpcUpSeconds": 30, "bundleExtractDir": "x"})
+-    K.write(os.path.join(d, "query", "query_results.json"), {"head": 1_003_200, "complete": True, "failures": [], "archiveEnds": [{"archive": k, "pass": True} for k in range(122)]})
++    K.write(os.path.join(d, "query", "run_record.json"), qr)
++    K.write(os.path.join(d, "query", "query_results.json"), answers)
+     ev = [("containmentEstablished", None, t0)] + [(x, "session1-import", t0 + 20) for x in ("processStart", "firstProgress", "stopRequested", "exit")]
+     ev += [(x, "session1-query", end + 70) for x in ("processStart", "rpcUp", "stopRequested", "exit")] + [("finalChecksDone", None, end + 700)]
+-    lines("events.jsonl", ({"epoch": t, "event": x, "run": r} for x, r, t in ev))
+-    lines(os.path.join("netwatch", "watch", "netwatch_events.jsonl"), ({"kind": "entry", "pid": 1, "entry": "tcp 127.0.0.1:%d" % i} for i in range(3_000)))
++    events = [{"epoch": t, "event": x, "run": r} for x, r, t in ev]
++    events += [{"epoch": t, "event": "phase", "phase": p} for p, t in zip("BCDE", (t0, t0 + 10, end + 65, end + 640))]
++    lines("events.jsonl", sorted(events, key=lambda x: x["epoch"]))
++    lines(os.path.join("netwatch", "watch", "netwatch_events.jsonl"),
++          [{"kind": "start", "epoch": t0}] + [{"kind": "entry", "pid": 1, "entry": "tcp 127.0.0.1:%d" % i}
++          for i in range(3000 if length == 83700 else 2)] + [{"kind": "end", "epoch": end + 650}])
+     base = [{"ifIndex": i, "name": "x", "outOctets": a, "outUcastPkts": b, "outNUcastPkts": c} for i, a, b, c in hw]
+-    good = {"files": 1, "problems": [], "unchanged": True}
+-    K.write(os.path.join(d, "session_record.json"), {
+-        "Status": "FINISHED", "TestMode": False, "Approval": {"approval": "AP5", "session": 1}, "Limits": lim, "LimitSeconds": 86_400, "Phases": {"B": {"startEpoch": t0 - 10}},
+-        "Containment": {"established": {"passed": True}, "base": base}, "PhaseA": {"inputs": good, "expected": good, "client": good, "python": good, "tools": {}},
+-        "PhaseE": {"gate": {"passed": True, "hardwareCounters": base}, "countersChanged": [], "inputs": good, "expected": good, "client": good, "powerEvents": {"events": []}, "seconds": 60},
+-        "Watcher": {"status": "NO_FINDINGS", "errors": 0, "maxGap": 0.5}, "Import": dict(run, lastBlock=1_003_200, importDone=None, importError=None),
+-        "Query": {"head": 1_003_200, "complete": True}, "Time": {"sessionSeconds": 84_500}})
++    import ppcr_c6b7d9_rf4_bundle as B
++    pin = "a" * 64
++    before, after = {"files": 1, "problems": [], "sha256": pin}, {"files": 1, "problems": [], "unchanged": True}
++    summary = {k: run[k] for k in ("firstBlock", "target", "lastBlock", "importDone", "importError", "exitCode", "stop", "forced", "problems")}
++    rec = {
++        "Status": "FINISHED", "Mode": "session", "TestMode": False, "Folder": os.path.basename(d),
++        "Identity": {"plan": C.PLAN_SHA256, "clarifications": C.CLARIFICATIONS_SHA256, "tools": pin,
++                     "configuration": pin, "client": B.load()["Executable"]},
++        "Approval": {"approval": "AP5", "session": 1, "sha256": pin}, "Limits": lim, "LimitSeconds": 86_400,
++        "Phases": {k: {"startEpoch": t} for k, t in zip("ABCDE", (t0 - 20, t0 - 10, t0 + 10, end + 65, end + 640))},
++        "Containment": {"established": True, "base": base, "readingsNotMade": 0},
++        "PhaseA": {"inputs": before, "expected": before, "client": before, "python": before, "tools": {"sha256": pin},
++                   "networkEvents": {"status": "NO_CONNECTION_FOUND"}, "power": {"mains": True}},
++        "PhaseE": {"gate": {"passed": True, "failures": [], "hardwareCounters": base}, "countersChanged": [], "inputs": after,
++                   "expected": after, "client": after, "powerEvents": {"events": []}, "seconds": 60},
++        "Watcher": {"started": True, "status": "NO_FINDINGS", "errors": 0, "readings": 4 * length, "maxGap": 0.5},
++        "Breach": None, "GateFailureUnexplained": None, "WatcherFinding": None, "Paused": None, "Conditions": {},
++        "BudgetBreaches": [], "OwnerStops": 0, "Import": dict(summary, headAfterImport=head),
++        "Query": dict(answers, archiveEnds=len(ends), exitCode=0, stop=qr["stop"], forced=None),
++        "Time": {"sessionSeconds": length + 800}}
++    if program_files:
++        import ppcr_c6b7d9_rf4_bundle as B
++        for x in "AE":
++            m = B.load()
++            top = m["Folder"].split("/", 1)[1]
++            found = {"files": {"%s/%s" % (top, k): dict(v) for k, v in m["files"].items()}, "dirs": ["nethermind", top, top + "/chainspec"], "others": [], "errors": []}
++            put_files(d, rec, x, found, m)
++    K.write(os.path.join(d, "session_record.json"), rec)
++    rewrite_manifest(d)
++    return rec
++
++
++def put_files(d, rec, phase, found, m, executable=None, **other):
++    """Write one look at the client's files as the runner does: what was found, and its own judgement."""
++    import ppcr_c6b7d9_rf4_bundle as B
++    f = "program_files_%s.json" % phase
++    side = {"names": ["nethermind.exe", "keystore/"], "expected": ["nethermind.exe"], "errors": [], "keystoreEntries": 0}
++    K.write(os.path.join(d, f), {"extractDir": found, "client": side})
++    rec["Phase" + phase]["programFiles"] = dict(B.compare(found, m, executable or m["Executable"]), manifestSha256=B.MANIFEST_SHA256, listing={"file": f, "sha256": C.sha256_file(os.path.join(d, f))}, **other)
++
++
++def full_day():
++    """The records of a 24-hour session at their real number of lines, read and judged by the evaluator."""
++    d = os.path.join(ROOT, "day", "session-1-20260101T000000Z")
++    real_records(d)
+     t = time.time()
+     e = V.Session(d).evaluate()
+     took = time.time() - t
+@@ -395,6 +460,69 @@ def full_day():
+     return "%.1f s for %d lines" % (took, 42_700 * 2 + 5_700 + 83_601 + 3_000)
+ 
+ 
++def no_evidence_for_the_files():
++    """F10-01: a session whose records say nothing about the client's 596 unpacked files is not accepted, whatever else is right."""
++    d = os.path.join(ROOT, "no-files", "session-1-20260101T000000Z")
++    real_records(d, 3_700, program_files=False)
++    e = V.Session(d).evaluate()
++    eq("verdict, AC3, used in the estimates", (e["verdict"], e["AC"]["AC3"], e["eligible"]), ("INCOMPLETE", None, False))
++
++
++def files_in_ac3():
++    """F10-01: what each state of the evidence means for AC3, the verdict and the estimates."""
++    import copy
++    import ppcr_c6b7d9_rf4_bundle as B
++    d = os.path.join(ROOT, "files", "session-1-20260101T000000Z")
++    whole, m = real_records(d, 3_700), B.load()
++    top, f = m["Folder"].split("/", 1)[1], os.path.join(d, "session_record.json")
++    base = C.read_json(os.path.join(d, "program_files_E.json"))["extractDir"]
++    dll = top + "/" + next(k for k in m["files"] if k.endswith(".dll"))
++
++    def judged(spoil):
++        rec, found = copy.deepcopy(whole), copy.deepcopy(base)
++        keep = spoil(rec, found)
++        if keep is not False:
++            put_files(d, rec, "E", found, m)
++            if callable(keep):
++                keep(rec)
++        K.write(f, rec)
++        rewrite_manifest(d)
++        e = V.Session(d).evaluate()
++        put_files(d, whole, "E", base, m)                      # as it was
++        return e["verdict"], e["AC"]["AC3"], e["eligible"], V.rf4_verdict([e])
++
++    def lose(rec, found):
++        rec["PhaseE"]["programFiles"] = None
++        return False
++
++    def lie(rec, found):                                       # the runner says MATCH, and what it found says otherwise
++        found["files"][dll] = {"bytes": 1, "sha256": "0" * 64}
++        return lambda r: r["PhaseE"]["programFiles"].update(status="MATCH")
++
++    def doubt(rec, found):                                     # the runner says DIFFERENT, and what it found is right
++        return lambda r: r["PhaseE"]["programFiles"].update(status="DIFFERENT")
++    ok, bad, open_ = ("MEASURED_TO_CAP", True, True, "PARTIAL"), ("INVALID", False, False, "INVALID"), ("INCOMPLETE", None, False, "INCOMPLETE")
++    cases = {"as recorded": (lambda r, x: None, ok), "with Nethermind's log": (lambda r, x: x["files"].update({top + "/log.txt": {"bytes": 5, "sha256": "ab" * 32}}), ok),
++             "a changed file": (lambda r, x: x["files"].update({dll: {"bytes": 1, "sha256": "0" * 64}}), bad), "a missing file": (lambda r, x: x["files"].pop(dll) and None, bad),
++             "an extra library": (lambda r, x: x["files"].update({top + "/Another.dll": {"bytes": 5, "sha256": "ab" * 32}}), open_), "an extra folder": (lambda r, x: x["dirs"].append(top + "/plugins"), open_),
++             "a link": (lambda r, x: x["others"].append(top + "/x"), open_), "an unreadable file": (lambda r, x: x["files"].pop(dll) and x["errors"].append(dll + ": could not be read (PermissionError)"), open_),
++             "a changed file beside an unreadable one": (lambda r, x: x["errors"].append("y: could not be read") or x["files"].update({dll: {"bytes": 1, "sha256": "0" * 64}}), bad),
++             "no look in phase E": (lose, open_), "no look in phase A": (lambda r, x: r["PhaseA"].pop("programFiles") and False, open_),
++             "nothing unpacked in phase A": (lambda r, x: r["PhaseA"]["programFiles"].update(status="ABSENT") or False, open_),
++             "the list of another program": (lambda r, x: lambda q: q["PhaseE"]["programFiles"].update(manifestSha256="0" * 64), open_),
++             "another executable": (lambda r, x: lambda q: q["PhaseE"]["programFiles"].update(executable="0" * 64, status="DIFFERENT"), bad),
++             "what was found is not what was recorded": (lambda r, x: lambda q: q["PhaseE"]["programFiles"]["listing"].update(sha256="0" * 64), open_),
++             "the runner's word against what it found, changed": (lie, bad), "the runner's word against what it found, right": (doubt, open_),
++             "no check of the zip's files in phase E": (lambda r, x: r["PhaseE"].pop("client") and None, open_), "no check of the inputs in phase E": (lambda r, x: r["PhaseE"].pop("inputs") and None, ("INCOMPLETE", True, False, "INCOMPLETE")),
++             "a changed file and a containment failure": (lambda r, x: r.update(Breach={"failures": ["P1 interface up: x"]}) or x["files"].update({dll: {"bytes": 1, "sha256": "0" * 64}}), ("INVALID", False, False, "FAILED_CONTAINMENT")),
++             "a changed file and a rejected import": (lambda r, x: r["Import"].update(importError={"message": "x"}) or x["files"].update({dll: {"bytes": 1, "sha256": "0" * 64}}), bad),
++             "no evidence and a rejected import": (lambda r, x: r["Import"].update(importError={"message": "x"}) or lose(r, x), ("IMPORT_REJECTED", None, False, "FINDING"))}
++    got = {k: judged(s) for k, (s, _) in cases.items()}
++    wrong = {k: (got[k], want) for k, (_, want) in cases.items() if got[k] != want}
++    eq("got and want, where they differ", wrong, {})
++    return "%d cases" % len(cases)
++
++
+ def whole_verdicts():
+     """CL-13's table, in its order."""
+     e = lambda v, ac1="CONTAINED", last=0: {"verdict": v, "AC": {"AC1": ac1}, "lastBlock": last}  # noqa: E731
+@@ -508,7 +636,244 @@ def margin_triggers():
+     eq("a budget reached", V.margins([S(0, 0, None, [{"budget": "workingSetBudget"}])])["status"], "REVISE_THRESHOLDS")
+ 
+ 
+-TESTS = [least_squares, squared_term, time_model_checks, geth_figures, worked_example, no_time_fit, odd_durations_and_partial_imports, full_day,
++def sample(name):
++    d = os.path.join(ROOT, name, "session-1-20260101T000000Z")
++    real_records(d, 1000)
++    e = V.Session(d).evaluate()
++    eq("whole baseline", (e["verdict"], e["eligible"]), ("MEASURED_TO_CAP", True))
++    return d
++
++
++def nothing_is_taken_for_granted():
++    """Re-seal after each deletion so it is the evidence rule itself that is exercised."""
++    d = sample("removals")
++    # These two synthetic loopback examples are diagnostics. Neither is a boundary or a finding.
++    allowed = {"netwatch/watch/netwatch_events.jsonl:%d" % i: "optional synthetic loopback detail" for i in (1, 2)}
++    checked, accepted = [], []
++
++    def check(key, reseal=True):
++        if reseal:
++            rewrite_manifest(d)
++        e = V.Session(d).evaluate()
++        checked.append(key)
++        if key in allowed:
++            eq("optional evidence " + key, (e["verdict"], e["eligible"]), ("MEASURED_TO_CAP", True))
++        if e["verdict"] in V.GOOD or e["eligible"]:
++            accepted.append(key)
++
++    def paths(o, depth, prefix=()):
++        if isinstance(o, dict) and depth:
++            for key, value in o.items():
++                path = prefix + (key,)
++                yield path
++                if key != "Limits":
++                    yield from paths(value, depth - 1, path)
++
++    for rel in ("session_record.json", "import/run_record.json", "query/run_record.json", "query/query_results.json"):
++        path = os.path.join(d, rel)
++        original = C.read_json(path)
++        for keys in paths(original, 3 if rel == "session_record.json" else 1):
++            obj = copy.deepcopy(original)
++            parent = obj
++            for k in keys[:-1]:
++                parent = parent[k]
++            del parent[keys[-1]]
++            K.write(path, obj)
++            check(rel + ":" + ".".join(keys))
++        K.write(path, original)
++    rewrite_manifest(d)
++    files = sorted(os.path.relpath(os.path.join(a, n), d) for a, _, ns in os.walk(d) for n in ns)
++    for rel in files:
++        path = os.path.join(d, rel)
++        with open(path, "rb") as f:
++            data = f.read()
++        try:
++            os.remove(path)
++            check("removed " + rel, rel != "RECORDS_MANIFEST.json")
++            if rel.endswith(".jsonl"):
++                with open(path, "wb"):
++                    pass
++                check("empty " + rel)
++        finally:
++            with open(path, "wb") as f:
++                f.write(data)
++    for rel in ("events.jsonl", "netwatch/watch/netwatch_events.jsonl"):
++        path = os.path.join(d, rel)
++        events = C.read_jsonl(path)
++        for i, item in enumerate(events):
++            with open(path, "w", encoding="utf-8") as f:
++                f.writelines(json.dumps(x) + "\n" for j, x in enumerate(events) if i != j)
++            check(rel + ":" + str(i))
++        with open(path, "w", encoding="utf-8") as f:
++            f.writelines(json.dumps(x) + "\n" for x in events)
++    rewrite_manifest(d)
++    eq("no unexplained acceptance", sorted(accepted), sorted(allowed))
++    eq("restored fixture", V.Session(d).evaluate()["verdict"], "MEASURED_TO_CAP")
++    return "%d mutations" % len(checked)
++
++
++def contradiction(name, file, change, reason, seal=True):
++    d = sample(name)
++    p = os.path.join(d, file)
++    record = C.read_json(p)
++    change(record)
++    K.write(p, record)
++    if seal:
++        rewrite_manifest(d)
++    e = V.Session(d).evaluate()
++    eq(name, (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++    assert any(reason in x for x in e["notOnRecord"]), e["why"]
++
++
++def conflicting_records():
++    contradiction("conflict", "session_record.json", lambda r: r["Import"].update(lastBlock=123), "differ in lastBlock")
++
++
++def inconsistent_progress():
++    contradiction("progress", "import/run_record.json", lambda r: r["archiveEnds"]["0"].update(block=1), "do not follow")
++
++
++def stale_manifest():
++    contradiction("stale", "session_record.json", lambda r: r.update(comment="extra"), "not as the runner listed", False)
++
++
++def missing_answer():
++    contradiction("answer", "query/query_results.json", lambda q: q["archiveEnds"].pop(), "archive answers missing")
++
++
++def unreadable_session():
++    bad, good = sample("broken"), sample("intact")
++    with open(os.path.join(bad, "query", "run_record.json"), "w", encoding="ascii") as f:
++        f.write("{")
++    rewrite_manifest(bad)
++    sessions = [V.Session(p) for p in (bad, good)]
++    results = [s.evaluate() for s in sessions]
++    eq("one damaged record", [(e["verdict"], e["eligible"]) for e in results],
++       [("INCOMPLETE", False), ("MEASURED_TO_CAP", True)])
++    eq("other session retained", V.rf4_verdict(results), "PARTIAL")
++
++
++def early_ends_count():
++    """Plan R4, section 7: an INCOMPLETE session's measurements are kept, labelled and used, also when phase D never ran. That holds only
++    while the session's own record says so: a query run that is missing without a word rules the session out."""
++    def silent(r):
++        assert r.go("session", Target="D1") == 0, r.last
++
++    def one(name):
++        fn, kw = RT.CASES.get(name) or (silent, {"dummy": {"rpcDelay": 600}, "limits": {"startupSeconds": 8}})     # phase D's node never answers
++        r = RT.Run(ROOT, "e-" + name.replace(" ", "-"), **kw)
++        fn(r)
++        s = V.Session(r.c.folder("session-1"), allow_test=True)
++        return name, s, s.evaluate()
++    names = ("battery stays", "disk reserve", "node exits", "forced stop", "passes target", "TV4-02 deadline", "TV4-03 final unmade", "F9-01 unmade", "no answers")
++    with ThreadPoolExecutor(4) as ex:
++        got = {n: (s, e) for n, s, e in ex.map(one, names)}
++    eq("used", {n: (e["verdict"], e["eligible"], e["notOnRecord"]) for n, (_, e) in got.items()}, {n: ("INCOMPLETE", True, []) for n in names})
++    assert any("phase D" in x for x in got["battery stays"][1]["notCollected"]), got["battery stays"][1]["notCollected"]
++    d = got["no answers"][0].dir                                  # what the records of an unfinished phase D contradict is not excused
++    for what, name, change in (("the record says it was complete", "session_record.json", lambda o: o["Query"].update(complete=True)),
++                               ("the record names a head", "session_record.json", lambda o: o["Query"].update(head=5)),
++                               ("the record says nothing about the head", "session_record.json", lambda o: o["Query"].pop("head")),
++                               ("the answers are gone", "query/query_results.json", None)):
++        p = os.path.join(d, name)
++        whole = C.read_json(p)
++        o = json.loads(json.dumps(whole))
++        if change:
++            change(o)
++            K.write(p, o)
++        else:
++            os.remove(p)
++        e = V.Session(d, allow_test=True).evaluate()
++        eq(what, (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++        K.write(p, whole)
++    d = got["node exits"][0].dir
++    with open(os.path.join(d, "events.jsonl"), "a", encoding="utf-8") as x:
++        x.write(json.dumps({"epoch": 1.0, "event": "stopRequested", "run": "session1-import"}) + "\n")
++    eq("a stop that the events show and the record does not", V.Session(d, allow_test=True).evaluate()["eligible"], False)
++    f = os.path.join(got["battery stays"][0].dir, "session_record.json")
++    rec = C.read_json(f)
++    K.write(f, {k: v for k, v in rec.items() if k != "EndReason"})
++    e = V.Session(os.path.dirname(f), allow_test=True).evaluate()
++    eq("no reason on record", (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++    K.write(f, rec)
++    with open(os.path.join(os.path.dirname(f), "events.jsonl"), "a", encoding="utf-8") as x:
++        x.write(json.dumps({"epoch": 1.0, "event": "processStart", "run": "session1-query"}) + "\n")
++    e = V.Session(os.path.dirname(f), allow_test=True).evaluate()
++    eq("a query run that started, without its records", (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++
++
++def every_session_reaches_the_estimates():
++    """I-22, F8-04, CL-4, through main() itself: sessions 1 and 3 are whole. Session 2 ended without its record, after its start had added
++    2 arena files; it reached a budget, was a finding, cannot be read, or its growth was not measured. Section 4.6 and CL-9: what follows
++    from a session whose records are not whole is listed as not established or not made, and a session that ran nothing is passed over."""
++    sec, db = (lambda e: 5.0 + (e % 7) * 2), (lambda e: 3 * 10 ** 9 + e * 600_000_000)
++    geth = V.full_geth({e: sec(e) for e in range(16, 550)}, {e: db(e) for e in range(16, 550)})
++
++    index = {str(e): {"seconds": sec(e), "growth": 600_000_000} for e in range(16, 550)}
++
++    def build(kind):
++        s1, e1, t, f = made_up(1, 0, 127, geth, GEN_T, {"allocated": 0, "arenaFiles": 0, "arenaAllocated": 0, "drift": 0}, 0, (0, 1_000))
++        s2 = V.Session.__new__(V.Session)
++        odd = {"unreadable": {"arenaFiles": 0}, "half read": dict(f, arenaAllocated=None), "unmeasured": {}}
++        after = dict(f, allocated=f["allocated"] + 2 * C.GIB, arenaAllocated=f["arenaAllocated"] + 2 * C.GIB)
++        s2.dir, s2.expected, s2.gaps, s2.notes, s2.gate, s2.allow_test, s2.query, s2.mem, s2.runs = "x", None, [], [], [], False, None, [], {}
++        s2.disk = [{"epoch": t, "folder": f}, {"epoch": t + 60, "folder": odd.get(kind, after)}]
++        s2.events = [] if kind == "not run" else [{"event": "processStart", "run": "session2-import", "epoch": t + 1}, {"event": "firstProgress", "run": "session2-import", "epoch": t + 50}]
++        s2.rec = {"Approval": {"session": 2}, "BudgetBreaches": [{"budget": "folderBudget"}]}
++        e2 = {"session": 2, "verdict": "INCOMPLETE", "why": [], "AC": {}, "peaks": None, "overheads": {}, "eligible": False, "notEligible": "no record", "notOnRecord": ["no import record"]}
++        if kind == "not run":
++            e2["verdict"] = "NOT_RUN"
++        if kind == "finding":
++            s2.runs = {"import": {"startEpoch": t + 1, "exitEpoch": t + 55, "firstBlock": 1048576, "archiveEnds": {}, "firstProgress": {"t": t + 50, "seen": t + 50, "block": 1048576},
++                                  "lastProgress": {"t": t + 52, "seen": t + 52, "block": 1048577}}}
++            e2["verdict"] = "IMPORT_REJECTED"
++        s3, e3, _, _ = made_up(3, 128, 167, geth, t + 1000, dict(after, drift=f["drift"]), 27 * C.GIB, (776_089, 500_000))
++        samples = [(x["epoch"], x["folder"]["allocated"]) for x in s1.disk]
++        s3.rec["Target"] = V.T.choose_target(s1.runs["import"], samples, index, C.LIMITS, 86400, e1["head"], 0, 10 ** 13, C.GIB, True)
++        eq("the rule gave the target", s3.rec["Target"].get("by"), "targeting rule")
++        return [(s1, dict(e1, eligible=True, notOnRecord=[]))] + ([] if kind == "whole" else [(s2, e2)]) + [(s3, dict(e3, eligible=True, notOnRecord=[]))]
++
++    def run(kind):
++        made = build(kind)
++        for s, e in made:
++            s.broken, s.evaluate = False, (lambda e=e: dict(e))
++        d = os.path.join(ROOT, "main-" + kind)
++        os.makedirs(os.path.join(d, "sessions"))
++        put = lambda n, o: K.write(os.path.join(d, n), o)  # noqa: E731
++        with open(os.path.join(d, "ledger.jsonl"), "w"):
++            pass
++        c5i = put("c5i.json", K.c5i_record(sec, db))
++        args = ["x", "--sessions", os.path.join(d, "sessions"), "--ledger", os.path.join(d, "ledger.jsonl"), "--geth-index", put("g.json", {"archives": index}), "--c5i-record", c5i,
++                "--test-c5i-sha256", C.sha256_file(c5i), "--expected", put("e.json", {}), "--out", os.path.join(d, "out.json")]
++        kept = V.Session, V.session_folders, sys.argv
++        V.Session, V.session_folders, sys.argv = (lambda p, expected=None: made[int(os.path.basename(p))][0]), (lambda ledger: [str(i) for i in range(len(made))]), args
++        try:
++            V.main()
++        finally:
++            V.Session, V.session_folders, sys.argv = kept
++        return C.read_json(os.path.join(d, "out.json"))
++    for kind in ("interrupted", "finding"):
++        x = run(kind)
++        est = x["Estimates"]
++        near("%s: r(K), net of every arena file" % kind, est["disk"]["r"]["value"], 1.2, 1e-4)
++        eq("%s: arena files, restarts, what is left out, the budget" % kind,
++           (est["disk"]["restartArenasSoFar"], len(est["restarts"]["all"]), [q["session"] for q in est["leftOut"] if q["archive"] is None], [q["session"] for q in est["setAside"]],
++            any("session 2 reached a budget" in q for q in x["Margins"]["triggers"])), (27 * C.GIB, 4, [2], [2] if kind == "finding" else [], True))
++        eq("%s: nothing is concluded across it" % kind, [(c["from"], c["to"], c["resumedAtHeadPlusOne"], "why" in c) for c in x["Continuity"]], [(1, 2, "NOT_ESTABLISHED", True), (2, 3, "NOT_ESTABLISHED", True)])
++        eq("%s: the target after it was not checked, and that is said" % kind, [(q["session"], q["same"]) for q in x["Targets"]], [(3, None)])
++    for kind in ("unreadable", "half read"):
++        x = run(kind)
++        eq("%s: named, with a flag" % kind, ([q["session"] for q in x["Estimates"]["notRead"]], len(x["Sessions"]), any("could not be read" in q for q in x["Estimates"]["disk"]["flags"])), ([2], 3, True))
++    x = run("unmeasured")
++    eq("growth that was not measured is flagged", (x["Estimates"]["notRead"], [q[:37] for q in x["Estimates"]["disk"]["flags"] if q.startswith("not measured")]), ([], ["not measured: what the restarts in ses"[:37]]))
++    x = run("not run")
++    eq("a session that ran nothing is passed over", [(c["from"], c["to"], c["resumedAtHeadPlusOne"]) for c in x["Continuity"]], [(1, 3, "VERIFIED")])
++    x = run("whole")
++    eq("whole sessions: the target again, the chain, no such flag", ([q["same"] for q in x["Targets"]], len(x["Continuity"]), any(q.startswith("not measured") for q in x["Estimates"]["disk"]["flags"])), ([True], 1, False))
++
++
++TESTS = [early_ends_count, every_session_reaches_the_estimates, nothing_is_taken_for_granted, conflicting_records, inconsistent_progress, stale_manifest, missing_answer, unreadable_session,
++         least_squares, squared_term, time_model_checks, geth_figures, worked_example, no_time_fit, odd_durations_and_partial_imports, full_day, no_evidence_for_the_files, files_in_ac3,
+          overshoot_after_a_stop, interrupted_sessions, finding_sessions, import_time_accounts, launch_checks, wait_records, whole_verdicts, margin_triggers, session_verdicts, bad_endings]
+ 
+ 
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_parts_test.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_parts_test.py
+index eae1fb0..fc249db 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_parts_test.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_parts_test.py
+@@ -333,6 +333,73 @@ def unknown_failures():
+         eq("%s: a containment failure, and which stop" % name, run(*script), want)
+ 
+ 
++def program_files():
++    """F10-01: the look at the client's unpacked files: the real list, and folders that are whole, spoiled or cannot be read."""
++    import subprocess
++    import ppcr_c6b7d9_rf4_bundle as B
++    m = B.load()
++    eq("the fixed list", (len(m["files"]), sum(v["bytes"] for v in m["files"].values()), m["Executable"][:8], m["Folder"]), (596, 254_558_151, "e0ebb5a5", "dotnet-extract/nethermind/1cQcSG76FcIB"))
++    eq("no two paths alike but for their case", len({k.lower() for k in m["files"]}), 596)
++    other = os.path.join(TMP, "other-list.json")
++    with open(B.MANIFEST, "rb") as f, open(other, "wb") as g:
++        g.write(f.read() + b" ")
++    try:
++        B.load(other)
++        raise AssertionError("another list was accepted")
++    except ValueError:
++        pass
++    base, want = os.path.join(TMP, "extract"), {}
++    for n, data in (("One.dll", b"one"), ("sub/Two.dll", b"two")):
++        p = os.path.join(base, "nethermind", "id", n)
++        os.makedirs(os.path.dirname(p), exist_ok=True)
++        with open(p, "wb") as f:
++            f.write(data)
++        want[n] = {"bytes": 3, "sha256": hashlib.sha256(data).hexdigest()}
++    small = {"Executable": "e", "Folder": "dotnet-extract/nethermind/id", "files": want}
++    state = lambda exe="e", **k: B.compare(B.listing(base), small, exe, **k)  # noqa: E731
++    eq("whole", (state()["status"], state()["found"]), ("MATCH", 2))
++    eq("another case of a name is the same file", B.compare({"files": {k.upper(): v for k, v in B.listing(base)["files"].items()}, "dirs": [], "others": [], "errors": []}, small, "e")["status"], "MATCH")
++    eq("another executable", state("f")["status"], "DIFFERENT")
++    eq("a folder that is not there", B.compare(B.listing(base + "-none"), small, "e")["status"], "ABSENT")
++    eq("a library beside the executable", (state(client={"names": ["n.exe", "x.dll"], "expected": ["n.exe"], "errors": []})["status"], state(client={"names": ["n.exe"], "expected": ["n.exe"], "errors": []})["status"]),
++       ("NOT_ESTABLISHED", "MATCH"))
++    link = os.path.join(base, "nethermind", "id", "linked")
++    subprocess.run(["cmd", "/c", "mklink", "/J", link, TMP], capture_output=True, check=True)
++    s = state()
++    eq("a junction is not followed, and not accepted", (s["status"], s["unexpected"], s["found"]), ("NOT_ESTABLISHED", ["nethermind/id/linked (a link)"], 2))
++    os.rmdir(link)
++    real = os.scandir
++
++    def blind(path="."):
++        if str(path).endswith("sub"):
++            raise PermissionError(13, "Access is denied (test)")
++        return real(path)
++    os.scandir = blind
++    try:
++        s = state()
++        eq("a folder that cannot be listed", (s["status"], s["errors"]), ("NOT_ESTABLISHED", ["nethermind/id/sub: could not be listed (PermissionError)"]))
++        import ppcr_c6b7d9_rf4_check as CK
++        lst = os.path.join(TMP, "extract-list.json")
++        with open(lst, "w", encoding="utf-8") as f:
++            json.dump({"files": {"nethermind/id/One.dll": want["One.dll"], "nethermind/id/sub/Two.dll": want["sub/Two.dll"]}}, f)
++        try:
++            CK.check(lst, base)
++            raise AssertionError("the kits' checker passed over a folder it could not list")
++        except PermissionError:
++            pass
++    finally:
++        os.scandir = real
++    with open(os.path.join(base, "nethermind", "id", "One.dll"), "r+b") as f:
++        import msvcrt
++        msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 3)                  # another program holds the file
++        s = state()
++        f.seek(0)
++        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 3)
++    eq("a file that cannot be read", (s["status"], s["errors"]), ("NOT_ESTABLISHED", ["nethermind/id/One.dll: could not be read (PermissionError)"]))
++    os.remove(os.path.join(base, "nethermind", "id", "One.dll"))
++    eq("a file that is gone", (state()["status"], state()["missing"]), ("DIFFERENT", ["One.dll"]))
++
++
+ def missing_disk():
+     """TV4-07, CL-8: 30 seconds of failed disk readings, from the first scheduled one that failed. Here 1.5 s stand for 30."""
+     good, t0 = {"allocated": 1, "bytes": 1, "files": 0, "arenaFiles": 0, "arenaAllocated": 0, "arenaBytes": 0}, time.time()
+@@ -497,9 +564,38 @@ def network_events():
+     eq("unreadable", E.parse("<broken", {})[0], None)
+ 
+ 
+-TESTS = [keccak_vectors, keccak_differential, target_worked_example, target_few_archives, target_partial_first_archive,
++def private_keystore():
++    import ppcr_c6b7d9_rf4_bundle as B
++    with tempfile.TemporaryDirectory() as d:
++        client = os.path.join(d, "client")
++        key = os.path.join(client, "keystore")
++        root = os.path.join(d, "extract")
++        os.makedirs(key)
++        os.makedirs(os.path.join(root, "app", "id"))
++        exe = os.path.join(client, "dummy.exe")
++        for path in (exe, os.path.join(root, "app", "id", "one.dll")):
++            with open(path, "wb") as f:
++                f.write(b"x")
++        h = hashlib.sha256(b"x").hexdigest()
++        m = {"Executable": h, "Folder": "extract/app/id", "files": {"one.dll": {"bytes": 1, "sha256": h}}}
++
++        def inspect(status, n):
++            result, record = B.look(root, exe, m, ["dummy.exe"])
++            eq("private directory", (result["status"], record["client"].get("keystoreEntries")), (status, n))
++            eq("repeat", B.compare(record["extractDir"], m, h, record["client"]), result)
++            if any(z in json.dumps([result, record]) for z in ("never-list-this", "private-data")):
++                raise AssertionError("private data recorded")
++        inspect("MATCH", 0)
++        with open(os.path.join(key, "never-list-this"), "wb") as f:
++            f.write(b"private-data")
++        inspect("NOT_ESTABLISHED", 1)
++        os.mkdir(os.path.join(key, "never-list-this-too"))
++        inspect("NOT_ESTABLISHED", 2)
++
++
++TESTS = [private_keystore, keccak_vectors, keccak_differential, target_worked_example, target_few_archives, target_partial_first_archive,
+          target_growth_rules, target_missing_size, target_geth_edge_cases, target_limits, target_full_session_window,
+-         r4_numbers, admission_rules, stop_rules, gate_failures, known_gate_texts, unknown_failures, missing_disk, node_memory_missing, day_of_readings, mains_steady, progress_lines, windows_readings, windows_state_rules,
++         r4_numbers, admission_rules, stop_rules, gate_failures, known_gate_texts, unknown_failures, program_files, missing_disk, node_memory_missing, day_of_readings, mains_steady, progress_lines, windows_readings, windows_state_rules,
+          network_events]
+ 
+ 
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_patched_runner.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_patched_runner.py
+index c5dc30e..d028be6 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_patched_runner.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_patched_runner.py
+@@ -1,4 +1,4 @@
+-"""C6B7D9 RF4, tool-v4: the runner with one fault put into it, for the tests only (TR8, ChatGPT's reviews, TV4-01 to F9-02).
++"""C6B7D9 RF4, tool-v4: the runner with one fault put into it, for the tests only (TR8, ChatGPT's reviews, TV4-01 to F10-01).
+ 
+ It works in test mode only, and changes nothing in the runner's files: it replaces one function in memory, then runs the
+ runner. The same faults can therefore be put into an earlier freeze, to see what it did with them.
+@@ -140,6 +140,29 @@ def closed_in_the_wait():
+     R.C.judge_gate = judge
+ 
+ 
++def final_files(kind):
++    """Phase E cannot read one of the client's unpacked files, cannot list a folder of them, or does not look at all (F10-01)."""
++    real, look = R.B.listing, S.program_files
++    phase = {"now": None}
++
++    def program_files(self, name):
++        phase["now"] = name
++        return None if kind == "not looked at" and name == "E" else look(self, name)
++
++    def listing(base, hashes=True):
++        out = real(base, hashes)
++        if phase["now"] == "E" and hashes:
++            n = next(x for x in out["files"] if x.endswith("Program.dll"))
++            if kind == "unreadable":
++                del out["files"][n]
++                out["errors"].append("%s: could not be read (PermissionError)" % n)
++            elif kind == "unlisted":
++                out["files"] = {}
++                out["errors"].append("nethermind: could not be listed (PermissionError)")
++        return out
++    R.B.listing, S.program_files = listing, program_files
++
++
+ def crash_after_import():
+     """The runner dies after the import's record is written, and before the session's."""
+     real = S.run_node
+@@ -194,6 +217,10 @@ for _kind in ("clean", "interface", "counters", "full check", "unknown", "unmade
+     FAULTS["wait: %s" % _kind] = lambda k=_kind: in_the_wait(k)
+ 
+ 
++for _kind in ("unreadable", "unlisted", "not looked at"):
++    FAULTS["final files %s" % _kind] = lambda k=_kind: final_files(k)
++
++
+ if __name__ == "__main__":
+     if "--test-mode" not in sys.argv:
+         sys.exit("a fault can be put into the runner in test mode only")
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_runner.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_runner.py
+index b9a8c26..48bd73d 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_runner.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_runner.py
+@@ -43,6 +43,7 @@ sys.dont_write_bytecode = True
+ sys.path.insert(0, HERE)
+ import ppcr_c6b7d9_p1b_gate as G  # noqa: E402
+ import ppcr_c6b7d9_pilot_netwatch as W  # noqa: E402
++import ppcr_c6b7d9_rf4_bundle as B  # noqa: E402
+ import ppcr_c6b7d9_rf4_common as C  # noqa: E402
+ import ppcr_c6b7d9_rf4_evaluate as V  # noqa: E402
+ import ppcr_c6b7d9_rf4_monitor as M  # noqa: E402
+@@ -125,16 +126,19 @@ def containment_state(folder, rec, test_mode, finding, used):
+     did not succeed is a finding about the client; both end RF4 (SC1, IC5). Missing evidence is neither, but nothing goes on
+     until Claude has evaluated it in writing and the owner has approved going on (F8-03). used: whether the run had used up
+     its approval. Before that no program could start, and there is nothing to evaluate, unless the gate reported a failure that
+-    is not explained (F9-01)."""
++    is not explained (F9-01). programFilesIntact is the evaluator's answer for the client's unpacked files (F10-01): True, False
++    for a file that was changed, None if that was not shown. Either of the last two waits for an evaluation as well."""
+     try:
+         s = V.Session(folder, allow_test=test_mode, rec=rec)
+         (ac1, why), odd = s.ac1(), bool(s.wait()[1]) or any(g.get("unexplained") for g in s.gate)
++        intact, about = s.program_files()
+     except Exception as e:
+-        ac1, why, odd = "NOT_ESTABLISHED", ["the records could not be judged: %r" % e], True
++        ac1, why, odd, intact, about = "NOT_ESTABLISHED", ["the records could not be judged: %r" % e], True, None, []
+     ended = ac1 == "FAILED" or bool(finding)
+-    review = ac1 != "CONTAINED" and (used or odd)
++    review = ac1 != "CONTAINED" and (used or odd) or intact is not True and used
+     return {"containmentFailed": ac1 == "FAILED", "containmentEvidenceComplete": ac1 == "CONTAINED", "watcherFinding": bool(finding),
+-            "executionSuspended": ended or review, "suspendedFor": "RF4 has ended" if ended else "review" if review else None, "containmentWhy": why[:5]}
++            "executionSuspended": ended or review, "suspendedFor": "RF4 has ended" if ended else "review" if review else None, "containmentWhy": why[:5],
++            "programFilesIntact": intact, "programFilesWhy": about[:5]}
+ 
+ 
+ def stand_in(schedule):
+@@ -288,8 +292,12 @@ class Session:
+                 bad.append("%s in %s: RF4 has ended (SC1, IC5)" % ("containment failed" if e["containmentFailed"] else "the network watcher had a finding", e["folder"]))
+                 continue
+             if not self.evaluated(e):
+-                bad.append("%s left containment evidence missing (%s). That is not a containment failure, but the approval must name Claude's "
+-                           "written evaluation of it (CL-1)" % (e["folder"], "; ".join(e["containmentWhy"])[:200]))
++                if not e["containmentEvidenceComplete"]:
++                    bad.append("%s left containment evidence missing (%s). That is not a containment failure, but the approval must name Claude's "
++                               "written evaluation of it (CL-1)" % (e["folder"], "; ".join(e["containmentWhy"])[:200]))
++                if e["programFilesIntact"] is not True:
++                    bad.append("%s did not show the client's unpacked files whole (%s). The approval must name Claude's written evaluation of it (AC3)"
++                               % (e["folder"], "; ".join(e["programFilesWhy"])[:200]))
+         return bad
+ 
+     def evaluated(self, e):
+@@ -321,6 +329,27 @@ class Session:
+                 since = max(since, ev["untilUTC"])
+         return since
+ 
++    def program_files(self, phase):
++        """AC3, F10-01: look at the client's unpacked files, in phase A and again in phase E. What was found is kept in a file of its
++        own, so that the evaluator can judge it again. Only looking: nothing is repaired, deleted or unpacked here."""
++        cfg, test = self.cfg, self.cfg.get("testBundle") if self.a.test_mode else None
++        if self.a.test_mode and test is None:
++            return None
++        pin = test["sha256"] if test else B.MANIFEST_SHA256
++        try:
++            m = B.load(test["path"], pin) if test else B.load()
++            zipped = cfg.get("manifests", {}).get("client")
++            res, found = B.look(cfg["bundleExtractDir"], cfg["client"], m, list(C.read_json(zipped["path"])["files"]) if zipped else None)
++        except (OSError, ValueError, KeyError) as e:
++            return {"status": "NOT_ESTABLISHED", "why": ["the look at the files could not be made: %s" % e], "unexpected": [], "errors": [str(e)]}
++        f = os.path.join(self.out, "program_files_%s.json" % phase)
++        C.write_json(f, found)
++        if test:
++            # Test-only evidence travels with the record. No home path is needed for replay.
++            name = "synthetic_bundle_%s.json" % phase
++            shutil.copyfile(test["path"], os.path.join(self.out, name))
++        return dict(res, manifestSha256=pin, listing={"file": os.path.basename(f), "sha256": C.sha256_file(f)}, **({"testManifest": name} if test else {}))
++
+     def phase_a(self):
+         self.phase("A")
+         cfg, a, lim = self.cfg, self.a, self.lim
+@@ -340,6 +369,9 @@ class Session:
+             if r["sha256"] != m["sha256"]:
+                 bad.append("%s manifest: not the approved one" % key)
+             bad += ["%s: %s" % (key, p) for p in r["problems"][:5]]
++        res["programFiles"] = files = self.program_files("A")
++        if files and files["status"] != "MATCH" and not (files["status"] == "ABSENT" and a.mode != "session"):
++            bad.append("the client's unpacked files are not as they must be (AC3): %s" % ("there are none; the client start check unpacks them" if files["status"] == "ABSENT" else "; ".join(files["why"])[:300]))
+         bad += self.check_args(cfg["queryArgs"], "query options") + self.check_args(cfg["importArgs"], "import options")
+         since = self.events_since(res, bad)
+         if not self.real("events"):
+@@ -411,6 +443,8 @@ class Session:
+             return "the client start check did not pass both probes"
+         if not (r.get("ContainmentState") or {}).get("containmentEvidenceComplete"):
+             return "the client start check's containment evidence is not complete"
++        if (not self.a.test_mode or "testBundle" in self.cfg) and ((r.get("PhaseE") or {}).get("programFiles") or {}).get("status") != "MATCH":
++            return "the client start check did not show the client's unpacked files whole"
+         other = [k for k, v in self.rec["Identity"].items() if v is None or (r.get("Identity") or {}).get(k) != v]
+         if not other:
+             return None
+@@ -997,6 +1031,11 @@ class Session:
+             if m:
+                 r = verify_manifest(m["path"], m["base"])
+                 res[key] = {"files": r["files"], "problems": r["problems"], "unchanged": not r["problems"]}
++        res["programFiles"] = files = self.program_files("E")
++        check = self.rec.get("StartCheck")
++        if check and check["status"] == "PASS" and (not self.a.test_mode or "testBundle" in self.cfg) and (files or {}).get("status") != "MATCH":
++            check.update(status="FAIL", why="the client's unpacked files: %s" % "; ".join((files or {}).get("why") or ["they were not looked at"])[:300])
++            self.log("The start check FAILS: %s" % check["why"])
+         res["finalDisk"] = self.mon.read_disk_now()
+         self.mon.event("finalChecksDone")
+         self.mon.stop()
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_runner_test.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_runner_test.py
+index f26cb2a..8ff2d11 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_runner_test.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_runner_test.py
+@@ -7,6 +7,7 @@ import argparse
+ import ctypes
+ import json
+ import os
++import shutil
+ import signal
+ import subprocess
+ import sys
+@@ -65,7 +66,7 @@ class Run:
+ 
+     def start_check(self):
+         """A client start check that passes, whatever the case makes happen later."""
+-        plain = dict(self.c.dummy_conf, **{k: None for k in ("newDbOnVersion", "probeExit", "probeSeconds")})
++        plain = dict(self.c.dummy_conf, **{k: None for k in ("newDbOnVersion", "probeExit", "probeSeconds", "bundleFault")})
+         calm = K.write(os.path.join(self.c.root, "dummy-calm.json"), {k: v for k, v in plain.items() if v is not None})
+         approval, digest = self.c.approval("AP4")
+         p = subprocess.run(self.c.args("start-check", approval, digest, "calm"), env=dict(self.c.env, RF4_DUMMY=calm), stdin=subprocess.DEVNULL,
+@@ -661,6 +662,93 @@ def f9_named(r):
+     check("the right one", r.go("session", **dict(new, **right)) == 0, r.last)
+ 
+ 
++# ------------------------------------------------------------- ChatGPT's review of the client start check: F10-01
++
++def looked(rec, phase):
++    return ((rec.get("Phase" + phase) or {}).get("programFiles") or {}).get("status")
++
++
++def f10_whole(r):
++    """The positive case: the start check finds nothing unpacked and leaves every file right; the session finds them so, twice."""
++    check("exit", r.go("session", Target="D1") == 0, r.last)
++    first, s, end = r.rec("start-check"), r.rec(), r.c.ledger()[-1]
++    got = (looked(first, "A"), looked(first, "E"), looked(s, "A"), looked(s, "E"))
++    check("looked at in both phases of both runs", got == ("ABSENT", "MATCH", "MATCH", "MATCH") and first["StartCheck"]["status"] == "PASS", got)
++    a, e = s["PhaseA"]["programFiles"], s["PhaseE"]["programFiles"]
++    check("the session", (e["expected"], e["unexpected"]) == (3, []), (a, e))
++    check("Nethermind's own log is recorded, not ignored", a["log"] is None and e["log"]["bytes"] > 0, (a["log"], e["log"]))
++    check("what was found is kept, both times", all(C.sha256_file(r.c.folder("session-1", x["listing"]["file"])) == x["listing"]["sha256"] for x in (a, e)), (a["listing"], e["listing"]))
++    check("the ledger", end["programFilesIntact"] is True and not end["executionSuspended"], end)
++
++
++def f10_start_check(r, kind):
++    """The start check's own start leaves the files wrong: it does not pass, and no session may follow it."""
++    check("exit", r.go("start-check") == 0, r.last)
++    s, end = r.rec("start-check"), r.c.ledger()[-1]
++    check("both probes ran, and the check still failed", all(p["passed"] for p in s["StartCheck"]["probes"]) and s["StartCheck"]["status"] == "FAIL" == end["status"], s["StartCheck"])
++    check("the ledger says why", end["programFilesIntact"] is (False if kind == "change" else None) and end["suspendedFor"] == "review" and not end["containmentFailed"], end)
++    check("no session follows", r.go("session", Target="D1", prepare=False, **r.evaluation("start-check")) == 2 and "start check" in r.last and not r.starts(), r.last)
++
++
++def f10_before(r):
++    """Something is wrong with the files before a session: nothing starts, nothing is repaired, and the approval stays unused."""
++    r.start_check()
++    d, p, h = r.c.unpacked, *r.c.approval("AP5", 1, Target="D1")
++    program, home = os.path.join(d, "Program.dll"), os.path.dirname(os.path.dirname(d))
++
++    def put(path, data):
++        os.makedirs(os.path.dirname(path), exist_ok=True)
++        with open(path, "wb") as f:
++            f.write(data)
++    good = open(program, "rb").read()
++    spoiled = [("a changed file", lambda: put(program, b"X" + good[1:]), lambda: put(program, good)), ("a missing file", lambda: os.remove(program), lambda: put(program, good)),
++               ("another library", lambda: put(os.path.join(d, "Another.dll"), b"x"), lambda: os.remove(os.path.join(d, "Another.dll"))),
++               ("another folder", lambda: os.makedirs(os.path.join(d, "plugins")), lambda: os.rmdir(os.path.join(d, "plugins"))),
++               ("another program's files beside them", lambda: put(os.path.join(home, "nethermind", "other", "x.dll"), b"x"), lambda: shutil.rmtree(os.path.join(home, "nethermind", "other"))),
++               ("a log that is a folder", lambda: os.makedirs(os.path.join(d, "log.txt")), lambda: os.rmdir(os.path.join(d, "log.txt"))),
++               ("another list", lambda: shutil.copyfile(r.c.bundle, r.c.bundle + ".good") and open(r.c.bundle, "a").write(" "), lambda: os.replace(r.c.bundle + ".good", r.c.bundle)),
++               ("no files at all", lambda: os.rename(home, home + "-away"), lambda: shutil.rmtree(home, ignore_errors=True) or os.rename(home + "-away", home))]
++    got = {}
++    for what, spoil, restore in spoiled:
++        spoil()
++        code = r.go("session", approval=p, digest=h)
++        got[what] = (code, "the client's unpacked files" in r.last)
++        if code != 2:
++            break                                               # it ran: the rest would say nothing more
++        restore()
++    check("each is refused", got == {w: (2, True) for w, _, _ in spoiled}, got)
++    check("nothing started", not r.starts() and not any(e["type"] == "approvalUsed" and e["session"] for e in r.c.ledger()), r.c.ledger())
++    check("the same approval still works once all is right again", r.go("session", approval=p, digest=h) == 0, r.last)
++
++
++def f10_after(r, fault, intact, status):
++    """The files are not shown whole after a session: the ledger says so, and the next one waits for a written evaluation."""
++    check("exit", r.go("session", Target="D1", fault=fault) == 0, r.last)
++    s, end = r.rec(), r.c.ledger()[-1]
++    got = (end.get("programFilesIntact", "not in the ledger"), end["containmentFailed"], end["suspendedFor"], looked(s, "E"))
++    check("the ledger and the record", got == (intact, False, "review", status), got)
++    p6, h6 = r.c.approval("AP6")
++    check("the next one waits", r.go("session", session=2, Target="rule", Ap6Sha256=h6) == 2 and "evaluation" in r.last and "IC5" not in r.last, r.last)
++
++
++def f10_forced(r):
++    """A forced stop does not skip the check."""
++    r.go("session", Target="D1")
++    s = r.rec()
++    check("forced", s["Import"]["forced"], s["Import"])
++    check("and looked at all the same", looked(s, "E") == "MATCH" and r.c.ledger()[-1]["programFilesIntact"] is True, looked(s, "E"))
++
++
++def f10_dry_run(r):
++    """A dry run looks at the files as well, and refuses wrong ones."""
++    check("nothing unpacked yet", r.go("dry-run") == 0 and looked(r.rec("dry-run"), "A") == "ABSENT", looked(r.rec("dry-run"), "A"))
++    r.start_check()
++    check("whole", r.go("dry-run") == 0 and looked(r.rec("dry-run"), "E") == "MATCH", r.last)
++    with open(os.path.join(r.c.unpacked, "Native.dll"), "ab") as f:
++        f.write(b"x")
++    check("changed", r.go("dry-run") == 2 and "the client's unpacked files" in r.last, r.last)
++
++
+ def stuck_window(r):
+     """Text is selected in the runner's window, so nothing it prints gets through. The session must run on regardless."""
+     rd, wr = os.pipe()
+@@ -728,7 +816,22 @@ def owner_stop(r):
+ def real_parts(r):
+     """The real watcher, Windows readings and file checks around the stand-in node (the gate stays a stand-in: this
+     computer is online)."""
+-    r.c.real_parts(["watcher", "readings", "manifests"], {"workingSetStop": 1 << 40, "workingSetBudget": 1 << 41, "commitStart": 1.0,
++    import shutil
++    import ppcr_c6b7d9_rf4_evaluate as V
++    # In a frozen suite use the existing list verbatim. In source rehearsals pin a private copy.
++    r.c.runner_dir = HERE
++    sums = os.path.join(HERE, "SHA256SUMS.txt")
++    if not os.path.isfile(sums):
++        r.c.runner_dir = os.path.join(r.c.root, "test-tools")
++        os.mkdir(r.c.runner_dir)
++        sums = os.path.join(r.c.runner_dir, "SHA256SUMS.txt")
++        with open(sums, "x", encoding="ascii", newline="\n") as dst:
++            for name in sorted(os.listdir(HERE)):
++                if name.endswith((".py", ".json", ".md")) and name.startswith("ppcr_"):
++                    path = shutil.copyfile(os.path.join(HERE, name), os.path.join(r.c.runner_dir, name))
++                    dst.write("%s  %s\n" % (C.sha256_file(path), name))
++    r.c.test_tool_pin = C.sha256_file(sums)
++    r.c.real_parts(["watcher", "readings", "manifests", "tools"], {"workingSetStop": 1 << 40, "workingSetBudget": 1 << 41, "commitStart": 1.0,
+                    "availableStop": 1, "availableCritical": 0, "availableKeep": 0})
+     check("exit", r.go("session", Target="D1") == 0, r.last)
+     s = r.rec()
+@@ -738,6 +841,11 @@ def real_parts(r):
+           and all(s["PhaseE"][k]["unchanged"] for k in ("inputs", "client", "expected")), s["PhaseA"])
+     mem = [x for x in C.read_jsonl(r.c.folder("session-1", "memory.jsonl"))]
+     node = [x["node"]["workingSet"] for x in mem if x.get("node")]
++    judged = V.Session(r.c.folder("session-1"), allow_test=True, expected=r.c.exp, strict=True)
++    missing = judged.not_on_record()
++    check("strict real parts evidence", not missing, missing)
++    result = judged.evaluate()
++    check("strict real parts measurement", result["verdict"] == "MEASURED" and result["eligible"], result["why"])
+     check("real memory readings", min(x["memory"]["available"] for x in mem) > 0 and max(node) > 1 << 20, len(node))
+     disk = [x for x in C.read_jsonl(r.c.folder("session-1", "disk.jsonl")) if "disk" in x]
+     check("real disk and power readings", all(x["power"]["mains"] in (True, False) for x in disk) and all("queueLength" in x["disk"] for x in disk)
+@@ -751,7 +859,7 @@ def real_parts(r):
+ SLOW = {"rate": 3}
+ SHORT = {"sessionSeconds": 34, "reserveSeconds": 14, "phaseDBeforeLimitSeconds": 8, "minSessionSeconds": 5}
+ CASES = {
+-    "d1": (d1, {}), "rule": (rule, {"dummy": {"rate": 10}}), "real parts": (real_parts, {}),
++    "d1": (d1, {}), "rule": (rule, {"dummy": {"rate": 10}}), "real parts": (real_parts, {"bundle": True}),
+     "time limit": (time_limit, {"dummy": SLOW, "limits": SHORT}),
+     "gate fails": (lambda r: breach(r, "gate"), {"dummy": SLOW, "gate": {"failAfter": 3}, "clock": "import"}),
+     "adapter transmits": (lambda r: breach(r, "transmit"), {"dummy": SLOW, "gate": {"transmitAfter": 3}, "clock": "import"}),
+@@ -793,6 +901,17 @@ CASES = {
+     "F9-01 full check": (lambda r: f9_violation(r, "full check"), {}), "F9-01 unknown": (f9_unknown, {}), "F9-01 unmade": (f9_unmade, {}),
+     "F9-01 closed window": (lambda r: f9_closed(r, False), {}), "F9-01 closed window, probe": (lambda r: f9_closed(r, True), {}),
+     "F9-02 named evaluation": (f9_named, {"dummy": {"rate": 12}}),
++    "F10-01 whole": (f10_whole, {"bundle": True}), "F10-01 before": (f10_before, {"bundle": True}), "F10-01 dry run": (f10_dry_run, {"bundle": True}),
++    "F10-01 start check, changed": (lambda r: f10_start_check(r, "change"), {"bundle": True, "dummy": {"bundleFault": {"run": "probe", "kind": "change"}}}),
++    "F10-01 start check, extra": (lambda r: f10_start_check(r, "extra"), {"bundle": True, "dummy": {"bundleFault": {"run": "probe", "kind": "extra"}}}),
++    "F10-01 changed after": (lambda r: f10_after(r, None, False, "DIFFERENT"), {"bundle": True, "dummy": {"bundleFault": {"run": "query", "kind": "change"}}}),
++    "F10-01 missing after": (lambda r: f10_after(r, None, False, "DIFFERENT"), {"bundle": True, "dummy": {"bundleFault": {"run": "import", "kind": "delete"}}}),
++    "F10-01 extra after": (lambda r: f10_after(r, None, None, "NOT_ESTABLISHED"), {"bundle": True, "dummy": {"bundleFault": {"run": "query", "kind": "extra"}}}),
++    "F10-01 folder after": (lambda r: f10_after(r, None, None, "NOT_ESTABLISHED"), {"bundle": True, "dummy": {"bundleFault": {"run": "query", "kind": "folder"}}}),
++    "F10-01 unreadable after": (lambda r: f10_after(r, "final files unreadable", None, "NOT_ESTABLISHED"), {"bundle": True}),
++    "F10-01 unlisted after": (lambda r: f10_after(r, "final files unlisted", None, "NOT_ESTABLISHED"), {"bundle": True}),
++    "F10-01 not looked at": (lambda r: f10_after(r, "final files not looked at", None, None), {"bundle": True}),
++    "F10-01 forced stop": (f10_forced, {"bundle": True, "dummy": {"ignoreCtrlC": True}}),
+     "node refused": (node_refused, {}), "stuck window": (stuck_window, {}), "runner fault": (runner_fault, {"dummy": SLOW}),
+     "watcher finds": (watcher_finds, {"dummy": SLOW}), "silent watcher": (silent_watcher, {"dummy": SLOW}),
+     "start check finds": (start_check_finds, {"dummy": {"probeSeconds": 5}}),
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_testkit.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_testkit.py
+index f9cd163..b518927 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_testkit.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_testkit.py
+@@ -84,7 +84,8 @@ def write(path, obj):
+ class Case:
+     """One test RF4 folder: configuration, synthetic data, approvals and a port of its own."""
+ 
+-    def __init__(self, root, port, limits=None, readings=None, gate=None, dummy=None, net="NO_CONNECTION_FOUND", geth=None, clock=None):
++    def __init__(self, root, port, limits=None, readings=None, gate=None, dummy=None, net="NO_CONNECTION_FOUND", geth=None, clock=None,
++                 bundle=False):
+         self.root, self.port = root, port
+         for d in ("approvals", "sessions", "data-home"):
+             os.makedirs(os.path.join(root, d))
+@@ -96,6 +97,16 @@ class Case:
+         write(j("geth.json"), geth or geth_index())
+         self.dummy_conf = {"headers": j("headers.json"), "rate": 40, "arenaBytes": 1 << 20, "restartArenas": 5}
+         self.dummy_conf.update(dummy or {})
++        if bundle:                                             # the stand-in's own "bundled" files, and the list of them
++            files, src = {"Program.dll": "the program itself", "Native.dll": "a library", "chainspec/foundation.json": "{}"}, j("bundle-source")
++            for n, text in files.items():
++                os.makedirs(os.path.dirname(os.path.join(src, n)), exist_ok=True)
++                with open(os.path.join(src, n), "w", encoding="utf-8", newline="") as f:
++                    f.write(text)
++            self.bundle = write(j("bundle.json"), {"Stage": "synthetic, for tests", "Executable": C.sha256_file(sys.executable), "Folder": "dotnet-extract/nethermind/test0bundle0",
++                                                   "files": {n: {"bytes": len(t), "sha256": hashlib.sha256(t.encode()).hexdigest()} for n, t in files.items()}})
++            self.unpacked = j("dotnet", "nethermind", "test0bundle0")
++            self.dummy_conf["unpack"] = src
+         write(j("dummy.json"), self.dummy_conf)
+         lim = dict(TEST_LIMITS)
+         lim.update(limits or {})
+@@ -110,6 +121,8 @@ class Case:
+             "gethIndex": j("geth.json"), "offlineSince": C.utc(), "netwatchKnown": [], "probeArgs": [node],
+             "importArgs": base + ["--Era.ImportDirectory", j("archives"), "--Era.From", "{first}", "--Era.To", "{last}"],
+             "queryArgs": base, "testLimits": lim, "testReadings": rd, "testGate": gate or {}, "testNetEvents": net, "dryRunSeconds": 2, "testClock": clock}
++        if bundle:
++            self.cfg["testBundle"] = {"path": self.bundle, "sha256": C.sha256_file(self.bundle)}
+         self.config = write(j("config.json"), self.cfg)
+         self.env = dict(os.environ, RF4_DUMMY=j("dummy.json"))
+ 
+@@ -130,7 +143,7 @@ class Case:
+ 
+     def approval(self, kind, session=None, **extra):
+         rec = {"Type": "C6B7D9 RF4 approval record", "Approval": kind, "Session": session, "PlanSha256": C.PLAN_SHA256,
+-               "ClarificationsSha256": C.CLARIFICATIONS_SHA256, "ToolSumsSha256": "0" * 64, "ConfigSha256": C.sha256_file(self.config),
++               "ClarificationsSha256": C.CLARIFICATIONS_SHA256, "ToolSumsSha256": getattr(self, "test_tool_pin", "0" * 64), "ConfigSha256": C.sha256_file(self.config),
+                "OwnerWords": "test approval (synthetic)", "GivenUTC": C.utc(), "RecordedUTC": C.utc()}
+         rec.update(extra)
+         name = "ap6.json" if kind == "AP6" else "%s-%s.json" % (kind.lower(), session or "0")
+@@ -143,7 +156,7 @@ class Case:
+ 
+     def args(self, mode, approval=None, digest=None, fault=None):
+         tool = ["ppcr_c6b7d9_rf4_runner.py"] if fault is None else ["ppcr_c6b7d9_rf4_patched_runner.py", fault]
+-        a = [sys.executable, "-I", os.path.join(HERE, tool[0])] + tool[1:] + [mode, "--config", self.config, "--test-mode", "--no-message-box"]
++        a = [sys.executable, "-I", os.path.join(getattr(self, "runner_dir", HERE), tool[0])] + tool[1:] + [mode, "--config", self.config, "--test-mode", "--no-message-box"]
+         return a + (["--approval", approval, "--sha256", digest] if approval else ["--tool-sums", "0" * 64])
+ 
+     def folder(self, name, *rest):
+diff --git a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_tool_v4_notes.md b/rf4/tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md
+index 09b3b39..fd27431 100644
+--- a/rf4/tool-v4-freeze-10/ppcr_c6b7d9_rf4_tool_v4_notes.md
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md
+@@ -1,7 +1,7 @@
+ # C6B7D9 RF4: tool-v4 notes
+ 
+ Tool-v4 carries out plan R4 (SHA-256 7b6298a6…40c7) with the clarification record (SHA-256 d17b623f…0ebf). It was
+-written by Claude, the project's AI assistant, for the repository owner. Its tests use a stand-in node and made-up data
++written by Claude, the project's AI assistant, for the repository owner. Freeze 12 also holds work by ChatGPT, which wrote its first candidate; Claude tested and corrected it. Its tests use a stand-in node and made-up data
+ only. They are not evidence about Nethermind.
+ 
+ ## Files
+@@ -13,6 +13,7 @@ only. They are not evidence about Nethermind.
+ | `ppcr_c6b7d9_rf4_node.py` | One run of the node: start, log, stop, record | TR2 |
+ | `ppcr_c6b7d9_rf4_query.py` | The checks of the query-only run (AC5) | TR3 |
+ | `ppcr_c6b7d9_rf4_target.py` | The targeting rule | TR4; CL-9 |
++| `ppcr_c6b7d9_rf4_bundle.py`, `..._bundle_files.json` | The look at the client's 596 unpacked files, and the fixed list of them (AC3) | TR3, TR6; CL-11 |
+ | `ppcr_c6b7d9_rf4_evaluate.py` | AC1 to AC6, the verdicts, the estimates and the margins | TR6; CL-12, CL-13 |
+ | `ppcr_c6b7d9_rf4_sysread.py`, `..._netevents.py` | Windows readings; the reconnection check | TR2, TR4 |
+ | `ppcr_c6b7d9_rf4_common.py`, `..._lib.py`, `..._keccak.py` | R4's numbers; shared code; Keccak-256 | TR11; CL-14 |
+@@ -76,8 +77,8 @@ only. They are not evidence about Nethermind.
+   INCOMPLETE, and nothing it measured is used.
+ - **I-17. The client start check's approval** is used up when the first probe is about to start (CL-11). A start check that is
+   refused before that can be repeated with the same record. Until a node has run, every session needs a start check that
+-  passed both probes, with the same plan, tools, client and configuration, whole containment evidence and an unchanged
+-  record. After that, the probes are not repeated against RF4's database. The client must still be the same. If the tools or the
++  passed both probes, with the same plan, tools, client and configuration, whole containment evidence, the client's unpacked files
++  shown whole after it (I-24), and an unchanged record. After that, the probes are not repeated against RF4's database. The client must still be the same. If the tools or the
+   configuration changed, the approval must name Claude's written assessment of whether the check still holds.
+ - **I-18. More in the setup record than TR10 lists:** whether Windows waits to restart, the state of Smart App Control, the
+   antivirus programs, the encryption of C: and the regional format. Phase A records the first two again. No rule of R4
+@@ -100,10 +101,12 @@ only. They are not evidence about Nethermind.
+   incomplete. What is left is the moment between the gate's reading and the program's first instruction.
+ - **I-21. A head past the target (SC8),** whether the progress lines, JSON-RPC or the query-only run shows it, is a finding, and
+   makes the session INCOMPLETE unless a verdict that comes first applies.
+-- **I-22. Which measurements are used.** None from a session that is INVALID, that ended without its record, or that the runner's
+-  own fault ended. None, either, from one that is IMPORT_REJECTED or VALIDITY_FAILED: what those measured is listed apart, and
++- **I-22. Which measurements are used.** None from a session whose records are missing without a reason or contradict each other (I-25). An INCOMPLETE session's measurements are
++  used (R4, section 7), also when evidence was never collected and its own record says why: phase D that did not run or did not finish, a node that exited by itself, a final gate
++  check that could not be made (`notCollected`). None from a session that is INVALID, that ended without its record, or that the runner's
++  own fault ended. None from one whose AC2 or AC3 is not established (I-24). None, either, from one that is IMPORT_REJECTED or VALIDITY_FAILED: what those measured is listed apart, and
+   using it would need a methodological evaluation first. None from an archive that spans a gap, or whose two ends give no time above zero. The arena files such a
+-  session's restarts added still count as part of every later size. Without a time fit, totals that need a number of sessions
++  session's restarts added still count as part of every later size, so every session that can be read goes into the estimates and the margins; one that cannot is named there, and so is a restart whose growth was not measured. What was seen at each stop and resume (R4, section 4.6) and each target computed again (CL-9) need whole records on both sides: otherwise the entry says not established, or not made. A session in which no program ran is passed over. Without a time fit, totals that need a number of sessions
+   are not given.
+ 
+ - **I-23. Phase B's wait (R4, sections 5 and 8; IC5).** The laptop must be offline before a session: phase B checks that, and does
+@@ -118,6 +121,26 @@ only. They are not evidence about Nethermind.
+   A laptop that was online is normally caught earlier, in phase A, by Windows' network logs. Then no approval is used up, and
+   R4's rule for a reconnection applies (I-14).
+ 
++- **I-24. The client's own files (AC3; CL-11; F10-01).** At its first start, .NET unpacks 596 files from `nethermind.exe` into RF4's own
++  folder, and the program runs from them. "P1's bundle manifest" is the list of those files. It is a file of tool-v4, with its
++  SHA-256 fixed in the code, and it names the executable and the folder it belongs to. The 31 files of the zip are a separate list, and
++  are checked as well. These rules were fixed before session 1:
++  - **When:** in phase A and again in phase E, of every session, client start check and dry run, after a forced stop too. What was
++    found is kept, file by file, and the evaluator judges it again.
++  - **Before a session,** every one of the 596 files must be there and right, and nothing else. Otherwise it is refused, and its approval
++    stays unused. Only before the client start check or a dry run may there be none at all.
++  - **In the zip folder** the only extra directory allowed is an empty top-level `keystore/`. Count immediate entries without recording their names or reading their contents (IC7). A nonzero count, a link or a failure to count means NOT_ESTABLISHED. Never recurse there.
++  - **In the extracted bundle the one addition allowed** is `log.txt` directly in the program's folder: Nethermind's own startup log, which it wrote in every run of P1 and
++    P1B. It is recorded with its size and SHA-256. Nothing else ever appeared there.
++  - **A file that was changed or is missing** after a session makes AC3 fail: the session is INVALID, and nothing it measured is used.
++  - **Anything else unexpected** (a file, a folder, a link, also in the folder of the zip's files), a folder that cannot be listed, a file that
++    cannot be read, no look at all, or records that contradict each other do not prove a change. AC3 is then not established: the
++    session is INCOMPLETE, and, unlike other INCOMPLETE sessions, nothing it measured is used, because it is not shown what ran. The same
++    holds for AC2 if a check of the inputs is missing.
++  - **In both cases** the ledger says so, and the next session or start check waits for an approval that names Claude's written
++    evaluation of that run. The database and all records are kept. Nothing is repaired, deleted, unpacked again or retried.
++  - **A client start check** passes only if its files are whole afterwards.
++
+ ## Known risks
+ 
+ - **The 5-minute forced stop.** In P1, Nethermind took 2.6, 26.1 and 43.0 seconds to shut down as its database grew. RF4
+@@ -143,3 +166,33 @@ From the tool folder's parent, with the embedded Python, so that both computers
+     python\python.exe -I tool-v4\ppcr_c6b7d9_rf4_evaluate_test.py --out results\evaluate_test.json
+ 
+ Where PyCryptodome is installed, `ppcr_c6b7d9_rf4_parts_test.py` also compares Keccak-256 with it.
++
++- **I-25. Evidence required for acceptance (TR6, IC6).** A session can be MEASURED or MEASURED_TO_CAP only on the recorded evidence.
++  Compare the two run records with the session summary and query results. Recompute every import archive crossing from the first
++  progress sample at or above its end. Require an answer for every archive due at the queried head. Check both program listings
++  and the exact file sizes and hashes in RECORDS_MANIFEST.json. Require start and end watcher lines, the gate wait, initial counters,
++  gate, memory, disk, power, progress, containment and final events, and the import and query events required in judge().
++  Preserve established failures in verdict order. Leave unreadable evidence unestablished and continue with other sessions.
++  Strict test mode exercises the real evidence requirements with a synthetic client. It confers no production approval.
++  A test manifest is saved by relative name beside each test listing. It is never a production reference.
++
++  Field inventory from the evaluator follows. A trailing ! also disallows null. Other fields must exist even when null.
++  Expand the phase A inventory over inputs, client, expected and python, and phase E over inputs, client and expected.
++  Both programFiles observations require the recomputed report including status, counts, differences, missing and unexpected files,
++  errors, log metadata, executable, reasons and the phase-specific listing reference.
++
++```python
++NEEDED = """Status! Mode! TestMode Folder! LimitSeconds! Limits! Identity.plan! Identity.clarifications! Identity.tools! Identity.configuration! Identity.client! Approval.approval!
++    Approval.sha256! Approval.session! Phases.A.startEpoch! Phases.B.startEpoch! Phases.C.startEpoch! Phases.D.startEpoch! Phases.E.startEpoch! PhaseA.networkEvents.status! PhaseA.power.mains!
++    Containment.established! Containment.base! Containment.readingsNotMade! Breach GateFailureUnexplained WatcherFinding Paused Conditions! BudgetBreaches! OwnerStops! Time.sessionSeconds!
++    PhaseE.gate.passed! PhaseE.gate.failures! PhaseE.gate.hardwareCounters! PhaseE.countersChanged! PhaseE.powerEvents.events! PhaseE.seconds!
++    Import.stop.ids! Import.stop.also! Import.stop.requested! Import.firstBlock! Import.target! Import.lastBlock! Import.importDone Import.importError Import.exitCode! Import.stop Import.forced Import.problems! Import.headAfterImport
++    Query.head! Query.archiveEnds! Query.status! Query.complete! Query.failures! Query.exitCode! Query.stop Query.stop.ids! Query.stop.requested! Query.forced""".split()
++NEEDED_REAL = ["PhaseA.tools.sha256!", "Watcher.started!", "Watcher.status!", "Watcher.readings!", "Watcher.errors!", "Watcher.maxGap!"] \
++    + ["PhaseA.%s.%s!" % (k, x) for k in ("inputs", "client", "expected", "python") for x in ("files", "problems", "sha256")] \
++    + ["PhaseE.%s.%s!" % (k, x) for k in ("inputs", "client", "expected") for x in ("files", "problems", "unchanged")] \
++    + ["Phase%s.programFiles.%s!" % (p, x) for p in "AE" for x in ("status", "executable", "manifestSha256", "listing.file", "listing.sha256")]
++NEEDED_RUN = {"import": """firstBlock! target! startEpoch! exitEpoch! exitCode! firstProgress! lastProgress! lastBlock! importDone importError archiveEnds! stop forced problems! bundleExtractDir!""".split(),
++              "query": "startEpoch! exitEpoch! exitCode! stop forced problems! bundleExtractDir! rpcUpSeconds!".split()}
++NEEDED_QUERY = "head! status! complete! failures! archiveEnds!".split()
++```

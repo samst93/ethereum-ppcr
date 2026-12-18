@@ -1,0 +1,66 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Folder": "dry-run-20261218T162834Z",
+  "files": {
+    "disk.jsonl": {
+      "bytes": 2004,
+      "sha256": "f265e9eec7019800bdc58fe410b2c2fc71660e96225ed0206ed77ba411af11c3"
+    },
+    "events.jsonl": {
+      "bytes": 451,
+      "sha256": "c90133d30e9b828c54027d98564be903ea8910eda92d9f49f0153becbbfb2780"
+    },
+    "gate-wait.jsonl": {
+      "bytes": 13986,
+      "sha256": "30388de5b73d14988aaad6dae4aaea0e61bbe95affd5f17e90076ca4eee3e10f"
+    },
+    "gate.jsonl": {
+      "bytes": 3225,
+      "sha256": "d028d959a51c6b74a98a10bdfbd6665edf2b3cdcfc07a9939ff9fb8b116beed9"
+    },
+    "memory.jsonl": {
+      "bytes": 5399,
+      "sha256": "7fb0e05e419f1a65284176588fd9bc51519eff177b61f46e6e6d3570dff19967"
+    },
+    "program_files_A.json": {
+      "bytes": 113493,
+      "sha256": "512c47ccf74033684524c12c4749293f72f30df862f1cc723e0ec9f6c8f5f741"
+    },
+    "program_files_E.json": {
+      "bytes": 113493,
+      "sha256": "512c47ccf74033684524c12c4749293f72f30df862f1cc723e0ec9f6c8f5f741"
+    },
+    "runner_log.txt": {
+      "bytes": 405,
+      "sha256": "3c2bb26ad7ebe6f0d06cf7edea5de21d587813de5a60fe7d41287763c38bf46f"
+    },
+    "session_record.json": {
+      "bytes": 17204,
+      "sha256": "d9bede4872d8b7fd7b8a0b6c6e34a9aa0178b16292c9da89bb1ea4d010c41d94"
+    },
+    "netwatch/heartbeat.txt": {
+      "bytes": 34,
+      "sha256": "c14a52e29f56e47a6a93a452b1c9303ab1df07d20d7ee4019cd229050f9ff974"
+    },
+    "netwatch/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "netwatch/stdout.txt": {
+      "bytes": 61,
+      "sha256": "3258df68ba612426fa15c3801c7ee692f9113b2e1d20ead1f45296a3db08452a"
+    },
+    "netwatch/until": {
+      "bytes": 6,
+      "sha256": "a0b28cdf92e250a1a93294d91144a0f893d27197d56b39991cc421768794005f"
+    },
+    "netwatch/watch/netwatch_events.jsonl": {
+      "bytes": 338,
+      "sha256": "fef97d08c61ef7cf9744066b1ffdec03c238ba1dcb64d30c74c5eda8b8d642bb"
+    },
+    "netwatch/watch/netwatch_summary.json": {
+      "bytes": 1334,
+      "sha256": "5bdcb1fb64e455afb178ee20eb8af47329f48fa52961ec7ac38c717aa302b132"
+    }
+  }
+}

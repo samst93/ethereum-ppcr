@@ -1,0 +1,417 @@
+diff --git a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_evaluate.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate.py
+index cc188b7..d80cbc7 100644
+--- a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_evaluate.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate.py
+@@ -297,6 +297,36 @@ class Session:
+                     why.append("phase %s: %s" % (phase, "; ".join(here["why"]) or here["status"]))
+         return False if False in answers else None if None in answers else True, why
+ 
++    def never_collected(self, lacks):
++        """Plan R4, section 7: evidence that was never collected makes a session INCOMPLETE, and its measurements are still used. Which
++        of the lacks are that, by the session's own record? Phase D, if the record gives the reason it did not run and nothing of a
++        query run exists; the answers of a phase D that ran and did not finish, if every record says so; the stop of a node that exited
++        by itself; the counters of a final gate check that could not be made. A lack that another record contradicts is never excused."""
++        r, out = self.rec, []
++        if self.load_errors:
++            return out
++        ev = {k: {e.get("event") for e in self.events if str(e.get("run")).endswith("-" + k)} for k in ("import", "query")}
++        blank = lambda o, k: k in o and o[k] is None  # noqa: E731     (on record as null, not missing)
++        if r.get("EndReason") and not r.get("Query") and self.query is None and "query" not in self.runs and not os.path.isdir(os.path.join(self.dir, "query")) \
++                and not ev["query"] & {"processStart", "rpcUp", "stopRequested", "exit"}:
++            told = [x.get("phase") for x in self.events if x.get("event") == "phase"]
++            out += [x for x in lacks if x.startswith(("Query.", "query/", "missing query event", "query answers", "query count")) or x == "incomplete run evidence: Query"
++                    or x == "Phases.D.startEpoch" and "D" not in told
++                    or x == "missing or disordered phase events" and told == list("BCE") and "D" not in (r.get("Phases") or {})]
++        said, q, run = r.get("Query") or {}, self.query or {}, self.runs.get("query") or {}
++        if said.get("complete") is False and q.get("complete") is False and run and said.get("status") == q.get("status") != "PASS":
++            out += [x for x in lacks if x == "query answers incomplete"
++                    or x in ("Query.head", "query/query_results.json: head") and blank(said, "head") and q.get("head") is None
++                    or x == "query/query_results.json: archiveEnds" and "archiveEnds" not in q and said.get("archiveEnds") == 0
++                    or x in ("query/run_record.json: rpcUpSeconds", "missing query event: rpcUp") and blank(run, "rpcUpSeconds") and blank(said, "rpcUpSeconds") and "rpcUp" not in ev["query"]]
++        for part, kind in (("Import", "import"), ("Query", "query")):
++            if blank(r.get(part) or {}, "stop") and blank(self.runs.get(kind) or {}, "stop") and "stopRequested" not in ev[kind]:
++                out += [x for x in lacks if x.startswith(part + ".stop.") or x == "missing %s event: stopRequested" % kind]
++        gate = (r.get("PhaseE") or {}).get("gate") or {}
++        if gate.get("failures") and gate.get("passed") is not True and gate.get("hardwareCounters") is None:
++            out += [x for x in lacks if x in ("PhaseE.gate.hardwareCounters", "PhaseE.countersChanged")]
++        return out
++
+     def not_on_record(self):
+         """F10-01 in general: what an accepted session needs and this one's records lack, or where they contradict each other."""
+         r, out = self.rec, list(self.load_errors)
+@@ -349,6 +379,9 @@ class Session:
+         if None in self.window()[:2]:
+             out.append("missing containment or final event")
+         if not self.lenient:
++            kinds = {x.get("kind") for x in jsonl(os.path.join(self.dir, "netwatch", "watch", "netwatch_events.jsonl"))}
++            if not {"start", "end"} <= kinds:
++                out.append("the watcher's start or end line")
+             if r.get("Mode") != "session" or type(r.get("TestMode")) is not bool:
+                 out.append("wrong session mode")
+             ident = r.get("Identity") or {}
+@@ -396,12 +429,14 @@ class Session:
+     def evaluate(self):
+         """The verdict, and whether this session's measurements may be used. Records that cannot be judged are never accepted."""
+         self.broken = False
+-        self.gaps = []
++        self.gaps, never = [], []
+         try:
+             lacks = self.not_on_record() if "Import" in self.rec else ["no import record"]
+             if self.load_errors:
+                 self.broken = True
+             e = self.judge(lacks)
++            never = self.never_collected(lacks)
++            lacks = [x for x in lacks if x not in never]
+             if not isinstance(e["session"], (int, type(None))):
+                 raise ValueError("wrong session number type")
+         except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError, RecursionError, OSError) as x:
+@@ -420,11 +455,9 @@ class Session:
+             "it is %s, a finding: its figures need a methodological evaluation first" % e["verdict"] if e["verdict"] in FINDINGS else \
+             "%s is not established, so it is not shown what ran, or on what" % " and ".join(k for k in ("AC2", "AC3") if k in e["AC"] and e["AC"][k] is None) \
+             if any(k in e["AC"] and e["AC"][k] is None for k in ("AC2", "AC3")) else "its records are not whole: %s" % "; ".join(lacks)[:300] if lacks else None
+-        if e["verdict"] == "INCOMPLETE" and why is None and (
+-                e["AC"].get("AC1") != "CONTAINED" or any(e["AC"].get(k) is not True for k in ("AC2", "AC3", "AC4", "AC5"))
+-                or any("gap of " not in x for x in e["why"])):
+-            why = "required evidence incomplete or inconsistent"
+-        return dict(e, notOnRecord=lacks, eligible=why is None, notEligible=why, findings=e.get("findings", []))
++        if never:
++            never = ["phase D or the end of a run: %s" % x for x in never]
++        return dict(e, notOnRecord=lacks, notCollected=never, eligible=why is None, notEligible=why, findings=e.get("findings", []))
+ 
+     def judge(self, lacks=()):
+         r = self.rec
+@@ -972,6 +1005,43 @@ def allowance(sessions, g, fresh):
+     return (26 if fresh else 1) * C.GIB + ((2 * sessions - 2) if fresh else 2 * sessions) * (g or 0)
+ 
+ 
++def readable(sessions, evals):
++    """Every session goes into the estimates, also one whose figures are not used: what its restarts added is part of every later size
++    (I-22). Only one whose records cannot be worked with at all is left out, and then it is named: ([(session, its evaluation)], the others).
++    Each is tried after the ones before it, because only then does its own start count as a restart."""
++    good, lost = [], []
++    for s, e in zip(sessions, evals):
++        try:
++            ss, es = map(list, zip(*good, (s, e)))
++            walk(ss, es)
++            set_aside(ss, es)
++            import_time(ss, es, -1, {})
++            good.append((s, e))
++        except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError) as x:
++            lost.append({"session": e["session"], "why": "its records could not be read for the estimates: %r" % x})
++    return good, lost
++
++
++def all_estimates(sessions, evals, geth, later_growth_p1b):
++    good, lost = readable(sessions, evals)
++    res = dict(estimates([s for s, _ in good], [e for _, e in good], geth, later_growth_p1b), notRead=lost)
++    if lost and res.get("disk"):
++        res["disk"]["flags"] = res["disk"]["flags"] + ["sessions %s could not be read: the arena files they added are not taken off later sizes" % [x["session"] for x in lost]]
++    return res
++
++
++def all_margins(sessions):
++    """Every session whose records can be read: a budget reached or a rise counts, whatever the verdict (CL-4)."""
++    good, lost = [], []
++    for s in sessions:
++        try:
++            margins(good + [s])
++            good.append(s)
++        except (LookupError, TypeError, ValueError, AttributeError, ArithmeticError):
++            lost.append(os.path.basename(s.dir))
++    return dict(margins(good), notRead=lost)
++
++
+ def estimates(sessions, evals, geth, later_growth_p1b):
+     """Section 14: time, disk and memory for P2 (archives 0 to 549). geth: full_geth()'s two lists."""
+     w = walk(sessions, evals)
+@@ -984,6 +1054,7 @@ def estimates(sessions, evals, geth, later_growth_p1b):
+     g = max((r["folderGrowth"] for r in later), default=None)
+     res["restarts"] = {"kind": "Measurement", "all": w["restarts"], "g": g, "gUnavailable": g is None, "p1bLargestLaterGrowthForContext": later_growth_p1b,
+                        "note": None if g is not None else "growth at a later restart was not measured: its term is left out of the estimates, not set to zero"}
++    unseen = sorted({r["session"] for r in w["restarts"] if r["folderGrowth"] is None})
+     if not w["times"]:
+         res["why"] = "no usable archive times"
+         return res
+@@ -1020,7 +1091,8 @@ def estimates(sessions, evals, geth, later_growth_p1b):
+         disk = {"kind": "Extrapolation", "r": {"archive": k, "value": r[k], "largest": top}, "gethDatabaseAfter549": db[549], "restartArenasSoFar": w["added"], "g": g,
+                 "flags": (["r(e) has a slope over the last archives measured"] if flag else []) + (["untested for: the slope of r(e)"] if flag is None else []) +
+                          (["there is no time fit, so no number of sessions: the totals that need one are not given"] if s_c is None else
+-                          ["the number of sessions comes from the time estimate, with its flags"] if model["flags"] else []) + ([res["restarts"]["note"]] if g is None else []),
++                          ["the number of sessions comes from the time estimate, with its flags"] if model["flags"] else []) + ([res["restarts"]["note"]] if g is None else []) +
++                         (["not measured: what the restarts in sessions %s added. Any arena files are still in the later sizes, so r(e) may be too high" % unseen] if unseen else []),
+                 "cannotCapture": "a ratio to geth's database that changes beyond the measured archives"}
+         for n, ratio, ss in (("central", r[k], s_c), ("high", 1.25 * top, s_h)):
+             base = ratio * db[549]
+@@ -1062,6 +1134,22 @@ def continuity(sessions, evals):
+     return out
+ 
+ 
++def chain(sessions, evals, sound, ledger):
++    """Section 4.6 for every session that may have touched the database, each with the one before it. One in which no program ran, by the
++    ledger and by its own events, left the database as it was, and is passed over. Nothing is concluded from records that are not whole:
++    that pair is listed as not established."""
++    def untouched(s, e):
++        t = [x["type"] for x in ledger if x.get("session") == e["session"]]
++        return e["verdict"] == "NOT_RUN" and not s.broken and t.count("nodeStart") <= t.count("nodeStartRefused") and not any(x.get("event") == "processStart" for x in s.events)
++    links, out = [(s, e) for s, e in zip(sessions, evals) if not untouched(s, e)], []
++    for (p, pe), (s, e) in zip(links, links[1:]):
++        bad = [x["session"] for o, x in ((p, pe), (s, e)) if o not in sound]
++        out += continuity([p, s], [pe, e]) if not bad else [
++            {"from": pe["session"], "to": e["session"], "resumedAtHeadPlusOne": "NOT_ESTABLISHED", "stateAfterResumingEqualsGeth": "NOT_ESTABLISHED",
++             "everyBlockExecutedOnceInOrder": "NOT_ESTABLISHED", "why": "the records of sessions %s are not whole" % bad}]
++    return out
++
++
+ # ------------------------------------------------------------------------------------------------- RF4 as a whole
+ 
+ def rf4_verdict(evals, start_check_failed_containment=False):
+@@ -1113,6 +1201,19 @@ def margins(sessions):
+     return out
+ 
+ 
++def all_targets(sessions, evals, sound, geth):
++    """Every target the rule gave, computed again from the session just before, as the runner did; or that this could not be done."""
++    out = []
++    for p, s, e in zip([None] + sessions, sessions, evals):
++        d = s.rec.get("Target")
++        if not isinstance(d, dict) or d.get("by") != "targeting rule":
++            continue
++        out += recompute_targets([p, s], geth) if p in sound and s in sound else [
++            {"session": e["session"], "recorded": d.get("target"), "recomputed": None, "same": None,
++             "why": "not made: the records of this session or the one before it are not whole"}]
++    return out
++
++
+ def recompute_targets(sessions, geth):
+     out, prev = [], None
+     for s in sessions:
+@@ -1155,10 +1256,7 @@ def main():
+     full = geth_record(a.c5i_record, a.test_c5i_sha256 or C5I_SHA256)
+     sessions = [Session(os.path.join(a.sessions, f), expected=expected) for f in session_folders(ledger)]
+     evals = [s.evaluate() for s in sessions]
+-    # Keep verdicts in ledger order. Never bridge a gap in the chain of prior runs.
+-    sound = [(s, e) for s, e in zip(sessions, evals) if not s.broken and not e.get("notOnRecord")]
+-    pairs = [(a, b) for a, b in zip(sessions, sessions[1:]) if all(any(x is s for x, _ in sound) for s in (a, b))]
+-    by_session = dict(zip(sessions, evals))
++    sound = [s for s, e in zip(sessions, evals) if not s.broken and not e.get("notOnRecord")]
+     geth = C.read_json(a.geth_index)["archives"]
+     checks = [os.path.join(a.sessions, f) for f in sorted(os.listdir(a.sessions)) if f.startswith("start-check")]
+     start_checks = []
+@@ -1178,10 +1276,10 @@ def main():
+            "Kinds": KINDS, "KindOfEachPart": {"Sessions": "Measurement", "Continuity": "Measurement, each statement with its own class", "Limits": "Operational limit",
+                                               "Margins": "Measurement, against Operational limits", "Estimates": "Extrapolation, with the Measurements it starts from"},
+            "Limits": C.LIMITS, "Findings": [dict(session=e["session"], finding=x) for e in evals for x in e.get("findings", [])],
+-           "LedgerAgrees": ledger_agrees(ledger, evals), "Sessions": evals, "StartChecks": start_checks, "Continuity": [x for pair in pairs for x in continuity(pair, [by_session[s] for s in pair])],
++           "LedgerAgrees": ledger_agrees(ledger, evals), "Sessions": evals, "StartChecks": start_checks, "Continuity": chain(sessions, evals, sound, ledger),
+            "RF4Verdict": rf4_verdict(evals, any(x["AC1"] == "FAILED" for x in start_checks)),
+-           "Targets": [x for pair in pairs for x in recompute_targets(pair, geth)], "Margins": margins([s for s, _ in sound]),
+-           "Estimates": estimates([s for s, _ in sound], [e for _, e in sound], full, a.p1b_later_growth),
++           "Targets": all_targets(sessions, evals, sound, geth), "Margins": all_margins(sessions),
++           "Estimates": all_estimates(sessions, evals, full, a.p1b_later_growth),
+            "ConsensusReadiness": "NOT_ESTABLISHED", "IndependentThirdPartyReproduction": "NOT_ESTABLISHED"}
+     C.write_json(a.out, res)
+     print("RF4: %s" % res["RF4Verdict"])
+diff --git a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_evaluate_test.py b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py
+index 518851c..9a06ff1 100644
+--- a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_evaluate_test.py
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py
+@@ -753,7 +753,126 @@ def unreadable_session():
+     eq("other session retained", V.rf4_verdict(results), "PARTIAL")
+ 
+ 
+-TESTS = [nothing_is_taken_for_granted, conflicting_records, inconsistent_progress, stale_manifest, missing_answer, unreadable_session,
++def early_ends_count():
++    """Plan R4, section 7: an INCOMPLETE session's measurements are kept, labelled and used, also when phase D never ran. That holds only
++    while the session's own record says so: a query run that is missing without a word rules the session out."""
++    def silent(r):
++        assert r.go("session", Target="D1") == 0, r.last
++
++    def one(name):
++        fn, kw = RT.CASES.get(name) or (silent, {"dummy": {"rpcDelay": 600}, "limits": {"startupSeconds": 8}})     # phase D's node never answers
++        r = RT.Run(ROOT, "e-" + name.replace(" ", "-"), **kw)
++        fn(r)
++        s = V.Session(r.c.folder("session-1"), allow_test=True)
++        return name, s, s.evaluate()
++    names = ("battery stays", "disk reserve", "node exits", "forced stop", "passes target", "TV4-02 deadline", "TV4-03 final unmade", "F9-01 unmade", "no answers")
++    with ThreadPoolExecutor(4) as ex:
++        got = {n: (s, e) for n, s, e in ex.map(one, names)}
++    eq("used", {n: (e["verdict"], e["eligible"], e["notOnRecord"]) for n, (_, e) in got.items()}, {n: ("INCOMPLETE", True, []) for n in names})
++    assert any("phase D" in x for x in got["battery stays"][1]["notCollected"]), got["battery stays"][1]["notCollected"]
++    d = got["no answers"][0].dir                                  # what the records of an unfinished phase D contradict is not excused
++    for what, name, change in (("the record says it was complete", "session_record.json", lambda o: o["Query"].update(complete=True)),
++                               ("the record names a head", "session_record.json", lambda o: o["Query"].update(head=5)),
++                               ("the record says nothing about the head", "session_record.json", lambda o: o["Query"].pop("head")),
++                               ("the answers are gone", "query/query_results.json", None)):
++        p = os.path.join(d, name)
++        whole = C.read_json(p)
++        o = json.loads(json.dumps(whole))
++        if change:
++            change(o)
++            K.write(p, o)
++        else:
++            os.remove(p)
++        e = V.Session(d, allow_test=True).evaluate()
++        eq(what, (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++        K.write(p, whole)
++    d = got["node exits"][0].dir
++    with open(os.path.join(d, "events.jsonl"), "a", encoding="utf-8") as x:
++        x.write(json.dumps({"epoch": 1.0, "event": "stopRequested", "run": "session1-import"}) + "\n")
++    eq("a stop that the events show and the record does not", V.Session(d, allow_test=True).evaluate()["eligible"], False)
++    f = os.path.join(got["battery stays"][0].dir, "session_record.json")
++    rec = C.read_json(f)
++    K.write(f, {k: v for k, v in rec.items() if k != "EndReason"})
++    e = V.Session(os.path.dirname(f), allow_test=True).evaluate()
++    eq("no reason on record", (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++    K.write(f, rec)
++    with open(os.path.join(os.path.dirname(f), "events.jsonl"), "a", encoding="utf-8") as x:
++        x.write(json.dumps({"epoch": 1.0, "event": "processStart", "run": "session1-query"}) + "\n")
++    e = V.Session(os.path.dirname(f), allow_test=True).evaluate()
++    eq("a query run that started, without its records", (e["verdict"], e["eligible"]), ("INCOMPLETE", False))
++
++
++def every_session_reaches_the_estimates():
++    """I-22, F8-04, CL-4, through main() itself: sessions 1 and 3 are whole. Session 2 ended without its record, after its start had added
++    2 arena files; it reached a budget, was a finding, cannot be read, or its growth was not measured. Section 4.6 and CL-9: what follows
++    from a session whose records are not whole is listed as not established or not made, and a session that ran nothing is passed over."""
++    sec, db = (lambda e: 5.0 + (e % 7) * 2), (lambda e: 3 * 10 ** 9 + e * 600_000_000)
++    geth = V.full_geth({e: sec(e) for e in range(16, 550)}, {e: db(e) for e in range(16, 550)})
++
++    index = {str(e): {"seconds": sec(e), "growth": 600_000_000} for e in range(16, 550)}
++
++    def build(kind):
++        s1, e1, t, f = made_up(1, 0, 127, geth, GEN_T, {"allocated": 0, "arenaFiles": 0, "arenaAllocated": 0, "drift": 0}, 0, (0, 1_000))
++        s2 = V.Session.__new__(V.Session)
++        odd = {"unreadable": {"arenaFiles": 0}, "half read": dict(f, arenaAllocated=None), "unmeasured": {}}
++        after = dict(f, allocated=f["allocated"] + 2 * C.GIB, arenaAllocated=f["arenaAllocated"] + 2 * C.GIB)
++        s2.dir, s2.expected, s2.gaps, s2.notes, s2.gate, s2.allow_test, s2.query, s2.mem, s2.runs = "x", None, [], [], [], False, None, [], {}
++        s2.disk = [{"epoch": t, "folder": f}, {"epoch": t + 60, "folder": odd.get(kind, after)}]
++        s2.events = [] if kind == "not run" else [{"event": "processStart", "run": "session2-import", "epoch": t + 1}, {"event": "firstProgress", "run": "session2-import", "epoch": t + 50}]
++        s2.rec = {"Approval": {"session": 2}, "BudgetBreaches": [{"budget": "folderBudget"}]}
++        e2 = {"session": 2, "verdict": "INCOMPLETE", "why": [], "AC": {}, "peaks": None, "overheads": {}, "eligible": False, "notEligible": "no record", "notOnRecord": ["no import record"]}
++        if kind == "not run":
++            e2["verdict"] = "NOT_RUN"
++        if kind == "finding":
++            s2.runs = {"import": {"startEpoch": t + 1, "exitEpoch": t + 55, "firstBlock": 1048576, "archiveEnds": {}, "firstProgress": {"t": t + 50, "seen": t + 50, "block": 1048576},
++                                  "lastProgress": {"t": t + 52, "seen": t + 52, "block": 1048577}}}
++            e2["verdict"] = "IMPORT_REJECTED"
++        s3, e3, _, _ = made_up(3, 128, 167, geth, t + 1000, dict(after, drift=f["drift"]), 27 * C.GIB, (776_089, 500_000))
++        samples = [(x["epoch"], x["folder"]["allocated"]) for x in s1.disk]
++        s3.rec["Target"] = V.T.choose_target(s1.runs["import"], samples, index, C.LIMITS, 86400, e1["head"], 0, 10 ** 13, C.GIB, True)
++        eq("the rule gave the target", s3.rec["Target"].get("by"), "targeting rule")
++        return [(s1, dict(e1, eligible=True, notOnRecord=[]))] + ([] if kind == "whole" else [(s2, e2)]) + [(s3, dict(e3, eligible=True, notOnRecord=[]))]
++
++    def run(kind):
++        made = build(kind)
++        for s, e in made:
++            s.broken, s.evaluate = False, (lambda e=e: dict(e))
++        d = os.path.join(ROOT, "main-" + kind)
++        os.makedirs(os.path.join(d, "sessions"))
++        put = lambda n, o: K.write(os.path.join(d, n), o)  # noqa: E731
++        with open(os.path.join(d, "ledger.jsonl"), "w"):
++            pass
++        c5i = put("c5i.json", K.c5i_record(sec, db))
++        args = ["x", "--sessions", os.path.join(d, "sessions"), "--ledger", os.path.join(d, "ledger.jsonl"), "--geth-index", put("g.json", {"archives": index}), "--c5i-record", c5i,
++                "--test-c5i-sha256", C.sha256_file(c5i), "--expected", put("e.json", {}), "--out", os.path.join(d, "out.json")]
++        kept = V.Session, V.session_folders, sys.argv
++        V.Session, V.session_folders, sys.argv = (lambda p, expected=None: made[int(os.path.basename(p))][0]), (lambda ledger: [str(i) for i in range(len(made))]), args
++        try:
++            V.main()
++        finally:
++            V.Session, V.session_folders, sys.argv = kept
++        return C.read_json(os.path.join(d, "out.json"))
++    for kind in ("interrupted", "finding"):
++        x = run(kind)
++        est = x["Estimates"]
++        near("%s: r(K), net of every arena file" % kind, est["disk"]["r"]["value"], 1.2, 1e-4)
++        eq("%s: arena files, restarts, what is left out, the budget" % kind,
++           (est["disk"]["restartArenasSoFar"], len(est["restarts"]["all"]), [q["session"] for q in est["leftOut"] if q["archive"] is None], [q["session"] for q in est["setAside"]],
++            any("session 2 reached a budget" in q for q in x["Margins"]["triggers"])), (27 * C.GIB, 4, [2], [2] if kind == "finding" else [], True))
++        eq("%s: nothing is concluded across it" % kind, [(c["from"], c["to"], c["resumedAtHeadPlusOne"], "why" in c) for c in x["Continuity"]], [(1, 2, "NOT_ESTABLISHED", True), (2, 3, "NOT_ESTABLISHED", True)])
++        eq("%s: the target after it was not checked, and that is said" % kind, [(q["session"], q["same"]) for q in x["Targets"]], [(3, None)])
++    for kind in ("unreadable", "half read"):
++        x = run(kind)
++        eq("%s: named, with a flag" % kind, ([q["session"] for q in x["Estimates"]["notRead"]], len(x["Sessions"]), any("could not be read" in q for q in x["Estimates"]["disk"]["flags"])), ([2], 3, True))
++    x = run("unmeasured")
++    eq("growth that was not measured is flagged", (x["Estimates"]["notRead"], [q[:37] for q in x["Estimates"]["disk"]["flags"] if q.startswith("not measured")]), ([], ["not measured: what the restarts in ses"[:37]]))
++    x = run("not run")
++    eq("a session that ran nothing is passed over", [(c["from"], c["to"], c["resumedAtHeadPlusOne"]) for c in x["Continuity"]], [(1, 3, "VERIFIED")])
++    x = run("whole")
++    eq("whole sessions: the target again, the chain, no such flag", ([q["same"] for q in x["Targets"]], len(x["Continuity"]), any(q.startswith("not measured") for q in x["Estimates"]["disk"]["flags"])), ([True], 1, False))
++
++
++TESTS = [early_ends_count, every_session_reaches_the_estimates, nothing_is_taken_for_granted, conflicting_records, inconsistent_progress, stale_manifest, missing_answer, unreadable_session,
+          least_squares, squared_term, time_model_checks, geth_figures, worked_example, no_time_fit, odd_durations_and_partial_imports, full_day, no_evidence_for_the_files, files_in_ac3,
+          overshoot_after_a_stop, interrupted_sessions, finding_sessions, import_time_accounts, launch_checks, wait_records, whole_verdicts, margin_triggers, session_verdicts, bad_endings]
+ 
+diff --git a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_tool_v4_notes.md b/rf4/tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md
+index bead074..fd27431 100644
+--- a/chatgpt-freeze-12-candidate/source/ppcr_c6b7d9_rf4_tool_v4_notes.md
++++ b/rf4/tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md
+@@ -1,7 +1,7 @@
+ # C6B7D9 RF4: tool-v4 notes
+ 
+ Tool-v4 carries out plan R4 (SHA-256 7b6298a6…40c7) with the clarification record (SHA-256 d17b623f…0ebf). It was
+-written by Claude, the project's AI assistant, for the repository owner. Its tests use a stand-in node and made-up data
++written by Claude, the project's AI assistant, for the repository owner. Freeze 12 also holds work by ChatGPT, which wrote its first candidate; Claude tested and corrected it. Its tests use a stand-in node and made-up data
+ only. They are not evidence about Nethermind.
+ 
+ ## Files
+@@ -101,10 +101,12 @@ only. They are not evidence about Nethermind.
+   incomplete. What is left is the moment between the gate's reading and the program's first instruction.
+ - **I-21. A head past the target (SC8),** whether the progress lines, JSON-RPC or the query-only run shows it, is a finding, and
+   makes the session INCOMPLETE unless a verdict that comes first applies.
+-- **I-22. Which measurements are used.** No estimate uses a session missing required evidence or containing contradictory records (I-25). None from a session that is INVALID, that ended without its record, or that the runner's
++- **I-22. Which measurements are used.** None from a session whose records are missing without a reason or contradict each other (I-25). An INCOMPLETE session's measurements are
++  used (R4, section 7), also when evidence was never collected and its own record says why: phase D that did not run or did not finish, a node that exited by itself, a final gate
++  check that could not be made (`notCollected`). None from a session that is INVALID, that ended without its record, or that the runner's
+   own fault ended. None from one whose AC2 or AC3 is not established (I-24). None, either, from one that is IMPORT_REJECTED or VALIDITY_FAILED: what those measured is listed apart, and
+   using it would need a methodological evaluation first. None from an archive that spans a gap, or whose two ends give no time above zero. The arena files such a
+-  session's restarts added still count as part of every later size. Without a time fit, totals that need a number of sessions
++  session's restarts added still count as part of every later size, so every session that can be read goes into the estimates and the margins; one that cannot is named there, and so is a restart whose growth was not measured. What was seen at each stop and resume (R4, section 4.6) and each target computed again (CL-9) need whole records on both sides: otherwise the entry says not established, or not made. A session in which no program ran is passed over. Without a time fit, totals that need a number of sessions
+   are not given.
+ 
+ - **I-23. Phase B's wait (R4, sections 5 and 8; IC5).** The laptop must be offline before a session: phase B checks that, and does
+diff --git a/chatgpt-freeze-12-candidate/helper-7-draft/rf4_helper_7/update_tools.ps1 b/rf4/kit1/laptop-helper-7-freeze-12/rf4_helper_7/update_tools.ps1
+index a9554b1..312804e 100644
+--- a/chatgpt-freeze-12-candidate/helper-7-draft/rf4_helper_7/update_tools.ps1
++++ b/rf4/kit1/laptop-helper-7-freeze-12/rf4_helper_7/update_tools.ps1
+@@ -11,9 +11,9 @@ $stick = Split-Path -Parent $PSScriptRoot
+ $kit = Join-Path $stick 'RF4_UPDATE_FREEZE_12'
+ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+ $zip = 'python-3.15.3-embed-amd64.zip'
+-$toolPin = '@TOOLS@'
++$toolPin = 'a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25'
+ $oldToolPin = '9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be'
+-$pins = [ordered]@{ 'KIT1_MANIFEST.json' = '@KIT1@'; 'tool-v4\ppcr_c6b7d9_rf4_check.py' = '@CHECK@'; $zip = '7A81E95E5D28752C0A22B3EB6511738CE22749C78D58785BCD41678477B1BE50' }
++$pins = [ordered]@{ 'KIT1_MANIFEST.json' = 'A6B8939E587E0D5BCEDE04CD1B24D1ECF6CEABC7B59D347040C8F649A2B5C5B3'; 'tool-v4\ppcr_c6b7d9_rf4_check.py' = '6BF2559E1050916400F5228B8A72A7456BF1B0B92786C05693B11075563C5F7A'; $zip = '7A81E95E5D28752C0A22B3EB6511738CE22749C78D58785BCD41678477B1BE50' }
+ 
+ if (-not $Rehearsal -and (Test-Path (Join-Path $env:USERPROFILE 'ai-agent\PPCR_C6B7D9\rf4\dev'))) {
+     Write-Host 'This is the PC where Claude works, not the laptop. Nothing was done here.' -ForegroundColor Yellow
+@@ -90,12 +90,25 @@ function Show-Hash([string]$path, [string]$name) {
+     Say "  $name"
+     Say "    $(($h -split '(.{8})' | Where-Object { $_ }) -join ' ')" 'White'
+ }
++function Read-Profiles($lines, $code) {
++    # How many networks netsh lists, or $null if its answer does not show that. Exit code 1 is also its answer when none is saved:
++    # this laptop gave it in stages 4 to 6, with "<None>" under "User profiles".
++    $n = @($lines | Where-Object { $_ -match '^\s+(All|Current) User Profile\s*:' }).Count
++    $user = $false; $none = $false
++    foreach ($x in $lines) { if ($x -match '^User profiles') { $user = $true } elseif ($user -and $x -match '^\s+<None>\s*$') { $none = $true } }
++    if ($user -and (($code -eq 0 -and $n -gt 0 -and -not $none) -or ($n -eq 0 -and $none -and ($code -eq 0 -or $code -eq 1)))) { return $n }
++    return $null
++}
+ function Saved-Networks {
+     # Only the count and exit code leave this function.
+     $lines = @(& netsh.exe wlan show profiles 2>&1 | ForEach-Object { "$_" })
+     $script:netshCode = $LASTEXITCODE
+-    if (-not $Rehearsal -and ($netshCode -ne 0 -or -not ($lines -match 'Profiles on interface|User profiles|All User Profile'))) { throw 'Saved networks could not be verified.' }
+-    return @($lines | Where-Object { $_ -match '^\s+(All|Current) User Profile\s*:' }).Count
++    $n = Read-Profiles $lines $netshCode
++    if ($null -eq $n) {
++        if (-not $Rehearsal) { throw 'Saved networks could not be verified.' }
++        $n = 0
++    }
++    return $n
+ }
+ 
+ $stopped = $null

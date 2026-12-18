@@ -1,0 +1,27 @@
+whole: ('MEASURED_TO_CAP', True)
+restored: ('MEASURED_TO_CAP', True) | changes tried: 438
+STILL ACCEPTED OR CRASHED, removed: 9
+    Containment.base.0.name
+    Containment.base.1.name
+    PhaseE.gate.hardwareCounters.0.name
+    PhaseE.gate.hardwareCounters.1
+    PhaseE.gate.hardwareCounters.1.name
+    PhaseE.gate.hardwareCounters.1.outOctets
+    PhaseE.gate.hardwareCounters.1.outUcastPkts
+    PhaseE.gate.hardwareCounters.1.outNUcastPkts
+    i:archiveEnds.0.seen
+STILL ACCEPTED OR CRASHED, null: 6
+    Containment.base.0.name
+    Containment.base.1.name
+    PhaseE.gate.hardwareCounters.0.name
+    PhaseE.gate.hardwareCounters.1.name
+    Import.headAfterImport
+    i:archiveEnds.0.seen
+STILL ACCEPTED OR CRASHED, series: 7
+    gate.jsonl: 60 s cut from the middle (1321 of 1350 rows left) -> ('INCOMPLETE', True)
+    gate.jsonl: second half cut (675 of 1350 rows left) -> ('INCOMPLETE', True)
+    memory.jsonl: 60 s cut from the middle (1321 of 1350 rows left)
+    memory.jsonl: second half cut (675 of 1350 rows left) -> ('INCOMPLETE', True)
+    disk.jsonl: 60 s cut from the middle (182 of 186 rows left)
+    disk.jsonl: second half cut (93 of 186 rows left) -> ('INCOMPLETE', True)
+    import/progress.jsonl: 60 s cut from the middle (842 of 901 rows left)

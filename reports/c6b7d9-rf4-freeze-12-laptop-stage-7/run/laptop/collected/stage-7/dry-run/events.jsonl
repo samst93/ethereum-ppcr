@@ -1,0 +1,5 @@
+{"epoch": 1797611326.165, "utc": "2026-12-18T16:28:46Z", "event": "phase", "phase": "B"}
+{"epoch": 1797611326.165, "utc": "2026-12-18T16:28:46Z", "event": "containmentEstablished"}
+{"epoch": 1797611326.165, "utc": "2026-12-18T16:28:46Z", "event": "watcherStart", "pid": 21324}
+{"epoch": 1797611386.367, "utc": "2026-12-18T16:29:46Z", "event": "phase", "phase": "E"}
+{"epoch": 1797611388.887, "utc": "2026-12-18T16:29:48Z", "event": "finalChecksDone"}

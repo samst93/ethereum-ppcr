@@ -1,0 +1,166 @@
+{
+  "Stage": "C6B7D9 RF4 (plan R4 with clarifications CL-6 to CL-14)",
+  "Kit": 1,
+  "MadeUTC": "2026-12-18T15:54:27Z",
+  "Root": "C:\\PPCR_C6B7D9_RF4",
+  "files": {
+    "KIT1_STEPS.txt": {
+      "bytes": 1333,
+      "sha256": "f262930cf14b3a2c3582f8949cd4df7bf90e7b4910731361e57b27af23ff113f"
+    },
+    "libs_needed.json": {
+      "bytes": 5839,
+      "sha256": "a87b4d68dcf8f2ba53e8049235f208b3a6b806d6e3429286f2f50a15c330807c"
+    },
+    "python-3.15.3-embed-amd64.zip": {
+      "bytes": 13724207,
+      "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+    },
+    "tool-v4/ppcr_c6b7d9_p1b_collect.py": {
+      "bytes": 10951,
+      "sha256": "4e8c2bc242466ccf539c6a95aa6fc59d5c54673814987770481d0d243d40e37d"
+    },
+    "tool-v4/ppcr_c6b7d9_p1b_gate.py": {
+      "bytes": 20358,
+      "sha256": "e95b0884edbbc03c88b07902d2268e612def80fbe7793e203375faf9e0821b06"
+    },
+    "tool-v4/ppcr_c6b7d9_pilot_ctrlc.py": {
+      "bytes": 1246,
+      "sha256": "a17c8d60e3df1bf8844bd6797ca1e07afefb79f7e1bbda50faa2fee1c20965be"
+    },
+    "tool-v4/ppcr_c6b7d9_pilot_netwatch.py": {
+      "bytes": 17487,
+      "sha256": "24e47b9d2d84300c6c4af2e020d13000febd615eed61d80d8623546a2a81e3a8"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_approval.py": {
+      "bytes": 4834,
+      "sha256": "cb93994e53127d6566acba40da70c882db1279c9172ca4055f2dd0609c59f14c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_bundle.py": {
+      "bytes": 8893,
+      "sha256": "4573b4fe439e709ab79dc751163dad017bcadebbecb411ee5c6d5f4a6a64cfdb"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_bundle_files.json": {
+      "bytes": 85943,
+      "sha256": "6154e1dd577ef34ad60fb2d70bbaff04b2bd7b4f66b2efe2fe4d5a98c3788e7c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_check.py": {
+      "bytes": 3221,
+      "sha256": "6bf2559e1050916400f5228b8a72a7456bf1b0b92786c05693b11075563c5f7a"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_collect.py": {
+      "bytes": 3872,
+      "sha256": "121fffd96fd1aaab234c11f27a15eccbb48eee6273a4ae71a4e162e8cfc63e51"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_common.py": {
+      "bytes": 9477,
+      "sha256": "b6e14da760a6e8ab321354f2e0d1c6350ceacbad4443efbdbe9bf5e6c1f37ac0"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_dummy_node.py": {
+      "bytes": 8905,
+      "sha256": "fd41f6d1cb419a5f2f23547c066ad508b14b8aeec069d5319997ce1892033a2a"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_evaluate.py": {
+      "bytes": 88957,
+      "sha256": "ac85973ffdd97246fe6cbbd5deaa9ee239ea3f06a2ebe08dc48d274a8fbf6c86"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_evaluate_test.py": {
+      "bytes": 58609,
+      "sha256": "1062812b6e006cd740847911e5670c6850b16b04200f217c3d3c56abf170c63c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_keccak.py": {
+      "bytes": 2193,
+      "sha256": "a70bc187ed1ed840e75d84f6139e2b4f2921692fcb8cfd46838697515fcf561c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_kit.py": {
+      "bytes": 12009,
+      "sha256": "6b1a08859d913956b0b797e92d078d21c8ac42b862b6533508fea82e2fceb4cb"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_kit_test.py": {
+      "bytes": 14277,
+      "sha256": "450e431ed19a359e38358c891de4ba80a6c6c454cf02145fd8fa345d1630ec2e"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_lib.py": {
+      "bytes": 15200,
+      "sha256": "fd1eed10cb4743f6f26024b2090d4cb29129a389555d60ceba4d266cba14001a"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_monitor.py": {
+      "bytes": 22935,
+      "sha256": "cb5b2f714449bab11c469fcfa1faabd51f4add4b5227b7aef3036afd11d2831a"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_netevents.py": {
+      "bytes": 3710,
+      "sha256": "016e6550925281bc9de7a7d8c4d0be03f815aafc62e9484d28cf8f4dbd3eb729"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_node.py": {
+      "bytes": 18375,
+      "sha256": "e151345325985c9ccf3e62238dc37076560fc7303a4506803a9cd6a07236c7a7"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_parts_test.py": {
+      "bytes": 35034,
+      "sha256": "bcf825d64f86f5e1e96abeaba2ca623a5fb95b9fb84aab52540fa4923ed76c1c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_patched_runner.py": {
+      "bytes": 10174,
+      "sha256": "4aab0cf2a5aecccd2cad4a9b97d961aa34f8ee5d6c21b810bfbc42593fdfd954"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_pe.py": {
+      "bytes": 6620,
+      "sha256": "1fec1709b1254a0e5ca01dd3245982cfd64640bf38c2a16ed3d70755bdb788ea"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_prepare.py": {
+      "bytes": 9851,
+      "sha256": "de063c82beb6aa99ab3c63f486079b3085e24c4cb475b09c03bb4512ce79b112"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_python_record.py": {
+      "bytes": 4521,
+      "sha256": "4bf06e0f00fe893e7f624ad7ec7aebef19cae33821cebf84cf514d04bab0be56"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_query.py": {
+      "bytes": 6550,
+      "sha256": "f35b33213d48d0bb21b4d6c5f6b0e41ed97d3a26f6721117d0e98a0d6b7f90d6"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_runner.py": {
+      "bytes": 73434,
+      "sha256": "cea0ac4fbc12fb9c61e3811873f252d28babd34aa96c4c7ac5abb3546133852b"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_runner_test.py": {
+      "bytes": 59930,
+      "sha256": "7f792de129689dbe00f00e90cec5140d5016017447408fc8e3d2d7705fb9aa34"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_setup.py": {
+      "bytes": 10851,
+      "sha256": "31d10de1e0bbf7cf0be095013584ceaba461678c54709f35e014a601bdad239c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_stage.py": {
+      "bytes": 5069,
+      "sha256": "db9679deef19ab1e04e07ae1360764149aa1a37d84ee79f7acb029d6c84d94f4"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_sysread.py": {
+      "bytes": 11839,
+      "sha256": "396db3c68a22f4c3796cddf40331acb4d95c0483d02e09ebb978c95f35d5a88c"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_target.py": {
+      "bytes": 6754,
+      "sha256": "e83ff47b37e4afe03e6570c982cebbb6f07476d96d408f5731fe66bc8f42bdc5"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_testkit.py": {
+      "bytes": 10676,
+      "sha256": "f758b321b167773f899c6f4971a9c93e342433977b7d11d2e30ae7ce868786e5"
+    },
+    "tool-v4/ppcr_c6b7d9_rf4_tool_v4_notes.md": {
+      "bytes": 21305,
+      "sha256": "6789a0d4b4139cbbaa3db64c65764dce5d0dd4a7dda4fb2484244f0f8932d88b"
+    },
+    "tool-v4/SHA256SUMS.txt": {
+      "bytes": 3180,
+      "sha256": "a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25"
+    }
+  },
+  "Screen": {
+    "genuineFilesChecked": 587,
+    "genuineValuesChecked": 1651,
+    "problems": [],
+    "status": "PASS"
+  }
+}

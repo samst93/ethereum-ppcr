@@ -1,0 +1,17 @@
+{
+  "Stage": "C6B7D9 RF4: the helper for laptop stage 7, the offline update to freeze 12",
+  "RecordedUTC": "2026-12-18T16:50:26Z",
+  "What": "ChatGPT's version of Claude's draft, with the saved-networks step corrected by Claude and freeze 12's pins. It checks the laptop first and changes nothing if a check fails. Nethermind is not started.",
+  "Files": {
+    "START HERE 7 - update the tools.cmd": "6dc52f198c9bea86b7d5f1fe184277e3100b087498946f032828fa0b25e63bfe",
+    "rf4_helper_7/update_tools.ps1": "e97d9888c5aaa0cbd915c657f6fb13f22b3515d40469251351d334269e6cc77e"
+  },
+  "TestedOnTheOwnersPC": [
+    "online: it stops at the offline check, and changes nothing",
+    "one of the 596 unpacked files changed: found, and it stops before the tests",
+    "as if offline, on a practice folder with freeze 10: every step and 154 tests passed; its dry run was refused, because the practice configuration's offline time was older than this PC's last connection",
+    "the dry run alone, with a new offline time: FINISHED, CONTAINED",
+    "the saved-networks answer: 8 cases, in Windows PowerShell 5.1 and PowerShell 7"
+  ],
+  "Status": "Not part of tool-v4. It runs from the stick, and its log holds its own SHA-256"
+}

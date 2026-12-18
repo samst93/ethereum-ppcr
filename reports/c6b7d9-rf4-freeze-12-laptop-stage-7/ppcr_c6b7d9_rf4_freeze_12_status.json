@@ -1,0 +1,171 @@
+{
+  "Stage": "C6B7D9 RF4: tool-v4 freeze 12 and laptop stage 7",
+  "Date": "2026-12-18",
+  "Status": "TOOL_V4_FROZEN_FREEZE_12; LAPTOP_STAGE_7_PASS; READY_FOR_REVIEW; NEW_AP4_NOT_GIVEN; AP5_ON_HOLD",
+  "ConsensusReadiness": "NOT_ESTABLISHED",
+  "IndependentThirdPartyReproduction": "NOT_ESTABLISHED",
+  "NethermindRun": false,
+  "Review": {
+    "by": "ChatGPT",
+    "date": "2026-12-15",
+    "commit": "9a5bbb914d097023d20d348465f44468dfec8ea0",
+    "disposition": "Start check accepted within its scope. AP5 on hold. One blocking finding, F10-01",
+    "kind": "static technical review; advisory; not an approval and not independent human review"
+  },
+  "Authorship": "Built on freeze 11 and Claude's unfinished work after it. ChatGPT wrote the freeze 12 candidate without running it; Claude tested and corrected it. Neither is an independent reviewer of it.",
+  "ToolV4": {
+    "freeze": 12,
+    "files": 34,
+    "pin": "a34f9ece621b649373bc4da5402ef4c08b09e6fd17a1bebe9240d2d56197ad25",
+    "freeze10Pin": "9bf76c7f5c5b3899bd2a3558e0243f124c67b92ae33d2185a553048510e149be",
+    "freeze11Pin": "9642c51b9f149ca3d069fcd7772518cf6b22fc89662702901c430c4f146a7ef9",
+    "freeze11": "never published, never on the laptop",
+    "changedSinceFreeze10": [
+      "ppcr_c6b7d9_rf4_bundle.py",
+      "ppcr_c6b7d9_rf4_bundle_files.json",
+      "ppcr_c6b7d9_rf4_check.py",
+      "ppcr_c6b7d9_rf4_dummy_node.py",
+      "ppcr_c6b7d9_rf4_evaluate.py",
+      "ppcr_c6b7d9_rf4_evaluate_test.py",
+      "ppcr_c6b7d9_rf4_parts_test.py",
+      "ppcr_c6b7d9_rf4_patched_runner.py",
+      "ppcr_c6b7d9_rf4_runner.py",
+      "ppcr_c6b7d9_rf4_runner_test.py",
+      "ppcr_c6b7d9_rf4_testkit.py",
+      "ppcr_c6b7d9_rf4_tool_v4_notes.md"
+    ]
+  },
+  "Tests": {
+    "parts": 26,
+    "kit": 11,
+    "runner": 89,
+    "evaluate": 28,
+    "total": 154,
+    "failed": 0,
+    "where": [
+      "the owner's PC",
+      "the laptop"
+    ]
+  },
+  "Kit1ManifestSha256": "a6b8939e587e0d5bcede04cd1b24d1ecf6ceabc7b59d347040c8f649a2b5c5b3",
+  "Kit2Unchanged": {
+    "manifestSha256": "f7a02a06907ac81c4d5610b7a4569fcd41a6240b0f1a0c9844c732ac6c36f4e5",
+    "configurationSha256": "450be80648a9f08c2bfc7b1a5643b130267574567cca853a17a28cfdb583b33a"
+  },
+  "Approvals": {
+    "given": [
+      "AP1",
+      "AP2",
+      "AP3",
+      "AP8",
+      "AP9"
+    ],
+    "usedUp": [
+      "AP4, for freeze 10"
+    ],
+    "notGiven": [
+      "AP4 for freeze 12",
+      "AP5",
+      "AP6",
+      "AP7"
+    ]
+  },
+  "Claims": [
+    {
+      "id": "F12-C1",
+      "claim": "Freeze 12 passes its 154 tests from an installed copy, on the owner's PC",
+      "classification": "VERIFIED",
+      "basis": "run/tests-v4"
+    },
+    {
+      "id": "F12-C2",
+      "claim": "Freeze 12 passes its 154 tests on the laptop",
+      "classification": "VERIFIED",
+      "basis": "run/laptop/collected/stage-7"
+    },
+    {
+      "id": "F12-C3",
+      "claim": "Freeze 10 did not check the 596 unpacked files (F10-01)",
+      "classification": "VERIFIED",
+      "basis": "run/review-freeze-10: 11 tests, 11 failed"
+    },
+    {
+      "id": "F12-C4",
+      "claim": "The laptop's 596 unpacked files equal P1's bundle list",
+      "classification": "VERIFIED",
+      "basis": "stage 7, judged again on the owner's PC"
+    },
+    {
+      "id": "F12-C5",
+      "claim": "The dry run on the laptop is CONTAINED",
+      "classification": "VERIFIED",
+      "basis": "stage 7, judged again on the owner's PC"
+    },
+    {
+      "id": "F12-C6",
+      "claim": "The earlier sessions' records on the laptop are unchanged",
+      "classification": "VERIFIED",
+      "basis": "byte comparison with stages 3 to 6"
+    },
+    {
+      "id": "F12-C7",
+      "claim": "No connection since 2026-12-15T22:18:00Z",
+      "classification": "CORROBORATED",
+      "basis": "Windows' logs; counters at zero since the restart of 2026-12-17T14:11:56Z"
+    },
+    {
+      "id": "F12-C8",
+      "claim": "Every rule of the plan is tied to code and a test",
+      "classification": "REPORTED",
+      "basis": "Claude's own reading"
+    },
+    {
+      "id": "F12-C9",
+      "claim": "Every removal of evidence is noticed",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "18 of 438 changes are still accepted as a whole session"
+    },
+    {
+      "id": "F12-C10",
+      "claim": "The client starts under freeze 12",
+      "classification": "OUTSTANDING",
+      "basis": "needs a new AP4"
+    },
+    {
+      "id": "F12-C11",
+      "claim": "Nethermind can open a database, import and answer queries on the laptop",
+      "classification": "NOT_ESTABLISHED",
+      "basis": "needs AP5 and session 1"
+    },
+    {
+      "id": "F12-C12",
+      "claim": "Independent human review of the tools and this evidence",
+      "classification": "OUTSTANDING",
+      "basis": "none so far"
+    }
+  ],
+  "ClaimCounts": {
+    "VERIFIED": 6,
+    "CORROBORATED": 1,
+    "REPORTED": 1,
+    "NOT_ESTABLISHED": 2,
+    "OUTSTANDING": 2
+  },
+  "RegisterChanges": {
+    "DEF-28": "note updated; stays OUTSTANDING",
+    "closed": []
+  },
+  "Software": {
+    "python": "3.15.3 (embeddable)",
+    "toolV4": "freeze 12",
+    "nethermind": "2.3.0, unpacked, not run"
+  },
+  "RemainingRequirements": [
+    "review of freeze 12 and this evidence",
+    "a new AP4 and the client start check with freeze 12",
+    "AP5, then session 1",
+    "independent human review"
+  ],
+  "AIAssistance": "Claude (Anthropic) and ChatGPT (OpenAI) wrote the tools and their tests. Claude wrote this record. Neither is an independent human reviewer.",
+  "RecordedUTC": "2026-12-18T16:50:26Z"
+}

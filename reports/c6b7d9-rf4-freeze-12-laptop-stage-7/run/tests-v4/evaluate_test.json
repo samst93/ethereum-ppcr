@@ -1,0 +1,144 @@
+{
+ "tests": [
+  {
+   "name": "early_ends_count",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "every_session_reaches_the_estimates",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "nothing_is_taken_for_granted",
+   "passed": true,
+   "note": "208 mutations"
+  },
+  {
+   "name": "conflicting_records",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "inconsistent_progress",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "stale_manifest",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "missing_answer",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "unreadable_session",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "least_squares",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "squared_term",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "time_model_checks",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "geth_figures",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "worked_example",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "no_time_fit",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "odd_durations_and_partial_imports",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "full_day",
+   "passed": true,
+   "note": "1.2 s for 177701 lines"
+  },
+  {
+   "name": "no_evidence_for_the_files",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "files_in_ac3",
+   "passed": true,
+   "note": "22 cases"
+  },
+  {
+   "name": "overshoot_after_a_stop",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "interrupted_sessions",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "finding_sessions",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "import_time_accounts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "launch_checks",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "wait_records",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "whole_verdicts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "margin_triggers",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "session_verdicts",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "name": "bad_endings",
+   "passed": true,
+   "note": ""
+  }
+ ]
+}
